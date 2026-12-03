@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv nlin 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>nlin · 非线性科学</h1>
+    <p class="lede">官方公告日：2026-12-03</p>
+    <nav><a href="index.html">总览</a><a href="quant-ph-latest.html">quant-ph</a> <a href="nlin-latest.html">nlin</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">12</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">5</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">7</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（5）</h3><ol class="toc-list"><li><a href="#paper-2612.02716v1">Koopman 自编码器对分形连接组几何的重构</a> <small>2612.02716v1</small></li><li><a href="#paper-2612.02722v1">通过KP-Toda族的约化构造椭圆背景上的孤子解</a> <small>2612.02722v1</small></li><li><a href="#paper-2612.02725v1">KdV与mKdV孤子气体的长时间计算</a> <small>2612.02725v1</small></li><li><a href="#paper-2612.03044v1">广义大质量Thirring模型中孤立波的稳定性</a> <small>2612.03044v1</small></li><li><a href="#paper-2612.03936v1">具有第四守恒量且可Lax表述的两耦合一维三次NLS系统的标准形式</a> <small>2612.03936v1</small></li></ol><h3>交叉列表（7）</h3><ol class="toc-list"><li><a href="#paper-2612.00028v1">线性稳定的极性应力驱动活性流体中随缺陷标度化的超混沌</a> <small>2612.00028v1</small></li><li><a href="#paper-2612.01498v1">量子Lyapunov指数的反常经典极限</a> <small>2612.01498v1</small></li><li><a href="#paper-2612.02498v1">面向反事实分析的现场校准N人信任博弈演化计算方法</a> <small>2612.02498v1</small></li><li><a href="#paper-2612.02512v1">移动主体在绑定域中的文化分选</a> <small>2612.02512v1</small></li><li><a href="#paper-2612.02873v1">电力系统作为非平衡系统</a> <small>2612.02873v1</small></li><li><a href="#paper-2612.04237v1">动量具椭圆依赖、坐标具三角或有理依赖的Koroteev--Shakirov系统的经典可积性</a> <small>2612.04237v1</small></li><li><a href="#paper-2612.04272v1">弹性对受限胶体液滴干燥图案的影响</a> <small>2612.04272v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.02716v1">
+  <div class="paper-head">
+    <h2>Koopman 自编码器对分形连接组几何的重构<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.02716v1" rel="noopener noreferrer">2612.02716v1</a>
+  </div>
+  <p class="original-title">Koopman autoencoder reconstruction of fractal connectome geometry</p>
+  <p class="meta"><strong>作者：</strong>Vlad Arambaşa、Alexandru Fikl、Eva Kaslik</p>
+  <p class="meta"><strong>主分类：</strong>nlin.CD
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.CD</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>对由脑连接组构造的复二次映射进行迭代，可生成一个类似 Mandelbrot 集的 equi-M 集，其几何形态随成像模态和认知状态而变化。这些差异究竟反映认知条件与受试者身份，还是仅反映成像模态、全局尺度与预处理等更粗略的性质，尚不清楚。本文基于人类连接组计划的结构与功能连接组，采用 Koopman 动力分析与受试者不相交的分类基准研究该问题。首先，我们证明控制参数中的多项式次数加倍排除了精确的有限维 Koopman 线性化，从而需要学习式近似；而零初始化将轨道限制在数值低秩子空间内，并使 equi-M 集具有置换不变性。因此，我们训练 Koopman 自编码器以重构 equi-M 集并提取降阶动力学表示。我们将 equi-M 几何描述子与自编码器特征同标准连接性与图基线进行比较评估。结果表明，equi-M 特征能准确区分结构与功能连接组，但在功能任务解码或受试者指纹识别方面并未优于原始连接性或局部图度量。自编码器表示仅通过节点索引特征恢复部分条件信号，而这些特征并不存在于 equi-M 几何描述子中。综上，equi-M 与动力学描述子作为宏观网络状态的低秩摘要，其解码上限由零初始化轨迹子空间决定，而非由编码器误差或分类器容量决定。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>由脑连接组构造的 equi-M 集几何差异究竟反映认知条件与受试者身份，还是仅反映成像模态、全局尺度与预处理等更粗略性质；以及 Koopman 动力学描述子能否为功能任务解码与受试者指纹识别提供超越标准连接性与图基线的信息。</p>
+    <h4>方法</h4><p>基于人类连接组计划的结构与功能连接组，构造复二次映射并迭代生成 equi-M 集；分析多项式次数加倍对有限维 Koopman 线性化的影响及零初始化导致的低秩子空间与置换不变性；训练 Koopman 自编码器重构 equi-M 集并提取降阶动力学表示；采用受试者不相交的分类基准，将 equi-M 几何描述子与自编码器特征同原始连接性及局部图度量基线进行比较。</p>
+    <h4>主要发现</h4><p>多项式次数加倍排除了精确的有限维 Koopman 线性化；零初始化将轨道限制在数值低秩子空间并使 equi-M 集置换不变。equi-M 特征能准确区分结构与功能连接组，但在功能任务解码或受试者指纹识别上未优于原始连接性或局部图度量。自编码器表示仅通过节点索引特征恢复部分条件信号，而 equi-M 几何描述子中不存在这些特征。equi-M 与动力学描述子的解码上限由零初始化轨迹子空间决定，而非编码器误差或分类器容量。</p>
+    <h4>局限与展望</h4><p>原文表明 equi-M 与动力学描述子仅作为宏观网络状态的低秩摘要，其解码能力受零初始化轨迹子空间限制；据此可合理推断，若要提升对认知条件或受试者身份的解码，后续工作或需改变初始化方式或轨迹子空间构造，但该方向尚未在原文中验证。研究结论的适用范围限于所分析的人类连接组计划数据与所采用的分类基准。</p>
+  </section>
+</article><article class="paper" id="paper-2612.02722v1">
+  <div class="paper-head">
+    <h2>通过KP-Toda族的约化构造椭圆背景上的孤子解<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.02722v1" rel="noopener noreferrer">2612.02722v1</a>
+  </div>
+  <p class="original-title">Soliton solutions on elliptic backgrounds via reductions of the KP-Toda hierarchy</p>
+  <p class="meta"><strong>作者：</strong>Changyan Shi、Bao-Feng Feng</p>
+  <p class="meta"><strong>主分类：</strong>nlin.SI
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.SI</span> <span class="tag">math-ph</span> <span class="tag">math.MP</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文提出一个构造与Kadomtsev-Petviashvili（KP）-Toda族相关的椭圆背景上孤子解的框架。其核心是引入来自第二个Miwa变换的辅助Toda流，其中两个格点参数在保留参数处合并。由此构造了椭圆型的连续KP-Toda族及其椭圆Gram型行列式解。文中以Toda格方程、sine-Gordon方程和非线性Schrödinger方程三个典型孤子方程说明该方法。维数约化给出Toda格方程的孤子解，包括种子解、单孤子和双孤子解。具有独立连续流的2-周期约化给出旋转椭圆背景上的实sine-Gordon解，包括kink、呼吸子及其混合。维数与复共轭约化随后给出dn和cn背景上的聚焦非线性Schrödinger方程以及sn背景上的散焦方程。文中建立了一般N-孤子解的行列式形式及其正则性。三个NLS种子解及其单、双孤子解被显式描述。文中揭示了聚焦NLS向亮孤子和呼吸子的极限，以及散焦NLS向暗孤子的极限。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在与KP-Toda族相关的椭圆背景上系统构造孤子解，并将该方法应用于典型孤子方程。</p>
+    <h4>方法</h4><p>引入来自第二个Miwa变换的辅助Toda流，使两个格点参数在保留参数处合并，从而构造椭圆型连续KP-Toda族及其椭圆Gram型行列式解；再通过维数约化、2-周期约化以及维数与复共轭约化，分别处理Toda格、sine-Gordon和NLS方程。</p>
+    <h4>主要发现</h4><p>构造了椭圆型连续KP-Toda族及其椭圆Gram型行列式解；维数约化给出Toda格方程的种子、单孤子和双孤子解；2-周期约化给出旋转椭圆背景上的实sine-Gordon解，包括kink、呼吸子及其混合；维数与复共轭约化给出dn和cn背景上的聚焦NLS及sn背景上的散焦NLS；建立了一般N-孤子解的行列式形式及其正则性，显式描述了三个NLS种子解及其单、双孤子解，并揭示了聚焦NLS的亮孤子与呼吸子极限以及散焦NLS的暗孤子极限。</p>
+    <h4>局限与展望</h4><p>原文未讨论该框架在更一般椭圆函数背景、其他约化类型或更高维情形下的适用性；这些方向是否可行需进一步研究。文中关于正则性的结果限于所建立的行列式形式，其适用范围应以原文明确陈述为限。</p>
+  </section>
+</article><article class="paper" id="paper-2612.02725v1">
+  <div class="paper-head">
+    <h2>KdV与mKdV孤子气体的长时间计算<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.02725v1" rel="noopener noreferrer">2612.02725v1</a>
+  </div>
+  <p class="original-title">Long-time computations of KdV and mKdV soliton gases</p>
+  <p class="meta"><strong>作者：</strong>Cade Ballew、Deniz Bilman、Thomas Trogdon</p>
+  <p class="meta"><strong>主分类：</strong>nlin.SI
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.SI</span> <span class="tag">cs.NA</span> <span class="tag">math-ph</span> <span class="tag">math.MP</span> <span class="tag">math.NA</span> <span class="tag">nlin.PS</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文提出一种数值方法，用于计算Korteweg--de Vries（KdV）方程与聚焦型修正Korteweg--de Vries（mKdV）方程孤子气体解的长时间演化，包括在气体上叠加额外孤子的情形。此类解由定义在若干互不相交区间上的Riemann--Hilbert问题刻画，其相应的最速下降变形依赖于参数 $\xi=\frac{x}{4t}$。该方法的关键要素包括：数值构造跳跃围道随 $\xi$ 变化的 $g$-函数，以及一个两阶段求解流程——先消去可用专门基与框架处理的跳跃条件，再处理剩余部分。对KdV方程，还需额外施加原点处的留数条件。该方法不需要扩展精度算术，也不依赖时间步进，并在 $t=10^6$ 时验证了精度。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何数值计算KdV与聚焦型mKdV方程孤子气体解（含叠加额外孤子的情形）的长时间演化。</p>
+    <h4>方法</h4><p>基于Riemann--Hilbert问题的最速下降变形：数值构造跳跃围道随 $\xi=\frac{x}{4t}$ 变化的 $g$-函数，采用两阶段求解流程先消去可用专门基与框架处理的跳跃条件、再处理剩余部分；对KdV方程额外施加原点处的留数条件；方法不使用扩展精度算术与时间步进。</p>
+    <h4>主要发现</h4><p>原文表明该方法在 $t=10^6$ 时仍能保持精度，且无需扩展精度算术或时间步进。</p>
+    <h4>局限与展望</h4><p>原文未讨论方法的适用范围与局限；其在高振荡或复杂孤子气体构型下的稳健性、误差随时间的增长行为以及向其他可积方程的可推广性，尚需进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.03044v1">
+  <div class="paper-head">
+    <h2>广义大质量Thirring模型中孤立波的稳定性<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.03044v1" rel="noopener noreferrer">2612.03044v1</a>
+  </div>
+  <p class="original-title">Stability of solitary waves in the generalized massive Thirring model</p>
+  <p class="meta"><strong>作者：</strong>Laurence A. Jacobs、Avinash Khare、Fred Cooper</p>
+  <p class="meta"><strong>主分类：</strong>nlin.PS
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.PS</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究1+1维具有广义矢量（大质量Thirring）相互作用 $(j_\mu j^\mu)^{(\kappa+1)/2}$ 的非线性Dirac孤立波的线性谱。此类孤立波存在于整个能隙 $-m&lt;\omega&lt;m$ 上。我们给出两支分支上电荷与能量的闭式表达式，并采用奇数网格上的SLAC导数、通过盒尺寸扫描，在 $0.05\le\kappa\le5$ 的178个点上计算谱。在正分支上，实不稳定本征值恰好出现在 $dQ/d\omega&gt;0$ 处：当 $\kappa\le2$ 时不出现，当 $\kappa&gt;2$ 时出现在 $(\omega_c,m)$ 上，格点起始点与闭式 $\omega_c$ 相符至 $10^{-6}$；当 $\kappa\to2^+$ 时 $m-\omega_c=2(\kappa-2)m$，当 $\kappa\to\infty$ 时 $\omega_c=\pi m/(2\kappa^2)$，因此稳定窗口永不关闭。除此之外，这些波是谱稳定的，例外是 $0.075\le\kappa\le0.35$、$\omega\le0.05m$ 的窄带内存在弱的带内振荡不稳定性（增长率低于 $0.017m$）。当 $\kappa&gt;2$ 时，波仅在 $\omega_b(\kappa)$ 以下束缚，而 $\omega_b(\kappa)$ 在 $\kappa=2.504$ 处穿过 $\omega=0$；没有束缚波携带实不稳定性，但非束缚波可以稳定、小 $\kappa$ 的束缚波可以不稳，因此束缚性既非充分也非必要。在 $\kappa=2$ 处，在NLS中坍缩的数据会稳定到呼吸孤立波上，或在更大电荷时色散。在负分支上，$dQ/d\omega&lt;0$ 处处成立，但仍出现两种不稳定性：其一是实本征值，在 $\kappa\le0.75$ 时所有 $E&lt;0$ 的扫描点均出现，在 $\kappa=2$ 至 $5$ 时出现在 $\omega=-m$ 附近（通过比较格点中心波与键中心波得以分辨）；其二是与盒尺寸无关的复四元组，出现在 $0.05\le\kappa\le0.6$ 与 $1.75\le\kappa\le5$，其增长率在趋向可积点 $\kappa=1$ 时大致按 $|\kappa-1|^3$ 下降。大质量Thirring波（$\kappa=1$）是我们在该分支上能够确立的唯一稳定情形；其周围宽度约 $0.1$ 的带尚未确定。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>确定1+1维广义大质量Thirring模型 $(j_\mu j^\mu)^{(\kappa+1)/2}$ 中非线性Dirac孤立波在整个能隙 $-m&lt;\omega&lt;m$ 上的线性谱稳定性，并厘清稳定性与电荷-频率关系 $dQ/d\omega$、束缚性以及可积点 $\kappa=1$ 之间的关系。</p>
+    <h4>方法</h4><p>解析给出两支分支上电荷与能量的闭式表达式；数值上采用奇数网格上的SLAC导数，通过盒尺寸扫描，在 $0.05\le\kappa\le5$ 的178个参数点上计算线性谱；并通过比较格点中心波与键中心波分辨负分支上的不稳定性。</p>
+    <h4>主要发现</h4><p>正分支上实不稳定本征值恰好出现在 $dQ/d\omega&gt;0$ 处：$\kappa\le2$ 时不出现，$\kappa&gt;2$ 时出现在 $(\omega_c,m)$，格点起始点与闭式 $\omega_c$ 相符至 $10^{-6}$，且稳定窗口永不关闭；其余情形谱稳定，例外是 $0.075\le\kappa\le0.35$、$\omega\le0.05m$ 窄带内的弱带内振荡不稳定性（增长率低于 $0.017m$）。$\kappa&gt;2$ 时波仅在 $\omega_b(\kappa)$ 以下束缚，$\omega_b$ 在 $\kappa=2.504$ 处穿过 $\omega=0$；束缚性既非稳定的充分条件也非必要条件。$\kappa=2$ 时坍缩数据稳定到呼吸孤立波或色散。负分支上 $dQ/d\omega&lt;0$ 处处成立，但仍出现实本征值不稳定性（$\kappa\le0.75$ 时所有 $E&lt;0$ 扫描点；$\kappa=2$ 至 $5$ 时 $\omega=-m$ 附近）以及与盒尺寸无关的复四元组不稳定性（$0.05\le\kappa\le0.6$ 与 $1.75\le\kappa\le5$，增长率趋向 $\kappa=1$ 时约按 $|\kappa-1|^3$ 下降）；$\kappa=1$ 是负分支上唯一能确立的稳定情形。</p>
+    <h4>局限与展望</h4><p>负分支上 $\kappa=1$ 周围宽度约 $0.1$ 的带尚未确定，需更精细的谱计算或解析论证；正分支上弱带内振荡不稳定性的机制与参数边界有待进一步刻画；本文结论基于SLAC导数与有限盒扫描的数值谱，向连续极限及其他离散化方案的推广需谨慎推断。</p>
+  </section>
+</article><article class="paper" id="paper-2612.03936v1">
+  <div class="paper-head">
+    <h2>具有第四守恒量且可Lax表述的两耦合一维三次NLS系统的标准形式<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.03936v1" rel="noopener noreferrer">2612.03936v1</a>
+  </div>
+  <p class="original-title">On standard forms of 2-coupled 1d cubic NLS systems that possess fourth conserved quantity and their Lax formulation</p>
+  <p class="meta"><strong>作者：</strong>Satoshi Masaki</p>
+  <p class="meta"><strong>主分类：</strong>nlin.SI
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.SI</span> <span class="tag">math.AP</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文对具有第四守恒量的两耦合半线性一维三次NLS方程组进行分类，该守恒量在系统的标度变换下与 $\dot{H}^{3/2}$ 范数的平方同阶，并在标度与微分阶数上依次位于质量、动量与能量之后。我们证明：在具有该第四守恒量的系统中，若其守恒能量具有非退化二次部分，则可通过变换化为十二种标准形式之一；这十二种标准系统均以容许Lax表述的意义下可积，我们通过将其实现为矩阵值三次NLS方程，显式给出每种标准形式的Lax对。另一方面，若守恒能量的二次部分退化，则可能从系统中分离出单个三次NLS方程，此时所得的第四守恒量仅反映系统部分动力学。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>分类具有第四守恒量（与 $\dot{H}^{3/2}$ 范数平方同阶）的两耦合半线性一维三次NLS方程组，并考察其可积性与标准形式。</p>
+    <h4>方法</h4><p>基于守恒量在标度与微分阶数上的层级进行系统分类；对守恒能量二次部分非退化的情形，通过变换化为标准形式，并借助矩阵值三次NLS方程的Lax表述显式构造Lax对；对二次部分退化的情形，分析可分离出单个三次NLS方程的可能性。</p>
+    <h4>主要发现</h4><p>具有第四守恒量且守恒能量二次部分非退化的系统可化为十二种标准形式之一，且这十二种标准系统均容许Lax表述，文中对每种标准形式显式给出了Lax对；若守恒能量的二次部分退化，则可能分离出单个三次NLS方程，此时第四守恒量仅反映系统的部分动力学。</p>
+    <h4>局限与展望</h4><p>本文的分类依赖于第四守恒量的存在性以及守恒能量二次部分的非退化性；对于二次部分退化的情形，所得第四守恒量仅部分反映系统动力学，其完整可积性未在文中建立。后续可合理推断的方向包括：考察退化情形下是否存在更精细的约化或可积结构，以及将分类框架推广至更多耦合分量或不同非线性阶数的系统，但这些均需进一步研究验证。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.00028v1">
+  <div class="paper-head">
+    <h2>线性稳定的极性应力驱动活性流体中随缺陷标度化的超混沌<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.00028v1" rel="noopener noreferrer">2612.00028v1</a>
+  </div>
+  <p class="original-title">Linearly stabilizing polar stress drives hyperchaos scaling with defects in active fluids</p>
+  <p class="meta"><strong>作者：</strong>Zhenlu Cui</p>
+  <p class="meta"><strong>主分类：</strong>cond-mat.soft
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">cond-mat.soft</span> <span class="tag">nlin.CD</span> <span class="tag">physics.flu-dyn</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>由细丝与马达组成的活性流体在拓扑缺陷增殖时呈现混沌，但其流体动力学中哪些项控制这种混沌尚不清楚。极性活性流体具有向列型所缺乏的两个耦合：自平流与极性活性应力。极性应力通常被忽略：它在梯度上更高阶、不出现在失稳阈值中，并降低所有斜向增长率。本文表明，在失稳阈值附近，它仍然决定动力学。在二维收缩性极性流体中，极性应力通过从有序区域抽取能量并沉积到缺陷核心，将准周期流转变为超混沌；而通常保留的自平流耦合则不会。该混沌是广延的。当区域从3个缺陷增长到21个缺陷时，正Lyapunov指数数目从2增至24，在最小区域之外约每个缺陷对应一个。因此，实验中常规的缺陷计数可估计活性湍流具有多少个不稳定方向。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>极性活性流体的流体动力学中，哪个耦合项控制缺陷增殖背景下的混沌动力学，尤其是通常被忽略的极性活性应力是否在失稳阈值附近起决定作用。</p>
+    <h4>方法</h4><p>在二维收缩性极性活性流体模型中，对比极性活性应力与自平流两个耦合项对动力学的影响，并通过Lyapunov指数随系统尺寸（缺陷数）的变化分析混沌的广延性。</p>
+    <h4>主要发现</h4><p>极性活性应力将准周期流转变为超混沌，其机制是从有序区域抽取能量并沉积到缺陷核心；自平流不产生这一转变。混沌是广延的：缺陷数从3增至21时，正Lyapunov指数数目从2升至24，在最小区域之外约每个缺陷对应一个正Lyapunov指数。</p>
+    <h4>局限与展望</h4><p>原文表明缺陷计数可估计活性湍流的不稳定方向数；该结论基于二维收缩性极性流体在失稳阈值附近的分析，向其他参数区域、三维系统或不同活性类型的推广有待进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.01498v1">
+  <div class="paper-head">
+    <h2>量子Lyapunov指数的反常经典极限<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.01498v1" rel="noopener noreferrer">2612.01498v1</a>
+  </div>
+  <p class="original-title">Anomalous Classical Limit of the Quantum Lyapunov Exponent</p>
+  <p class="meta"><strong>作者：</strong>Yu-Hang Jin、Yu Chen</p>
+  <p class="meta"><strong>主分类：</strong>quant-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">quant-ph</span> <span class="tag">cond-mat.stat-mech</span> <span class="tag">nlin.CD</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>乱序关联函数（OTOC）通常被假定为在趋近经典极限时以经典Lyapunov指数的两倍（2λ_cl）增长。通过将OTOC在单个Floquet本征态上分解，我们在量子受踢转子中观察到反常行为。在1.2≤K≤7范围内的59个踢击强度下，最小展示有效Planck常数处的扰乱率分布峰值位于经典Lyapunov尺度，平均相对偏差为3.46%，且非混沌区域的指数信号基本消失。在中等踢击强度下，减小有效Planck常数并延长拟合窗口会导致扰乱率分布峰值从高于2λ_cl向λ_cl发生急剧交叉。我们进一步考察了量子面包师映射和受踢Harper模型。在受踢Harper模型以及非2的幂次维度的量子面包师映射中，本征态增长率分布同样在λ_cl附近出现峰值。对于高斯波包，Floquet对角与非对角贡献之间的强烈抵消重塑了OTOC的增长，且该增长强烈依赖于相空间中心。这些结果挑战了传统的2λ_cl对应关系，并表明Floquet本征态统计是恢复经典Lyapunov尺度的一条途径。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究量子混沌系统中OTOC增长率在经典极限下是否遵循通常假定的2λ_cl对应关系。</p>
+    <h4>方法</h4><p>在单个Floquet本征态上分解OTOC，数值研究量子受踢转子（59个踢击强度，1.2≤K≤7）、量子面包师映射和受踢Harper模型中的扰乱率与本征态增长率分布，并分析高斯波包下Floquet对角与非对角贡献的抵消效应。</p>
+    <h4>主要发现</h4><p>在最小展示有效Planck常数下，受踢转子的扰乱率分布峰值位于经典Lyapunov尺度λ_cl，平均相对偏差3.46%，非混沌区域指数信号基本消失；中等踢击强度下减小有效Planck常数并延长拟合窗口使峰值从高于2λ_cl向λ_cl急剧交叉；受踢Harper模型和非2的幂次维度量子面包师映射的本征态增长率分布也在λ_cl附近出现峰值；高斯波包中Floquet对角与非对角贡献的强烈抵消重塑OTOC增长并强烈依赖相空间中心。</p>
+    <h4>局限与展望</h4><p>结果挑战传统2λ_cl对应关系，表明Floquet本征态统计可用于恢复经典Lyapunov尺度；论文未明确讨论有限尺寸效应、其他模型或实验实现，相关推广需进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.02498v1">
+  <div class="paper-head">
+    <h2>面向反事实分析的现场校准N人信任博弈演化计算方法<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.02498v1" rel="noopener noreferrer">2612.02498v1</a>
+  </div>
+  <p class="original-title">An Evolutionary Computation Approach to Field-Calibrated N-Player Trust Games for Counterfactual Analysis</p>
+  <p class="meta"><strong>作者：</strong>Ruqiang Guo、Shijia Hua、Shouxiang Zhao、Liang Zhang、Linjie Liu</p>
+  <p class="meta"><strong>主分类：</strong>physics.soc-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.soc-ph</span> <span class="tag">nlin.AO</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>理解小组贷款中信任与互惠的共同演化动态至关重要，尤其当贷款续贷要求小组全体成员全额还款时。本文将系统建模为有限种群中的N人演化信任博弈，其中借款人为有限理性的演化主体，随时间调整其策略。利用塞拉利昂1589个借款小组的现场数据进行演化参数校准，以贷款后期90.4%的平均按时还款率为目标。共同演化模型揭示了一个反直觉的动态：模型预测小组规模越大还款率越高，而现场数据则显示相反趋势。通过反事实演化实验，本文表明在1.12的总利率下，续贷价值降低15%会使银行放贷份额在五组校准参数下从64-92%大幅降至10-48%。此外，模拟不同共同还款规则下的演化策略更新发现，将可信借款人至多四分之一的经营盈余用于共同还款，可加速向高信任状态的演化收敛（从99.0%提升至99.2-99.8%）。有趣的是，在所有校准参数集中，全额共同还款带来最低的长期还款率，但从低信任陷阱中演化恢复的速度最快。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>小组贷款中信任与互惠的共同演化动态如何建模，以及续贷价值、共同还款规则等反事实变化对还款与放贷行为的影响。</p>
+    <h4>方法</h4><p>将系统建模为有限种群中的N人演化信任博弈，借款人作为有限理性演化主体更新策略；使用塞拉利昂1589个借款小组的现场数据，以贷款后期90.4%的平均按时还款率为目标进行演化参数校准，并开展反事实演化实验。</p>
+    <h4>主要发现</h4><p>模型预测小组规模越大还款率越高，而现场数据呈相反趋势；在总利率1.12下，续贷价值降低15%使银行放贷份额在五组校准参数下从64-92%降至10-48%；将可信借款人至多四分之一经营盈余用于共同还款，可使向高信任状态的演化收敛从99.0%提升至99.2-99.8%；全额共同还款带来最低长期还款率，但从低信任陷阱中演化恢复最快。</p>
+    <h4>局限与展望</h4><p>模型预测与现场数据在小组规模效应上存在方向性不一致，提示模型设定或校准目标可能未涵盖全部机制；结论基于塞拉利昂特定数据与五组校准参数，外推需谨慎；后续可合理推断的方向包括改进模型以解释规模效应差异，以及在更多现场数据上检验共同还款规则的稳健性。</p>
+  </section>
+</article><article class="paper" id="paper-2612.02512v1">
+  <div class="paper-head">
+    <h2>移动主体在绑定域中的文化分选<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.02512v1" rel="noopener noreferrer">2612.02512v1</a>
+  </div>
+  <p class="original-title">Cultural sorting of mobile agents into bound domains</p>
+  <p class="meta"><strong>作者：</strong>Eric A. Rozan、Marcelo N. Kuperman</p>
+  <p class="meta"><strong>主分类：</strong>physics.soc-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.soc-ph</span> <span class="tag">nlin.AO</span> <span class="tag">q-bio.PE</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究一个简单模型：具有 Axelrod 型文化的主体在开放平面上运动，并受 O&#x27;Keeffe、Hong 与 Strogatz 提出的 swarmalator 力作用。两个主体之间的吸引力不随距离衰减，并随其文化亲和度增大；而模仿在遵从规则约束下仅发生于接触的主体之间。对于固定文化，我们证明主体形成单一簇，其半径与平均吸引力成反比；具有多种文化的种群分裂为彼此保持绑定的紧凑域，域间距离随文化重叠度增加而减小。当文化与空间共同演化时，亲和度会压缩簇，这原本有利于达成共识，但也会将主体分选为上述域。域间空隙消除了共享特征较少的不同文化之间的接触，而遵从规则则冻结了仍然存在的接触。在没有遵从规则的情况下，要实现这种断开，需要接触半径小于共享特征的文化域之间的空隙。除非文化演化远快于主体的空间重排，否则种群最终在空间上聚集但在文化上断开，且无需任何隔离或重连规则。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>研究具有 Axelrod 型文化且受 swarmalator 力驱动的移动主体，在文化与空间共同演化时，如何在没有隔离或重连规则的情况下形成空间聚集但文化断开的格局。</p>
+    <h4>方法</h4><p>构建主体在开放平面上运动的模型：吸引力不随距离衰减且随文化亲和度增大，模仿仅在接触主体间按遵从规则发生；分别分析固定文化与文化-空间共同演化两种情形。</p>
+    <h4>主要发现</h4><p>固定文化下，主体形成半径与平均吸引力成反比的单一簇；多文化种群分裂为彼此绑定的紧凑域，域间距离随文化重叠度增加而减小。文化-空间共同演化时，亲和度压缩簇但将主体分选为域；域间空隙消除共享特征较少文化间的接触，遵从规则冻结剩余接触。无遵从规则时，断开需接触半径小于共享特征文化域间的空隙。除非文化演化远快于空间重排，种群最终空间聚集但文化断开。</p>
+    <h4>局限与展望</h4><p>原文未讨论有限规模效应、参数空间的系统扫描或真实数据校准；可合理推断，后续工作或可检验文化演化速率与空间重排速率之比对聚集-断开转变的定量影响，并考察不同接触半径与遵从强度下的相图。</p>
+  </section>
+</article><article class="paper" id="paper-2612.02873v1">
+  <div class="paper-head">
+    <h2>电力系统作为非平衡系统<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.02873v1" rel="noopener noreferrer">2612.02873v1</a>
+  </div>
+  <p class="original-title">Power Systems as Non-equilibrium Systems</p>
+  <p class="meta"><strong>作者：</strong>Nikolaos Sofos、Federico Milano</p>
+  <p class="meta"><strong>主分类：</strong>eess.SY
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">eess.SY</span> <span class="tag">cs.SY</span> <span class="tag">nlin.CD</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文提出一种用于电力系统稳定性的非平衡热力学框架，将经典的点态Lyapunov稳定性推广至有界、统计平稳的动力学。文中将统计平衡定义为相对于支撑在有界吸引集上的遍历不变测度的期望状态向量，并通过轨迹有界性、集合吸引性以及对运行约束的满足来刻画统计稳定性。该表述能够将Lyapunov不稳定但最终收敛到低幅极限环或混沌吸引子的系统正确归类为统计稳定，同时也能刻画由随机过程驱动的平稳涨落。借助Prigogine的熵产生框架，期望有功损耗被用作系统在扰动后弛豫回统计平衡的宏观指标。该框架通过修改后的IEEE 14节点基准算例进行了说明。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在电力系统稳定性分析中处理Lyapunov不稳定但轨迹有界、统计平稳的动力学（如低幅极限环、混沌吸引子及随机涨落），并给出相应的稳定性刻画与扰动后弛豫的宏观指标。</p>
+    <h4>方法</h4><p>提出非平衡热力学框架：以支撑在有界吸引集上的遍历不变测度定义统计平衡（期望状态向量）；以轨迹有界性、集合吸引性和运行约束满足刻画统计稳定性；借助Prigogine熵产生框架，将期望有功损耗作为扰动后弛豫回统计平衡的宏观指标；并用修改后的IEEE 14节点基准算例进行说明。</p>
+    <h4>主要发现</h4><p>该表述可将Lyapunov不稳定但最终收敛到低幅极限环或混沌吸引子的系统归类为统计稳定，并能刻画由随机过程驱动的平稳涨落；期望有功损耗可作为系统扰动后弛豫回统计平衡的宏观指标；框架在修改后的IEEE 14节点基准算例上得到说明。</p>
+    <h4>局限与展望</h4><p>原文仅以修改后的IEEE 14节点基准算例进行说明，未给出更大规模系统或实际电网的验证；该框架的适用范围限于具有有界吸引集和遍历不变测度的统计平稳动力学。后续可合理推断的方向包括在更大规模系统上验证该框架，以及进一步研究期望有功损耗作为弛豫指标的一般性与可观测性（此句为推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.04237v1">
+  <div class="paper-head">
+    <h2>动量具椭圆依赖、坐标具三角或有理依赖的Koroteev--Shakirov系统的经典可积性<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.04237v1" rel="noopener noreferrer">2612.04237v1</a>
+  </div>
+  <p class="original-title">Classical integrability of the Koroteev--Shakirov system with elliptic dependence on momenta and trigonometric or rational dependence on coordinates</p>
+  <p class="meta"><strong>作者：</strong>A. Zotov</p>
+  <p class="meta"><strong>主分类：</strong>math-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">math-ph</span> <span class="tag">hep-th</span> <span class="tag">math.MP</span> <span class="tag">nlin.SI</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文证明了一类Koroteev--Shakirov多体系统的经典可积性，其中系统对动量具有椭圆函数依赖，而对坐标具有有理或三角函数依赖。我们将哈密顿量的生成函数表示为矩阵行列式之比，矩阵元素为theta函数及其导数。对于任意粒子数，我们建立了这些生成函数的Poisson对易性。证明基于构造一个具有特定解析性质的函数，由此得到关于theta函数系数多项式的恒等式；该函数以椭圆Kronecker函数显式构造。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>研究对动量具椭圆依赖、对坐标具有理或三角依赖的Koroteev--Shakirov多体系统是否具有经典可积性。</p>
+    <h4>方法</h4><p>将哈密顿量生成函数表示为以theta函数及其导数为元素的矩阵行列式之比；构造具有特定解析性质的函数（以椭圆Kronecker函数显式给出），由此导出theta函数系数多项式的恒等式，并证明生成函数在任意粒子数下的Poisson对易性。</p>
+    <h4>主要发现</h4><p>原文明确证明：对任意粒子数，所考虑的Koroteev--Shakirov系统的哈密顿量生成函数满足Poisson对易性，从而该系统经典可积；生成函数可表示为theta函数及其导数构成的矩阵行列式之比。</p>
+    <h4>局限与展望</h4><p>原文未讨论量子化、具体谱性质或更一般依赖形式的推广；后续方向可合理推测包括考察相应量子可积性及将方法推广至其他动量或坐标依赖类型，但这些均属推断，尚待验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.04272v1">
+  <div class="paper-head">
+    <h2>弹性对受限胶体液滴干燥图案的影响<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.04272v1" rel="noopener noreferrer">2612.04272v1</a>
+  </div>
+  <p class="original-title">Effect of elasticity on the drying pattern of confined colloidal droplets</p>
+  <p class="meta"><strong>作者：</strong>Ilaria Beechey-Newman、Andreas Andersen Hennig、Yann Dumay、René Tammen、Erika Eiser</p>
+  <p class="meta"><strong>主分类：</strong>cond-mat.soft
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">cond-mat.soft</span> <span class="tag">nlin.PS</span> <span class="tag">physics.flu-dyn</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>含悬浮固体颗粒的固着液滴在干燥后常形成类似咖啡环的图案，大部分胶体沉积在接触线处。然而，当含颗粒液滴因被限制在扁平准密封圆柱形腔室中而使蒸发受到强烈抑制时，所得干燥图案表现为外层单层，随后突然转变为迷宫状指进图案。本文研究在液滴连续水相中引入 Laponite 黏土后指进图案的变化；该黏土在干燥过程中诱导胶体样品的水相发生凝胶化。随着 Laponite 浓度变化，样品表现出显著不同的干燥行为：从由诱导弹性导致的开裂与破碎，到类似未添加黏土的水相胶体悬浮液所形成的指进不稳定性，尽管少量 Laponite 的存在确实改变了指进形貌。我们提出，盘状纳米黏土附着于胶体表面，起类似表面活性剂的作用，这解释了指进区域中的形貌差异。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>研究在受限准密封圆柱形腔室中干燥的含颗粒液滴，当连续水相中加入 Laponite 黏土并改变其浓度时，干燥图案（尤其是指进图案）如何变化。</p>
+    <h4>方法</h4><p>在液滴水相中引入 Laponite 黏土，使其在干燥过程中诱导凝胶化；改变 Laponite 浓度并观察受限液滴的干燥行为与图案形貌。</p>
+    <h4>主要发现</h4><p>不同 Laponite 浓度下干燥行为差异显著：可出现由诱导弹性导致的开裂与破碎，也可出现类似未添加黏土的水相胶体悬浮液的指进不稳定性；少量 Laponite 会改变指进形貌。作者提出盘状纳米黏土附着于胶体表面并起类似表面活性剂的作用，以解释指进区域的形貌差异。</p>
+    <h4>局限与展望</h4><p>原文的机理解释为作者提出的假说，尚需进一步验证；研究限于特定受限几何与 Laponite 体系，向其他黏土、颗粒或受限条件的推广需谨慎推断。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-03 05:34 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>
