@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv nlin 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>nlin · 非线性科学</h1>
+    <p class="lede">官方公告日：2026-12-04</p>
+    <nav><a href="index.html">总览</a><a href="quant-ph-latest.html">quant-ph</a> <a href="nlin-latest.html">nlin</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">14</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">8</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">6</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（8）</h3><ol class="toc-list"><li><a href="#paper-2612.04589v1">牙釉质微结构中记录的自组织细胞流</a> <small>2612.04589v1</small></li><li><a href="#paper-2612.04895v1">谱函数的非局部对称性、N重有限变换与Sawada--Kotera方程的精确解</a> <small>2612.04895v1</small></li><li><a href="#paper-2612.05436v1">四边形图偏差分方程的条件对称性及其在格势KdV方程上的应用</a> <small>2612.05436v1</small></li><li><a href="#paper-2612.05487v1">带时间调制的扩展KdV本征函数方程：可通过Ermakov-Painlevé II对称约化求解的非线性移动边界问题</a> <small>2612.05487v1</small></li><li><a href="#paper-2612.05639v1">互补广义ABS模型中孤子波的格点倍增与线性稳定性</a> <small>2612.05639v1</small></li><li><a href="#paper-2612.05640v1">基于快慢分离的储备池计算用于稳健重构分岔</a> <small>2612.05640v1</small></li><li><a href="#paper-2612.05875v1">通过空间调制非线性诱导和迁移拓扑边缘模式</a> <small>2612.05875v1</small></li><li><a href="#paper-2612.06148v1">重新审视Koopman算子方法中的机器学习</a> <small>2612.06148v1</small></li></ol><h3>交叉列表（6）</h3><ol class="toc-list"><li><a href="#paper-2612.04380v1">竞争对手共享什么，决定它们同起同落还是此消彼长</a> <small>2612.04380v1</small></li><li><a href="#paper-2612.05058v1">通过引入设计动力学噪声改进网络动力学中的早期预警信号</a> <small>2612.05058v1</small></li><li><a href="#paper-2612.05299v1">磁纳米颗粒链中局域自旋激发实现的相位可编程非线性磁振子逻辑</a> <small>2612.05299v1</small></li><li><a href="#paper-2612.05601v1">由二次随机遗传算子生成的有限种群马尔可夫链</a> <small>2612.05601v1</small></li><li><a href="#paper-2612.05902v1">量子自旋链中的边缘涨落</a> <small>2612.05902v1</small></li><li><a href="#paper-2612.05987v1">KdV 族的拉格朗日多形式的同调与量子化</a> <small>2612.05987v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.04589v1">
+  <div class="paper-head">
+    <h2>牙釉质微结构中记录的自组织细胞流<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.04589v1" rel="noopener noreferrer">2612.04589v1</a>
+  </div>
+  <p class="original-title">Self-organized cell flows recorded in the microstructure of tooth enamel</p>
+  <p class="meta"><strong>作者：</strong>Pearson W. Miller、Zongxin Yu、Mackie C. O&#x27;Hara</p>
+  <p class="meta"><strong>主分类：</strong>nlin.PS
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.PS</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>牙釉质具有独特的微观组织结构，使得可以直接从组织学测量中提取长达数年的细胞迁移轨迹。在人类及其他大型哺乳动物中，这些轨迹表现出复杂的集体行为，形成取向有序交替的条带，该模式可增强牙齿抗断裂的韧性。我们提出一个最小连续介质模型，其中条带作为上皮细胞的自组织主动流而涌现，源于极性驱动运动与空间耦合之间的竞争。该模型拟合了由四种食肉动物（狮子、雪豹、非洲野犬和灰狼）臼齿牙釉质的同步辐射断层成像重建的细胞流，能够再现所测流动的方向和大尺度结构。此外，我们表明该模型对经验文献中报道的一系列模式（包括直条带、锯齿状条带和重取向条带）提供了统一的定性解释。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>牙釉质中记录的细胞迁移轨迹为何会形成取向有序交替的条带，以及能否用统一模型解释这些条带模式。</p>
+    <h4>方法</h4><p>提出一个最小连续介质模型，将条带视为上皮细胞的自组织主动流，由极性驱动运动与空间耦合之间的竞争产生；并利用四种食肉动物臼齿牙釉质的同步辐射断层成像重建的细胞流进行拟合。</p>
+    <h4>主要发现</h4><p>模型再现了所测细胞流的方向和大尺度结构；并对经验文献中报道的直条带、锯齿状条带和重取向条带等模式提供了统一的定性解释。</p>
+    <h4>局限与展望</h4><p>该模型为定性解释，其定量预测能力和对其他物种或牙型的适用性尚待检验；后续可合理推断需结合更多物种与定量测量来验证模型的普适性。</p>
+  </section>
+</article><article class="paper" id="paper-2612.04895v1">
+  <div class="paper-head">
+    <h2>谱函数的非局部对称性、N重有限变换与Sawada--Kotera方程的精确解<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.04895v1" rel="noopener noreferrer">2612.04895v1</a>
+  </div>
+  <p class="original-title">Nonlocal symmetries of spectral functions, $N$-fold finite transformations and exact solutions for the Sawada--Kotera equation</p>
+  <p class="meta"><strong>作者：</strong>Xiazhi Hao</p>
+  <p class="meta"><strong>主分类：</strong>nlin.SI
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.SI</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文从五阶Sawada--Kotera方程的三阶Lax对及其伴随Lax对出发，在双线性谱约束下构造该方程的非局部对称性。通过引入辅助势与成对的双线性谱不变量，将N对互异谱函数与伴随谱函数所生成的无穷小变分封闭为一个延拓Lie对称系统。对所得耦合矩阵Riccati方程关于群参数积分，得到Sawada--Kotera势与Lax本征函数的显式N重有限变换，其表达式由2N×2N分块矩阵行列式的平方根给出。将上述变换作用于零种子解，可生成三角函数周期波、N孤子解与全局正则呼吸子；将二重变换经由同步变换后的本征函数作用于单孤子种子解，则得到描述弹性孤子—呼吸子碰撞以及孤子与宽呼吸波包相互作用的非奇异复合解。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何基于五阶Sawada--Kotera方程的三阶Lax对与伴随Lax对，在双线性谱约束下构造其非局部对称性，并由相应的矩阵Riccati方程积分得到N重有限变换与精确解。</p>
+    <h4>方法</h4><p>引入辅助势与成对双线性谱不变量，将N对谱函数与伴随谱函数产生的无穷小变分封闭为延拓Lie对称系统；对耦合矩阵Riccati方程关于群参数积分，得到以2N×2N分块矩阵行列式平方根表示的显式N重有限变换，并将其作用于零种子解与单孤子种子解。</p>
+    <h4>主要发现</h4><p>所得N重有限变换作用于零种子解时生成三角函数周期波、N孤子解与全局正则呼吸子；二重变换经同步变换后的本征函数作用于单孤子种子解时，得到非奇异复合解，描述弹性孤子—呼吸子碰撞以及孤子与宽呼吸波包的相互作用。</p>
+    <h4>局限与展望</h4><p>原文未讨论该构造对其他方程或更高阶谱问题的推广，也未给出变换的收敛性与奇异性的一般判据；后续可合理推断的方向包括考察更一般种子解下的变换行为及与其他可积系统非局部对称性框架的比较，但这些均需进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.05436v1">
+  <div class="paper-head">
+    <h2>四边形图偏差分方程的条件对称性及其在格势KdV方程上的应用<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.05436v1" rel="noopener noreferrer">2612.05436v1</a>
+  </div>
+  <p class="original-title">Conditional symmetries of quad-graph partial difference equations with an application to the lpKdV equation</p>
+  <p class="meta"><strong>作者：</strong>Yuki Kinoshita、Linyu Peng</p>
+  <p class="meta"><strong>主分类：</strong>nlin.SI
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.SI</span> <span class="tag">math-ph</span> <span class="tag">math.MP</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>条件对称性推广了经典对称性方法，为构造非线性方程可能无法通过经典对称性获得的约化提供了途径。然而，针对完全离散方程的系统表述仍相对不成熟。本文针对四边形图方程——即关联一个因变量在基本四边形四个顶点处取值的偏差分方程——处理这一问题。我们基于不变曲面条件（ISC）以及要求线性化对称条件（LSC）在由原方程与ISC组成的增广系统的解空间上成立，建立了四边形图方程条件对称性的框架。我们证明，在适当假设下，条件LSC等价于一个一致性条件，该条件要求两种递归构造在给定格点处给出相同的因变量值。这一等价性针对广义条件对称性建立，其特征依赖于因变量在$2k+1$个格点处的值，其中$k$为任意正整数。作为应用，我们导出了格势Korteweg--de Vries方程的几族条件对称性，并研究了相应的对称约化。这些约化包括先前研究过的一类扭曲约化。此外，某些约化产生了一族可积离散映射，我们为其构造了Lax对。我们还获得了一些约化系统的显式解，并表明对于$k=3$，一个特定的约化导致McMillan映射。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何为四边形图偏差分方程系统建立条件对称性框架，并将其应用于格势KdV方程以构造对称约化？</p>
+    <h4>方法</h4><p>基于不变曲面条件（ISC）和线性化对称条件（LSC），要求LSC在增广系统（原方程与ISC）的解空间上成立；证明条件LSC与一个一致性条件等价，该条件涉及两种递归构造在给定格点处给出相同因变量值；针对特征依赖于$2k+1$个格点值的广义条件对称性建立等价性；应用于格势KdV方程导出条件对称性并研究约化。</p>
+    <h4>主要发现</h4><p>建立了四边形图方程条件对称性的框架；证明了在适当假设下，条件LSC等价于一个一致性条件（两种递归构造在给定格点处给出相同因变量值），该等价性对特征依赖于$2k+1$个格点值的广义条件对称性成立；导出了格势KdV方程的几族条件对称性及相应约化，包括先前研究过的一类扭曲约化；某些约化产生了一族可积离散映射并构造了Lax对；获得了一些约化系统的显式解；对于$k=3$，一个特定约化导致McMillan映射。</p>
+    <h4>局限与展望</h4><p>该框架目前针对四边形图方程建立，其向其他类型完全离散方程（如更高维或非四边形图方程）的推广有待研究；文中构造的Lax对和显式解仅针对部分约化系统，其他约化系统的可积性质与显式解可能值得进一步探讨；$k=3$时与McMillan映射的联系提示可进一步研究条件对称性与已知可积映射之间的系统对应关系。</p>
+  </section>
+</article><article class="paper" id="paper-2612.05487v1">
+  <div class="paper-head">
+    <h2>带时间调制的扩展KdV本征函数方程：可通过Ermakov-Painlevé II对称约化求解的非线性移动边界问题<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.05487v1" rel="noopener noreferrer">2612.05487v1</a>
+  </div>
+  <p class="original-title">An extended KdV eigenfunction equation with Temporal Modulation: Nonlinear Moving Boundary Problems Solvable via Ermakov-Painleve&#x27; II Symmetry Reduction</p>
+  <p class="meta"><strong>作者：</strong>Colin Rogers、Sandra Carillo</p>
+  <p class="meta"><strong>主分类：</strong>nlin.SI
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.SI</span> <span class="tag">math-ph</span> <span class="tag">math.MP</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文表明，一个经典孤子型KdV本征函数方程的新颖扩展可容许混合Ermakov-Painlevé II对称约化。该约化使得一类Stefan型非线性移动边界问题能够获得精确解。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究的问题是：经典孤子型KdV本征函数方程的一种扩展形式是否具有可用的对称约化结构，以及能否借此精确求解一类Stefan型非线性移动边界问题。</p>
+    <h4>方法</h4><p>作者提出该KdV本征函数方程的新扩展，并证明其容许混合Ermakov-Painlevé II对称约化，进而利用该约化处理Stefan型非线性移动边界问题。</p>
+    <h4>主要发现</h4><p>原文明确支持：该扩展方程容许混合Ermakov-Painlevé II对称约化；该约化使一类Stefan型非线性移动边界问题能够得到精确解。</p>
+    <h4>局限与展望</h4><p>原文仅给出简短摘要，未讨论具体解的形式、边界条件细节、正则性或适用范围。其局限性及向更一般移动边界问题或其他可积约化的推广属于可合理推断的后续方向，尚需原文完整内容验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.05639v1">
+  <div class="paper-head">
+    <h2>互补广义ABS模型中孤子波的格点倍增与线性稳定性<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.05639v1" rel="noopener noreferrer">2612.05639v1</a>
+  </div>
+  <p class="original-title">Lattice doubling and the linear stability of solitary waves in the complementary generalized ABS model</p>
+  <p class="meta"><strong>作者：</strong>Laurence A. Jacobs、Avinash Khare</p>
+  <p class="meta"><strong>主分类：</strong>nlin.PS
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.PS</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>在1+1维非线性Dirac方程孤子波线性稳定性的数值计算中，离散化线性算符的伪特征值长期构成障碍。本文将这一机制识别为物种倍增（species doubling）。围绕互补广义Alexeeva–Barashenkov–Saxena（cABS）模型的精确孤子波进行线性化，并用四种格点导数计算谱。朴素导数给出与格距无关的实不稳定特征值，它等于连续稳定性算符在反射剖面ψ₀(-x)处的取值，而该反射剖面并非解。Jacobs（1983）的手征无序导数是非Hermite的，不能用于实时问题。Wilson导数与SLAC导数在a→0时一致，只留下有限体积Krein碰撞，可通过盒扫描消除。物理谱随后显示两种不稳定性。只要dQ/dω&gt;0，即等价地只要E/Q随ω减小，就存在实特征值，这证实了Khare、Cooper、Dawson和Saxena的猜测，并将其与Vakhitov–Kolokolov条件等同起来。该条件是充分的但非必要的：在1.05&lt;q&lt;1.15且ω较小时，dQ/dω&lt;0，当κ≳1.4会出现复四重态，增长率最高达0.75，且在格距与盒尺寸上收敛；它标志着标量项与矢量项的近乎抵消。存在E/Q&gt;1且无不稳定特征值的波，因此E/Q&lt;1是约束性判据，而非稳定性判据。在阈值κ_c(q)以下（可由闭式电荷计算，q=1附近为1+0.49√ε+O(εlnε)，其中ε=(q-1)/q，q≥7时为2），任何频率下都不存在实不稳定性；在所扫描的每个q下，当κ≤0.3且ω≲0.05时仍存在弱振荡不稳定性，而当0.5≤κ&lt;κ_c时则不存在。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何消除1+1维非线性Dirac方程（具体为互补广义ABS模型）孤子波线性稳定性数值计算中由离散化产生的伪特征值，并据此确定其真实线性稳定性谱与稳定性判据。</p>
+    <h4>方法</h4><p>将cABS模型在其精确孤子波附近线性化，分别采用朴素格点导数、Jacobs手征无序导数、Wilson导数与SLAC导数计算谱，并通过盒扫描消除有限体积Krein碰撞，比较不同格距与盒尺寸下的收敛性。</p>
+    <h4>主要发现</h4><p>伪特征值机制为物种倍增：朴素导数给出的实不稳定特征值与格距无关，对应连续稳定性算符在非解反射剖面ψ₀(-x)处的取值；Jacobs导数非Hermite而不可用；Wilson与SLAC导数在a→0时一致。物理谱显示两类不稳定性：dQ/dω&gt;0（等价于E/Q随ω减小）时存在实特征值，证实Khare等猜测并对应Vakhitov–Kolokolov条件；该条件充分但非必要，在1.05&lt;q&lt;1.15、小ω且κ≳1.4时出现复四重态，增长率最高0.75。E/Q&lt;1是约束性判据而非稳定性判据。阈值κ_c(q)以下无实不稳定性；κ≤0.3且ω≲0.05时各q仍有弱振荡不稳定性，0.5≤κ&lt;κ_c时没有。</p>
+    <h4>局限与展望</h4><p>本文结果限于所研究的cABS模型及所扫描的参数范围与格点格式；κ_c(q)的闭式表达仅在q=1附近与q≥7给出，中间区域及更广参数下的行为尚待进一步计算。弱振荡不稳定性的来源与长期演化后果未在原文中确定，需另行研究；将物种倍增诊断推广到其他非线性Dirac型模型属于可合理推断的后续方向。</p>
+  </section>
+</article><article class="paper" id="paper-2612.05640v1">
+  <div class="paper-head">
+    <h2>基于快慢分离的储备池计算用于稳健重构分岔<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.05640v1" rel="noopener noreferrer">2612.05640v1</a>
+  </div>
+  <p class="original-title">Reservoir computing with fast-slow separation for robustly reconstructing bifurcations</p>
+  <p class="meta"><strong>作者：</strong>Satoshi Oishi、Hideyuki Suzuki、Sho Shirasaka</p>
+  <p class="meta"><strong>主分类：</strong>nlin.CD
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.CD</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文提出一种方法，仅利用少量时间序列即可稳健地复现未知的含参数动力系统族及其分岔。储备池计算等数据驱动预测器能够复现此类系统族，但已知其会在未观测参数值处产生虚假分岔。我们通过将目标动力学复现于表示空间中的一个强（法向）吸引子流形上，来抑制这些虚假分岔，从而实现对系统族及其分岔的稳健复现。我们在 Lorenz 系统通向混沌的路径（包括叉式分岔与同宿爆炸）以及 Rössler 系统的分岔结构（其中出现螺旋与螺钉吸引子）上演示了该方法。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何仅凭少量时间序列，稳健地复现未知含参数动力系统族及其分岔，并抑制数据驱动预测器在未观测参数值处产生的虚假分岔。</p>
+    <h4>方法</h4><p>提出基于快慢分离的储备池计算方法：将目标动力学复现于表示空间中的一个强（法向）吸引子子流形上，以抑制虚假分岔。</p>
+    <h4>主要发现</h4><p>在 Lorenz 系统通向混沌的路径上（包括叉式分岔与同宿爆炸）以及在 Rössler 系统的分岔结构上（其中出现螺旋与螺钉吸引子），该方法实现了对系统族及其分岔的稳健复现。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限性或适用范围；可合理推断，该方法的有效性依赖于表示空间中存在合适的强吸引子子流形，其在其他系统族与更广泛参数范围上的适用性尚待进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.05875v1">
+  <div class="paper-head">
+    <h2>通过空间调制非线性诱导和迁移拓扑边缘模式<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.05875v1" rel="noopener noreferrer">2612.05875v1</a>
+  </div>
+  <p class="original-title">Inducing and relocating topological edge modes via spatially modulated nonlinearity</p>
+  <p class="meta"><strong>作者：</strong>Weijian Jiao、Siyu Chen、Wenbo Li、Qiguang He、Tieding Guo</p>
+  <p class="meta"><strong>主分类：</strong>nlin.PS
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.PS</span> <span class="tag">cond-mat.soft</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文报道了在一维空间调制非线性晶格中由振幅诱导的界面的出现，由此产生一类在在线性区域完全消失的新型非线性拓扑边缘模式（TEMs）。作者从理论上揭示并通过数值验证了这些非线性TEMs依赖于振幅和波数的空间图案，这与线性TEMs形成对比。此外，作者进一步利用交替非线性来调控嵌入初始线性界面的晶格中非线性界面的位置及其TEMs。这些发现为超越线性拓扑现象微扰扩展的非线性拓扑物理开辟了新范式，并展示了利用非线性在无需任何外部干预的情况下实现对TEMs新颖调控的潜力。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在一维具有空间调制非线性的晶格中，能否产生在线性区域不存在的非线性拓扑边缘模式，并能否通过非线性调控其界面位置与模式分布。</p>
+    <h4>方法</h4><p>理论分析与数值验证相结合：研究振幅诱导界面的形成，刻画非线性TEMs依赖振幅与波数的空间图案，并采用交替非线性调控嵌入初始线性界面晶格中的非线性界面位置及其TEMs。</p>
+    <h4>主要发现</h4><p>空间调制非线性可在1D晶格中产生振幅诱导的界面，并支持一类在线性区域完全消失的非线性TEMs；这些非线性TEMs具有依赖振幅和波数的空间图案，区别于线性TEMs；交替非线性可用于调控初始线性界面晶格中非线性界面及其TEMs的位置。</p>
+    <h4>局限与展望</h4><p>原文指出这些结果拓展了非线性拓扑物理的范式，并展示了无需外部干预、仅利用非线性调控TEMs的潜力；关于更高维情形、其他非线性调制形式及实验实现的可能性，属于可合理推断的后续方向，原文未作明确结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.06148v1">
+  <div class="paper-head">
+    <h2>重新审视Koopman算子方法中的机器学习<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.06148v1" rel="noopener noreferrer">2612.06148v1</a>
+  </div>
+  <p class="original-title">Revisiting Machine Learning for Koopman Operator Methods</p>
+  <p class="meta"><strong>作者：</strong>João Böger、Oskar Bohn Lassen、Niccolò Zagli、Simon Driscoll、Francisco Camara Pereira</p>
+  <p class="meta"><strong>主分类：</strong>nlin.CD
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.CD</span> <span class="tag">cs.LG</span> <span class="tag">math.DS</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>Koopman算子方法通过在观测函数空间中的线性演化来描述非线性动力学，且日益依赖数据学习。然而，仅凭低预测误差并不能确立一个有用的有限维Koopman表示。具体而言，用Koopman矩阵传播观测函数，与将每个预测状态重新投影回观测空间，定义了不同的预测器：后者迭代一个非线性状态更新映射，并不使用完整矩阵。因此，精确的重投影预测可能在没有近似不变观测空间的情况下出现，而所学矩阵的谱也可能无法刻画实际使用的预测器。我们通过推导两种协议的分歧方式，并在标准训练目标中区分状态映射回归与观测空间闭包的作用，来形式化这一区别。我们在匹配维度下比较固定多项式字典与径向基字典同学习型多层感知机字典及混合函数字典，并在七个动力系统上采用统一的基于验证集的选择。在矩阵幂预测下，最佳学习字典（以一步闭包损失训练）与最佳固定字典表现相近，误差相差不到两倍，且没有某一类字典始终占优。在重投影下，排名因系统而异：学习字典在若干情形中领先，而一个张量积多项式字典（坐标次数至多二次）在Lorenz和Rössler系统上可与最佳学习模型匹敌。在Koopman特征值可独立获知的情形中，没有哪类字典能一致更好地重现它们，这强调预测误差应与预测协议、闭包残差及在明确函数空间中的谱检验一并报告。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究的问题是：在数据驱动的Koopman算子方法中，低预测误差是否足以证明所学有限维Koopman表示的有效性，以及矩阵幂预测与重投影预测两种协议之间的差异如何影响对字典学习方法的评价。</p>
+    <h4>方法</h4><p>作者通过推导形式化矩阵幂预测与重投影预测两种协议的分歧，并在标准训练目标中分离状态映射回归与观测空间闭包的作用；在匹配维度下比较固定多项式字典、径向基字典、学习型多层感知机字典和混合函数字典，在七个动力系统上采用统一的基于验证集的选择，并考察闭包残差与谱检验。</p>
+    <h4>主要发现</h4><p>原文明确支持的主要结果包括：在矩阵幂预测下，最佳学习字典（以一步闭包损失训练）与最佳固定字典误差相差不到两倍，且没有某一类字典始终占优；在重投影下排名因系统而异，学习字典在若干情形中领先，而张量积多项式字典（坐标次数至多二次）在Lorenz和Rössler系统上可与最佳学习模型匹敌；在Koopman特征值可独立获知的情形中，没有哪类字典能一致更好地重现它们。</p>
+    <h4>局限与展望</h4><p>论文强调预测误差应与预测协议、闭包残差及在明确函数空间中的谱检验一并报告。其局限与适用范围包括：结论基于七个动力系统与匹配维度下的字典比较，未声称普遍适用于所有系统或字典族；关于后续方向，可合理推断需要发展能同时控制闭包残差与谱性质的训练与评估框架，但原文未明确给出具体后续方案。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.04380v1">
+  <div class="paper-head">
+    <h2>竞争对手共享什么，决定它们同起同落还是此消彼长<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.04380v1" rel="noopener noreferrer">2612.04380v1</a>
+  </div>
+  <p class="original-title">What rivals share decides whether they rise and fall together</p>
+  <p class="meta"><strong>作者：</strong>Toan Thang Nguyen</p>
+  <p class="meta"><strong>主分类：</strong>econ.GN
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">econ.GN</span> <span class="tag">cs.CY</span> <span class="tag">nlin.AO</span> <span class="tag">physics.soc-ph</span> <span class="tag">q-fin.EC</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>企业、国家、捕捞船队和病原体株等竞争对手都从人群或资源基础中获取力量，其兴衰随时间波动。有时两个竞争对手同起同落，有时一方得势而另一方失势。本文追问：两个竞争对手可能呈现哪些时间模式，是什么决定了这些模式，以及现实中的竞争关系是否遵循这一决定机制。在模型中，两个竞争对手从各自追随者处获取预算并争夺总量。遵循相同规则的竞争对手要么完全同步波动，要么恰好相差半个周期波动。两种模式——竞争对手之和与竞争对手之差——中较强的一种决定最终模式。双方共同依赖的种群会限制其总量，从而有利于交替；同时冲击双方的外生冲击，以及双方共同收获的资源，则有利于同步。竞争对手之间竞争的激烈程度影响要小得多。作者用公开数据和事先记录的预测检验了这些推断：感染同一人群的流感亚型呈现交替，而捕捞同一鱼群的船队则同步变动；州际竞争对手在时间上未表现出超出非竞争对手州之间的联系。因此，竞争关系的时间模式揭示了竞争对手共享什么。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>两个竞争对手（如企业、国家、捕捞船队、病原体株）在时间上可能呈现哪些兴衰模式，是什么机制在同步与交替之间作出选择，以及现实竞争关系是否遵循该机制。</p>
+    <h4>方法</h4><p>构建两个竞争对手从追随者获取预算并争夺总量的模型，分析其波动模式由“和”与“差”两种模式中较强者决定；并用公开数据和事先记录的预测进行检验，比较流感亚型、捕捞同一鱼群的船队以及州际竞争对手的时间模式。</p>
+    <h4>主要发现</h4><p>遵循相同规则的竞争对手要么完全同步波动，要么恰好相差半个周期；共同依赖的种群限制总量并有利于交替，同时冲击双方的外生冲击和共同收获的资源有利于同步，竞争激烈程度影响较小。实证上，感染同一人群的流感亚型呈现交替，捕捞同一鱼群的船队同步变动，州际竞争对手在时间上未表现出超出非竞争对手州的联系。</p>
+    <h4>局限与展望</h4><p>原文表明竞争关系的时间模式可揭示双方共享什么；其适用范围限于模型设定与所检验的数据情境。后续可合理推断的方向包括：将模型推广到更多竞争对手或更复杂的共享结构，并在更多领域检验“共享内容决定时间模式”这一推断，但这些均需进一步研究确认。</p>
+  </section>
+</article><article class="paper" id="paper-2612.05058v1">
+  <div class="paper-head">
+    <h2>通过引入设计动力学噪声改进网络动力学中的早期预警信号<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.05058v1" rel="noopener noreferrer">2612.05058v1</a>
+  </div>
+  <p class="original-title">Improving early warning in network dynamics by adding designed dynamical noise</p>
+  <p class="meta"><strong>作者：</strong>Esteban Vargas-Bernal、Naoki Masuda</p>
+  <p class="meta"><strong>主分类：</strong>physics.soc-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.soc-ph</span> <span class="tag">nlin.AO</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>基于临界慢化的早期预警信号有助于预判网络动力系统中的临界点。对节点上的方差型信号取平均可提高其可靠性，但节点间的相关性限制了平均所能达到的波动降低程度。本文提出通过向系统注入设计动力学噪声来克服这一限制。尽管额外的动力学噪声会增加单个节点状态中的无信息波动，但它可以降低节点间的相关性，从而可能使平均信号成为更可靠的临界点早期预警信号。基于随机动力学的线性化描述，我们发展了两种噪声注入方法：一种需要系统的雅可比矩阵，另一种是仅需作用于节点的共同噪声强度的近似方法。我们建立了雅可比信息方法产生对角平稳协方差矩阵、并在设计点最小化平均方差信号的归一化随机波动的条件。数值模拟表明，两种方法均降低了信号的相对波动，并改善其向临界点单调上升的趋势。无雅可比方法在注入更少噪声的同时取得了相当的性能。这些结果表明，适当结构的动力学噪声可以改善而非削弱网络动力学中的早期预警信号。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何克服网络动力系统中节点间相关性对平均方差型早期预警信号波动降低的限制，从而提高临界点预警的可靠性。</p>
+    <h4>方法</h4><p>基于随机动力学的线性化描述，提出两种设计动力学噪声注入方法：一种依赖系统雅可比矩阵，另一种为仅需共同噪声强度的近似方法；并推导雅可比信息方法产生对角平稳协方差矩阵及在设计点最小化平均方差信号归一化随机波动的条件，结合数值模拟验证。</p>
+    <h4>主要发现</h4><p>两种噪声注入方法均降低平均方差信号的相对波动，并改善其向临界点单调上升的趋势；无雅可比方法在注入更少噪声的情况下取得与雅可比信息方法相当的性能；适当结构的动力学噪声可改善而非削弱网络动力学中的早期预警信号。</p>
+    <h4>局限与展望</h4><p>研究基于线性化描述与数值模拟，其结论在强非线性或远离设计点的情形下是否成立尚需进一步检验；无雅可比方法虽性能相当且噪声更少，但其适用范围与最优性条件仍有待明确；后续可探索将设计噪声注入推广至更一般的网络结构与实际系统中的可行性。</p>
+  </section>
+</article><article class="paper" id="paper-2612.05299v1">
+  <div class="paper-head">
+    <h2>磁纳米颗粒链中局域自旋激发实现的相位可编程非线性磁振子逻辑<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.05299v1" rel="noopener noreferrer">2612.05299v1</a>
+  </div>
+  <p class="original-title">Phase-Programmable Nonlinear Magnonic Logic Enabled by Localized Spin Excitations in Magnetic Nanoparticle Chains</p>
+  <p class="meta"><strong>作者：</strong>Dmitry A. Kuzmin、Evgeny G. Ekomasov、Ildus F. Sharafullin、Igor V. Bychkov</p>
+  <p class="meta"><strong>主分类：</strong>cond-mat.other
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">cond-mat.other</span> <span class="tag">nlin.PS</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>非线性自旋动力学的连续相位控制为超越传统波干涉方案的可编程磁振子信息处理提供了一条有前景的途径。本文证明，在有限磁纳米颗粒链中，相邻局域非线性自旋激发之间的相对相位可作为独立控制参数，调控偶极能量转移与局域化。通过对偶极耦合单畴纳米柱数值求解Landau-Lifshitz-Gilbert方程，我们表明Gilbert阻尼导致激发频率逐渐演化，而相对相位通过相长与相消偶极相互作用连续调制非线性能量局域化的效率。由此产生的相位依赖响应表现为进动振幅与瞬时频率的显著变化，揭示了在激发寿命内相位与局域磁动力学之间的确定性关系。我们进一步证明，这种连续相位控制的非线性响应自然可实现数字功能：通过实现无偏置场的磁振子XNOR门，其中逻辑态作为底层相位依赖能量局域化机制的选定工作点而出现。这些结果确立了相位工程作为编程局域非线性磁振子态的通用策略，并引入了基于长程偶极相互作用的相位可编程纳米磁计算平台。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在有限磁纳米颗粒链中，相邻局域非线性自旋激发之间的相对相位能否作为独立控制参数，调控偶极能量转移与局域化，并用于实现可编程的磁振子逻辑功能。</p>
+    <h4>方法</h4><p>对偶极耦合单畴纳米柱构成的有限链数值求解Landau-Lifshitz-Gilbert方程，分析Gilbert阻尼下激发频率演化以及相对相位对非线性能量局域化效率的调制作用。</p>
+    <h4>主要发现</h4><p>Gilbert阻尼导致激发频率逐渐演化；相对相位通过相长与相消偶极相互作用连续调制非线性能量局域化效率；相位依赖响应表现为进动振幅与瞬时频率的显著变化，并揭示激发寿命内相位与局域磁动力学之间的确定性关系；基于该机制实现了无偏置场的磁振子XNOR门，逻辑态对应相位依赖能量局域化机制的选定工作点。</p>
+    <h4>局限与展望</h4><p>原文的结论基于对偶极耦合单畴纳米柱有限链的数值求解，其适用范围受模型几何、材料阻尼与偶极相互作用设定约束；向更复杂链结构、实验实现及可扩展逻辑集成的推广属于可合理推断的后续方向，尚需进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.05601v1">
+  <div class="paper-head">
+    <h2>由二次随机遗传算子生成的有限种群马尔可夫链<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.05601v1" rel="noopener noreferrer">2612.05601v1</a>
+  </div>
+  <p class="original-title">Finite-Population Markov Chains Generated by Quadratic Stochastic Heredity Operators</p>
+  <p class="meta"><strong>作者：</strong>Luigi Accardi、Farrukh Mukhamedov</p>
+  <p class="meta"><strong>主分类：</strong>math.DS
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">math.DS</span> <span class="tag">math.PR</span> <span class="tag">nlin.AO</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>二次随机算子（QSO）刻画了当子代类型或传递类型由亲代对或相互作用类型对产生时类型频率的确定性演化。本文为每个此类遗传张量关联一个有限种群马尔可夫链：若当前种群的經驗组成为 x，则下一代从参数为 V(x) 的多项式分布中抽样。该构造为任意二次随机算子给出了 Wright–Fisher 型随机伴随过程，并使有限规模的遗传漂变、固定、类型丢失以及平稳变异性可在 QSO 框架内加以研究。我们依据遗传张量的零模式刻画转移结构，包括闭面、支撑可达性、通信类、吸收的单态状态以及特殊的 Volterra 情形。我们计算精确的条件矩，并证明有限时间集中、大数定律与高斯涨落极限。在严格正性、一致全局吸引以及不动点线性稳定的条件下，不变律集中于确定性平衡点附近，平稳涨落收敛到由离散 Lyapunov 方程确定的高斯律。这些结果给出了确定性 QSO 动力学的定量有限种群扩展，并在种群遗传学、表型遗传与演化相互作用模型中具有直接解释。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何为任意二次随机算子（QSO）构造有限种群的随机伴随过程，并在该框架内刻画有限规模遗传漂变、固定、类型丢失与平稳变异性的转移结构与极限行为。</p>
+    <h4>方法</h4><p>将每个遗传张量与一个有限种群马尔可夫链关联：给定当前经验组成 x，下一代按参数为 V(x) 的多项式分布抽样；依据遗传张量的零模式分析转移结构（闭面、支撑可达性、通信类、吸收单态状态、Volterra 情形），并计算精确条件矩，证明有限时间集中、大数定律与高斯涨落极限；在严格正性、一致全局吸引与不动点线性稳定条件下分析不变律的集中与平稳涨落。</p>
+    <h4>主要发现</h4><p>该构造为任意 QSO 给出 Wright–Fisher 型随机伴随过程；依据遗传张量零模式刻画了闭面、支撑可达性、通信类、吸收单态状态及 Volterra 情形；得到精确条件矩、有限时间集中、大数定律与高斯涨落极限；在严格正性、一致全局吸引与不动点线性稳定下，不变律集中于确定性平衡点附近，平稳涨落收敛到由离散 Lyapunov 方程确定的高斯律。</p>
+    <h4>局限与展望</h4><p>原文未讨论具体应用案例的数值验证或非严格正性、非全局吸引条件下的平稳行为；可合理推断，后续工作或可将该框架用于具体种群遗传学与演化相互作用模型的有限规模分析，并研究更一般稳定性假设下的不变律刻画。</p>
+  </section>
+</article><article class="paper" id="paper-2612.05902v1">
+  <div class="paper-head">
+    <h2>量子自旋链中的边缘涨落<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.05902v1" rel="noopener noreferrer">2612.05902v1</a>
+  </div>
+  <p class="original-title">Edge Fluctuations in Quantum Spin Chains</p>
+  <p class="meta"><strong>作者：</strong>Žiga Krajnik</p>
+  <p class="meta"><strong>主分类：</strong>cond-mat.stat-mech
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">cond-mat.stat-mech</span> <span class="tag">cond-mat.quant-gas</span> <span class="tag">math-ph</span> <span class="tag">math.MP</span> <span class="tag">nlin.SI</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究粒子密度为 $0\leq\nu\leq1$ 的 Bernoulli 储库向 XXZ 自旋链真空自由膨胀过程中的边缘涨落。我们构造了扩展湮灭算子，该算子在自由费米子极限下退化为 Jordan--Wigner 费米子，并在存在相互作用时仍保持单粒子动力学。基于这些算子对边缘计数概率进行容斥分解，得到了含时分解系数的围道积分公式。利用可积结构，我们将静态储库关联表示为依赖于填充数的 Gaudin--Izergin--Korepin 行列式的推广。对所得表示的渐近分析揭示了两种定性不同的涨落区域。对于部分填充储库（$0&lt;\nu&lt;1$），典型边缘涨落发生在 $t^{1/3}$ 尺度上，并由稀疏化 Airy 点过程描述；值得注意的是，稀疏化参数在自由费米子点（$\Delta=0$）处由初始 Bernoulli 占据的均值 $\nu$ 不连续地变为任意固定非零各向异性下的方差 $\nu(1-\nu)$。我们以加权 Airy 核刻画了自由与相互作用稀疏化区域之间在时间尺度 $t\sim\Delta^{-6}$ 上的渡越。对于纯畴壁（$\nu=1$），相互作用使 $t^{1/3}$ 边缘在渐近意义上为空。我们导出了稀有粒子涨落的层级结构：在该区域找到至少 $n$ 个粒子的概率按 $t^{-n^2/3}$ 衰减，其标度函数与各向异性无关。最右端粒子则表现出弹道尺度涨落，我们给出了其在弹道射线的外区间上的 Fredholm 行列式表示。解析边缘预测得到了张量网络模拟的佐证。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>研究 XXZ 自旋链中 Bernoulli 储库向真空自由膨胀时边缘涨落的统计性质，特别是相互作用如何改变自由费米子情形下的边缘涨落尺度与分布。</p>
+    <h4>方法</h4><p>构造扩展湮灭算子以统一描述自由与相互作用情形下的单粒子动力学；对边缘计数概率作容斥分解并导出围道积分公式；利用可积性将静态储库关联表示为填充数依赖的 Gaudin--Izergin--Korepin 行列式推广；对所得表示进行渐近分析；并用张量网络模拟进行数值佐证。</p>
+    <h4>主要发现</h4><p>部分填充（$0&lt;\nu&lt;1$）时典型边缘涨落位于 $t^{1/3}$ 尺度并服从稀疏化 Airy 点过程；稀疏化参数在 $\Delta=0$ 处为 $\nu$，而对任意固定非零各向异性为 $\nu(1-\nu)$，二者不连续；自由与相互作用稀疏化区域之间的渡越在 $t\sim\Delta^{-6}$ 尺度上由加权 Airy 核描述；纯畴壁（$\nu=1$）时相互作用使 $t^{1/3}$ 边缘渐近为空；稀有粒子涨落满足层级结构，至少 $n$ 个粒子的概率按 $t^{-n^2/3}$ 衰减且标度函数与各向异性无关；最右端粒子呈弹道尺度涨落并具有外区间上的 Fredholm 行列式表示。</p>
+    <h4>局限与展望</h4><p>本文结果主要针对所设定的 Bernoulli 储库自由膨胀到真空的初态与 XXZ 链模型，其适用范围受此限制；$t\sim\Delta^{-6}$ 渡越的解析刻画与加权 Airy 核描述在更一般初态或非可积微扰下的稳健性尚待检验（此为推断）；稀有粒子层级与弹道尺度最右端粒子的 Fredholm 行列式表示之间的统一描述、以及向其他量子自旋链或更高维扩展的可能性，可作为后续研究方向（此为推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.05987v1">
+  <div class="paper-head">
+    <h2>KdV 族的拉格朗日多形式的同调与量子化<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.05987v1" rel="noopener noreferrer">2612.05987v1</a>
+  </div>
+  <p class="original-title">Cohomology and quantization of Lagrangian multiforms for the KdV hierarchy</p>
+  <p class="meta"><strong>作者：</strong>Shintarou Yanagida</p>
+  <p class="meta"><strong>主分类：</strong>math-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">math-ph</span> <span class="tag">math.MP</span> <span class="tag">math.QA</span> <span class="tag">nlin.SI</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>受 Feigin 与 Frenkel 关于量子运动积分同调构造的启发，本文研究 KdV 族的水平同调。利用量子哈密顿密度及其对背景电荷的导数，构造了一个取值于 Heisenberg 顶点代数的闭 2-形式；经重标度后，其经典极限在相差一个恰当形式的范围内，与限制在解上的势 mKdV 族的拉格朗日多形式一致。文中确定了归一化下量子修正的歧义。对于包含与 I_3 相联系的流的子族，零权下第二水平同调模去哈密顿类所得的商是秩一的自由模，由拉格朗日多形式生成；在该权下，量子同调在形式幂级数环上的特殊化可恢复经典同调。对于包含与 I_3 和 I_5 相联系的流的子族，文中在至少为三的奇水平权下建立了类似的比较，此时同调为秩一。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>研究 KdV 族的水平同调，并考察其量子化与拉格朗日多形式之间的关系。</p>
+    <h4>方法</h4><p>利用量子哈密顿密度及其对背景电荷的导数构造取值于 Heisenberg 顶点代数的闭 2-形式；通过重标度比较其经典极限与限制在解上的势 mKdV 族拉格朗日多形式；分析归一化下量子修正的歧义；并在特定子族与权下计算水平同调的商及其秩。</p>
+    <h4>主要发现</h4><p>构造出的闭 2-形式经重标度后，其经典极限在相差一个恰当形式的范围内与限制在解上的势 mKdV 族拉格朗日多形式一致；确定了归一化下量子修正的歧义；对包含 I_3 流的子族，零权第二水平同调模去哈密顿类所得商为秩一自由模且由拉格朗日多形式生成，且该权下量子同调在形式幂级数环上的特殊化可恢复经典同调；对包含 I_3 与 I_5 流的子族，在至少为三的奇水平权下同调为秩一并建立类似比较。</p>
+    <h4>局限与展望</h4><p>摘要仅报告了特定子族与特定权下的结果；对于更一般的子族或其他水平权，相应同调结构及量子—经典比较是否成立尚不明确，需进一步研究。上述为基于原文范围的推断。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-04 06:20 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>
