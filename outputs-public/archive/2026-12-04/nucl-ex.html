@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv nucl-ex 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>nucl-ex · 核实验</h1>
+    <p class="lede">官方公告日：2026-12-04</p>
+    <nav><a href="index.html">总览</a><a href="hep-th-latest.html">hep-th</a> <a href="hep-ph-latest.html">hep-ph</a> <a href="hep-lat-latest.html">hep-lat</a> <a href="hep-ex-latest.html">hep-ex</a> <a href="nucl-ex-latest.html">nucl-ex</a> <a href="nucl-th-latest.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">5</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">0</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">5</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>交叉列表（5）</h3><ol class="toc-list"><li><a href="#paper-2612.03580v1">用于β衰变率和β延迟中子发射概率的统一深度神经网络</a> <small>2612.03580v1</small></li><li><a href="#paper-2612.04528v1">无中微子双β衰变：有效场论视角</a> <small>2612.04528v1</small></li><li><a href="#paper-2612.04846v1">利用NEON NaI(Tl)实验首次直接搜寻银河系²³Na轴子</a> <small>2612.04846v1</small></li><li><a href="#paper-2612.04861v1">利用NEON NaI(Tl)探测器通过共振吸收搜寻银河系²³Na轴子</a> <small>2612.04861v1</small></li><li><a href="#paper-2612.05846v1">能量-能量关联器作为喷注淬火中真空到介质转变与部分子质量标度的探针</a> <small>2612.05846v1</small></li></ol></section>
+    <h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.03580v1">
+  <div class="paper-head">
+    <h2>用于β衰变率和β延迟中子发射概率的统一深度神经网络<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.03580v1" rel="noopener noreferrer">2612.03580v1</a>
+  </div>
+  <p class="original-title">Unified deep neural network for $β$-decay rates and $β$-delayed neutron emission probabilities</p>
+  <p class="meta"><strong>作者：</strong>To Chung Yiu、Yanhua Lu、Jiyu Fang、Tomoya Naito、Zhongming Niu、Jian Li、Jenny Lee、Haozhao Liang</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文基于β衰变的Gross理论，构建了一个用于核β衰变率与β延迟中子发射概率的统一深度神经网络。该网络并不直接以实验数据为学习目标，而是被训练用于预测单粒子Gamow-Teller（GT）强度函数。结合来自WS4与FRDM12+DNN质量模型的β衰变Q值和中子分离能，该框架能够一致地给出改进的β衰变性质预测。β衰变率的对数均方根偏差分别由0.661降至0.438和0.450，β延迟中子发射概率的对数均方根偏差分别由0.688降至0.554和0.574。该研究为天体物理快中子俘获过程计算所需的核输入提供了一条系统且自洽的描述途径。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何以统一、自洽的方式改进核β衰变率与β延迟中子发射概率的理论预测，并为天体物理快中子俘获过程计算提供核输入。</p>
+    <h4>方法</h4><p>基于β衰变Gross理论构建统一深度神经网络，不直接学习实验数据，而是训练其预测单粒子Gamow-Teller（GT）强度函数；再结合WS4与FRDM12+DNN质量模型给出的β衰变Q值和中子分离能计算β衰变性质。</p>
+    <h4>主要发现</h4><p>结合上述质量模型后，β衰变率的对数均方根偏差分别由0.661降至0.438和0.450，β延迟中子发射概率的对数均方根偏差分别由0.688降至0.554和0.574。</p>
+    <h4>局限与展望</h4><p>原文指出该研究为天体物理快中子俘获过程计算所需核输入的系统且自洽描述开辟了有前景的途径；其局限与适用范围原文未明确讨论，后续方向可合理推断为将该框架推广至更广泛的核区及r过程计算，但需进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.04528v1">
+  <div class="paper-head">
+    <h2>无中微子双β衰变：有效场论视角<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.04528v1" rel="noopener noreferrer">2612.04528v1</a>
+  </div>
+  <p class="original-title">Neutrinoless double beta decay: an Effective Field Theory perspective</p>
+  <p class="meta"><strong>作者：</strong>Luigi Coraggio、Jordy de Vries、Heiko Hergert、Emanuele Mereghetti、Saori Pastore</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-lat</span> <span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>无中微子双β（0νββ）衰变是检验轻子数破坏（LNV）最灵敏的探针之一，也是在可预见的未来唯一能够检验轻中微子马约拉纳性质的探针。一旦观测到该衰变，将有助于揭示中微子质量的起源、宇宙重子不对称以及超出标准模型（BSM）的物理。随着下一代实验将半衰期灵敏度目标推进至10^28 yr量级，对0νββ搜寻结果的解释需要一个能够容纳一般LNV机制、并以可控的强子和核不确定度给出衰变率的框架。本章展示如何由一系列有效场论（EFT）提供这样的框架：我们在标准模型有效场论中组织LNV的BSM来源，并将其匹配到手征有效场论，以构造强子层面的LNV相互作用和0νββ跃迁算符；讨论为何需要诸如格点QCD等QCD的非微扰描述来确定跃迁算符中的短程耦合常数，并综述此类确定的现状；随后讨论从头算核多体方法在给出具有量化不确定度的核矩阵元方面的进展。最后，我们描述这一端到端描述如何将0νββ实验与中微子物理及BSM物理的其他探针联系起来，以及结合不同同位素与观测量如何有助于甄别潜在的LNV机制。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在一个能够容纳一般轻子数破坏机制、并对强子与核不确定度加以控制的框架内，解释无中微子双β衰变实验（尤其是下一代实验达到10^28 yr半衰期灵敏度时）的结果。</p>
+    <h4>方法</h4><p>采用层层衔接的有效场论方法：在标准模型有效场论中组织LNV的BSM来源，匹配到手征有效场论以构造强子LNV相互作用与0νββ跃迁算符；借助格点QCD等非微扰方法确定跃迁算符中的短程耦合常数；并发展从头算核多体方法以计算具有量化不确定度的核矩阵元。</p>
+    <h4>主要发现</h4><p>论文指出，0νββ衰变是检验LNV最灵敏的探针之一，也是可预见的未来唯一能检验轻中微子马约拉纳性质的探针；有效场论序列可为容纳一般LNV机制并提供具有可控强子与核不确定度的衰变率提供框架；确定跃迁算符中的短程耦合常数需要格点QCD等非微扰QCD描述；从头算核多体方法正朝着具有量化不确定度的核矩阵元方向发展。</p>
+    <h4>局限与展望</h4><p>论文强调该端到端描述可将0νββ实验与中微子及BSM物理的其他探针联系起来，并指出结合不同同位素与观测量有助于甄别潜在的LNV机制；至于各环节不确定度能否在近期充分受控、以及该方法在实际实验解释中的适用范围，原文未作明确结论，需进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.04846v1">
+  <div class="paper-head">
+    <h2>利用NEON NaI(Tl)实验首次直接搜寻银河系²³Na轴子<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.04846v1" rel="noopener noreferrer">2612.04846v1</a>
+  </div>
+  <p class="original-title">First Direct Search for Galactic $^{23}$Na Axions with the NEON NaI(Tl) Experiment</p>
+  <p class="meta"><strong>作者：</strong>Seo Hyun Lee、Sungjin Cho、Eunju Jeon、Jinyu Kim、Kyungwon Kim、Sung Hyun Kim、Sun Kee Kim、Yeongduk Kim、Young Ju Ko、Byoung-Cheol Koh、Chang Hyon Ha、In Soo Lee、Hyun Su Lee、Jaison Lee、Yoomin Oh、Kihong Park、Héloïse Pimbert、Gyun Ho Yu、Kyu Jung Bae、Sedong Shin、Seokhoon Yun</p>
+  <p class="meta"><strong>主分类：</strong>hep-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ex</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>银河系中燃烧碳的大质量恒星是热激发的²³Na发射440 keV轴子的持续来源。我们报道了利用NEON的NaI(Tl)晶体通过共振吸收对这些轴子进行的首次直接搜寻。在11494 kg·days的曝光量下，未观察到超出，在90%可信水平上排除了有效轴子-核子耦合2.26×10⁻⁶ &lt; |g_eff| &lt; 1.26×10⁻²。这是首个在10⁻⁶量级上的轴子-质子耦合实验室限制。29 eV–1.3 keV的KSVZ轴子被排除，其质量下限比此前的实验室限制低九倍。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>银河系燃烧碳的大质量恒星通过热激发²³Na发射的440 keV轴子能否被直接探测，并据此对轴子-核子耦合及KSVZ轴子质量范围给出实验室限制。</p>
+    <h4>方法</h4><p>利用NEON实验的NaI(Tl)晶体，通过共振吸收方式对440 keV²³Na轴子进行首次直接搜寻，总曝光量为11494 kg·days。</p>
+    <h4>主要发现</h4><p>未观察到超出信号；在90%可信水平上排除了有效轴子-核子耦合2.26×10⁻⁶ &lt; |g_eff| &lt; 1.26×10⁻²；给出首个10⁻⁶量级的轴子-质子耦合实验室限制；排除29 eV–1.3 keV的KSVZ轴子，质量下限比此前实验室限制低九倍。</p>
+    <h4>局限与展望</h4><p>该结果受限于当前曝光量与NaI(Tl)探测器的共振吸收条件；可合理推断，增加曝光量或改进探测器可能进一步提升灵敏度，但具体改进方案原文未述。</p>
+  </section>
+</article><article class="paper" id="paper-2612.04861v1">
+  <div class="paper-head">
+    <h2>利用NEON NaI(Tl)探测器通过共振吸收搜寻银河系²³Na轴子<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.04861v1" rel="noopener noreferrer">2612.04861v1</a>
+  </div>
+  <p class="original-title">Search for galactic $^{23}$Na axions via resonant absorption in the NEON NaI(Tl) detector</p>
+  <p class="meta"><strong>作者：</strong>Seo Hyun Lee、Sungjin Cho、Eunju Jeon、Jinyu Kim、Kyungwon Kim、Sung Hyun Kim、Sun Kee Kim、Yeongduk Kim、Young Ju Ko、Byoung-Cheol Koh、Chang Hyon Ha、In Soo Lee、Hyun Su Lee、Jaison Lee、Yoomin Oh、Kihong Park、Héloïse Pimbert、Gyun Ho Yu、Kyu Jung Bae、Sedong Shin、Seokhoon Yun</p>
+  <p class="meta"><strong>主分类：</strong>hep-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ex</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>与核子耦合过强、因而无法被SN1987A冷却限制排除的轴子，目前仍缺乏直接搜寻的有效约束。近期研究指出，银河系中大质量碳燃烧恒星是热激发的²³Na发射单能440 keV轴子的连续源；由于²³Na具有未配对质子，这些轴子主要探测轴子-质子耦合。本文详细介绍首次通过共振吸收直接搜寻这类银河系轴子的工作（主要结果见姊妹论文），利用NEON实验的NaI(Tl)晶体同时作为靶物质和440 keV退激γ射线的探测器。在11494 kg·days的曝光量下未观测到超出，轴子吸收率在90%可信水平（CL）下被限制为低于0.87 counts/kg/day，并在90% CL下排除有效轴子-核子耦合区间2.26×10⁻⁶&lt;|g_eff|&lt;1.26×10⁻²。该区间对应轴子被束缚于核心坍缩超新星核心的情形，现有约束主要依赖SN1987A且目前存在争议；本文限制则不依赖超新星建模，仅基于实验室测量与大质量恒星静水碳燃烧阶段。对于QCD轴子，该结果排除质量范围29 eV≲m_a≲1.3 keV的KSVZ轴子；在采用相同QCD轴子耦合评估时，其质量下限分别比太阳⁵⁷Fe和⁸³Kr搜寻（95% CL）严格约9倍和13倍，比太阳⁷Li搜寻严格约190倍。对于KSVZ和DFSZ轴子，与中子主导的⁵⁷Fe和⁸³Kr限制不同，该结果不受核子耦合中相消效应的影响。这些结果确立了NaI(Tl)暗物质探测器作为轴子-核子耦合灵敏探针的地位。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何直接搜寻银河系大质量碳燃烧恒星通过热激发²³Na发射的440 keV单能轴子，并对轴子-核子（主要为轴子-质子）有效耦合给出不依赖超新星建模的限制。</p>
+    <h4>方法</h4><p>利用NEON实验的NaI(Tl)晶体同时作为²³Na靶和440 keV退激γ射线探测器，通过共振吸收进行直接搜寻；在11494 kg·days曝光量下分析能谱，未发现超出，并据此设置吸收率上限和有效轴子-核子耦合的排除区间。</p>
+    <h4>主要发现</h4><p>未观测到信号超出；轴子吸收率在90% CL下低于0.87 counts/kg/day；在90% CL下排除有效轴子-核子耦合区间2.26×10⁻⁶&lt;|g_eff|&lt;1.26×10⁻²。对QCD轴子，排除质量范围29 eV≲m_a≲1.3 keV的KSVZ轴子；在相同QCD轴子耦合下，其质量下限比太阳⁵⁷Fe和⁸³Kr搜寻（95% CL）分别严格约9倍和13倍，比太阳⁷Li搜寻严格约190倍；对KSVZ和DFSZ轴子，该限制不受核子耦合相消效应影响。</p>
+    <h4>局限与展望</h4><p>该限制基于实验室测量和恒星静水碳燃烧阶段，不依赖超新星建模，因而适用于现有SN1987A约束存在争议的耦合区间；其适用范围受限于特定恒星源模型与²³Na激发条件。可合理推断，增大曝光量、降低本底或采用更多NaI(Tl)探测器可进一步提升灵敏度；该工作也表明NaI(Tl)暗物质探测器可作为轴子-核子耦合的灵敏探针。</p>
+  </section>
+</article><article class="paper" id="paper-2612.05846v1">
+  <div class="paper-head">
+    <h2>能量-能量关联器作为喷注淬火中真空到介质转变与部分子质量标度的探针<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.05846v1" rel="noopener noreferrer">2612.05846v1</a>
+  </div>
+  <p class="original-title">Energy-energy correlator as a probe of the vacuum-to-medium transition and parton mass scales in jet quenching</p>
+  <p class="meta"><strong>作者：</strong>Wen-Jing Xing、Shanshan Cao、Guang-You Qin</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>在大型强子对撞机上，重离子碰撞相对于质子-质子碰撞已观测到喷注能量-能量关联器（EEC）的显著核修正，这为揭示喷注与夸克-胶子等离子体（QGP）在不同标度下的相互作用提供了重要潜力。然而，对重离子碰撞中喷注EEC数据的定量描述仍存在挑战。我们改进了描述喷注-QGP相互作用的线性玻尔兹曼输运（LBT）模型，在Q_M = 2 GeV的介质标度下将真空部分子簇射与介质内部分子输运相匹配。在该框架下，我们给出了不同喷注锥角和横动量区间下喷注EEC核修正的数值结果，能够较好地描述CMS和ALICE两个实验组的数据。研究表明，小角度增强主要源于喷注选择偏置，中等角度压低源于部分子能量损失，大角度增强源于介质诱导辐射和介质响应。我们进一步预言了D标记和B标记喷注EEC的核修正，发现由于喷注-QGP相互作用中的质量效应，二者的中等角度压低和大角度增强均弱于轻味喷注。这些结果确认了喷注EEC可作为QGP中喷注修正的微分探针。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何定量描述重离子碰撞中喷注能量-能量关联器（EEC）相对于质子-质子碰撞的核修正，并厘清不同角度区域修正的物理来源，以及重味（D标记、B标记）喷注EEC的核修正行为。</p>
+    <h4>方法</h4><p>改进线性玻尔兹曼输运（LBT）模型，在Q_M = 2 GeV的介质标度下将真空部分子簇射与介质内部分子输运相匹配，计算不同喷注锥角和横动量区间下喷注EEC的核修正，并与CMS和ALICE数据比较；进一步预言D标记和B标记喷注EEC的核修正。</p>
+    <h4>主要发现</h4><p>模型结果能较好描述CMS和ALICE的喷注EEC数据；小角度增强主要来自喷注选择偏置，中等角度压低来自部分子能量损失，大角度增强来自介质诱导辐射和介质响应；预言D标记和B标记喷注EEC的中等角度压低与大角度增强均弱于轻味喷注，归因于喷注-QGP相互作用中的质量效应。</p>
+    <h4>局限与展望</h4><p>原文指出对重离子碰撞喷注EEC数据的定量描述仍存在挑战，所提框架在Q_M = 2 GeV的介质标度下匹配真空簇射与介质输运，其适用性和标度依赖性有待进一步检验；重味喷注EEC的预言尚待实验验证。可合理推断，后续工作可围绕该匹配标度的不确定性、介质响应的建模以及更 differential 的喷注修正探针展开。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-04 06:05 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>

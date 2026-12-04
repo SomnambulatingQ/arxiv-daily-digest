@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv nucl-th 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>nucl-th · 核理论</h1>
+    <p class="lede">官方公告日：2026-12-04</p>
+    <nav><a href="index.html">总览</a><a href="hep-th-latest.html">hep-th</a> <a href="hep-ph-latest.html">hep-ph</a> <a href="hep-lat-latest.html">hep-lat</a> <a href="hep-ex-latest.html">hep-ex</a> <a href="nucl-ex-latest.html">nucl-ex</a> <a href="nucl-th-latest.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">15</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">5</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">10</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（5）</h3><ol class="toc-list"><li><a href="#paper-2612.03580v1">用于β衰变率和β延迟中子发射概率的统一深度神经网络</a> <small>2612.03580v1</small></li><li><a href="#paper-2612.04418v1">通过质子与中子波函数耦合高效建模原子核</a> <small>2612.04418v1</small></li><li><a href="#paper-2612.04565v1">重离子碰撞中的光子与双轻子：近期理论进展</a> <small>2612.04565v1</small></li><li><a href="#paper-2612.04616v1">无质量boost不变气体中的热光子产生：超越14矩近似的产额与各向异性</a> <small>2612.04616v1</small></li><li><a href="#paper-2612.05690v1">强磁化中子星壳层中超重核的弹性能与扭转振荡</a> <small>2612.05690v1</small></li></ol><h3>交叉列表（10）</h3><ol class="toc-list"><li><a href="#paper-2612.04479v1">含交错费米子的(3+1)维SU(2)杨-米尔斯格点规范理论的树张量网络研究：规范观测量、纠缠与magic</a> <small>2612.04479v1</small></li><li><a href="#paper-2612.04528v1">无中微子双β衰变：有效场论视角</a> <small>2612.04528v1</small></li><li><a href="#paper-2612.04617v1">具有分段van der Waals-多方物态方程中子星的准正规模、引力波响应与潮汐形变</a> <small>2612.04617v1</small></li><li><a href="#paper-2612.04749v1">QCD磁星作为快速射电暴的引擎：与CHIME和FAST数据的对照</a> <small>2612.04749v1</small></li><li><a href="#paper-2612.04765v1">中子星中的核意面：大尺度三维量子模拟</a> <small>2612.04765v1</small></li><li><a href="#paper-2612.05251v1">超越非相对论极限的重夸克在夸克-胶子等离子体中的演化与平衡</a> <small>2612.05251v1</small></li><li><a href="#paper-2612.05302v1">核碰撞中带电与中性K介子的不平衡</a> <small>2612.05302v1</small></li><li><a href="#paper-2612.05545v1">超精细分辨在$^{229}$Th核电子桥激发中的关键作用</a> <small>2612.05545v1</small></li><li><a href="#paper-2612.05846v1">能量-能量关联器作为喷注淬火中真空到介质转变与部分子质量标度的探针</a> <small>2612.05846v1</small></li><li><a href="#paper-2612.06247v1">在 $m_\pi/M_N = 1/2$ 的 QCD 中 H-双重子束缚态</a> <small>2612.06247v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.03580v1">
+  <div class="paper-head">
+    <h2>用于β衰变率和β延迟中子发射概率的统一深度神经网络<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.03580v1" rel="noopener noreferrer">2612.03580v1</a>
+  </div>
+  <p class="original-title">Unified deep neural network for $β$-decay rates and $β$-delayed neutron emission probabilities</p>
+  <p class="meta"><strong>作者：</strong>To Chung Yiu、Yanhua Lu、Jiyu Fang、Tomoya Naito、Zhongming Niu、Jian Li、Jenny Lee、Haozhao Liang</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文基于β衰变的Gross理论，构建了一个用于核β衰变率与β延迟中子发射概率的统一深度神经网络。该网络并不直接以实验数据为学习目标，而是被训练用于预测单粒子Gamow-Teller（GT）强度函数。结合来自WS4与FRDM12+DNN质量模型的β衰变Q值和中子分离能，该框架能够一致地给出改进的β衰变性质预测。β衰变率的对数均方根偏差分别由0.661降至0.438和0.450，β延迟中子发射概率的对数均方根偏差分别由0.688降至0.554和0.574。该研究为天体物理快中子俘获过程计算所需的核输入提供了一条系统且自洽的描述途径。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何以统一、自洽的方式改进核β衰变率与β延迟中子发射概率的理论预测，并为天体物理快中子俘获过程计算提供核输入。</p>
+    <h4>方法</h4><p>基于β衰变Gross理论构建统一深度神经网络，不直接学习实验数据，而是训练其预测单粒子Gamow-Teller（GT）强度函数；再结合WS4与FRDM12+DNN质量模型给出的β衰变Q值和中子分离能计算β衰变性质。</p>
+    <h4>主要发现</h4><p>结合上述质量模型后，β衰变率的对数均方根偏差分别由0.661降至0.438和0.450，β延迟中子发射概率的对数均方根偏差分别由0.688降至0.554和0.574。</p>
+    <h4>局限与展望</h4><p>原文指出该研究为天体物理快中子俘获过程计算所需核输入的系统且自洽描述开辟了有前景的途径；其局限与适用范围原文未明确讨论，后续方向可合理推断为将该框架推广至更广泛的核区及r过程计算，但需进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.04418v1">
+  <div class="paper-head">
+    <h2>通过质子与中子波函数耦合高效建模原子核<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.04418v1" rel="noopener noreferrer">2612.04418v1</a>
+  </div>
+  <p class="original-title">Efficient Modeling of Nuclei Through Coupling of Proton and Neutron Wavefunctions</p>
+  <p class="meta"><strong>作者：</strong>Oliver Gorton</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本论文描述了一个核壳模型代码，旨在显著降低计算机资源使用量，同时保持与数值精确解相当的结果精度。论文首先介绍组态相互作用与壳模型计算，随后论证对哈密顿量进行质子-中子分解的必要性，并通过三项研究提供该分解可缩减模型空间大小的可行性证据。第一项研究计算质子-中子纠缠熵，这是壳模型计算中相对较新的方法；纠缠熵度量波函数系数的分布，从而反映模型空间截断的可行性，这些计算研究了质子-中子纠缠熵的同位旋依赖性的强度与起源。第二项研究构建一个玩具模型，试图重现真实核计算中的纠缠熵性质。第三项研究在显式质子-中子形式下对精确波函数进行强度函数分解。最后，论文讨论了一个通过耦合质子与中子波函数来计算核波函数的代码，这些质子与中子波函数由现有的相互作用壳模型代码预先计算得到，并给出和讨论了该代码的结果与收敛性质。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在对核壳模型计算进行质子-中子分解以缩减模型空间的同时，保持与数值精确解相当的结果精度，并降低计算资源消耗。</p>
+    <h4>方法</h4><p>采用组态相互作用与壳模型框架；通过三项研究论证质子-中子分解的可行性：计算质子-中子纠缠熵并研究其同位旋依赖性；构建玩具模型以重现真实核计算的纠缠熵性质；在显式质子-中子形式下对精确波函数进行强度函数分解；最后开发一个通过耦合预先计算的质子与中子波函数来获得核波函数的代码。</p>
+    <h4>主要发现</h4><p>论文提供了质子-中子分解可缩减模型空间大小的可行性证据；研究了质子-中子纠缠熵的同位旋依赖性的强度与起源；构建的玩具模型试图重现真实核计算的纠缠熵性质；在显式质子-中子形式下完成了精确波函数的强度函数分解；所开发的耦合波函数代码给出了结果与收敛性质。</p>
+    <h4>局限与展望</h4><p>论文未明确讨论局限性与适用范围；基于摘要可合理推断，后续方向可能包括进一步验证该耦合代码在更广泛核区与更重核体系中的精度与效率，以及将纠缠熵分析拓展至更多同位旋通道以指导模型空间截断。</p>
+  </section>
+</article><article class="paper" id="paper-2612.04565v1">
+  <div class="paper-head">
+    <h2>重离子碰撞中的光子与双轻子：近期理论进展<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.04565v1" rel="noopener noreferrer">2612.04565v1</a>
+  </div>
+  <p class="original-title">Photons and Dileptons in Heavy-Ion Collisions: Recent Theoretical Developments</p>
+  <p class="meta"><strong>作者：</strong>Xiang-Yu Wu</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>光子和双轻子在相对论重离子碰撞的整个演化过程中均有发射，为研究QCD物质的微观性质与时空动力学提供了互补的观测途径。本文综述电磁探针方面若干近期理论进展，重点讨论微喷注效应对光子和双轻子产生的影响、直接光子多重数标度行为，以及低动量瞬发光子基线的不确定性。文中还评述了利用中等质量双轻子作为夸克-胶子等离子体温度计的研究，并介绍双轻子极化作为预平衡动力学互补探针的新思路。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>相对论重离子碰撞中，光子和双轻子作为电磁探针如何揭示QCD物质的微观性质与时空演化，以及近期理论发展在哪些方面推进了相关认识。</p>
+    <h4>方法</h4><p>综述性会议报告，梳理并评述近期关于电磁探针的理论研究，涵盖微喷注效应、直接光子多重数标度、低动量瞬发光子基线不确定性、中等质量双轻子温度计以及双轻子极化等主题。</p>
+    <h4>主要发现</h4><p>微喷注效应对光子和双轻子产生有影响；直接光子存在多重数标度行为；低动量瞬发光子基线存在不确定性；中等质量双轻子可作为夸克-胶子等离子体的温度计；双轻子极化可作为预平衡动力学的互补探针。</p>
+    <h4>局限与展望</h4><p>作为会议综述，本文未给出新的定量结论；所讨论的不确定性表明低动量瞬发光子基线仍需进一步约束，双轻子极化作为预平衡动力学探针的适用性有待后续研究检验（此为合理推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.04616v1">
+  <div class="paper-head">
+    <h2>无质量boost不变气体中的热光子产生：超越14矩近似的产额与各向异性<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.04616v1" rel="noopener noreferrer">2612.04616v1</a>
+  </div>
+  <p class="original-title">Thermal photon production in massless boost-invariant gases: yield and anisotropy beyond 14 moments</p>
+  <p class="meta"><strong>作者：</strong>Caio V. P. de Brito、Gabriel S. Denicol</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在正向散射近似下，计算了经历Bjorken膨胀的单组分经典无质量气体中由康普顿散射与湮灭过程产生的热光子发射率。分布函数通过在弛豫时间近似下半解析求解Boltzmann方程得到，并将该精确解与14矩近似进行比较。结果表明，流体力学近似无法再现能量积分后的局域光子产额对角度的依赖关系，且低估了光子纵向各向异性的幅度，其能量依赖关系在定性上也与精确解不同。因此，即使能量-动量张量能被流体力学很好地描述，非流体力学项仍会对光子可观测量留下可观的印记。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在经历Bjorken膨胀的无质量经典气体中，热光子发射率（来自康普顿散射与湮灭过程）的产额角度依赖与纵向各向异性如何，以及14矩流体力学近似能否准确描述这些光子可观测量。</p>
+    <h4>方法</h4><p>在正向散射近似下计算热光子发射率；在弛豫时间近似下对Boltzmann方程进行半解析求解以获得分布函数，并将该精确解与14矩近似的结果进行对比。</p>
+    <h4>主要发现</h4><p>14矩流体力学近似无法再现能量积分后的局域光子产额对角度的依赖关系；它低估了光子纵向各向异性的幅度，且其能量依赖关系与精确解在定性上不同；即使能量-动量张量能被流体力学很好地描述，非流体力学项仍对光子可观测量留下可观的印记。</p>
+    <h4>局限与展望</h4><p>原文结果限于单组分经典无质量气体、Bjorken膨胀、弛豫时间近似及正向散射近似下的康普顿与湮灭过程；向更一般分布、其他散射过程或更复杂膨胀场景的推广尚需进一步研究（此为推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.05690v1">
+  <div class="paper-head">
+    <h2>强磁化中子星壳层中超重核的弹性能与扭转振荡<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.05690v1" rel="noopener noreferrer">2612.05690v1</a>
+  </div>
+  <p class="original-title">Elastic energy and torsional oscillations in strongly magnetized neutron star crusts with superheavy nuclei</p>
+  <p class="meta"><strong>作者：</strong>Bin Hong、ZhongZhou Ren</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">astro-ph.HE</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>超重核（SHN）可能在强磁化中子星的中子滴线附近形成一层。该层在外壳弹性能容量中占多大比例，以及由此产生的刚度分布如何影响扭转振荡？本文使用液滴核质量与朗道量子化电子态，计算了含SHN成分（SHN-full）与不含SHN成分（No-SHN）的平衡序列。我们对两种序列施加相同的库仑晶体弹性定律，并求解局限于外壳的纯弹性扭转模式。研究发现，SHN层导致显著的弹性能储存和扭转频率增强。对于半径12 km、磁场4.4×10^18 G的1.4M中子星，SHN层占外壳厚度的29.5%，但占其弹性能容量的66.9%。扭转基频从f_20=81.13 Hz和f_30=128.28 Hz增至125.10 Hz和197.82 Hz，相对增强均约为54.2%。这些结果表明，磁致SHN层不仅是成分特征，还可能影响弹性能储存与扭转振荡谱。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>强磁化中子星外壳中超重核层所占的弹性能容量比例，以及由此形成的刚度分布对局限于外壳的纯弹性扭转振荡有何影响。</p>
+    <h4>方法</h4><p>采用液滴核质量与朗道量子化电子态计算含SHN与不含SHN的平衡序列；对两种序列施加相同的库仑晶体弹性定律，并求解局限于外壳的纯弹性扭转模式。</p>
+    <h4>主要发现</h4><p>SHN层导致显著的弹性能储存与扭转频率增强。对半径12 km、磁场4.4×10^18 G的1.4M中子星，SHN层占外壳厚度的29.5%，却占其弹性能容量的66.9%；扭转基频从f_20=81.13 Hz和f_30=128.28 Hz增至125.10 Hz和197.82 Hz，相对增强均约54.2%。</p>
+    <h4>局限与展望</h4><p>原文结果基于特定质量、半径与磁场条件及纯弹性扭转模式假设，适用范围有限；磁致SHN层可能不仅是成分特征，还可能影响弹性能储存与扭转振荡谱，后续可进一步检验不同参数与模式耦合下的稳健性。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.04479v1">
+  <div class="paper-head">
+    <h2>含交错费米子的(3+1)维SU(2)杨-米尔斯格点规范理论的树张量网络研究：规范观测量、纠缠与magic<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.04479v1" rel="noopener noreferrer">2612.04479v1</a>
+  </div>
+  <p class="original-title">$3+1$D $SU(2)$ Yang--Mills lattice gauge theory with tree tensor networks --- gauge observables, entanglement, and magic</p>
+  <p class="meta"><strong>作者：</strong>Raghav G. Jha、Jaber I. Taher、Bojko N. Bakalov、Alexander F. Kemper</p>
+  <p class="meta"><strong>主分类：</strong>quant-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">quant-ph</span> <span class="tag">hep-lat</span> <span class="tag">hep-th</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文首次利用规范不变的缀饰格点和树张量网络（TTN），研究处于hardcore-gluon截断下、含交错费米子的(3+1)维SU(2)哈密顿格点规范理论的基态。在每个顶点求解非阿贝尔高斯定律后，得到局域哈密顿量，其格点维度在角、棱、面、体顶点处分别为13、30、72和178。在对应384个量子比特的4×4×4格点上，我们追踪了从强耦合到弱耦合过程中电场密度、磁场密度、粒子密度、纠缠熵以及非局域magic的上界。对2×2×2格点的精确对角化表明：强耦合下纠缠主要来自介子（夸克-反夸克对通过穿过切口的通量相连），弱耦合下则主要来自穿过切口的闭合通量环；两种机制在g≈1.2附近交换主导地位，接近一阶微扰估计值g≈1.25。在键维为256的4×4×4格点上，平均plaquette随g减小而上升，粒子密度在中间耦合g≈1.2附近出现宽峰。纠缠熵与非局域magic上界近似成正比，且是对键维最敏感的观测量之一。与一维和二维空间维度不同，非局域magic的上界在交叉区域没有明显峰值，可能尚未收敛。我们的TTN态捕捉了介子对纠缠的大部分贡献，但仅捕捉到环路贡献的很小部分。由于有能隙基态的纠缠被猜想随切口面积增长，重现该纠缠所需的键维至少随该面积指数增长，这使弱耦合下的三维非阿贝尔规范理论成为容错量子计算机的自然目标。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在(3+1)维SU(2)哈密顿格点规范理论（含交错费米子、hardcore-gluon截断）中描述基态，并考察规范观测量、纠缠结构与非局域magic随耦合的变化。</p>
+    <h4>方法</h4><p>采用规范不变的缀饰格点表示，在每个顶点求解非阿贝尔高斯定律以得到局域哈密顿量；使用树张量网络（TTN）在4×4×4格点（384量子比特）上以键维256计算基态，并用2×2×2格点的精确对角化分析纠缠来源。</p>
+    <h4>主要发现</h4><p>角、棱、面、体顶点的格点维度分别为13、30、72、178；2×2×2精确对角化显示强耦合纠缠来自介子、弱耦合来自穿透切口的闭合通量环，二者在g≈1.2附近交换主导，接近一阶微扰估计g≈1.25；4×4×4格点上平均plaquette随g减小而上升，粒子密度在g≈1.2附近有宽峰；纠缠熵与非局域magic上界近似成正比且对键维最敏感；非局域magic上界在交叉区无明显峰值，可能未收敛；TTN态捕捉了大部分介子纠缠贡献但仅少量环路贡献。</p>
+    <h4>局限与展望</h4><p>作者指出三维非阿贝尔规范理论在弱耦合下因纠缠随切口面积增长、所需键维至少指数增长，是容错量子计算机的合适目标；非局域magic上界缺乏峰值可能源于未收敛，需进一步验证；TTN对环路纠缠贡献的不足提示需更高键维或改进方法，此点为基于原文的合理推断。</p>
+  </section>
+</article><article class="paper" id="paper-2612.04528v1">
+  <div class="paper-head">
+    <h2>无中微子双β衰变：有效场论视角<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.04528v1" rel="noopener noreferrer">2612.04528v1</a>
+  </div>
+  <p class="original-title">Neutrinoless double beta decay: an Effective Field Theory perspective</p>
+  <p class="meta"><strong>作者：</strong>Luigi Coraggio、Jordy de Vries、Heiko Hergert、Emanuele Mereghetti、Saori Pastore</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-lat</span> <span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>无中微子双β（0νββ）衰变是检验轻子数破坏（LNV）最灵敏的探针之一，也是在可预见的未来唯一能够检验轻中微子马约拉纳性质的探针。一旦观测到该衰变，将有助于揭示中微子质量的起源、宇宙重子不对称以及超出标准模型（BSM）的物理。随着下一代实验将半衰期灵敏度目标推进至10^28 yr量级，对0νββ搜寻结果的解释需要一个能够容纳一般LNV机制、并以可控的强子和核不确定度给出衰变率的框架。本章展示如何由一系列有效场论（EFT）提供这样的框架：我们在标准模型有效场论中组织LNV的BSM来源，并将其匹配到手征有效场论，以构造强子层面的LNV相互作用和0νββ跃迁算符；讨论为何需要诸如格点QCD等QCD的非微扰描述来确定跃迁算符中的短程耦合常数，并综述此类确定的现状；随后讨论从头算核多体方法在给出具有量化不确定度的核矩阵元方面的进展。最后，我们描述这一端到端描述如何将0νββ实验与中微子物理及BSM物理的其他探针联系起来，以及结合不同同位素与观测量如何有助于甄别潜在的LNV机制。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在一个能够容纳一般轻子数破坏机制、并对强子与核不确定度加以控制的框架内，解释无中微子双β衰变实验（尤其是下一代实验达到10^28 yr半衰期灵敏度时）的结果。</p>
+    <h4>方法</h4><p>采用层层衔接的有效场论方法：在标准模型有效场论中组织LNV的BSM来源，匹配到手征有效场论以构造强子LNV相互作用与0νββ跃迁算符；借助格点QCD等非微扰方法确定跃迁算符中的短程耦合常数；并发展从头算核多体方法以计算具有量化不确定度的核矩阵元。</p>
+    <h4>主要发现</h4><p>论文指出，0νββ衰变是检验LNV最灵敏的探针之一，也是可预见的未来唯一能检验轻中微子马约拉纳性质的探针；有效场论序列可为容纳一般LNV机制并提供具有可控强子与核不确定度的衰变率提供框架；确定跃迁算符中的短程耦合常数需要格点QCD等非微扰QCD描述；从头算核多体方法正朝着具有量化不确定度的核矩阵元方向发展。</p>
+    <h4>局限与展望</h4><p>论文强调该端到端描述可将0νββ实验与中微子及BSM物理的其他探针联系起来，并指出结合不同同位素与观测量有助于甄别潜在的LNV机制；至于各环节不确定度能否在近期充分受控、以及该方法在实际实验解释中的适用范围，原文未作明确结论，需进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.04617v1">
+  <div class="paper-head">
+    <h2>具有分段van der Waals-多方物态方程中子星的准正规模、引力波响应与潮汐形变<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.04617v1" rel="noopener noreferrer">2612.04617v1</a>
+  </div>
+  <p class="original-title">Quasi-normal modes, gravitational-wave response, and tidal deformability of neutron stars with a piecewise van der Waals-polytropic equation of state</p>
+  <p class="meta"><strong>作者：</strong>S. D. Campos、P. H. F. Arruda</p>
+  <p class="meta"><strong>主分类：</strong>astro-ph.HE
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">astro-ph.HE</span> <span class="tag">gr-qc</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究由分段van der Waals-多方物态方程描述的1.4 M_⊙中子星的四极准正规模（f模与p_1–p_3模），并给出其归一化引力波响应、静态潮汐形变以及条件性电磁能量尺度。我们比较两种代表性位形：二者均有M_max≃2 M_⊙，但内部层化结构不同——Regime 1为半径较大、核-壳过渡层较宽的中子星，Regime 2为更致密、过渡层较窄的中子星。基频模位于1.4–1.7 kHz，并在不到一秒内衰减；压强模寿命长得多，且不随致密度单调一致移动。敏感性分析表明，过渡层近似表现为密度跃变，其位置可使低阶p模频率移动达约10%–12%，并可能反转两种位形间p_2模的排序。基频模具有最大的归一化辐射振幅；有限信号持续时间或额外的过渡层加权阻尼通道会抑制长寿命压强模在频谱中的主导地位，且这种抑制在Regime 1与Regime 2中表现不同。两种位形的潮汐形变相差约两倍，主要源于致密度差异：Regime 1与GW170817观测不相容，Regime 2则略高于其90%置信上限。电磁能量尺度仍依赖于所假设的耦合与转换效率。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>分段van der Waals-多方物态方程所描述的中子星，其四极准正规模（f模与p_1–p_3模）、归一化引力波响应、静态潮汐形变及条件性电磁能量尺度如何随内部层化结构（特别是核-壳过渡层的宽度与位置）变化。</p>
+    <h4>方法</h4><p>采用分段van der Waals-多方物态方程构建1.4 M_⊙中子星模型，比较最大质量均约为2 M_⊙但内部层化不同的两种位形（Regime 1：大半径、宽过渡层；Regime 2：更致密、窄过渡层）；计算四极准正规模、归一化引力波响应与静态潮汐形变，并进行过渡层位置与阻尼通道的敏感性分析，同时估计条件性电磁能量尺度。</p>
+    <h4>主要发现</h4><p>f模位于1.4–1.7 kHz并在不到一秒内衰减，p模寿命显著更长且不随致密度单调移动；过渡层近似为密度跃变，其位置可使低阶p模频率移动约10%–12%，并可能反转两种位形间p_2模的排序；f模具有最大的归一化辐射振幅，有限信号持续时间或额外过渡层加权阻尼通道会抑制长寿命p模的频谱主导地位，且两种位形中的抑制方式不同；两种位形的潮汐形变相差约两倍，主要源于致密度差异，Regime 1与GW170817不相容，Regime 2略高于其90%上限；电磁能量尺度依赖于所假设的耦合与转换效率。</p>
+    <h4>局限与展望</h4><p>本文结果基于特定分段物态方程与两种代表性位形，结论的适用范围受物态方程参数化及过渡层建模方式限制；电磁能量尺度因依赖耦合与转换效率假设而具有条件性。后续可合理推断的方向包括：系统扫描过渡层宽度与位置参数、纳入更完整的阻尼机制与有限信号持续时间效应，以及结合更多观测约束检验不同层化位形的可区分性。</p>
+  </section>
+</article><article class="paper" id="paper-2612.04749v1">
+  <div class="paper-head">
+    <h2>QCD磁星作为快速射电暴的引擎：与CHIME和FAST数据的对照<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.04749v1" rel="noopener noreferrer">2612.04749v1</a>
+  </div>
+  <p class="original-title">QCD Magnetars as the Engines of Fast Radio Bursts: A Confrontation with CHIME and FAST Data</p>
+  <p class="meta"><strong>作者：</strong>Rachid Ouyed</p>
+  <p class="meta"><strong>主分类：</strong>astro-ph.HE
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">astro-ph.HE</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>最活跃的重复快速射电暴（FRB）不显示自转周期，暴发能量很少超过10^42 erg，且部分源远离恒星形成区。本文将这三项特征归因于QCD磁星，即大质量中子星核心转化为夸克物质后形成的混合星，其形成可发生在其诞生后数千万年。经典磁星的磁场在中子星形成时（超新星或并合）获得；而在此情景中，孤立中子星在诞生很久之后、其核心转化为铁磁性夸克相时才获得磁场。该核心具有约10^17 G的磁场并储存约10^49 erg的能量，以磁泡形式释放。磁泡在极冠处浮现，半径接近15 cm，一组磁泡共同振荡产生FRB。磁泡尺寸决定频率，磁泡数量决定能量，因此能量存在上限，在1 GHz附近约为几倍10^41 erg，且与持续时间无关。在某些星体中，内部耗散使磁轴与自转轴对齐，位于该轴上的观测者可在每个自转相位看到暴发，到达时间中不显示自转周期，位置角大多也不显示。该模型用五个参数再现了CHIME/FRB Catalog 2的能量和最亮注量，中位宽度在30%以内吻合。若同时浮现的磁泡像天线阵列一样同步振荡，则距离吻合，重复源比例为5.6%（观测为2.3%），且对FRB 20240114A的11,553个FAST暴发的持续时间在3倍以内吻合。核心表面的放电循环可以解释FRB 20180916B的观测窗口。一旦地壳封住极冠，该星体即成为类似SGR 1935+2154（FRB 200428）的X射线明亮磁星。本文预测：存在无明亮X射线伴随的暴发、普通重复源的自转周期为0.4–2 s，以及观测窗口首先在高频打开。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究最活跃重复快速射电暴缺乏自转周期、能量上限约10^42 erg以及部分源远离恒星形成区这三项观测特征的可能物理起源。</p>
+    <h4>方法</h4><p>提出QCD磁星模型：大质量中子星核心在诞生后转化为铁磁性夸克相，获得约10^17 G磁场并储存约10^49 erg能量，以极冠处半径约15 cm的磁泡形式释放，磁泡尺寸设定频率、数量设定能量；并将模型预测与CHIME/FRB Catalog 2、FAST对FRB 20240114A的11,553个暴发以及FRB 20180916B的观测窗口进行对照。</p>
+    <h4>主要发现</h4><p>模型用五个参数再现CHIME/FRB Catalog 2的能量和最亮注量，中位宽度在30%以内吻合；若磁泡同步振荡，距离吻合，重复源比例为5.6%（观测2.3%），FRB 20240114A的持续时间在3倍以内吻合；核心表面放电循环可解释FRB 20180916B的窗口；地壳封住极冠后星体成为类似SGR 1935+2154的X射线明亮磁星。</p>
+    <h4>局限与展望</h4><p>论文预测存在无明亮X射线伴随的暴发、普通重复源自转周期为0.4–2 s、观测窗口首先在高频打开；这些预测尚待观测检验。模型的适用范围与参数简并性、磁泡同步振荡假设的普适性等局限在原文中未充分展开，需进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.04765v1">
+  <div class="paper-head">
+    <h2>中子星中的核意面：大尺度三维量子模拟<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.04765v1" rel="noopener noreferrer">2612.04765v1</a>
+  </div>
+  <p class="original-title">Nuclear pasta in neutron stars: 3D quantum simulations at large scale</p>
+  <p class="meta"><strong>作者：</strong>Nikolai N. Shchechilin、Wouter Ryssens、Nicolas Chamel、Stephane Goriely</p>
+  <p class="meta"><strong>主分类：</strong>astro-ph.HE
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">astro-ph.HE</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>中子星壳层之下存在广阔核意面（nuclear pasta）幔层的预言长期未获证实，其丰度与出现方式高度依赖所采用的理论框架。为此，我们在三维周期性网格上开展完全自洽的量子力学模拟。本工作的关键进展在于尺度：所探测的粒子数与模拟体积此前仅经典分子动力学方法可达。研究表明，可靠确定核意面层级结构既需要量子效应，也需要包含每种结构多次重复的足够大体积。所得序列以空间调制的spaghetti（管状）与近平面lasagna（片状）构型组成的六角晶格为主。我们发现核意面幔层按质量计约替代25%的壳层。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>中子星壳层下核意面幔层是否存在及其丰度与结构序列如何，这一问题因结果强烈依赖理论框架而长期未获确认。</p>
+    <h4>方法</h4><p>在三维周期性网格上进行完全自洽的量子力学模拟，并将粒子数与模拟体积扩展至此前仅经典分子动力学可及的尺度。</p>
+    <h4>主要发现</h4><p>可靠确定核意面层级结构需要同时考虑量子效应与包含每种结构多次重复的足够大体积；所得结构序列以空间调制的spaghetti与近平面lasagna构型组成的六角晶格为主；核意面幔层按质量计约替代25%的壳层。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限；鉴于结论依赖量子效应与大体积，可合理推断其适用范围限于所模拟的密度与组分条件，后续或需在更广参数范围及有限温度等条件下检验该结构序列与质量占比的稳健性。</p>
+  </section>
+</article><article class="paper" id="paper-2612.05251v1">
+  <div class="paper-head">
+    <h2>超越非相对论极限的重夸克在夸克-胶子等离子体中的演化与平衡<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.05251v1" rel="noopener noreferrer">2612.05251v1</a>
+  </div>
+  <p class="original-title">Evolution and Equilibration of Heavy Quarks in QGP Beyond the Non-Relativistic Limit</p>
+  <p class="meta"><strong>作者：</strong>Krishna Rajagopal、Bruno Scheihing-Hitschfeld、Urs Achim Wiedemann</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>重离子碰撞产生的夸克-胶子等离子体（QGP）中重夸克的动力学为刻画QGP性质提供了独特窗口。现有描述介质中重夸克的方法或依赖QGP的准粒子模型，或假设介质动量转移服从高斯统计。然而，典型强耦合规范理论（N=4超对称Yang-Mills理论）中早已知道不存在携带动量的准粒子；我们近期还表明，在该理论中，对于越趋相对论性的重夸克，介质动量转移的非高斯性越显著（arXiv:2501.06289）。此后我们进一步表明，这种动量转移在能量损失与能量增益之间的不对称性——它影响分布的所有矩——实际上是理论无关的（arXiv:2504.21139）。即使在中等的洛伦兹助推因子下，偏离高斯性也可能相当可观。本报告提出一个新框架，用于计算重夸克动量分布的演化，该框架编码了介质动量转移的全部非高斯特征；这些特征均可在QCD或任意规范理论中从第一性原理严格定义，而不依赖关于耦合强度或重夸克速度的任何假设。作为一个示例，我们讨论了N=4 SYM理论中重夸克如何停止与达到平衡，突出完整理论与高斯截断之间的明显定量差异，以及“幸存者偏差”效应的作用。这为以兼具经验性与可靠性的方式提取此前无法获得QGP基本性质信息开辟了道路。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在超越非相对论极限、不依赖准粒子模型或高斯动量转移假设的条件下，描述QGP中重夸克动量分布的演化与平衡。</p>
+    <h4>方法</h4><p>提出一个从第一性原理严格定义、编码介质动量转移全部非高斯特征的新框架，适用于QCD或任意规范理论，不假设耦合强度或重夸克速度；并以N=4超对称Yang-Mills理论中的重夸克停止与平衡作为示例，与高斯截断进行对比。</p>
+    <h4>主要发现</h4><p>N=4 SYM理论中不存在携带动量的准粒子；重夸克越趋相对论性，介质动量转移的非高斯性越显著；能量损失与能量增益之间动量转移的不对称性影响分布的所有矩且理论无关；即使中等洛伦兹助推因子下偏离高斯性也可能相当可观；完整理论与高斯截断在重夸克停止与平衡上存在明显定量差异，并涉及“幸存者偏差”效应。</p>
+    <h4>局限与展望</h4><p>该框架为以经验且可靠的方式提取此前无法获得的QGP基本性质信息开辟了道路；其适用范围与在真实QCD中的具体实现仍需进一步研究，摘要未给出定量细节。</p>
+  </section>
+</article><article class="paper" id="paper-2612.05302v1">
+  <div class="paper-head">
+    <h2>核碰撞中带电与中性K介子的不平衡<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.05302v1" rel="noopener noreferrer">2612.05302v1</a>
+  </div>
+  <p class="original-title">Charged to neutral Kaon imbalance in nuclear collisions</p>
+  <p class="meta"><strong>作者：</strong>Martin Rohrmoser、Francesco Giacosa</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>核碰撞中平均而言带电K介子的产生量多于中性K介子，对应一种同位旋不平衡。为在夸克复合模型中更好地分离可能的同位旋对称性破坏，我们研究了一个K介子多重数函数，该函数计入了碰撞离子初始态中的同位旋不平衡。采用这一方法，在重离子碰撞情形下以6σ显著性确认了同位旋对称性破坏。随后，我们预测了核碰撞中其他可能的同位旋不平衡之比。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>核碰撞中带电K介子与中性K介子产额不平衡（同位旋不平衡）的来源，以及能否在夸克复合模型框架下分离并确认同位旋对称性破坏。</p>
+    <h4>方法</h4><p>构造一个计入碰撞离子初始态同位旋不平衡的K介子多重数函数，并在夸克复合模型框架下进行分析。</p>
+    <h4>主要发现</h4><p>在重离子碰撞情形下，以6σ显著性确认了同位旋对称性破坏；并给出了核碰撞中其他可能同位旋不平衡之比的预测。</p>
+    <h4>局限与展望</h4><p>摘要未说明该方法的系统误差、模型依赖性或适用能量范围；后续可检验所预测的其他同位旋不平衡之比，并评估结果对夸克复合模型假设的敏感性（此为推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.05545v1">
+  <div class="paper-head">
+    <h2>超精细分辨在$^{229}$Th核电子桥激发中的关键作用<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.05545v1" rel="noopener noreferrer">2612.05545v1</a>
+  </div>
+  <p class="original-title">Crucial Role of Hyperfine Resolution in Electronic Bridge Excitation of the $^{229}$Th Nucleus</p>
+  <p class="meta"><strong>作者：</strong>Yan Zhang、Dongni Chen、Wu Wang、Shan-Gui Zhou</p>
+  <p class="meta"><strong>主分类：</strong>physics.atom-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.atom-ph</span> <span class="tag">nucl-th</span> <span class="tag">quant-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>电子桥（EB）激发是驱动囚禁$^{229}\mathrm{Th}$离子中核钟跃迁的一种有前景的方案，但传统超精细未分辨EB方案可达到的效率仍不清楚。本文建立了一个包含有限激光线宽和电子衰减的量子光学四能级模型，绕过求解一般动力学解的困难，推导出关于同质异能态布居数的两个互补解析上界。这些上界揭示了传统EB方案的基本限制，且与驱动场波形无关。对于典型EB参数，$^{229}\mathrm{Th}^{2+}$和$^{229}\mathrm{Th}^{3+}$中的同质异能态布居数分别不能超过$4.4\times10^{-2}$和$4.2\times10^{-4}$。在速率方程区域，即使没有电子衰减（如$^{229}\mathrm{Th}^{35+}$），上限也为$1/3$。为克服这些限制，本文研究了超精细电子桥（HEB）方案。尽管稳态同质异能态布居数为零，但受激拉曼绝热通道可使$^{229}\mathrm{Th}^{2+}$和$^{229}\mathrm{Th}^{3+}$在激光线宽分别为$1~\mathrm{kHz}$和$1~\mathrm{Hz}$时实现超过$90\%$的布居数。研究结果凸显了超精细分辨和量子控制对高效核激发的重要性，并为未来EB验证和基于HEB的实验提供指导。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>传统超精细未分辨电子桥（EB）方案在驱动囚禁$^{229}\mathrm{Th}$离子核钟跃迁时可达到的效率上限尚不明确，以及如何克服这些限制。</p>
+    <h4>方法</h4><p>建立包含有限激光线宽和电子衰减的量子光学四能级模型，推导同质异能态布居数的两个互补解析上界；并研究超精细电子桥（HEB）方案，采用受激拉曼绝热通道（STIRAP）进行量子控制。</p>
+    <h4>主要发现</h4><p>传统EB方案存在与驱动场波形无关的基本限制：典型EB参数下，$^{229}\mathrm{Th}^{2+}$和$^{229}\mathrm{Th}^{3+}$的同质异能态布居数分别不超过$4.4\times10^{-2}$和$4.2\times10^{-4}$；速率方程区域即使无电子衰减，上限为$1/3$。HEB方案虽稳态布居数为零，但STIRAP可在激光线宽$1~\mathrm{kHz}$（$^{229}\mathrm{Th}^{2+}$）和$1~\mathrm{Hz}$（$^{229}\mathrm{Th}^{3+}$）下实现超过$90\%$的布居数。</p>
+    <h4>局限与展望</h4><p>研究结果强调超精细分辨和量子控制对高效核激发的重要性，可指导未来EB验证和基于HEB的实验；具体实验实现条件及更广泛参数范围下的适用性有待进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.05846v1">
+  <div class="paper-head">
+    <h2>能量-能量关联器作为喷注淬火中真空到介质转变与部分子质量标度的探针<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.05846v1" rel="noopener noreferrer">2612.05846v1</a>
+  </div>
+  <p class="original-title">Energy-energy correlator as a probe of the vacuum-to-medium transition and parton mass scales in jet quenching</p>
+  <p class="meta"><strong>作者：</strong>Wen-Jing Xing、Shanshan Cao、Guang-You Qin</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>在大型强子对撞机上，重离子碰撞相对于质子-质子碰撞已观测到喷注能量-能量关联器（EEC）的显著核修正，这为揭示喷注与夸克-胶子等离子体（QGP）在不同标度下的相互作用提供了重要潜力。然而，对重离子碰撞中喷注EEC数据的定量描述仍存在挑战。我们改进了描述喷注-QGP相互作用的线性玻尔兹曼输运（LBT）模型，在Q_M = 2 GeV的介质标度下将真空部分子簇射与介质内部分子输运相匹配。在该框架下，我们给出了不同喷注锥角和横动量区间下喷注EEC核修正的数值结果，能够较好地描述CMS和ALICE两个实验组的数据。研究表明，小角度增强主要源于喷注选择偏置，中等角度压低源于部分子能量损失，大角度增强源于介质诱导辐射和介质响应。我们进一步预言了D标记和B标记喷注EEC的核修正，发现由于喷注-QGP相互作用中的质量效应，二者的中等角度压低和大角度增强均弱于轻味喷注。这些结果确认了喷注EEC可作为QGP中喷注修正的微分探针。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何定量描述重离子碰撞中喷注能量-能量关联器（EEC）相对于质子-质子碰撞的核修正，并厘清不同角度区域修正的物理来源，以及重味（D标记、B标记）喷注EEC的核修正行为。</p>
+    <h4>方法</h4><p>改进线性玻尔兹曼输运（LBT）模型，在Q_M = 2 GeV的介质标度下将真空部分子簇射与介质内部分子输运相匹配，计算不同喷注锥角和横动量区间下喷注EEC的核修正，并与CMS和ALICE数据比较；进一步预言D标记和B标记喷注EEC的核修正。</p>
+    <h4>主要发现</h4><p>模型结果能较好描述CMS和ALICE的喷注EEC数据；小角度增强主要来自喷注选择偏置，中等角度压低来自部分子能量损失，大角度增强来自介质诱导辐射和介质响应；预言D标记和B标记喷注EEC的中等角度压低与大角度增强均弱于轻味喷注，归因于喷注-QGP相互作用中的质量效应。</p>
+    <h4>局限与展望</h4><p>原文指出对重离子碰撞喷注EEC数据的定量描述仍存在挑战，所提框架在Q_M = 2 GeV的介质标度下匹配真空簇射与介质输运，其适用性和标度依赖性有待进一步检验；重味喷注EEC的预言尚待实验验证。可合理推断，后续工作可围绕该匹配标度的不确定性、介质响应的建模以及更 differential 的喷注修正探针展开。</p>
+  </section>
+</article><article class="paper" id="paper-2612.06247v1">
+  <div class="paper-head">
+    <h2>在 $m_\pi/M_N = 1/2$ 的 QCD 中 H-双重子束缚态<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.06247v1" rel="noopener noreferrer">2612.06247v1</a>
+  </div>
+  <p class="original-title">H-dibaryon bound state from QCD with $m_π/M_N = 1/2$</p>
+  <p class="meta"><strong>作者：</strong>William Detmold、Yang Fu、Anthony V. Grebe、Daniel C. Hackett、Jakob Hoffmann、Marc Illa、Robert J. Perry、Phiala E. Shanahan、Michael L. Wagman</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文给出了在精确 SU(3) 味对称极限下、对应夸克质量使 $m_\pi/M_N=1/2$ 时，量子色动力学（QCD）中 H-双重子束缚能及相关散射相移的确定。分析使用 11 组规范场构型系综的格点 QCD 计算，其格点间距跨越两倍范围、空间尺度跨越三倍范围，用以约束近阈值的连续极限散射振幅。在有限体积量子化条件的分析中，离散化效应通过散射参数的修正以及对有限体积能量的加性修正被纳入，该框架也可直接纳入夸克质量失配及其他冗余效应。由 Lanczos 谱学方法计算得到的光谱界，在假定至多存在一个束缚态的前提下，对有限体积能量给出严格约束；分析不需要关于激发态效应大小或插值算子重叠的假设。采用 Lüscher 方法提取 S 波与 D 波散射相移，并在该组夸克质量下将 H-双重子识别为重子-重子散射振幅中的束缚态极点。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在精确 SU(3) 味对称极限下、$m_\pi/M_N=1/2$ 的 QCD 中，H-双重子是否形成束缚态，其束缚能及近阈值重子-重子散射相移如何。</p>
+    <h4>方法</h4><p>基于 11 组规范场构型的格点 QCD 计算，格点间距与空间尺度分别跨越两倍与三倍范围；在有限体积量子化条件中纳入离散化修正（散射参数修正与有限体积能量加性修正），用 Lanczos 谱学方法在至多一个束缚态的假定下给出有限体积能量的严格光谱界，并用 Lüscher 方法提取 S 波与 D 波散射相移。</p>
+    <h4>主要发现</h4><p>原文明确报告在该组夸克质量下提取了 S 波与 D 波散射相移，并将 H-双重子识别为重子-重子散射振幅中的束缚态极点；同时给出了 H-双重子束缚能及相关散射相移的确定。</p>
+    <h4>局限与展望</h4><p>该结果适用于精确 SU(3) 味对称极限及 $m_\pi/M_N=1/2$ 的特定夸克质量，尚未对应物理夸克质量；光谱界分析依赖至多一个束缚态的假定。后续可合理推断的方向包括向物理夸克质量与 SU(3) 破缺效应扩展，以及纳入更多系综以进一步控制连续极限与外推误差。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-04 06:05 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>
