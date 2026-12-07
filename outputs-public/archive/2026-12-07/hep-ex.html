@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv hep-ex 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>hep-ex · 高能实验</h1>
+    <p class="lede">官方公告日：2026-12-07</p>
+    <nav><a href="index.html">总览</a><a href="hep-th-latest.html">hep-th</a> <a href="hep-ph-latest.html">hep-ph</a> <a href="hep-lat-latest.html">hep-lat</a> <a href="hep-ex-latest.html">hep-ex</a> <a href="nucl-ex-latest.html">nucl-ex</a> <a href="nucl-th-latest.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">17</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">6</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">11</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（6）</h3><ol class="toc-list"><li><a href="#paper-2612.07037v1">模拟高亮度大型强子对撞机注量与退火时间线的8英寸p型硅片二极管中子辐照与退火研究</a> <small>2612.07037v1</small></li><li><a href="#paper-2612.07213v1">释放NA62的全部物理潜力：现状与展望</a> <small>2612.07213v1</small></li><li><a href="#paper-2612.07334v1">用于μ子击中过滤的紧凑型Transformer模型</a> <small>2612.07334v1</small></li><li><a href="#paper-2612.07392v1">在Gran Sasso地下实验室利用SALE对碳燃烧恒星产生的²³Na轴子开展首次超低本底搜寻</a> <small>2612.07392v1</small></li><li><a href="#paper-2612.07579v1">LHC上质子-质子碰撞中净质子数高阶累积矩的测量（√s = 13 TeV）</a> <small>2612.07579v1</small></li><li><a href="#paper-2612.07685v1">利用ATLAS探测器192 fb$^{-1}$质子-质子碰撞数据寻找衰变为一对τ轻子的重希格斯玻色子</a> <small>2612.07685v1</small></li></ol><h3>交叉列表（11）</h3><ol class="toc-list"><li><a href="#paper-2612.06401v1">低能标重子门户重子生成</a> <small>2612.06401v1</small></li><li><a href="#paper-2612.06592v1">深地与外行星内部条件下Fe-O化合物的原子级结构与压力-密度响应</a> <small>2612.06592v1</small></li><li><a href="#paper-2612.06601v1">核团簇发射对中微子-氩核带电流准弹性相互作用强子末态的影响</a> <small>2612.06601v1</small></li><li><a href="#paper-2612.06831v1">大$N_C$手征微扰理论中至NNLO的轴子-介子混合与轴子-光子耦合</a> <small>2612.06831v1</small></li><li><a href="#paper-2612.07302v1">CUPID-Mo中Li$_2^{100}$MoO$_4$低温量热器探测器响应的$^{56}$Co刻度研究</a> <small>2612.07302v1</small></li><li><a href="#paper-2612.07366v1">FCC-ee上低再加热温度冻结产生机制下的长寿命暗光子和类轴子粒子</a> <small>2612.07366v1</small></li><li><a href="#paper-2612.07679v1">未来氙探测器对下一次超新星中微子磁矩的探测能力</a> <small>2612.07679v1</small></li><li><a href="#paper-2612.07686v1">5.02 TeV下伴随Z玻色子的PbPb与pp碰撞中的能量-能量关联子</a> <small>2612.07686v1</small></li><li><a href="#paper-2612.07755v1">在双希格斯二重态模型中区分U(1)与Z_2对称性</a> <small>2612.07755v1</small></li><li><a href="#paper-2612.07879v1">三玻色子末态与共振搜索在希格斯有效场论中的互补性</a> <small>2612.07879v1</small></li><li><a href="#paper-2612.07954v1">横向动量依赖分布：现象学</a> <small>2612.07954v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.07037v1">
+  <div class="paper-head">
+    <h2>模拟高亮度大型强子对撞机注量与退火时间线的8英寸p型硅片二极管中子辐照与退火研究<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.07037v1" rel="noopener noreferrer">2612.07037v1</a>
+  </div>
+  <p class="original-title">Neutron irradiation and annealing of diodes from 8-inch p-type silicon wafers mimicking the HL-LHC fluence and annealing timeline</p>
+  <p class="meta"><strong>作者：</strong>Leena Diehl、Max Andersson、Marie Christin Mühlnikel、Ioanna Kalfa、Oliwia Agnieszka Kaluzinska、Eva Sicking</p>
+  <p class="meta"><strong>主分类：</strong>hep-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>高能物理实验通常以最大可能辐照场景下的性能研究来设计和认证探测器部件，但粒子对撞机实验中探测器的实际运行经历的是交替的辐照期与退火期。本研究给出了模拟CMS HGCAL硅传感器在高亮度大型强子对撞机（HL-LHC）真实实验日程下所受辐照的实验工作。HL-LHC当前预见的长期日程包括4年加速器运行（Run 4）、为期26个月的长停机（LS4），随后是6年运行（Run 5）。在长停机期间，探测器预计将被置于高于运行温度的停放温度下，从而使其在Run 4期间累积的辐照损伤发生显著退火。为以最简单的方式模拟该运行场景，CMS HGCAL硅传感器二极管被反应堆中子辐照两次：首先辐照至最终注量的四分之一，并在不同温度下执行若干退火步骤后，再辐照至HGCAL预期的最终注量，范围为$\rm2\cdot10^{15}~n_{eq}/cm^{2}$至$\rm1.5\cdot10^{16}~n_{eq}/cm^{2}$。选择四分之一最终注量是因为预计Run 4期间将交付约四分之一的亮度。本工作报告了该实验活动的结果，并将其与样品经单次辐照至最终注量的研究结果进行了比较。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在HL-LHC真实运行日程（Run 4辐照、LS4高温停放退火、Run 5继续辐照）下，CMS HGCAL硅传感器二极管的分步辐照与退火行为是否与单次辐照至最终注量的行为一致。</p>
+    <h4>方法</h4><p>采用8英寸p型硅片制备的CMS HGCAL硅传感器二极管，以反应堆中子进行两次辐照：先辐照至最终注量的四分之一（对应Run 4约四分之一的亮度），在不同温度下执行若干退火步骤，再辐照至最终注量（$\rm2\cdot10^{15}~n_{eq}/cm^{2}$至$\rm1.5\cdot10^{16}~n_{eq}/cm^{2}$）；并将结果与单次辐照至最终注量的研究进行比较。</p>
+    <h4>主要发现</h4><p>原文明确报告了该分步辐照与退火实验活动的结果，并将其与单次辐照至最终注量的研究结果进行了比较；摘要未给出具体的比较结论。</p>
+    <h4>局限与展望</h4><p>该研究旨在以简化方式模拟HL-LHC运行日程，其适用范围限于所采用的反应堆中子辐照条件与设定的退火温度/时间序列；分步辐照与单次辐照结果之间的差异程度需依据原文具体数据判断，摘要未予说明。后续可合理推断的方向包括：将此类分步辐照方案推广至其他注量水平或退火场景，以更贴近真实运行日程评估硅传感器的辐照损伤演化（此句为推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.07213v1">
+  <div class="paper-head">
+    <h2>释放NA62的全部物理潜力：现状与展望<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.07213v1" rel="noopener noreferrer">2612.07213v1</a>
+  </div>
+  <p class="original-title">Unleashing NA62&#x27;s full physics potential: status and prospects</p>
+  <p class="meta"><strong>作者：</strong>A. Akmete、R. Aliberti、F. Ambrosino、R. Ammendola、B. Angelucci、A. Antonelli、G. Anzivino、R. Arcidiacono、M. U. Ashraf、T. Bache、A. Baeva、D. Baigarashev、L. Bandiera、M. Barbanera、V. Bautin、J. Bernhard、A. Biagioni、L. Bician、C. Biino、A. Bizzeti、T. Blazek、B. Bloch-Devaux、P. Boboc、V. Bonaiuto、M. Boretto、M. Bragadireanu、A. Briano Olvera、D. Britton、F. Brizioli、M. B. Brunetti、D. Bryman、F. Bucci、N. Canale、T. Capussela、J. Carmignani、A. Ceccucci、P. Cenci、M. Ceoletta、V. Cerny、C. Cerri、X. Chang、B. Checcucci、C. Chiarini、M. Cirkovic、A. Conovaloff、P. Cooper、E. Cortina Gil、M. Corvino、F. Costantini、D. Coward、P. Cretaro、G. D&#x27;Agostini、J. B. Dainton、P. Dalpiaz、H. Danielsson、B. De Martino、N. De Simone、M. D&#x27;Errico、D. Di Filippo、L. Di Lella、A. E. Díaz Rodarte、N. Doble、B. Döbrich、F. Duval、V. Duk、D. Emelyanov、J. Engelfried、T. Enik、N. Estrada-Tristan、V. Falaleev、R. Fantechi、V. Fascianelli、L. Federici、P. Fedeli、S. Fedotov、A. Filippi、R. Fiorenza、M. Fiorini、M. Francesconi、O. Frezza、J. Fry、J. Fu、A. Fucci、L. Fulton、E. Gamberini、L. M. García Martín、L. Gatignon、G. Georgiev、S. Ghinescu、A. Gianoli、R. Giordano、M. Giorgi、S. Giudici、F. Gonnella、K. Gorshanov、E. Goudzovski、C. Graham、D. Grewe、R. Guida、E. Gushchin、F. Hahn、H. Heath、J. Henshaw、Z. Hives、E. B. Holzer、T. Husek、O. Hutanu、D. Hutchcroft、L. Iacobuzio、E. Iacopini、E. Imbergamo、B. Jenninger、J. Jerhot、R. W. Jones、K. Kampf、V. Kekelidze、C. Kenworthy、D. Kereibay、S. Kholodenko、G. Khoriauli、A. Khotyantsev、A. Kleimenova、M. Kolesar、A. Korotkova、M. Koval、V. Kozhuharov、Z. Kucerova、Y. Kudenko、J. Kunze、V. Kurochka、V. Kurshetsov、G. Lanfranchi、G. Lamanna、E. Lari、G. Latino、P. Laycock、C. Lazzeroni、G. Lehmann Miotto、M. Lelak、M. Lenti、E. Leonardi、S. Lezki、P. Lichard、L. Litov、P. Lo Chiatto、F. Lo Cicero、R. Lollini、D. Lomidze、A. Lonardo、E. Long、P. Lubrano、M. Lupi、N. Lurkin、D. Madigozhin、I. Mannelli、A. Mapelli、F. Marchetto、R. Marchevski、S. Martellotti、A. E. Martínez Hernández、P. Massarotti、K. Massri、E. Maurice、M. Medvedeva、A. Mefodev、E. Menichetti、E. Migliore、E. Minucci、M. Mirra、M. Misheva、N. Molokanova、M. Moulson、S. Movchan、Y. Mukhamejanov、A. Mukhamejanova、M. Napolitano、R. Negrello、I. Neri、F. Newson、A. Norton、M. Noy、T. Numao、V. Obraztsov、A. Okhotnikov、A. Ostankov、S. Padolski、R. Page、V. Palladino、I. Panichi、A. Parenti、C. Parkinson、E. Pedreschi、M. Pepe、M. Perrin-Terrin、L. Peruzzo、L. Petit、P. Petrov、Y. Petrov、F. Petrucci、R. Piandani、M. Piccini、J. Pinzino、L. Plini、I. Polenkevich、C. Polivka、L. Pontisso、Yu. Potrebenikov、D. Protopopescu、M. Raggi、M. Reyes Santos、K. Rodriguez Rivera、M. Romagnoni、A. Romano、I. Rosa、C. Rossi、P. Rubin、G. Ruggiero、V. Ryjov、A. Sadovskiy、N. Saduyev、S. Sakhiyev、K. Salamatin、A. Salamon、C. Sam、J. Sanders、C. Santoni、G. Saracino、F. Sargeni、J. Schubert、S. Schuchmann、V. Semenov、A. Sergi、A. Shaikhiev、V. Shang、S. Shkarovskiy、F. Simula、M. Soldani、D. Soldi、M. Sozzi、T. Spadaro、F. Spinella、A. Sturgess、V. Sugonyaev、J. Swallow、G. Tinti、A. Tomczak、S. Trilov、M. Turisini、P. Valente、T. Velas、B. Velghe、S. Venditti、P. Vicini、R. Volpe、M. Vormstein、H. Wahl、R. Wanke、V. Wong、B. Wrona、O. Yushchenko、M. Zamkovsky、A. Zinchenko</p>
+  <p class="meta"><strong>主分类：</strong>hep-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>位于CERN的NA62实验在Run 1（2016--2018年）期间收集了大量飞行中$K^+$衰变事例，并于2021年恢复Run 2取数，预计运行将持续至2026年。本文概述了NA62若干分析的当前现状，并讨论了利用完整的Run 1+2数据集开展这些分析的前景。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>NA62实验在Run 1与Run 2期间积累的$K^+$衰变数据可用于哪些物理分析，这些分析的现状与基于完整Run 1+2数据集的前景如何。</p>
+    <h4>方法</h4><p>利用NA62在CERN采集的飞行中$K^+$衰变数据（Run 1：2016--2018年；Run 2：2021年起，预计持续至2026年），对多项分析进行总结并评估其前景。</p>
+    <h4>主要发现</h4><p>NA62在Run 1期间收集了大量飞行中$K^+$衰变事例，并于2021年恢复Run 2取数，运行预计持续至2026年；论文总结了若干NA62分析的当前现状，并讨论了利用完整Run 1+2数据集的前景。</p>
+    <h4>局限与展望</h4><p>原文仅为现状总结与前景讨论，未给出具体分析结果；其局限与适用范围取决于各分析对完整Run 1+2数据集的依赖程度，后续方向可合理推断为在Run 2数据积累完成后更新相关测量，但具体物理通道与预期精度需以原文后续内容为准。</p>
+  </section>
+</article><article class="paper" id="paper-2612.07334v1">
+  <div class="paper-head">
+    <h2>用于μ子击中过滤的紧凑型Transformer模型<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.07334v1" rel="noopener noreferrer">2612.07334v1</a>
+  </div>
+  <p class="original-title">Compact Transformer Models for Muon Hit Filtering</p>
+  <p class="meta"><strong>作者：</strong>Nadezhda Dobreva、Stefan Eder、Maria Carnesale、Rimsky Rojas Caballero、Sascha Caron、Verena Martinez Outschoorn、Oliver Kortner</p>
+  <p class="meta"><strong>主分类：</strong>hep-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>高能物理实验通常需要重建粒子径迹并鉴别粒子种类，这一过程往往始于从探测器击中中区分信号与背景，以便准确拟合径迹并提取粒子径迹参数。在高亮度大型强子对撞机上，基于FPGA的硬件触发同样需要粒子径迹重建。本文提出一种基于Transformer架构的机器学习方案，用于信号模式识别任务。为获得可同时用于离线与在线径迹重建的紧凑架构，作者将Transformer编码器用作二分类器，以处理可变大小的事件并滤除污染性背景击中。模型引入两项新特征以提升性能：基于距离的注意力掩码，用于注入局部性先验；位置编码，使模型能够学习探测器几何结构。该架构在ATLAS实验μ子谱仪的μ子重建用例上进行评估。ATLAS μ子谱仪中大量辐射背景的存在要求高效分离背景击中与μ子击中。作者使用理想化μ子谱仪的快速模拟来评估Transformer性能。该方法在离线径迹重建中于事件级别达到98%的信号效率和99%的背景拒绝率，并使信号纯度相较未处理事件提高约10倍。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何构建一种紧凑的、可同时用于离线与在线径迹重建的机器学习模型，从高能物理探测器击中中高效区分信号与背景，并以ATLAS μ子谱仪的μ子重建为用例。</p>
+    <h4>方法</h4><p>采用Transformer编码器作为二分类器处理可变大小事件；引入基于距离的注意力掩码以注入局部性先验，并引入位置编码以学习探测器几何；在理想化μ子谱仪的快速模拟数据上评估。</p>
+    <h4>主要发现</h4><p>在离线径迹重建中，事件级别达到98%的信号效率和99%的背景拒绝率；信号纯度相较未处理事件提高约10倍。</p>
+    <h4>局限与展望</h4><p>结果基于理想化μ子谱仪的快速模拟，尚未在真实探测器数据或完整实验条件下验证；模型是否可直接部署于FPGA硬件触发以及在线场景下的资源与延迟表现，原文未给出结论，需进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.07392v1">
+  <div class="paper-head">
+    <h2>在Gran Sasso地下实验室利用SALE对碳燃烧恒星产生的²³Na轴子开展首次超低本底搜寻<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.07392v1" rel="noopener noreferrer">2612.07392v1</a>
+  </div>
+  <p class="original-title">First Ultra-low Background Search for $^{23}$Na Axions from Carbon-Burning Stars with SALE under Gran Sasso</p>
+  <p class="meta"><strong>作者：</strong>Carlo Broggini、Giuseppe Di Carlo、Luca Di Luzio、Matthias Laubenstein、Claudio Toni</p>
+  <p class="meta"><strong>主分类：</strong>hep-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ex</span> <span class="tag">astro-ph.HE</span> <span class="tag">astro-ph.IM</span> <span class="tag">astro-ph.SR</span> <span class="tag">hep-ph</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>在钠核上的共振吸收为搜寻银河系碳燃烧恒星所发射的轴子提供了一种途径。该过程最初是为NaI暗物质探测器提出的，可探测QCD轴子的核子耦合。我们利用位于Gran Sasso国家地下实验室的SALE（Stellar Axion Low-background Experiment）装置，对这条银河系轴子谱线开展了直接搜寻：以2 kg无源NaCl作为轴子俘获靶，并用独立的锗谱仪探测退激光子。在55.53个有效测量日内，未发现440.2 keV退激谱线的证据，并给出90%贝叶斯可信上限为6.30个被探测信号事件。在假定所预言的轻轴子银河系通量并忽略地球内衰减的条件下，我们排除了2.20×10⁻⁶≲|g_{app}−0.062g_{ann}|≲1.27×10⁻²，其中g_{app}与g_{ann}分别为质子与中子耦合。该结果为强耦合Turner窗口中相当一部分区域给出了新的直接限制，超出了常规超新星冷却限制的覆盖范围。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>能否利用钠核共振吸收，直接搜寻银河系碳燃烧恒星发射的轴子，并对QCD轴子的核子耦合给出限制。</p>
+    <h4>方法</h4><p>在Gran Sasso国家地下实验室使用SALE装置：以2 kg无源NaCl靶俘获轴子，用独立锗谱仪探测退激光子；在55.53个有效测量日内对440.2 keV退激谱线进行搜寻，并采用贝叶斯方法给出上限。</p>
+    <h4>主要发现</h4><p>未发现440.2 keV退激谱线的证据；给出90%贝叶斯可信上限为6.30个被探测信号事件。在假定预言的银河系轻轴子通量并忽略地球衰减的条件下，排除了2.20×10⁻⁶≲|g_{app}−0.062g_{ann}|≲1.27×10⁻²，对强耦合Turner窗口的相当一部分区域给出了新的直接限制，超出常规超新星冷却限制的覆盖范围。</p>
+    <h4>局限与展望</h4><p>上述限制依赖于所预言的银河系轴子通量，并忽略了地球内的衰减；这些假设会带来相应不确定性。可合理推断，延长有效测量时间、降低本底或改进对通量与衰减的建模，可能进一步收紧限制或扩展适用范围。</p>
+  </section>
+</article><article class="paper" id="paper-2612.07579v1">
+  <div class="paper-head">
+    <h2>LHC上质子-质子碰撞中净质子数高阶累积矩的测量（√s = 13 TeV）<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.07579v1" rel="noopener noreferrer">2612.07579v1</a>
+  </div>
+  <p class="original-title">Measurement of higher-order cumulants of the net-proton number in proton-proton collisions at $\sqrt{s}$ = 13 TeV at the LHC</p>
+  <p class="meta"><strong>作者：</strong>Alice Collaboration</p>
+  <p class="meta"><strong>主分类：</strong>hep-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ex</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文报道了在LHC上√s = 13 TeV的质子-质子（pp）碰撞中，首次对净质子数归一化累积矩至六阶的测量。测量结果以中快度区平均带电粒子多重数的函数形式给出。由于净质子累积矩对重子数守恒敏感，作者将结果与基于Thermal-FIST的正则统计强子化计算结果进行比较，并以PYTHIA预言作为基准。Thermal-FIST的模型参数由测得的二阶累积矩约束。Thermal-FIST能够一致地描述至六阶的净质子累积矩测量结果，而PYTHIA则表现出显著偏离。观测到的归一化六阶累积矩为正值，且该正值持续至最高多重数，这在所分析的运动学接受度和当前模型假设下，限制了任何潜在可测量的手征临界行为的幅度。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在LHC的√s = 13 TeV质子-质子碰撞中，净质子数的高阶（至六阶）归一化累积矩随中快度平均带电粒子多重数如何变化，以及这些结果能否用正则统计强子化模型或PYTHIA描述？</p>
+    <h4>方法</h4><p>利用LHC上√s = 13 TeV的pp碰撞数据，首次测量净质子数至六阶的归一化累积矩，并将其表示为中快度平均带电粒子多重数的函数；将结果与基于Thermal-FIST的正则统计强子化计算比较（模型参数由测得的二阶累积矩约束），同时以PYTHIA预言作为基准。</p>
+    <h4>主要发现</h4><p>Thermal-FIST能够一致地描述至六阶的净质子累积矩测量结果，而PYTHIA表现出显著偏离；观测到的归一化六阶累积矩为正值，并持续至最高多重数。</p>
+    <h4>局限与展望</h4><p>该正值六阶累积矩在所分析的运动学接受度和当前模型假设下限制了任何潜在可测量的手征临界行为的幅度；这一限制的适用范围依赖于所采用的接受度与模型假设，后续需在更宽接受度或不同模型条件下进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.07685v1">
+  <div class="paper-head">
+    <h2>利用ATLAS探测器192 fb$^{-1}$质子-质子碰撞数据寻找衰变为一对τ轻子的重希格斯玻色子<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.07685v1" rel="noopener noreferrer">2612.07685v1</a>
+  </div>
+  <p class="original-title">Search for heavy Higgs bosons decaying into a pair of tau leptons using 192 fb$^{-1}$ of $pp$ collision data with the ATLAS detector</p>
+  <p class="meta"><strong>作者：</strong>ATLAS Collaboration</p>
+  <p class="meta"><strong>主分类：</strong>hep-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文利用大型强子对撞机ATLAS探测器记录的质子-质子碰撞数据，寻找质量在200 GeV至3000 GeV之间的重中性希格斯玻色子。所用数据对应质心能量$\sqrt{s}=13$ TeV下140 fb$^{-1}$和$\sqrt{s}=13.6$ TeV下52 fb$^{-1}$的积分亮度。假定重希格斯玻色子通过胶子-胶子聚变或与$b$夸克伴随产生，并衰变为$\tau^{+}\tau^{-}$对，且至少一个$\tau$轻子发生强子衰变。未观察到相对于标准模型本底预期的显著超出。对窄宽度自旋为0的共振态，在胶子-胶子聚变和$b$伴随产生两种情形下，给出了95%置信水平下产生截面乘以分支比的上限。数据被联合用于最小超对称标准模型$M_{h}^{125}$情景下的解释。对于中性希格斯玻色子质量1.0（1.5）TeV，在95%置信水平下排除$\tan\beta&gt;8$（$&gt;19$）。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在200 GeV至3000 GeV质量范围内，是否存在通过胶子-胶子聚变或与$b$夸克伴随产生并衰变为$\tau^{+}\tau^{-}$对的重中性希格斯玻色子。</p>
+    <h4>方法</h4><p>使用ATLAS探测器在$\sqrt{s}=13$ TeV（140 fb$^{-1}$）和$\sqrt{s}=13.6$ TeV（52 fb$^{-1}$）下记录的质子-质子碰撞数据，针对至少一个$\tau$轻子强子衰变的$\tau^{+}\tau^{-}$末态进行搜寻，并对窄宽度自旋-0共振态在胶子-胶子聚变与$b$伴随产生情形下设置95%置信水平的上限，同时联合数据在最小超对称标准模型$M_{h}^{125}$情景下进行解释。</p>
+    <h4>主要发现</h4><p>未观察到相对于标准模型本底预期的显著超出；给出了胶子-胶子聚变和$b$伴随产生情形下产生截面乘以分支比的95%置信水平上限；在$M_{h}^{125}$情景下，对中性希格斯玻色子质量1.0（1.5）TeV排除$\tan\beta&gt;8$（$&gt;19$）（95%置信水平）。</p>
+    <h4>局限与展望</h4><p>所得上限的适用范围限于所假设的产生模式、$\tau^{+}\tau^{-}$末态及窄宽度自旋-0共振态；对于更宽宽度、其他衰变末态或不同产生机制，本文未给出结论。后续可通过增加数据量或扩展分析末态进一步提高灵敏度（此为合理推断）。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.06401v1">
+  <div class="paper-head">
+    <h2>低能标重子门户重子生成<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.06401v1" rel="noopener noreferrer">2612.06401v1</a>
+  </div>
+  <p class="original-title">Low-scale baryon-portal baryogenesis</p>
+  <p class="meta"><strong>作者：</strong>Saarik Kalia、Zhen Liu、Maxim Pospelov</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文提出一个基于暗扇区粒子介导的重子数改变跃迁的低能标重子生成简单模型。模型引入两个单态马约拉纳费米子，它们通过一个带色标量媒介子衰变为夸克。较重的马约拉纳费米子通过树图与圈图贡献的干涉实现不对称衰变。由于该费米子通过高维算符与夸克耦合，它可以在相对论性阶段退耦并在晚期衰变，从而避免玻尔兹曼压低和洗出效应。我们计算了衰变不对称度并研究了该模型的宇宙学演化。结果表明，若费米子耦合到较重的夸克组合（如 $dsc$ 或 $udb$），且两个费米子的耦合之间存在轻微等级差异 $\kappa_1/\kappa_2\sim3\times10^{-4}$，则当费米子质量在 GeV 量级、带色标量质量在 TeV 量级时，可以实现成功的重子生成。较轻且相互作用更强的费米子为专门的对撞机搜寻提供了目标，而同一粒子的虚交换可能在低能核子湮灭中产生可观测的 $\Delta B = 2$ 速率。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>能否在低能标下通过暗扇区粒子介导的重子数改变跃迁实现成功的重子生成，并避免相对论性退耦后的玻尔兹曼压低与洗出效应。</p>
+    <h4>方法</h4><p>构建包含两个单态马约拉纳费米子和一个带色标量媒介子的模型，计算树图与圈图干涉产生的衰变不对称度，并研究该模型的宇宙学演化。</p>
+    <h4>主要发现</h4><p>当费米子耦合到较重的夸克组合（如 $dsc$ 或 $udb$）且耦合比 $\kappa_1/\kappa_2\sim3\times10^{-4}$ 时，费米子质量在 GeV 量级、带色标量质量在 TeV 量级即可实现成功的重子生成；较轻且强相互作用的费米子可作为对撞机搜寻目标，其虚交换可能给出可观测的低能核子湮灭 $\Delta B = 2$ 速率。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论模型的具体局限与适用范围；基于其结论可合理推断，该框架的可行性依赖于特定夸克组合与耦合等级，相关参数空间可由对撞机搜寻和低能核子湮灭实验进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.06592v1">
+  <div class="paper-head">
+    <h2>深地与外行星内部条件下Fe-O化合物的原子级结构与压力-密度响应<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.06592v1" rel="noopener noreferrer">2612.06592v1</a>
+  </div>
+  <p class="original-title">Atomic-level structure and pressure-density response of Fe-O compounds at deep Earth and exoplanetary interior conditions</p>
+  <p class="meta"><strong>作者：</strong>Ian K. Ocampo、Donghoon Kim、Raymond F. Smith、Federica Coppari、Stefano Racioppi、Eva Zurek、J. Ryan Rygg、D. Alex Chin、Marius Millot、Jon H. Eggert、Thomas S. Duffy</p>
+  <p class="meta"><strong>主分类：</strong>cond-mat.mtrl-sci
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">cond-mat.mtrl-sci</span> <span class="tag">astro-ph.EP</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>铁氧化物是影响地球及其他行星深部地球动力学与地球化学演化的行星组成物质，也可能对理解超级地球和亚海王星等系外行星的深部内部具有重要意义，因为这些氧化物被视为这类大质量天体地幔中硅酸镁的类似物。本文利用激光驱动斜坡压缩结合纳秒级原位X射线衍射，报道了动态压缩氧化物Fe2O3和Fe3O4在数百吉帕斯卡压力下的晶体结构与密度。我们观察到赤铁矿型Fe2O3在高达351(12) GPa时采用θ-Fe2O3（Aba2）结构，并依据更高压力下衍射线的消失，判断其在468(14) GPa以上形成无序结构。对于Fe3O4，我们在248-477 GPa范围内观察到与晶态Th3P4型（I4̅3d）一致的衍射。该结果进一步支持了Th3P4型相在与超高压行星内部相关的氧化物和硅酸盐中的重要性。我们将本文结果与先前关于Th3P4型Mg2SiO4的计算相结合，以估算铁掺入对2-5倍地球质量系外行星中该相的密度和体积分数的影响。本文关于铁氧化物的结果涵盖并超过了地球内核的压力范围，从而使我们能够估算满足内核密度亏损所需的氧含量。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>研究Fe2O3和Fe3O4在数百吉帕斯卡（涵盖地球内核及系外行星内部）压力下的晶体结构与压力-密度响应，并探讨铁氧化物对行星内部密度及内核密度亏损的意义。</p>
+    <h4>方法</h4><p>采用激光驱动斜坡压缩结合纳秒级原位X射线衍射，对动态压缩的Fe2O3和Fe3O4进行结构表征；并将结果与先前关于Th3P4型Mg2SiO4的计算结合进行估算。</p>
+    <h4>主要发现</h4><p>赤铁矿型Fe2O3在高达351(12) GPa时采用θ-Fe2O3（Aba2）结构，依据更高压力下衍射线的消失判断其在468(14) GPa以上形成无序结构；Fe3O4在248-477 GPa范围内观察到与晶态Th3P4型（I4̅3d）一致的衍射；结果支持Th3P4型相在与超高压行星内部相关的氧化物和硅酸盐中的重要性；结合计算估算了铁掺入对2-5倍地球质量系外行星中该相密度和体积分数的影响，并估算了满足地球内核密度亏损所需的氧含量。</p>
+    <h4>局限与展望</h4><p>无序结构系依据衍射线消失推断，其具体原子构型尚需进一步表征；Th3P4型Mg2SiO4的密度与体积分数影响基于先前计算，相关估算的可靠性受计算模型与压力-温度条件外推的限制；铁氧化物在内核条件下的氧含量估算依赖于所采用的密度亏损与相组成假设，需更多高温高压实验与理论计算加以验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.06601v1">
+  <div class="paper-head">
+    <h2>核团簇发射对中微子-氩核带电流准弹性相互作用强子末态的影响<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.06601v1" rel="noopener noreferrer">2612.06601v1</a>
+  </div>
+  <p class="original-title">Impact of nuclear cluster emission on the hadronic final state in charged-current quasi-elastic neutrino-argon interactions</p>
+  <p class="meta"><strong>作者：</strong>Anna Beever、Thomas Peacock、Sara Bolognesi、Jean-Christophe David、Rwik Dharmapal Banerjee、Kajetan Niewczas、Vishvas Pandey、Hemant Prasad、Rhiannon Smith-Jones、Patrick Stowell</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文通过将INCL核内级联模型与ABLA退激发模型同NuWro中微子事件产生器耦合，研究$\nu_\mu$与氩核带电流准弹性相互作用中的末态相互作用（FSI），并在事件逐例基础上与NuWro原生级联模型进行比较。结果表明，在深地下中微子实验（DUNE）和短基线近探测器（SBND）预期中微子能量下，INCL+ABLA预言由级联聚并和核退激发产生氘核、氚核、$^3$He核及$\alpha$粒子等轻核碎片。这些碎片具有不可忽略的产生率和动量；在蒙特卡洛模拟中，超过16%的事件携带超过2%的中微子能量。与NuWro FSI的比较显示，两者在粒子种类、多重数和动量方面存在较大模型差异。这凸显了通过测量约束此类FSI效应建模的必要性。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在DUNE和SBND预期中微子能量下，$\nu_\mu$与氩核带电流准弹性相互作用的末态相互作用中，核团簇（轻核碎片）发射如何影响强子末态，以及不同FSI模型之间是否存在显著差异。</p>
+    <h4>方法</h4><p>将INCL核内级联模型和ABLA退激发模型与NuWro中微子事件产生器耦合，并在事件逐例基础上与NuWro原生级联模型进行比较。</p>
+    <h4>主要发现</h4><p>INCL+ABLA预言在DUNE和SBND能量下由级联聚并和核退激发产生氘核、氚核、$^3$He核及$\alpha$粒子等轻核碎片；这些碎片具有不可忽略的产生率和动量，在蒙特卡洛模拟中超过16%的事件携带超过2%的中微子能量；与NuWro FSI相比，在粒子种类、多重数和动量方面存在较大模型差异。</p>
+    <h4>局限与展望</h4><p>原文指出需要实验测量来约束这些FSI效应的建模；模型差异对DUNE和SBND等实验的中微子能量重建及振荡分析的潜在影响有待进一步评估。</p>
+  </section>
+</article><article class="paper" id="paper-2612.06831v1">
+  <div class="paper-head">
+    <h2>大$N_C$手征微扰理论中至NNLO的轴子-介子混合与轴子-光子耦合<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.06831v1" rel="noopener noreferrer">2612.06831v1</a>
+  </div>
+  <p class="original-title">Axion-meson mixing and axion-photon coupling at NNLO in large-$N_C$ chiral perturbation theory</p>
+  <p class="meta"><strong>作者：</strong>Xin-Qiang Li、Ya-Dong Yang、Yuan-He Zou</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在$U(3)$手征微扰理论（ChPT）框架下，研究轴子-介子混合与轴子-光子耦合，并同时按外动量、夸克质量和$1/N_C$的幂次进行联合展开，计入一阶强同位旋破缺效应，将计算推进至次次领头阶（NNLO）。所涉及的偶宇称低能常数（LECs）通过对格点QCD与唯象输入的联合拟合加以约束，拟合数据包括赝标量介子质量、衰变常数以及$\eta-\eta^\prime$混合观测量。利用NNLO场变换，作者将六个奇内禀宇称参数拟合至$\pi^0$、$\eta$与$\eta^\prime$的单虚跃迁形状因子和双光子衰变宽度，并采用基于$U(3)$ ChPT中朴素量纲分析的自然性先验。所得NNLO振幅（含单圈修正）进一步用于确定QCD诱导的轴子-光子耦合$g_{a\gamma\gamma}^{\mathrm{QCD}}=\alpha_{\mathrm{em}} C_{a\gamma}^{\mathrm{QCD}}/(2\pi f_a)$。数值结果为：在两种$\mathcal{O}(p^6)$耦合方案（分别记为NNLO I与NNLO II）下，$C_{a\gamma}^{\mathrm{QCD}}=-1.9578_{-0.0138}^{+0.0138}$与$-1.9214_{-0.0315}^{+0.0314}$。所给不确定度为固定偶宇称输入时的$\Delta\chi^2_{\mathrm{tot}}=1$轮廓区间。上述结果的绝对值分别比单独拟合的同位旋对称解大$18.9\%$与$16.7\%$。这些结果对于检验特定轴子模型以及解释当前轴子搜寻实验具有重要意义。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在$U(3)$手征微扰理论中，计入一阶强同位旋破缺并将计算推进至NNLO时，轴子-介子混合与QCD诱导的轴子-光子耦合如何被确定，其数值与不确定度为何？</p>
+    <h4>方法</h4><p>采用$U(3)$ ChPT，按外动量、夸克质量和$1/N_C$的幂次联合展开至NNLO；偶宇称LECs由格点QCD与唯象输入（赝标量质量、衰变常数、$\eta-\eta^\prime$混合观测量）联合拟合约束；利用NNLO场变换，将六个奇内禀宇称参数拟合至$\pi^0$、$\eta$、$\eta^\prime$的单虚跃迁形状因子与双光子衰变宽度，并施加基于朴素量纲分析的自然性先验；由含单圈修正的NNLO振幅计算$C_{a\gamma}^{\mathrm{QCD}}$。</p>
+    <h4>主要发现</h4><p>在两种$\mathcal{O}(p^6)$耦合方案下得到$C_{a\gamma}^{\mathrm{QCD}}=-1.9578_{-0.0138}^{+0.0138}$（NNLO I）与$-1.9214_{-0.0315}^{+0.0314}$（NNLO II），不确定度为固定偶宇称输入时的$\Delta\chi^2_{\mathrm{tot}}=1$轮廓区间；其绝对值分别比单独拟合的同位旋对称解大$18.9\%$与$16.7\%$。</p>
+    <h4>局限与展望</h4><p>所给不确定度是在偶宇称输入固定条件下得到的轮廓区间，未包含偶宇称LECs拟合误差的传播；结果依赖于两种$\mathcal{O}(p^6)$耦合方案及自然性先验的选取，其方案依赖性可由NNLO I与NNLO II的差异反映。后续工作可合理推断为：将偶宇称输入的不确定度纳入整体误差预算，并利用更精确的格点QCD与实验数据进一步检验上述耦合方案。</p>
+  </section>
+</article><article class="paper" id="paper-2612.07302v1">
+  <div class="paper-head">
+    <h2>CUPID-Mo中Li$_2^{100}$MoO$_4$低温量热器探测器响应的$^{56}$Co刻度研究<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.07302v1" rel="noopener noreferrer">2612.07302v1</a>
+  </div>
+  <p class="original-title">Study of the detector response of Li$_2^{100}$MoO$_4$ cryogenic calorimeters for $0νββ$ with a $^{56}$Co calibration campaign in CUPID-Mo</p>
+  <p class="meta"><strong>作者：</strong>C. Augier、A. S. Barabash、F. Bellini、G. Benato、M. Beretta、L. Bergé、J. Billard、Yu. A. Borovlev、L. Cardani、N. Casali、A. Cazes、E. Celi、M. Chapellier、D. Chiesa、I. Dafinei、F. A. Danevich、M. De Jesus、P. de Marcillac、T. Dixon、L. Dumoulin、K. Eitel、F. Ferri、B. K. Fujikawa、J. Gascon、L. Gironi、A. Giuliani、V. D. Grigorieva、D. L. Helis、L. Imbert、A. Juillard、H. Khalife、M. Kleifges、V. V. Kobychev、Yu. G. Kolomensky、S. I. Konovalov、P. Loaiza、L. Ma、E. P. Makarov、L. Marini、S. Marnieros、X. -F. Navick、C. Nones、E. B. Norman、E. Olivieri、L. Pagnanini、L. Pattavina、M. Pavan、H. Peng、G. Pessina、S. Pirro、D. V. Poda、O. G. Polischuk、E. Previtali、A. Rojas、S. Rozov、J. A. Scarpaci、B. Schmidt、Y. Shen、V. N. Shlegel、V. Singh、C. Tomei、V. I. Tretyak、V. I. Umatov、M. Velázquez、B. Welliver、L. Winslow、M. Xue、E. Yakushev、M. Zarytskyy、A. S. Zolotarova</p>
+  <p class="meta"><strong>主分类：</strong>physics.ins-det
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.ins-det</span> <span class="tag">hep-ex</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>CUPID-Mo是一个采用富集$^{100}$Mo的钼酸锂闪烁量热器开展$0νββ$衰变研究的实验。其$Q_{ββ}$值为3034 keV，预期的$0νββ$峰位于天然放射性多数$γ$跃迁之上。这有利于降低实验本底，却给探测器刻度带来困难。为此，CUPID-Mo利用发射多个高于3 MeV的$γ$量子的$^{56}$Co源进行了刻度测量。本文描述该刻度的结果：利用$E&gt;3$ MeV的$γ$跃迁研究能量分辨率和能标偏差，验证$0νββ$分析的方法学并约束相关系统不确定度；此外，还研究了$γ$全吸收峰与双逃逸峰在刻度和能量分辨率上的差异。我们发现双逃逸峰位置的能量重建存在统计显著的偏移，为($-0.65\pm0.18$) keV。这些事件与$0νββ$衰变事件同样具有高度局域的单点相互作用拓扑特征，但其位置可能更偏向晶体表面。文中讨论了该差异的可能成因，并建议在完全理解之前将其作为$0νββ$峰位置的一项系统不确定度加以考虑。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何利用高于$Q_{ββ}$的$γ$跃迁对CUPID-Mo的Li$_2^{100}$MoO$_4$低温量热器进行刻度，并检验$0νββ$分析中的能量分辨率、能标偏差及系统不确定度。</p>
+    <h4>方法</h4><p>使用发射多个高于3 MeV的$γ$量子的$^{56}$Co源开展刻度测量，基于$E&gt;3$ MeV的$γ$跃迁分析能量分辨率和能标偏差，并比较$γ$全吸收峰与双逃逸峰在刻度和能量分辨率上的差异。</p>
+    <h4>主要发现</h4><p>验证了$0νββ$分析的方法学并约束了相关系统不确定度；发现双逃逸峰位置的能量重建存在统计显著的偏移，为($-0.65\pm0.18$) keV；这些事件具有与$0νββ$事件相似的局域单点相互作用拓扑特征，但位置可能更偏向晶体表面。</p>
+    <h4>局限与展望</h4><p>双逃逸峰偏移的成因尚未完全理解；作者建议在理解之前将其作为$0νββ$峰位置的系统不确定度。后续可进一步研究该偏移的来源及其对$0νββ$峰位的影响。</p>
+  </section>
+</article><article class="paper" id="paper-2612.07366v1">
+  <div class="paper-head">
+    <h2>FCC-ee上低再加热温度冻结产生机制下的长寿命暗光子和类轴子粒子<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.07366v1" rel="noopener noreferrer">2612.07366v1</a>
+  </div>
+  <p class="original-title">Long-lived dark photons and axion-like particles from low reheating freeze-in at the FCC-ee</p>
+  <p class="meta"><strong>作者：</strong>Paulo Areyuna C.、Giovanna Cottin、Jorge Lucero</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究了包含暗矢量玻色子和类轴子粒子（ALP）的暗扇区在电子-正电子对撞的未来环形对撞机（FCC-ee）上的暗物质与对撞机现象学。该暗扇区通过暗轴子和希格斯两种门户与标准模型相互作用。依据所启用的门户以及暗扇区粒子的质量层级，长寿命媒介子（暗光子或ALP）的可见位移衰变有望被FCC-ee拟议的IDEA探测器识别。针对每种门户下暗物质候选粒子的冻结产生机制，作者确定了哪些再加热温度取值既与遗迹丰度相符，又落在位移顶点搜寻可探测的参数空间区域内。本工作与其他相关研究一道，为在未来对撞机上通过位移搜寻探索GeV量级的低再加热情景提供了动机。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在包含暗矢量玻色子与类轴子粒子的暗扇区中，通过暗轴子门户和希格斯门户相互作用时，低再加热温度下的冻结产生机制能否同时满足暗物质遗迹丰度要求，并在FCC-ee的位移顶点搜寻中可被探测。</p>
+    <h4>方法</h4><p>针对暗轴子门户与希格斯门户分别考虑暗物质候选粒子的冻结产生，结合暗扇区粒子质量层级分析长寿命媒介子（暗光子或ALP）的可见位移衰变，并评估FCC-ee拟议IDEA探测器的位移顶点搜寻对参数空间的覆盖，进而确定与遗迹丰度相符且可被探测的再加热温度范围。</p>
+    <h4>主要发现</h4><p>原文表明，依据所启用的门户和暗扇区质量层级，长寿命媒介子的可见位移衰变可被FCC-ee的IDEA探测器识别；并确定了在每种门户下，哪些再加热温度取值既与遗迹丰度一致，又处于位移顶点搜寻可探测的参数空间区域。</p>
+    <h4>局限与展望</h4><p>原文将本工作定位为对未来对撞机上通过位移搜寻探索GeV量级低再加热情景的推动之一；具体探测灵敏度与参数空间覆盖依赖于IDEA探测器的预期性能，相关推断需以原文给出的参数空间分析为准。</p>
+  </section>
+</article><article class="paper" id="paper-2612.07679v1">
+  <div class="paper-head">
+    <h2>未来氙探测器对下一次超新星中微子磁矩的探测能力<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.07679v1" rel="noopener noreferrer">2612.07679v1</a>
+  </div>
+  <p class="original-title">Neutrino Magnetic Moments from the Next Supernova in Future Xenon Detectors</p>
+  <p class="meta"><strong>作者：</strong>Ana Luisa Foguel、Christoph A. Ternes</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">astro-ph.HE</span> <span class="tag">astro-ph.SR</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>下一次银河系核心坍缩超新星的中微子观测，将为检验超出标准模型的中微子性质提供独特机会。本文研究未来基于氙的暗物质探测器利用核反冲与电子反冲信号探测中微子磁矩的灵敏度。我们考虑不同的超新星中微子发射数值模拟，考察投影灵敏度对超新星距离、探测器靶质量与探测阈值的依赖关系，并计入超新星中微子发射与探测器响应的不确定性。我们进一步研究中微子通过超新星过程所探测的有效磁矩与基本电磁偶极矩之间的关系。最后，我们考察中微子磁矩对超新星性质重建的影响，以及在存在非标准中微子电磁相互作用时这些性质确定的稳健性。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>未来基于氙的暗物质探测器能否利用下一次银河系核心坍缩超新星的中微子（核反冲与电子反冲信号）探测中微子磁矩，其灵敏度受哪些因素影响，以及中微子磁矩对超新星性质重建有何影响。</p>
+    <h4>方法</h4><p>采用不同的超新星中微子发射数值模拟，针对核反冲与电子反冲两类信号计算未来氙探测器的投影灵敏度，分析其对超新星距离、探测器靶质量与探测阈值的依赖，并计入超新星中微子发射与探测器响应的不确定性；同时研究超新星中微子所探测的有效磁矩与基本电磁偶极矩的关系，以及非标准中微子电磁相互作用下超新星性质重建的稳健性。</p>
+    <h4>主要发现</h4><p>论文给出了未来氙基暗物质探测器对中微子磁矩的投影灵敏度，并表明该灵敏度依赖于超新星距离、探测器靶质量与探测阈值；研究还给出了超新星中微子所探测的有效磁矩与基本电磁偶极矩之间的关系，并考察了中微子磁矩对超新星性质重建的影响及其在非标准中微子电磁相互作用存在时的稳健性。</p>
+    <h4>局限与展望</h4><p>所得灵敏度为基于特定模拟与假设的投影估计，实际探测能力取决于下一次超新星的距离、探测器实际性能及超新星中微子发射的不确定性；后续可通过更精确的超新星模拟、探测器响应标定以及多探测器联合分析来检验和收紧相关限制（此为合理推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.07686v1">
+  <div class="paper-head">
+    <h2>5.02 TeV下伴随Z玻色子的PbPb与pp碰撞中的能量-能量关联子<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.07686v1" rel="noopener noreferrer">2612.07686v1</a>
+  </div>
+  <p class="original-title">Energy-energy correlators in Z boson tagged PbPb and pp collisions at 5.02 TeV</p>
+  <p class="meta"><strong>作者：</strong>CMS Collaboration</p>
+  <p class="meta"><strong>主分类：</strong>nucl-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-ex</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文首次报道了在包含已鉴别Z玻色子的铅-铅（PbPb）碰撞事件中能量-能量关联子（EEC）的测量结果。数据由CMS探测器于2018年采集，核子-核子质心系能量为5.02 TeV，对应积分亮度1.67 nb$^{-1}$。EEC被预言对夸克-胶子等离子体中部分子簇射的修正及介质反冲敏感，其定义为对含Z玻色子事件中所有粒子对的横动量乘积求和。结果以粒子对之间角距离及PbPb碰撞重叠几何的函数形式给出。本文还对2017年采集的质子-质子（pp）碰撞数据进行了类似分析，其积分亮度为301 pb$^{-1}$，质心系能量相同。与pp参考数据相比，在中心PbPb碰撞中观察到EEC的显著修正；在重叠程度较小的PbPb碰撞中该效应消失。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在含已鉴别Z玻色子的PbPb碰撞中，能量-能量关联子（EEC）相对于pp参考是否发生修正，以及该修正是否依赖于PbPb碰撞的重叠几何。</p>
+    <h4>方法</h4><p>利用CMS探测器在5.02 TeV下采集的PbPb数据（2018年，积分亮度1.67 nb$^{-1}$）与pp数据（2017年，积分亮度301 pb$^{-1}$），对含Z玻色子事件中所有粒子对的横动量乘积求和构造EEC，并将结果表示为粒子对间角距离与PbPb碰撞重叠几何的函数，与pp参考进行比较。</p>
+    <h4>主要发现</h4><p>在中心PbPb碰撞中，相对于pp参考数据观察到EEC的显著修正；在重叠程度较小的PbPb碰撞中该效应消失。</p>
+    <h4>局限与展望</h4><p>原文未讨论局限性与后续方向；该测量受限于特定质心系能量、积分亮度及含Z玻色子事件选择，其结论向其他碰撞系统或能量范围的推广有待进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.07755v1">
+  <div class="paper-head">
+    <h2>在双希格斯二重态模型中区分U(1)与Z_2对称性<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.07755v1" rel="noopener noreferrer">2612.07755v1</a>
+  </div>
+  <p class="original-title">Distinguishing $U(1)$ from $Z_2$ symmetry in the two-Higgs-doublet model</p>
+  <p class="meta"><strong>作者：</strong>Thomas Admiral、Benjamin Lemieux、Heather E. Logan、Zach Saunders、Drona Vatsyayan</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文确定了可用于区分具有软破缺Z_2对称性的双希格斯二重态模型（2HDM）与标量势中具有软破缺U(1)对称性的更受限版本的可观测量。在大tanβ情形下，CP偶与CP奇重中性希格斯玻色子之间的质量劈裂可区分这两个模型。在小tanβ情形下，质量谱的区分度较低，区分模型需要至少测量一个三线性希格斯耦合。我们表明，涉及至少两个重希格斯玻色子的耦合对区分两个模型的参数具有最强的依赖性。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在双希格斯二重态模型中区分具有软破缺Z_2对称性的版本与具有软破缺U(1)对称性的更受限版本。</p>
+    <h4>方法</h4><p>通过分析标量势的对称性差异，识别对区分两个模型敏感的可观测量，包括重中性希格斯玻色子的质量劈裂与希格斯耦合，并考察其在不同tanβ区域的表现。</p>
+    <h4>主要发现</h4><p>在大tanβ下，CP偶与CP奇重中性希格斯玻色子之间的质量劈裂可区分两个模型；在小tanβ下质量谱区分度较低，需至少测量一个三线性希格斯耦合；涉及至少两个重希格斯玻色子的耦合对区分参数依赖性最强。</p>
+    <h4>局限与展望</h4><p>原文未讨论实验探测可行性或具体对撞机灵敏度；后续研究可合理推断为评估这些可观测量在未来对撞机实验中的可测量性，但需进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.07879v1">
+  <div class="paper-head">
+    <h2>三玻色子末态与共振搜索在希格斯有效场论中的互补性<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.07879v1" rel="noopener noreferrer">2612.07879v1</a>
+  </div>
+  <p class="original-title">Resonance-HEFT complementarity with triboson final states</p>
+  <p class="meta"><strong>作者：</strong>Anisha、Christoph Englert、Karim Kandeel、Alexander Oh</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在希格斯有效场论框架下研究大型强子对撞机上的三玻色子产生过程，重点关注其与弱能标相关散射过程中共振搜索之间的互补性，并假定希格斯部门处于对齐极限。类似于希格斯玻色子耦合修正被额外共振补偿的情形，非共振的规范玻色子反常观测可通过逆振幅方法与直接搜索灵敏度相关联，从而为基于有效场论的分析提供基于幺正性的唯象判据。研究发现，在希格斯相互作用部门接近标准模型极限时，三玻色子产生对于揭示奇异弱相互作用区的新物理确实具有关键作用。相关约束将涉及幺正性的奇异态逐步限制到窄宽度近似。这一方面表明三玻色子产生为大型强子对撞机的新物理研究计划带来了附加价值；另一方面，结果表明针对性的共振搜索仍然是探测弱相互作用通道中新相互作用的强有力手段。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在希格斯部门处于对齐极限、希格斯相互作用接近标准模型的情形下，三玻色子产生过程与弱能标相关散射过程中的共振搜索之间是否存在互补性，以及基于有效场论的非共振反常观测能否通过幺正性判据与直接搜索灵敏度相关联。</p>
+    <h4>方法</h4><p>在希格斯有效场论框架下计算大型强子对撞机上的三玻色子产生，并采用逆振幅方法将非共振的规范玻色子反常观测与直接共振搜索灵敏度相关联，以幺正性为基础给出有效场论分析的唯象判据。</p>
+    <h4>主要发现</h4><p>三玻色子产生在希格斯相互作用部门接近标准模型极限时对揭示奇异弱相互作用区新物理具有关键作用；相关约束将涉及幺正性的奇异态逐步限制到窄宽度近似；三玻色子产生为大型强子对撞机新物理研究计划带来附加价值，同时针对性的共振搜索仍是探测弱相互作用通道中新相互作用的强有力手段。</p>
+    <h4>局限与展望</h4><p>原文结果依赖于对齐极限与希格斯相互作用接近标准模型的假设，其适用范围限于所考虑的弱相互作用通道与窄宽度近似趋势；后续可合理推断的方向包括将互补性分析推广到更一般的希格斯部门参数或更宽的共振宽度情形，但此推断尚需进一步研究验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.07954v1">
+  <div class="paper-head">
+    <h2>横向动量依赖分布：现象学<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.07954v1" rel="noopener noreferrer">2612.07954v1</a>
+  </div>
+  <p class="original-title">Transverse momentum dependent distributions: phenomenology</p>
+  <p class="meta"><strong>作者：</strong>Alexei Prokudin</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本章综述了横向动量依赖的部分子分布函数与碎裂函数（TMD PDFs 与 FFs）现象学的研究现状，强调其在揭示量子色动力学（QCD）中强子三维动量结构方面的作用。文中讨论了 TMD 因子化与演化的理论基础，并总结了基于半单举深度非弹性散射（SIDIS）、Drell-Yan 过程、电弱玻色子产生、正负电子湮灭以及质子-质子碰撞的现象学提取工作。特别关注自旋与方位角不对称性，包括 Sivers、Collins、Boer-Mulders、worm-gear 与 pretzelosity 效应，以及胶子与核 TMD 的新兴现象学。文章还综述了高精度全局 QCD 分析的最新进展、微扰与非微扰动力学之间的相互作用，以及格点 QCD、机器学习、现有与未来实验装置日益增长的作用。这些进展共同确立了 TMD 现象学作为理解强子物质涌现多维结构的核心框架。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究的问题是：在 QCD 框架下，如何通过 TMD PDFs 与 FFs 的现象学研究揭示强子的三维动量结构，并总结相关理论、实验提取与自旋/方位角不对称性效应的现状。</p>
+    <h4>方法</h4><p>采用综述方法：讨论 TMD 因子化与演化的理论基础，汇总来自 SIDIS、Drell-Yan、电弱玻色子产生、正负电子湮灭和质子-质子碰撞的现象学提取，并评述高精度全局 QCD 分析、微扰与非微扰动力学相互作用，以及格点 QCD、机器学习与实验设施的作用。</p>
+    <h4>主要发现</h4><p>原文明确支持的主要结果为：TMD 现象学已被确立为理解强子物质涌现多维结构的核心框架；综述涵盖了 Sivers、Collins、Boer-Mulders、worm-gear 与 pretzelosity 等自旋与方位角不对称性效应，以及胶子与核 TMD 的新兴现象学；并指出高精度全局 QCD 分析、格点 QCD、机器学习及现有与未来实验设施在该领域的作用日益增长。</p>
+    <h4>局限与展望</h4><p>原文为综述，未提出单一研究的局限；其适用范围限于对 TMD 现象学现状的总结。可合理推断的后续方向包括：随着格点 QCD、机器学习及未来实验设施的发展，TMD 现象学有望进一步深化对强子三维结构的理解；但具体研究结论需以原文明确陈述为准。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-07 17:14 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>
