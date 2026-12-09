@@ -137,9 +137,22 @@ def main() -> None:
         assert "安全的中文标题" not in latest
         assert "交叉列表（1）" in gr_qc
         assert "主分类（1）" in hep_th
+        assert "hep-ph-latest.html" not in hep_th
         assert (digest.OUTPUT_DIR / "hep-th-latest.html").exists()
         assert (digest.OUTPUT_DIR / "gr-qc-latest.html").exists()
         assert preserved.read_text(encoding="utf-8") == "previous digest"
+
+        archive_dir = digest.OUTPUT_DIR / "archive" / "2026-08-31"
+        archived_home = (archive_dir / "index.html").read_text(encoding="utf-8")
+        assert 'href="hep-th.html"' in archived_home
+        assert 'href="gr-qc.html"' in archived_home
+        assert "latest.html" not in archived_home
+        archived_category = (archive_dir / "hep-th.html").read_text(encoding="utf-8")
+        assert 'href="gr-qc.html"' in archived_category
+        assert 'href="index.html"' in archived_category
+        assert "latest.html" not in archived_category
+        for name in ("hep-th.html", "gr-qc.html"):
+            assert (archive_dir / name).exists()
 
         notification_path = digest.RUNTIME_DIR / "notification.json"
         notification = json.loads(notification_path.read_text(encoding="utf-8"))

@@ -746,18 +746,23 @@ def render_page(
     )
 
 
+def category_page_file(category: str, archived: bool = False) -> str:
+    return f"{escape_text(category)}.html" if archived else f"{escape_text(category)}-latest.html"
+
+
 def render_home(
     announcement_date: str,
     categories: list[str],
     category_counts: dict[str, int],
     total_unique: int,
+    archived: bool = False,
 ) -> str:
     cards: list[str] = []
     for category in categories:
         count = int(category_counts.get(category, 0))
         label = category_label(category)
         if count > 0:
-            href = f"{escape_text(category)}-latest.html"
+            href = category_page_file(category, archived)
             card = (
                 f'<a class="card" href="{href}">'
                 f'<div class="card-code">{escape_text(category)}</div>'
@@ -814,11 +819,12 @@ def render_category_page(
     cross_papers: list[dict[str, Any]],
     translations: dict[str, dict[str, Any]],
     subscribed_categories: list[str],
+    archived: bool = False,
 ) -> str:
     total = len(primary_papers) + len(cross_papers)
     label = category_label(category)
     navigation = " ".join(
-        f"<a href=\"{escape_text(item)}-latest.html\">{escape_text(item)}</a>"
+        f"<a href=\"{category_page_file(item, archived)}\">{escape_text(item)}</a>"
         for item in subscribed_categories
     )
     toc_parts: list[str] = []
@@ -911,35 +917,55 @@ def build_outputs(
         for paper in selected:
             memberships[paper["id"]].append(category)
 
+    active_categories = [
+        category
+        for category in categories
+        if partitioned[category][0] or partitioned[category][1]
+    ]
+
     home = render_home(
         announcement_date,
         categories,
         category_counts,
         len(papers),
     )
+    archived_home = render_home(
+        announcement_date,
+        categories,
+        category_counts,
+        len(papers),
+        archived=True,
+    )
     write_text(OUTPUT_DIR / "index.html", home)
     write_text(OUTPUT_DIR / "latest.html", home)
     write_text(
         OUTPUT_DIR / "archive" / announcement_date / "index.html",
-        home,
+        archived_home,
     )
 
-    for category in categories:
+    for category in active_categories:
         primary_papers, cross_papers = partitioned[category]
-        if not primary_papers and not cross_papers:
-            continue
         category_page = render_category_page(
             category,
             announcement_date,
             primary_papers,
             cross_papers,
             translations,
-            categories,
+            active_categories,
+        )
+        archived_page = render_category_page(
+            category,
+            announcement_date,
+            primary_papers,
+            cross_papers,
+            translations,
+            active_categories,
+            archived=True,
         )
         write_text(OUTPUT_DIR / f"{category}-latest.html", category_page)
         write_text(
             OUTPUT_DIR / "archive" / announcement_date / f"{category}.html",
-            category_page,
+            archived_page,
         )
 
     notification = {
