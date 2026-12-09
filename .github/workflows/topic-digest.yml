@@ -1,0 +1,65 @@
+name: arXiv non-perturbative QCD digest
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Only print the matches, do not send a push
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arxiv-topic-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  topic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install --requirement requirements.txt
+
+      - name: Select non-perturbative QCD papers
+        env:
+          CATS: ${{ vars.CATS }}
+          ANNOUNCE_TYPES: ${{ vars.ANNOUNCE_TYPES }}
+          AI_PROVIDER: ${{ vars.AI_PROVIDER }}
+          AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          ARXIV_CONTACT: ${{ vars.ARXIV_CONTACT }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          PUSHPLUS_TOPIC: ${{ vars.PUSHPLUS_TOPIC }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        shell: bash
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python scripts/topic_digest.py --dry-run
+          else
+            python scripts/topic_digest.py
+          fi
+
+      - name: Send failure alert
+        if: failure()
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          PUSHPLUS_TOPIC: ${{ vars.PUSHPLUS_TOPIC }}
+        run: |
+          python scripts/alert.py \
+            --workflow "${{ github.workflow }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
