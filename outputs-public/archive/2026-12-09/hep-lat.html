@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv hep-lat 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>hep-lat · 格点量子色动力学</h1>
+    <p class="lede">官方公告日：2026-12-09</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">6</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">1</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">5</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（1）</h3><ol class="toc-list"><li><a href="#paper-2612.12776v1">caloron 边界项的规范依赖性与组分参数的局域重构</a> <small>2612.12776v1</small></li></ol><h3>交叉列表（5）</h3><ol class="toc-list"><li><a href="#paper-2612.11890v1">三维共形场论中破坏宇称的共形自举</a> <small>2612.11890v1</small></li><li><a href="#paper-2612.11991v1">经典场论中的量子粒子</a> <small>2612.11991v1</small></li><li><a href="#paper-2612.13099v1">The $B_{s0}^*(5700)$ and its partners from QCD sum rules with calibrated thresholds</a> <small>2612.13099v1</small></li><li><a href="#paper-2612.13334v1">二维QCD中重子结构的张量网络模拟</a> <small>2612.13334v1</small></li><li><a href="#paper-2612.13464v1">基于Schwinger-Dyson恒等式的数值神经网络场论</a> <small>2612.13464v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.12776v1">
+  <div class="paper-head">
+    <h2>caloron 边界项的规范依赖性与组分参数的局域重构<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.12776v1" rel="noopener noreferrer">2612.12776v1</a>
+  </div>
+  <p class="original-title">Gauge dependence of caloron boundary terms and local reconstruction of constituent parameters</p>
+  <p class="meta"><strong>作者：</strong>Zhen Cheng、Guang-zhen Ren</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究 caloron 拓扑荷边界项的规范依赖性，以及如何由规范变换下不变的区域可观测量局域重构组分参数。对于全局光滑、严格周期的 SU(r) 边界势与规范变换（r≥2），空间边界项在每一种边界规范下均取整数值，当且仅当径向色磁通量密度逐点为零。若该通量密度不恒为零，则此类可光滑且周期地延拓进球内的变换可使该边界项取任意实数值，同时保持所包围的荷不变。利用精确的 SU(3) KvBLL 解及其费米子格林函数，我们推导了有限间距下区域拓扑荷、零模概率及其密度的一阶空间矩的展开式。对于相距较远的组分与已知中心，包含四阶修正的区域概率在所述秩条件下可局域确定两个邻域距离及其夹角。一阶空间矩提供方向信息，并与概率结合，可对中心、邻域位置与热 holonomy 进行联合局域拟合。数值检验评估了截断误差与中心不确定度，并表明在观测半径固定于核心尺度时，增大间距会改善局域近似，但削弱邻域信号，使几何重构对噪声更敏感。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>研究 caloron 拓扑荷边界项对规范变换的依赖性，以及能否从规范不变的区域可观测量局域重构组分参数（邻域距离、夹角、中心与热 holonomy）。</p>
+    <h4>方法</h4><p>对全局光滑、严格周期的 SU(r) 边界势与规范变换进行解析讨论；利用精确的 SU(3) KvBLL 解及其费米子格林函数，推导有限间距下区域拓扑荷、零模概率与一阶空间矩的展开；并进行数值检验以评估截断误差与中心不确定度。</p>
+    <h4>主要发现</h4><p>空间边界项在每种边界规范下取整数值，当且仅当径向色磁通量密度逐点为零；若通量密度不恒为零，则存在可光滑周期延拓的变换使该边界项取任意实数值而保持所包围的荷不变。对远距组分与已知中心，含四阶修正的区域概率在所述秩条件下可局域确定两个邻域距离及其夹角；一阶空间矩提供方向信息，并与概率联合局域拟合中心、邻域位置与热 holonomy。数值上，观测半径固定于核心尺度时，增大间距改善局域近似但削弱邻域信号，使几何重构对噪声更敏感。</p>
+    <h4>局限与展望</h4><p>结论依赖于全局光滑、严格周期的边界势与规范变换类、r≥2、远距组分与已知中心以及所述秩条件等前提；在通量密度不恒为零或观测条件不满足时，边界项的整数性与局域重构的适用性可能受限。后续可合理推断的方向包括：放宽周期性与光滑性假设、处理中心未知或噪声更强的情形，以及在其他规范群或更一般组分构型下检验局域重构的稳健性。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.11890v1">
+  <div class="paper-head">
+    <h2>三维共形场论中破坏宇称的共形自举<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.11890v1" rel="noopener noreferrer">2612.11890v1</a>
+  </div>
+  <p class="original-title">3d CFT Bootstrap with Parity Violation</p>
+  <p class="meta"><strong>作者：</strong>Naveen Balaji Umasankar、Matthew S. Mitchell、David Poland</p>
+  <p class="meta"><strong>主分类：</strong>hep-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-th</span> <span class="tag">cond-mat.stat-mech</span> <span class="tag">hep-lat</span> <span class="tag">math-ph</span> <span class="tag">math.MP</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究无宇称对称性的三维共形场论中四个守恒流算符的共形自举。在对三点结构进行分类之后，我们导出了守恒条件所允许的独立关联函数数据与交叉方程。由此得到的数值界在整个共形对撞机圆盘内约束了应力张量中心荷与算符能隙。为与 Chern-Simons-物质理论比较，我们计算了单个 Dirac 费米子耦合到阿贝尔规范场时的大能级对撞机坐标与应力张量中心荷，并通过四圈计算确定了其单态维数。将这些展开与对偶 Wilson-Fisher 端点匹配，可给出有限能级理论的 Padé 估计，包括 U(1)$_2$ 共形场论。我们将这些估计与自举界比较，发现在引入温和的物理输入后，部分估计接近饱和。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>无宇称对称性的三维共形场论中，四个守恒流算符的共形自举能给出怎样的约束，以及这些约束与 Chern-Simons-物质理论（含 U(1)$_2$ 共形场论）的估计如何比较。</p>
+    <h4>方法</h4><p>对守恒流三点结构进行分类，导出独立的关联函数数据与交叉方程并进行数值自举；计算单个 Dirac 费米子耦合阿贝尔规范场的大能级对撞机坐标与应力张量中心荷，四圈确定单态维数，并与 Wilson-Fisher 端点匹配做 Padé 估计。</p>
+    <h4>主要发现</h4><p>数值界在整个共形对撞机圆盘内约束了应力张量中心荷与算符能隙；给出了有限能级理论（包括 U(1)$_2$ 共形场论）的 Padé 估计；与自举界比较后，部分估计在引入温和物理输入后接近饱和。</p>
+    <h4>局限与展望</h4><p>摘要未讨论方法的系统误差、有限能级外推的收敛性及更一般非阿贝尔规范理论的情形；后续可合理推断的方向包括改进 Padé 外推与自举数值精度、将分析推广至其他无宇称三维理论，但这些均属推断而非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.11991v1">
+  <div class="paper-head">
+    <h2>经典场论中的量子粒子<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.11991v1" rel="noopener noreferrer">2612.11991v1</a>
+  </div>
+  <p class="original-title">Quantum Particle in Classical Field Theory</p>
+  <p class="meta"><strong>作者：</strong>Christof Wetterich</p>
+  <p class="meta"><strong>主分类：</strong>quant-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">quant-ph</span> <span class="tag">hep-lat</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>粒子并非自然界的基本实体，而是场论中对应于概率真空激发的概率性对象。本文针对处于势场中的经典场，通过数值方法展示了这一观点。单粒子概率分布的一个特定子系统可由复波函数参数化；该概率分布按经典Liouville方程的演化，精确对应于复波函数按量子Schrödinger方程的演化。这种对量子粒子的经典概率描述对任意势场均成立。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究的问题是：粒子是否应被视为自然界的基本实体，以及经典概率场论能否在任意势场中重现量子粒子的Schrödinger演化。</p>
+    <h4>方法</h4><p>作者针对处于势场中的经典场进行数值演示，考察单粒子概率分布的一个特定子系统，并用复波函数对其进行参数化；随后比较该概率分布在经典Liouville方程下的演化与复波函数在量子Schrödinger方程下的演化。</p>
+    <h4>主要发现</h4><p>原文明确表明：单粒子概率分布的特定子系统可由复波函数参数化；按经典Liouville方程演化的概率分布精确映射为按量子Schrödinger方程演化的复波函数；这种对量子粒子的经典概率描述对任意势场均成立。</p>
+    <h4>局限与展望</h4><p>原文未讨论该对应关系的局限与适用范围；可合理推断，后续工作或需考察多粒子情形、相对论性推广以及数值演示之外的解析条件，但这些均属推断而非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.13099v1">
+  <div class="paper-head">
+    <h2>The $B_{s0}^*(5700)$ and its partners from QCD sum rules with calibrated thresholds<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.13099v1" rel="noopener noreferrer">2612.13099v1</a>
+  </div>
+  <p class="original-title">The $B_{s0}^*(5700)$ and its partners from QCD sum rules with calibrated thresholds</p>
+  <p class="meta"><strong>作者：</strong>Halil Mutuk</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">hep-lat</span></div>
+  <p class="warning">⚠ 中文生成失败，本条目需要人工检查。</p>
+  <section>
+    <h3>中文摘要</h3>
+    <p>The narrow $B_s^0π^0$ resonance observed by LHCb at $5698.9\pm1.6\MeV$ is interpreted as the beauty partner of the $D_{s0}^*(2317)$. We test this interpretation with QCD sum rules for the scalar--pseudoscalar and axial-vector--vector heavy-light correlators ($Q=b,c$; $q=s,u$) in the $\overline{\rm MS}$ scheme at $O(α_s)$, and address two weaknesses of earlier sum-rule analyses. First, the $O(α_s)$ correction to the chiral-odd quark-condensate term, which drives the parity splitting, is large and strongly scale dependent for the $b$ quark. We show that its enhanced part is the expansion of $e^{-M_{\rm pole}^2/T^2}$ in the $\overline{\rm MS}$ mass; once exponentiated, the residual correction is not enhanced and the axial-vector--vector splitting becomes scale independent. Second, the continuum thresholds of the two members of a chiral pair are treated independently: the negative-parity threshold is fixed by the measured ground-state mass, and the offset $δω=\sqrt{s_0^+}-\sqrt{s_0^-}$ is calibrated on the measured $D_{s1}(2460)$ and, with less reliability, on the broad $D_1(2430)$, and transferred to the scalar partners and to beauty by heavy-quark spin and flavour symmetry. With Borel windows in which the ground state dominates the sum rule, a separate calibration of the scalar channel on the $D_{s0}^*(2317)$ has no solution. We obtain $m(D_{s0}^*)=2.39^{+0.04}_{-0.09}\GeV$ and $m(B_{s0}^*)=5.73^{+0.05}_{-0.09}\GeV$, consistent with the $D_{s0}^*(2317)$ and the LHCb state, and predict $m(B_{s1})=5.77^{+0.05}_{-0.08}\GeV$, $m(B_0^*)=5.72^{+0.05}_{-0.11}\GeV$ and $m(B_1)=5.74^{+0.05}_{-0.11}\GeV$. The scalar decay constants $f_{B_{s0}^*}=230^{+36}_{-26}\MeV$ and $f_{D_{s0}^*}=153^{+11}_{-12}\MeV$ agree with $N_f=2+1$ lattice QCD; the axial-vector ones exceed the lattice values.</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+    <h4>方法</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+    <h4>主要发现</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+    <h4>局限与展望</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+  </section>
+</article><article class="paper" id="paper-2612.13334v1">
+  <div class="paper-head">
+    <h2>二维QCD中重子结构的张量网络模拟<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.13334v1" rel="noopener noreferrer">2612.13334v1</a>
+  </div>
+  <p class="original-title">Tensor network simulation of baryon structure in two-dimensional QCD</p>
+  <p class="meta"><strong>作者：</strong>Sebastian Grieninger、Florian Hechenberger、Tommaso Rainaldi、Felix Ringer、Ismail Zahed</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-lat</span> <span class="tag">nucl-th</span> <span class="tag">quant-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文采用二维QCD的哈密顿量表述与保持对称性的张量网络，研究单味重子的夸克结构。在无限格点上，我们构造重子动量本征态，其等时夸克关联可给出与（广义）部分子分布函数及光锥波函数相关的准分布。连续极限下的介子与重子谱与已有的离散光锥量子化结果一致，为重子束缚态计算提供了独立检验。所得准分布揭示了纵向动量分配的互补侧面，从单夸克分布到三夸克振幅中的关联。随着重子动量增大，准PDF向光锥支撑收缩，而三夸克振幅的实部在等动量分配处达到峰值。这些结果为禁闭非阿贝尔规范理论中的重子结构提供了非微扰的哈密顿量描述，并刻画了趋近光锥可观测量所需的动量依赖。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在二维QCD的哈密顿量框架下，用保持对称性的张量网络非微扰地描述单味重子的夸克结构，并得到与部分子分布函数和光锥波函数相关的准分布及其动量依赖。</p>
+    <h4>方法</h4><p>采用二维QCD的哈密顿量表述与对称性保持的张量网络，在无限格点上构造重子动量本征态，由等时夸克关联提取准分布（准PDF与三夸克振幅），并将连续谱与离散光锥量子化结果进行比对。</p>
+    <h4>主要发现</h4><p>连续极限下的介子与重子谱与已有离散光锥量子化结果一致；所得准分布刻画了从单夸克分布到三夸克振幅关联的纵向动量分配；随重子动量增大，准PDF向光锥支撑收缩，三夸克振幅实部在等动量分配处出现峰值。</p>
+    <h4>局限与展望</h4><p>该工作限于二维单味QCD的哈密顿量框架与特定张量网络构造，向三维QCD及多味情形的推广尚待研究；文中关于趋近光锥可观测量的动量依赖结果为后续向物理光锥分布的延拓提供了可检验的出发点（此句为合理推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.13464v1">
+  <div class="paper-head">
+    <h2>基于Schwinger-Dyson恒等式的数值神经网络场论<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.13464v1" rel="noopener noreferrer">2612.13464v1</a>
+  </div>
+  <p class="original-title">Numerical neural network field theory from Schwinger-Dyson identities</p>
+  <p class="meta"><strong>作者：</strong>Bastien Duboeuf、Fabian Ruehle</p>
+  <p class="meta"><strong>主分类：</strong>hep-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-th</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>在神经网络场论中，场论由网络系综定义。我们通过在场空间中施加Schwinger-Dyson恒等式，为相互作用理论数值构造此类系综。在该构造中，网络无需可逆，格点场论作为特例出现。同一组恒等式还可用于揭示训练所得系综中的误差，而无需独立的模拟。对于二维φ^4理论，我们在小盒子中、包括临界点附近，以百分之一的精度重现了Monte Carlo结果。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在不要求网络可逆的前提下，数值构造由网络系综定义的相互作用神经网络场论，并检验其可靠性。</p>
+    <h4>方法</h4><p>在场空间中施加Schwinger-Dyson恒等式以数值构造网络系综；该构造不要求网络可逆，并将格点场论作为特例纳入；同时利用同一组恒等式在无需独立模拟的情况下检测训练系综的误差。</p>
+    <h4>主要发现</h4><p>对二维φ^4理论，在小盒子中以及临界点附近，该构造以百分之一的精度重现了Monte Carlo结果；网络无需可逆，格点场论作为特例出现；Schwinger-Dyson恒等式可用于揭示训练系综中的误差而无需独立模拟。</p>
+    <h4>局限与展望</h4><p>原文仅在二维φ^4理论、小盒子及临界点附近验证了百分之一量级的符合度；向更高维、更大体积或其他相互作用理论的推广尚未在原文中确立，属于可合理推断的后续方向。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-09 13:04 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>
