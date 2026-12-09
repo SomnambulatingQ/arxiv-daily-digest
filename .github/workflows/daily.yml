@@ -75,7 +75,19 @@ jobs:
       - name: Deploy GitHub Pages
         if: steps.digest.outputs.skipped != 'true'
         id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+
+      - name: Retry GitHub Pages deployment once
+        if: steps.digest.outputs.skipped != 'true' && steps.deployment.outcome == 'failure'
+        id: deployment_retry
+        uses: actions/deploy-pages@v4
+
+      - name: Fail when both deployments failed
+        if: steps.digest.outputs.skipped != 'true' && steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome == 'failure'
+        run: |
+          echo "GitHub Pages deployment failed twice; the notification and the state commit are skipped."
+          exit 1
 
       - name: Send PushPlus notification
         if: steps.digest.outputs.skipped != 'true'
@@ -83,7 +95,7 @@ jobs:
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           PUSHPLUS_TOPIC: ${{ vars.PUSHPLUS_TOPIC }}
           PUSH_MAX_ITEMS: ${{ vars.PUSH_MAX_ITEMS }}
-          DEPLOYMENT_URL: ${{ steps.deployment.outputs.page_url }}
+          DEPLOYMENT_URL: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
         run: python scripts/notify.py runtime/notification.json
 
       - name: Persist state and cache
@@ -105,3 +117,13 @@ jobs:
               git pull --rebase origin "${GITHUB_REF_NAME}"
             done
           fi
+
+      - name: Send failure alert
+        if: failure()
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          PUSHPLUS_TOPIC: ${{ vars.PUSHPLUS_TOPIC }}
+        run: |
+          python scripts/alert.py \
+            --workflow "${{ github.workflow }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
