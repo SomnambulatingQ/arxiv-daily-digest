@@ -21,10 +21,12 @@ BATCH_SIZE = 8
 TOPIC_TITLE = "【DSE】"
 
 KEYWORDS = [
-    r"dyson-?\s*schwinger",
+    r"\bdyson\b",
     r"schwinger-?\s*dyson",
     r"bethe-?\s*salpeter",
     r"gap equation",
+    r"mass function",
+    r"quark condensate",
     r"quark propagator",
     r"gluon propagator",
     r"ghost propagator",
@@ -50,6 +52,9 @@ KEYWORDS = [
     r"\btmd",
     r"\bpion\b",
     r"\bkaon\b",
+    r"\bdiquark",
+    r"\bfaddeev",
+    r"bound state",
     r"confinement",
     r"non-?perturbative",
 ]
