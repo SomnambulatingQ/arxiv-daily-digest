@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -16,76 +15,73 @@ import run as digest  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE_FILE = ROOT / "data" / "translations.json"
-RUNTIME_FILE = ROOT / "runtime" / "topic-npqcd.json"
+RUNTIME_FILE = ROOT / "runtime" / "topic-dse.json"
 PUSHPLUS_URL = "https://www.pushplus.plus/send"
 BATCH_SIZE = 8
+TOPIC_TITLE = "【DSE】"
 
 KEYWORDS = [
-    r"\blattice\b",
-    r"non-?perturbative",
-    r"\bconfinement\b",
-    r"chiral symmetry",
-    r"chiral perturbation",
-    r"\binstanton",
-    r"\bsphaleron",
-    r"qcd sum rule",
-    r"light-?cone sum rule",
-    r"dyson-?schwinger",
-    r"bethe-?salpeter",
-    r"hadron structure",
-    r"hadron spectroscopy",
-    r"\bhadronic\b",
-    r"\bhadron\b",
+    r"dyson-?\s*schwinger",
+    r"schwinger-?\s*dyson",
+    r"bethe-?\s*salpeter",
+    r"gap equation",
+    r"quark propagator",
+    r"gluon propagator",
+    r"ghost propagator",
+    r"\bpropagator",
+    r"three-?gluon vertex",
+    r"quark-?gluon vertex",
+    r"ghost-?gluon vertex",
+    r"\bvertex function",
+    r"rainbow-?ladder",
+    r"\b2pi\b",
+    r"functional renormalization",
+    r"dynamical chiral symmetry breaking",
+    r"\bdcsb\b",
+    r"chiral symmetry breaking",
+    r"constituent quark",
+    r"nambu-?jona-?lasinio",
+    r"\bnjl\b",
     r"form factor",
     r"parton distribution",
+    r"distribution amplitude",
     r"\bpdfs?\b",
     r"\bgpd",
     r"\btmd",
-    r"quark-?gluon plasma",
-    r"deconfinement",
-    r"\bqgp\b",
-    r"hadronization",
-    r"glueball",
-    r"tetraquark",
-    r"pentaquark",
-    r"quark mass",
-    r"wilson loop",
-    r"string tension",
-    r"topological susceptibility",
-    r"axial anomaly",
-    r"chiral anomaly",
-    r"\bchiral\b",
+    r"\bpion\b",
+    r"\bkaon\b",
+    r"confinement",
+    r"non-?perturbative",
 ]
 KEYWORD_PATTERN = re.compile("|".join(KEYWORDS), re.IGNORECASE)
 
 SYSTEM_PROMPT = (
-    "你是高能物理文献分类助手。你的任务只有一个：判断一篇论文是否属于"
-    "“非微扰量子色动力学（non-perturbative QCD）”研究。"
+    "你是高能物理文献分类助手。你的任务只有一个：判断一篇论文"
+    "是否与 Dyson-Schwinger 方程（DSE）方向的 QCD 研究直接相关。"
     "只输出 JSON，不要解释。"
 )
 
 RUBRIC = """
 判定标准（必须严格遵守）：
-【算】满足以下任一且主题确实围绕 QCD/强相互作用：
-- 格点 QCD 计算（强子谱、矩阵元、衰变常数、有限温度/密度相变、状态方程）
-- 手征对称性自发破缺、手征微扰论（ChPT）
-- 禁闭、瞬时子、拓扑荷、U(1)_A 反常
-- QCD 求和规则、光锥求和规则
-- Dyson-Schwinger 方程、Bethe-Salpeter 方程
-- 强子结构（PDF/GPD/TMD 的非微扰计算或模型）、形状因子、强子谱、奇特强子（tetraquark/pentaquark/glueball）
-- 夸克模型、势模型、非微扰重整化
-- 明确以“非微扰 QCD”为主题的综述
+【算】研究对象是 QCD / 强子 / 夸克-胶子自由度，且满足以下任一：
+- 使用 Dyson-Schwinger 方程、Bethe-Salpeter 方程（含 rainbow-ladder 等截断）研究 QCD
+- 使用连续场论功能方法：2PI/nPI 有效作用量、功能重整化群（FRG）、Nambu-Jona-Lasinio/PNJL 等模型作为 DSE 的近似
+- 研究夸克/胶子/鬼场传播子、质量函数、顶点函数（quark-gluon、ghost-gluon、three-gluon vertex）
+- 动力学手征对称性破缺（DCSB）、禁闭的红外机制、传播子的红外行为
+- 用上述连续场论方法计算强子束缚态、形状因子、PDF/GPD/TMD、分布振幅、衰变常数
+- 有限温度/密度下的 QCD 相图与相变，使用 DSE/FRG 等方法
+- 格点 QCD 对传播子、顶点、DCSB 的研究（与 DSE 直接对话的主题）
+- 明确以 DSE / 连续场论方法为主题的综述
 
 【不算】
-- 微扰 QCD 的高阶计算（截面、喷注、微扰系数），即使出现 form factor / hadron 字样
-- 全息 QCD、AdS/QCD、规范/引力对偶
-- 有效场论（HQET、NRQCD、SCET、ChPT 之外的 EFT 作为主要方法）
-- 全局拟合得到的 PDF（现象学工作）
-- 重离子碰撞唯象（流体力学、集体流、喷注淬火、HBT 关联），除非核心是格点 QCD 或第一性原理非微扰计算
-- 弦论、宇宙学、引力、凝聚态等其他领域中出现 instanton/lattice/non-perturbative 字样的论文
-- 只在摘要里顺带提到非微扰一词、主题无关的论文
+- 只有格点强子谱/谱学计算，不涉及传播子、顶点或 DCSB
+- 微扰 QCD 高阶计算、有效场论（HQET/NRQCD/SCET）、全息 QCD、AdS/QCD
+- 全局拟合的 PDF、重离子碰撞唯象（流体力学、集体流、喷注淬火）
+- 夸克模型、袋模型等唯象模型（除非明确以 DSE 为出发点）
+- 强场 QED 的 Schwinger 效应/机制、Schwinger boson、Schwinger-Keldysh 形式、二维 Schwinger 模型
+- 只在参考文献或摘要里顺带提到 DSE，主题与之无关的论文
 
-注意：格点 QCD 与手征微扰论算；全息 QCD、EFT、全局拟合 PDF 不算。
+注意：关键词里出现 "Schwinger" 但实际是 Schwinger 效应/boson/模型的，一律不算。
 """
 
 
@@ -112,7 +108,7 @@ def load_chinese_titles() -> dict[str, str]:
     return titles
 
 
-def collect_candidates() -> list[dict[str, Any]]:
+def collect_candidates() -> tuple[int, list[dict[str, Any]], str]:
     categories = digest.parse_categories(digest.env_text("CATS"))
     announce_types = digest.parse_announce_types(digest.env_text("ANNOUNCE_TYPES", "new,cross"))
     contact = digest.env_text("ARXIV_CONTACT")
@@ -132,16 +128,16 @@ def collect_candidates() -> list[dict[str, Any]]:
     for paper in papers:
         text = f"{paper['title']} {paper['abstract']}"
         terms = sorted({match.group(0).lower() for match in KEYWORD_PATTERN.finditer(text)})
-        lattice = "hep-lat" in paper["categories"]
-        if terms or lattice:
+        if terms:
             paper["_terms"] = terms
-            paper["_lattice"] = lattice
             candidates.append(paper)
     date = digest.announcement_date_for(papers, feed_updated)
     return len(papers), candidates, date
 
 
-def classify(client: Any, provider: str, model: str, papers: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+def classify(
+    client: Any, provider: str, model: str, papers: list[dict[str, Any]]
+) -> dict[str, dict[str, Any]]:
     verdicts: dict[str, dict[str, Any]] = {}
     for start in range(0, len(papers), BATCH_SIZE):
         chunk = papers[start : start + BATCH_SIZE]
@@ -189,8 +185,7 @@ def classify(client: Any, provider: str, model: str, papers: list[dict[str, Any]
         for item in results:
             if not isinstance(item, dict):
                 continue
-            index = item.get("index")
-            paper = by_index.get(index)
+            paper = by_index.get(item.get("index"))
             if paper is None:
                 continue
             verdicts[paper["id"]] = {
@@ -218,10 +213,7 @@ def build_content(matches: list[dict[str, Any]], date: str) -> str:
             f'<br><span style="color:#666;font-size:14px;">'
             f"{paper['id']} · {paper['primary_category']} · {reason}</span></p>"
         )
-    return (
-        f"<p>官方公告日：{date}，共 {len(matches)} 篇与你的方向相关。</p>"
-        + "".join(rows)
-    )
+    return f"<p>官方公告日：{date}，命中 {len(matches)} 篇。</p>" + "".join(rows)
 
 
 def send_pushplus(title: str, content: str) -> None:
@@ -246,7 +238,7 @@ def send_pushplus(title: str, content: str) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Send the non-perturbative QCD digest")
+    parser = argparse.ArgumentParser(description="Send the DSE digest")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-push", action="store_true")
     arguments = parser.parse_args()
@@ -286,8 +278,15 @@ def main() -> int:
         )
 
     print(f"relevant={len(matches)}/{len(candidates)}", flush=True)
-    for paper in matches:
-        print(f"  {paper['id']:<14} {paper['primary_category']:<12} {paper['title'][:70]}")
+    print("=== all verdicts ===", flush=True)
+    for paper in candidates:
+        verdict = verdicts.get(paper["id"], {"relevant": None, "reason": "no verdict"})
+        mark = "OK " if verdict.get("relevant") else "no "
+        print(
+            f"  {mark}{paper['id']:<14} {paper['primary_category']:<12} "
+            f"{paper['title'][:66]} | {verdict.get('reason', '')}",
+            flush=True,
+        )
 
     RUNTIME_FILE.parent.mkdir(parents=True, exist_ok=True)
     RUNTIME_FILE.write_text(
@@ -304,7 +303,7 @@ def main() -> int:
         print("nothing relevant today; no push")
         return 0
 
-    title = f"【非微扰QCD】{date} · {len(matches)} 篇"
+    title = f"{TOPIC_TITLE}{date} · {len(matches)} 篇"
     content = build_content(matches, date)
     if arguments.dry_run or arguments.no_push:
         print("dry run, not sending")
