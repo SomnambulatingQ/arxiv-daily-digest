@@ -70,23 +70,22 @@ RUBRIC = """
 判定标准（必须严格遵守）：
 【算】研究对象是 QCD / 强子 / 夸克-胶子自由度，且满足以下任一：
 - 使用 Dyson-Schwinger 方程、Bethe-Salpeter 方程（含 rainbow-ladder 等截断）研究 QCD
-- 使用连续场论功能方法：2PI/nPI 有效作用量、功能重整化群（FRG）、Nambu-Jona-Lasinio/PNJL 等模型作为 DSE 的近似
+- 使用连续场论功能方法：2PI/nPI 有效作用量、功能重整化群（FRG）、Nambu-Jona-Lasinio/PNJL 等模型
 - 研究夸克/胶子/鬼场传播子、质量函数、顶点函数（quark-gluon、ghost-gluon、three-gluon vertex）
-- 动力学手征对称性破缺（DCSB）、禁闭的红外机制、传播子的红外行为
-- 用上述连续场论方法计算强子束缚态、形状因子、PDF/GPD/TMD、分布振幅、衰变常数
-- 有限温度/密度下的 QCD 相图与相变，使用 DSE/FRG 等方法
-- 格点 QCD 对传播子、顶点、DCSB 的研究（与 DSE 直接对话的主题）
+- 动力学手征对称性破缺（DCSB）、禁闭的红外机制、胶子凝聚/夸克凝聚
+- 用非微扰方法（连续场论、张量网络、哈密顿量方法、有效模型）计算强子束缚态、形状因子、PDF/GPD/TMD、分布振幅、衰变常数
+- 有限温度/密度下的 QCD 相变与相图（非微扰方法）
 - 明确以 DSE / 连续场论方法为主题的综述
 
 【不算】
-- 只有格点强子谱/谱学计算，不涉及传播子、顶点或 DCSB
-- 微扰 QCD 高阶计算、有效场论（HQET/NRQCD/SCET）、全息 QCD、AdS/QCD
-- 全局拟合的 PDF、重离子碰撞唯象（流体力学、集体流、喷注淬火）
+- 格点 QCD 的研究（包括格点传播子、顶点、DCSB、强子谱），除非论文以 DSE/连续场论方法为主，或与 DSE 结果直接对比
+- 微扰 QCD 高阶计算；基于微扰演化的 PDF 拟合与全局分析
+- 有效场论（HQET/NRQCD/SCET）、全息 QCD、AdS/QCD
+- 重离子碰撞唯象（流体力学、集体流、喷注淬火、HBT 关联）
 - 夸克模型、袋模型等唯象模型（除非明确以 DSE 为出发点）
 - 强场 QED 的 Schwinger 效应/机制、Schwinger boson、Schwinger-Keldysh 形式、二维 Schwinger 模型
-- 只在参考文献或摘要里顺带提到 DSE，主题与之无关的论文
-
-注意：关键词里出现 "Schwinger" 但实际是 Schwinger 效应/boson/模型的，一律不算。
+- 弦论、宇宙学、引力、凝聚态等其他领域中出现相关字样的论文
+- 只在参考文献或摘要里顺带提到 DSE、主题与之无关的论文
 """
 
 
