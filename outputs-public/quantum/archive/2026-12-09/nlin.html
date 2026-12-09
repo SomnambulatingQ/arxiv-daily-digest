@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv nlin 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>nlin · 非线性科学</h1>
+    <p class="lede">官方公告日：2026-12-09</p>
+    <nav><a href="index.html">总览</a><a href="quant-ph.html">quant-ph</a> <a href="nlin.html">nlin</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">18</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">9</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">9</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（9）</h3><ol class="toc-list"><li><a href="#paper-2612.11874v1">旋转的相对论性弹性环上的扭结形成</a> <small>2612.11874v1</small></li><li><a href="#paper-2612.12065v1">在混沌斜压波上检验周期轨道理论</a> <small>2612.12065v1</small></li><li><a href="#paper-2612.12174v1">Integrable full discretization of the Camassa-Holm equation</a> <small>2612.12174v1</small></li><li><a href="#paper-2612.12574v1">四次Lugiato-Lefever方程中的孤子相互作用与束缚态</a> <small>2612.12574v1</small></li><li><a href="#paper-2612.12602v1">接近分岔的普适信息几何特征</a> <small>2612.12602v1</small></li><li><a href="#paper-2612.12754v1">耦合Sasa-Satsuma系统中矢量Akhmediev呼吸子与超规则呼吸子的调制不稳定性引导数值激发</a> <small>2612.12754v1</small></li><li><a href="#paper-2612.12792v1">离散与连续椭圆KdV系统的椭圆种子解与孤子解</a> <small>2612.12792v1</small></li><li><a href="#paper-2612.13431v1">FitzHugh-Nagumo 系统中斑图形成前沿的谱稳定性</a> <small>2612.13431v1</small></li><li><a href="#paper-2612.13638v1">谱曲线的挠点、带标记二值群与椭圆R矩阵</a> <small>2612.13638v1</small></li></ol><h3>交叉列表（9）</h3><ol class="toc-list"><li><a href="#paper-2612.10759v1">具有NP对称三次与四次非线性的晶格模型中的弹道能量输运</a> <small>2612.10759v1</small></li><li><a href="#paper-2612.11809v1">二次Liénard方程的仿射约化到Painlevé I与椭圆正规形：自治性障碍及KdV–Burgers推论</a> <small>2612.11809v1</small></li><li><a href="#paper-2612.11821v1">吸引型三次—五次相互作用下无稳定子亮孤子的坍缩阈值分析</a> <small>2612.11821v1</small></li><li><a href="#paper-2612.11899v1">通过非线性积分方程求解Heun方程</a> <small>2612.11899v1</small></li><li><a href="#paper-2612.12186v1">可编程向列相膜的学习式塑形</a> <small>2612.12186v1</small></li><li><a href="#paper-2612.12508v1">从容量前沿到复杂网络中的运行速率</a> <small>2612.12508v1</small></li><li><a href="#paper-2612.12562v1">奇异调制不稳定性谱诱导的超高振幅Akhmediev呼吸子</a> <small>2612.12562v1</small></li><li><a href="#paper-2612.13508v1">对称性破缺下的介观动力学：从量子混沌到拓扑回音壁模式</a> <small>2612.13508v1</small></li><li><a href="#paper-2612.13601v1">超A型移位量子仿射代数的RTT方法</a> <small>2612.13601v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.11874v1">
+  <div class="paper-head">
+    <h2>旋转的相对论性弹性环上的扭结形成<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.11874v1" rel="noopener noreferrer">2612.11874v1</a>
+  </div>
+  <p class="original-title">Kink formation on a spinning relativistic elastic loop</p>
+  <p class="meta"><strong>作者：</strong>Nicholas B. Tufillaro</p>
+  <p class="meta"><strong>主分类：</strong>nlin.PS
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.PS</span> <span class="tag">gr-qc</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>一条闭合的弹性弦环，当其材料以横波速度沿圆周运动时，可作为刚性的圆环旋转。携带电流的宇宙弦环（vorton）即属于此类相对论性环。使该环偏离其所在平面的弯曲波，无论其波瓣数多少，都以同一速度传播。本文表明，因此有限高度的波会在有限时间内形成尖锐的角（扭结），且对任意状态方程均成立。该时间仅通过横向与纵向声速依赖于状态方程，当两种声速相等时趋于无穷。若扭结耗散能量，则波的高度随后按时间的负平方根衰减。含扭结的波所辐射的引力波具有宇宙弦上扭结的幂律谱，直至由其速度确定的截断。关于波的能量与辐射功率的闭式公式与直接数值解一致。在 Carter-Peter 模型中质量比很小的近手征稳定 vorton 上，扭结需要很长时间才能形成。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>研究旋转的相对论性弹性弦环（如 vorton）上，偏离平面的有限高度弯曲波是否会以及何时形成扭结，并考察其能量耗散与引力波辐射特征。</p>
+    <h4>方法</h4><p>解析分析：利用所有弯曲波以同一速度传播的性质，推导扭结形成时间的表达式，并给出波的能量与辐射功率的闭式公式；与直接数值解进行对比验证。</p>
+    <h4>主要发现</h4><p>有限高度的波在有限时间内形成扭结，对任意状态方程均成立；形成时间仅通过横向与纵向声速依赖于状态方程，两速度相等时趋于无穷；若扭结耗散能量，波高按时间的负平方根衰减；含扭结的波辐射具有宇宙弦扭结的幂律谱，直至由速度确定的截断；能量与辐射功率的闭式公式与数值解一致；在 Carter-Peter 模型小质量比的近手征稳定 vorton 上，扭结形成需要很长时间。</p>
+    <h4>局限与展望</h4><p>摘要未讨论扭结形成对 vorton 稳定性的具体影响；可合理推断，扭结形成时间与耗散、辐射的耦合可能是后续研究的方向，尤其在小质量比近手征稳定 vorton 的长时标情形下。</p>
+  </section>
+</article><article class="paper" id="paper-2612.12065v1">
+  <div class="paper-head">
+    <h2>在混沌斜压波上检验周期轨道理论<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.12065v1" rel="noopener noreferrer">2612.12065v1</a>
+  </div>
+  <p class="original-title">Testing periodic-orbit theory on a chaotic baroclinic wave</p>
+  <p class="meta"><strong>作者：</strong>Nicholas B. Tufillaro</p>
+  <p class="meta"><strong>主分类：</strong>nlin.CD
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.CD</span> <span class="tag">physics.ao-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在一个中等维度的地球物理流——即Samelson所研究的八维形式Pedlosky弱非线性斜压波——上检验混沌的周期轨道理论。该混沌吸引子较薄，其回归映射近似于一维但并非严格一维。以吸引子上的点为初值启动Newton法，共找到周期至26的15,138条素周期轨道，它们似乎就是全部存在的周期轨道；随后利用这些轨道，将符号动力学、模板、拓扑熵与周期展开相互对照，并与长轨迹进行比较。通过同宿切点构造的划分能正确命名每一条轨道。然而从周期9起，一维映射允许存在流所不具备的轨道。周期展开可将光滑平均值恢复到约十万分之几的精度；在加入折叠附近的长而弱不稳定的轨道之前，Lyapunov指数仅能恢复到百分之一至百分之二的精度。将吸引子厚度与轨道间距进行比较，可显示各低维描述所能达到的范围。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究的问题是：周期轨道理论（包括符号动力学、模板、拓扑熵与周期展开）能否适用于一个中等维度的混沌地球物理流，即八维弱非线性斜压波，以及各低维描述在该流上的有效范围。</p>
+    <h4>方法</h4><p>采用Samelson研究的八维Pedlosky弱非线性斜压波；从吸引子上的点出发使用Newton法寻找素周期轨道（周期至26，共15,138条）；利用这些轨道检验符号动力学、模板、拓扑熵和周期展开，并与长轨迹对照；通过同宿切点构造划分；将吸引子厚度与轨道间距进行比较。</p>
+    <h4>主要发现</h4><p>找到周期至26的15,138条素周期轨道，似乎为全部周期轨道；通过同宿切点的划分能正确命名每条轨道；但从周期9起一维映射允许流中不存在的轨道；周期展开可将光滑平均值恢复到约十万分之几的精度；在加入折叠附近的长弱不稳定轨道之前，Lyapunov指数仅能恢复到百分之一至百分之二；吸引子厚度与轨道间距的比较显示了各低维描述所能达到的范围。</p>
+    <h4>局限与展望</h4><p>原文表明该吸引子较薄且回归映射近似但非严格一维，因此一维描述在周期9及以上会引入流中不存在的轨道；低维描述的有效范围受吸引子厚度与轨道间距之比限制。可合理推断，后续工作或需纳入折叠附近的长弱不稳定轨道以提高Lyapunov指数的恢复精度，并进一步量化各低维近似适用的周期范围；这些为基于原文的推断，尚需进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.12174v1">
+  <div class="paper-head">
+    <h2>Integrable full discretization of the Camassa-Holm equation<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.12174v1" rel="noopener noreferrer">2612.12174v1</a>
+  </div>
+  <p class="original-title">Integrable full discretization of the Camassa-Holm equation</p>
+  <p class="meta"><strong>作者：</strong>Yuta Tanaka、Ken-ichi Maruno、Yasuhiro Ohta</p>
+  <p class="meta"><strong>主分类：</strong>nlin.SI
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.SI</span> <span class="tag">math-ph</span> <span class="tag">math.MP</span></div>
+  <p class="warning">⚠ 中文生成失败，本条目需要人工检查。</p>
+  <section>
+    <h3>中文摘要</h3>
+    <p>We construct an integrable fully discrete Camassa-Holm (CH) system with a self-adaptive moving mesh for nonzero linear dispersion. The system is obtained by reduction from the fully discrete two-dimensional Toda lattice hierarchy, with time evolution given by composing a Miwa shift with the inverse of the Miwa shift with the opposite parameter. Its Casorati determinant tau functions give explicit \(N\)-soliton solutions, and the bilinear equations follow from a Plücker relation and Laplace expansion. A discrete reciprocal (hodograph) transformation gives equations for the mesh intervals and the dependent variable. For generic parameter values, these equations are locally equivalent to the quotient form of the bilinear system when supplemented by a finite nonzero common root of two quadratic equations and a compatibility condition on neighbouring cells. The time-continuum limit yields the self-adaptive semi-discrete CH system, and the subsequent spatial limit recovers the CH equation.</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+    <h4>方法</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+    <h4>主要发现</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+    <h4>局限与展望</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+  </section>
+</article><article class="paper" id="paper-2612.12574v1">
+  <div class="paper-head">
+    <h2>四次Lugiato-Lefever方程中的孤子相互作用与束缚态<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.12574v1" rel="noopener noreferrer">2612.12574v1</a>
+  </div>
+  <p class="original-title">Soliton Interactions and Bound States in the Quartic Lugiato Lefever Equation</p>
+  <p class="meta"><strong>作者：</strong>Robert J. Decker、A. Demirkaya、C. Martijn de Sterke、P. G. Kevrekidis、C. J. Lustri、Antoine F. J. Runge、Carlo Silvestri、G. A. Tsolias</p>
+  <p class="meta"><strong>主分类：</strong>nlin.PS
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.PS</span> <span class="tag">math-ph</span> <span class="tag">math.MP</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究四次Lugiato-Lefever方程，该方程在有限背景上具有脉冲型孤立波解。通过考察这些脉冲的尾部性质，我们刻画了它们之间的相互作用，具体给出了四次腔孤子之间相互作用力的解析表达式。我们发现，与相应的保守系统不同，这一驱动系统允许稳定的双脉冲孤子分子存在，并利用相应的谱分析了其稳定性。在考察了这些基本的双脉冲构建单元之后，我们将分析推广至三脉冲和四脉冲态，说明其性质可以基于双脉冲分析来理解。最后，我们考察高斯型初始条件，通过直接数值模拟表明这些初始条件可以演化为多种多孤子构型；而对基本双粒子构建单元的理解仍可用于刻画这些更复杂的状态及其稳定性。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>四次Lugiato-Leverer方程中有限背景上脉冲型孤立波（腔孤子）之间的相互作用规律，以及该驱动耗散系统中多脉冲束缚态（孤子分子）的存在性与稳定性。</p>
+    <h4>方法</h4><p>通过分析脉冲解的尾部性质推导腔孤子间相互作用力的解析表达式；利用线性化谱分析双脉冲态的稳定性；将双脉冲分析推广至三脉冲和四脉冲态；并对高斯型初始条件进行直接数值模拟。</p>
+    <h4>主要发现</h4><p>得到了四次腔孤子间相互作用力的解析表达式；发现与相应保守系统不同，该驱动系统允许稳定的双脉冲孤子分子存在；三脉冲和四脉冲态的性质可基于双脉冲分析理解；高斯型初始条件可演化为多种多孤子构型，且双粒子构建单元的分析仍可用于刻画这些复杂状态及其稳定性。</p>
+    <h4>局限与展望</h4><p>摘要未明确讨论模型的适用范围与局限性；后续工作或可进一步检验所得相互作用力表达式与谱分析在更一般参数区域及更高脉冲数情形下的适用性，但此类推断尚需专门研究验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.12602v1">
+  <div class="paper-head">
+    <h2>接近分岔的普适信息几何特征<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.12602v1" rel="noopener noreferrer">2612.12602v1</a>
+  </div>
+  <p class="original-title">Universal Information-Geometric Signatures of Approaching Bifurcations</p>
+  <p class="meta"><strong>作者：</strong>Jiawen Chang、Qianyuan Tang、Weikang Wang</p>
+  <p class="meta"><strong>主分类：</strong>nlin.CD
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.CD</span> <span class="tag">q-bio.QM</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>临界慢化可提示分岔临近，但无法识别分岔类型。本文表明，在慢线性驱动与弱噪声条件下，协方差 Fisher-Rao 速度与距分岔时间成反比，其普适前因子由软化指数与可观测临界维数决定。时间延迟嵌入可恢复隐藏的临界方向，而均值的漂移及其相关软化可将鞍结分岔与其他实模不稳定性区分开来。这些几何特征使得无需预先知道阈值时间即可从标量时间序列识别即将发生的分岔，并在随机规范形与基于电导的神经元模型中得到了演示。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在分岔临近时不仅检测临界慢化，还能从标量时间序列识别分岔类型，且不依赖预先知道的阈值时间。</p>
+    <h4>方法</h4><p>在慢线性驱动与弱噪声假设下，分析协方差 Fisher-Rao 速度与距分岔时间的关系；采用时间延迟嵌入恢复隐藏临界方向；利用均值漂移及其软化特征区分鞍结分岔与其他实模不稳定性；在随机规范形与基于电导的神经元模型中进行演示。</p>
+    <h4>主要发现</h4><p>协方差 Fisher-Rao 速度与距分岔时间成反比，前因子由软化指数与可观测临界维数决定并具有普适性；时间延迟嵌入可恢复隐藏的临界方向；均值漂移及其相关软化可区分鞍结分岔与其他实模不稳定性；所提几何特征可在未知阈值时间时从标量时间序列识别即将发生的分岔。</p>
+    <h4>局限与展望</h4><p>原文结论基于慢线性驱动与弱噪声条件，向更一般驱动形式、强噪声或高维不可观系统的适用性尚待检验；后续可合理推断的方向包括将上述几何特征推广至其他分岔类型与更广泛的实验时间序列，但需进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.12754v1">
+  <div class="paper-head">
+    <h2>耦合Sasa-Satsuma系统中矢量Akhmediev呼吸子与超规则呼吸子的调制不稳定性引导数值激发<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.12754v1" rel="noopener noreferrer">2612.12754v1</a>
+  </div>
+  <p class="original-title">Modulation-Instability-Guided Numerical Excitation of Vector Akhmediev and Superregular Breathers in the Coupled Sasa-Satsuma System</p>
+  <p class="meta"><strong>作者：</strong>Tongtong Lin、Huanhe Dong、Yong Zhang</p>
+  <p class="meta"><strong>主分类：</strong>nlin.PS
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.PS</span> <span class="tag">nlin.SI</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究在具有不相等且非零载波波数的平面波背景上，耦合Sasa-Satsuma系统中矢量Akhmediev呼吸子（AB）与超规则呼吸子（SRB）的数值激发。从特征根方程出发，我们刻画了容许的AB分支，并依据其分量强度剖面的结构等价性进行分组。对于准AB分支，我们推导了调制不稳定性增益与群速度差之间的关系，据此识别出能够通过非线性叠加形成SRB的分支对。从弱周期扰动和局域扰动出发的直接数值模拟生成了所选的AB与SRB结构。AB的位置由不稳定增长模式的渐近匹配确定，而SRB的位置则通过对每个参考解采用固定的多窗口幅度配准获得。在共同物理坐标下与Darboux变换解进行比较，并辅以逐分量均方根误差，量化了在指定窗口内的一致性。这些结果将耦合高阶系统的调制不稳定性谱与不同矢量呼吸子动力学的数值生成联系起来。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在载波波数不相等且非零的平面波背景上，对耦合Sasa-Satsuma系统中的矢量Akhmediev呼吸子和超规则呼吸子进行数值激发，并建立其与调制不稳定性谱的联系。</p>
+    <h4>方法</h4><p>从特征根方程刻画并分组容许的AB分支；对准AB分支推导调制不稳定性增益与群速度差的关系以识别可形成SRB的分支对；从弱周期和局域扰动进行直接数值模拟；AB位置由不稳定增长模式的渐近匹配确定，SRB位置由固定多窗口幅度配准确定；在共同物理坐标下与Darboux变换解比较并用逐分量均方根误差量化一致性。</p>
+    <h4>主要发现</h4><p>刻画了容许的AB分支并按分量强度剖面的结构等价性分组；对准AB分支得到了调制不稳定性增益与群速度差的关系，并据此识别出能通过非线性叠加形成SRB的分支对；直接数值模拟从弱周期和局域扰动生成了所选的AB与SRB结构；与Darboux变换解在指定窗口内的比较及逐分量均方根误差量化了一致性。</p>
+    <h4>局限与展望</h4><p>摘要未明确讨论方法的局限或适用范围；所提数值激发与位置确定流程依赖特定窗口与参考解配准，其向其他参数区域或系统的推广需进一步验证（此句为合理推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.12792v1">
+  <div class="paper-head">
+    <h2>离散与连续椭圆KdV系统的椭圆种子解与孤子解<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.12792v1" rel="noopener noreferrer">2612.12792v1</a>
+  </div>
+  <p class="original-title">Elliptic seed and soliton solutions of the discrete and continuous elliptic KdV systems</p>
+  <p class="meta"><strong>作者：</strong>Frank Nijhoff、Ying-ying Sun、Da-jun Zhang</p>
+  <p class="meta"><strong>主分类：</strong>nlin.SI
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.SI</span> <span class="tag">math-ph</span> <span class="tag">math.MP</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文针对2003年提出的连续与离散椭圆KdV系统，给出其椭圆种子解与孤子解。离散椭圆KdV系统是定义在四边形格点上的耦合偏差分系统，由三个场 $u,s,w$ 描述，在多维相容性、Lax对与多孤子解的意义下可积；然而该系统本质上涉及多于一个因变量分量，因此不属于标量多仿射四边形方程的ABS列表。本文还给出相应连续方程与半离散方程的种子解，并导出相应的一孤子解。文中讨论了该系统与ABS列表中Q4（Adler）方程的可能关系。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>为2003年提出的连续与离散椭圆KdV系统构造椭圆种子解与孤子解，并考察离散系统与ABS列表中Q4（Adler）方程的可能关系。</p>
+    <h4>方法</h4><p>针对四边形格点上以三个场 $u,s,w$ 描述的耦合偏差分系统，构造椭圆种子解与孤子解；同时给出相应连续方程与半离散方程的种子解，并由此导出一孤子解；通过多维相容性、Lax对与多孤子解刻画可积性，并讨论与Q4方程的可能联系。</p>
+    <h4>主要发现</h4><p>离散椭圆KdV系统在 multidimensional consistency、Lax对与多孤子解的意义下可积；该系统因本质上涉及多于一个因变量分量，不属于标量多仿射四边形方程的ABS列表；文中给出了连续与离散系统的椭圆种子解与孤子解，以及连续与半离散方程的种子解和相应一孤子解。</p>
+    <h4>局限与展望</h4><p>原文仅讨论与ABS列表中Q4（Adler）方程的可能关系，未给出确定性结论；该系统不属于ABS标量多仿射列表，提示其可积性需在耦合系统框架下理解。后续可进一步澄清其与Q4方程的确切联系，并将种子解与孤子解构造推广至更一般的耦合差分系统，但这属于合理推断而非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.13431v1">
+  <div class="paper-head">
+    <h2>FitzHugh-Nagumo 系统中斑图形成前沿的谱稳定性<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.13431v1" rel="noopener noreferrer">2612.13431v1</a>
+  </div>
+  <p class="original-title">Spectral stability of pattern-forming fronts in the FitzHugh-Nagumo system</p>
+  <p class="meta"><strong>作者：</strong>Montie Avery、Paul Carter、Björn de Rijk、Arnd Scheel</p>
+  <p class="meta"><strong>主分类：</strong>nlin.PS
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.PS</span> <span class="tag">math.AP</span> <span class="tag">math.DS</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>近期研究已建立若干版本的边际稳定性猜想：由对不稳定态的局部扰动所引发的入侵过程中，传播速度与被选中的斑图可由满足适当边际谱稳定性判据的相干前沿解来预测。本文首次针对斑图形成前沿严格验证了这些谱判据，具体对象为 FitzHugh-Nagumo 系统中的大振幅 pulled 前沿与 pushed 前沿，从而在较宽参数范围内补全了这些前沿已有的非线性稳定性与选择结果。在技术上，作者通过指数二分法研究线性化方程衰减解的几何结构，分别在尾流中的周期波列附近与前沿界面附近识别谱性质；并结合远场/核心分解，在 pulled 情形下排除从本质谱分岔出的特征值。该方法为验证多时间尺度系统中前沿的边际谱稳定性判据提供了可循的框架。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何严格验证 FitzHugh-Nagumo 系统中大振幅 pulled 与 pushed 斑图形成前沿满足边际谱稳定性判据，从而补全其非线性稳定性与选择结果。</p>
+    <h4>方法</h4><p>利用指数二分法分析线性化方程衰减解的几何结构，分别刻画尾流周期波列附近与前沿界面附近的谱性质；并结合远场/核心分解，在 pulled 情形下排除从本质谱分岔出的特征值。</p>
+    <h4>主要发现</h4><p>首次针对斑图形成前沿严格建立了边际谱稳定性判据，具体覆盖 FitzHugh-Nagumo 系统中的大振幅 pulled 前沿与 pushed 前沿，并在较宽参数范围内补全了这些前沿已有的非线性稳定性与选择结果。</p>
+    <h4>局限与展望</h4><p>原文指出该方法为多时间尺度系统中前沿的边际谱稳定性验证提供了可循框架；其局限与向其他系统的推广属于可合理推断的方向，尚需进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.13638v1">
+  <div class="paper-head">
+    <h2>谱曲线的挠点、带标记二值群与椭圆R矩阵<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.13638v1" rel="noopener noreferrer">2612.13638v1</a>
+  </div>
+  <p class="original-title">Torsion points of spectral curves, marked two-valued groups and elliptic $R$-matrices</p>
+  <p class="meta"><strong>作者：</strong>Victor M. Buchstaber</p>
+  <p class="meta"><strong>主分类：</strong>nlin.SI
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nlin.SI</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究三维Frobenius流形所携带的一族谱二值群 E_p/{±1}，其中谱曲线由 E_p: w^2=det(λ-L_{e_2}) 给出。对于Dubrovin的 B_3 与 H_3 型多项式势，该二值群分别具有一个2阶与3阶的 distinguished 元素，其谱坐标是平坦坐标的多项式；而对 A_3 型，即使允许有理函数也不存在这样的元素。在适当坐标下，三条谱曲线分别等同于无标记点、带2阶标记点与带3阶标记点的椭圆曲线的经典标准形，因此平坦坐标分别生成 SL_2(Z)、Γ_0(2) 与 Γ_1(3) 的模形式环。遗忘标记点的映射是度数为3与8的覆盖，其单值群分别为 SL_2(F_2) 与 SL_2(F_3)，判别式的分支对应尖点。由标记点定义的循环同源通过多项式自同构作用于平坦坐标，并诱导出 Atkin–Lehner 对合 w_2 与 w_3。带标记的谱二值群嵌入到与谱曲线的亏格2双重覆盖相伴的Kummer曲面的二值群中；对 H_3，其像位于一个四元子群内，该子群同时包含 B_3 与 H_3 的二元运算律。对于谱曲线上的 N 维 Baxter–Belavin R矩阵，幺正关系的归一化迹是 E_p/{±1} 上的一个坐标，在该坐标下二值群运算为代数运算；在三角极限下它化为Cayley三次曲面 X^2+Y^2+Z^2-XYZ=4。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>研究三维Frobenius流形谱曲线 E_p/{±1} 上的挠点结构、带标记二值群，以及它们与模形式、椭圆R矩阵之间的关系。</p>
+    <h4>方法</h4><p>对 B_3、H_3、A_3 型Dubrovin多项式势的谱曲线进行坐标化与标准形识别，利用覆盖、单值群、判别式分支与尖点的对应，并通过循环同源与Atkin–Lehner对合分析平坦坐标的多项式自同构；同时考察谱曲线上Baxter–Belavin R矩阵幺正关系归一化迹的坐标性质。</p>
+    <h4>主要发现</h4><p>B_3 与 H_3 的谱二值群分别存在谱坐标为多项式的2阶与3阶元素，A_3 则不存在（即使允许有理函数）；三条谱曲线在适当坐标下分别为无标记点、2阶标记点与3阶标记点的椭圆曲线标准形，平坦坐标生成 SL_2(Z)、Γ_0(2)、Γ_1(3) 的模形式环；遗忘标记点的覆盖度数为3与8，单值群为 SL_2(F_2) 与 SL_2(F_3)，判别式分支对应尖点；循环同源诱导 w_2 与 w_3；带标记二值群嵌入Kummer曲面二值群，H_3 的像位于含 B_3 与 H_3 两种二元律的四元子群中；Baxter–Belavin R矩阵幺正关系的归一化迹给出二值群运算为代数的坐标，三角极限为Cayley三次曲面。</p>
+    <h4>局限与展望</h4><p>原文结果主要针对 B_3、H_3、A_3 型Dubrovin多项式势及相应谱曲线，向其他Frobenius流形或更高维情形的推广尚未在原文中建立；带标记二值群与Kummer曲面二值群及模形式环之间的进一步联系、以及R矩阵坐标在非三角极限下的代数结构，可作为后续研究方向，但均需进一步验证。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.10759v1">
+  <div class="paper-head">
+    <h2>具有NP对称三次与四次非线性的晶格模型中的弹道能量输运<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.10759v1" rel="noopener noreferrer">2612.10759v1</a>
+  </div>
+  <p class="original-title">Ballistic energy transport in lattice model with NP symmetric cubic and quartic nonlinearities</p>
+  <p class="meta"><strong>作者：</strong>Hiroki Ono、Yusuke Doi、Akihiro Nakatani</p>
+  <p class="meta"><strong>主分类：</strong>physics.class-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.class-ph</span> <span class="tag">nlin.CD</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>Umklapp过程是一维非线性晶格中热阻的主要来源，消除该过程可实现弹道能量输运。通过引入称为NP对称的连续平移对称性，可以消除Umklapp过程，并为构造无Umklapp晶格（UFL）提供系统框架。此前研究提出的UFL具有按粒子间距倒数衰减的三次长程相互作用，导致热力学极限下相互作用势发散。为克服该问题，本文提出一种新的三次-四次UFL。通过推导色散关系发现，在所提出的UFL中，随着三次非线性增强，几乎所有波数下的声子群速度均减小。分子动力学模拟表明，在所提出的UFL中弹道输运的实现与非线性强度无关，而热导率随三次非线性强度增加而降低。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何构造无Umklapp过程的一维非线性晶格，以在避免相互作用势发散的同时实现弹道能量输运，并考察非线性强度对声子色散与热输运的影响。</p>
+    <h4>方法</h4><p>基于NP对称框架提出一种新的三次-四次无Umklapp晶格（UFL）；推导其色散关系以分析声子群速度；采用分子动力学模拟考察弹道输运与热导率随三次非线性强度的变化。</p>
+    <h4>主要发现</h4><p>此前UFL的三次长程相互作用按粒子间距倒数衰减，使相互作用势在热力学极限下发散；新提出的三次-四次UFL中，三次非线性增强时几乎所有波数下的声子群速度减小；分子动力学模拟显示弹道输运的实现与非线性强度无关，而热导率随三次非线性强度增加而降低。</p>
+    <h4>局限与展望</h4><p>原文未讨论新UFL在更高维度、其他参数区间或有限尺寸效应下的适用性；后续可合理推断的方向包括进一步分析四次非线性项的作用、系统比较不同UFL构造的输运性质，以及考察该框架向更一般晶格模型的推广，但这些均需明确验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.11809v1">
+  <div class="paper-head">
+    <h2>二次Liénard方程的仿射约化到Painlevé I与椭圆正规形：自治性障碍及KdV–Burgers推论<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.11809v1" rel="noopener noreferrer">2612.11809v1</a>
+  </div>
+  <p class="original-title">Affine reduction of quadratic Liénard equations to Painlevé~I and elliptic normal forms: an autonomous obstruction and a KdV--Burgers corollary</p>
+  <p class="meta"><strong>作者：</strong>S. C. Mancas</p>
+  <p class="meta"><strong>主分类：</strong>math-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">math-ph</span> <span class="tag">math.MP</span> <span class="tag">nlin.SI</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究多项式Liénard族 u_{ζζ}=(a_1u+a_0)u_ζ+b_3u^3+b_2u^2+b_1u+b_0 在保纤维可逆仿射映射 u=λ(ζ)W+μ(ζ)、Z=φ(ζ) 下的约化。对所得正规形 W_{ZZ}=(AW+B)W_Z+CW^3+DW^2+EW+F 作主导平衡（Painlevé检验）分析，给出容许的首项对 (A,C) 及其留数与Fuchs共振。在该多项式类中，真正的Painlevé超越函数仅对应 (A,C)=(0,0)（Painlevé I）与 (0,2)（Painlevé II）；其余平衡即使通过检验也是可约的。对二次子族 b_3=0，本文证明正规形与自治性障碍定理：给出约化到 W_{ZZ}=6W^2+S(Z) 的条件、由 S&#x27; 与 S&#x27;&#x27; 区分Painlevé I与椭圆强迫的不变判据，以及常系数下真正Painlevé I不可实现。作为推论，Korteweg–de Vries–Burgers行波在单一参数关系下达到椭圆退化，从而重现Jeffrey–Xu与Feng的亚纯Weierstrass/有理剖面。Painlevé I平衡给出加速KdV剖面与有界KdV cnoidal波；Painlevé II平衡以mKdV相似波与KdV Miura约化作示例。对可约平衡，本文给出 (-2,0) 分支在指数变化阻尼下的Riccati约化、无二次项时的Airy解，以及非自治系数下 (-3,-1) 分支的三阶线性化。本文将deSpautz–Lerman等价从 u&#x27;&#x27;=au+bu^3 推广到一般椭圆基 u&#x27;&#x27;=2αu^3+6βu^2+6γu+2δ，用四个线性一阶关系与一个相容性条件刻画可由 y=F(u) 求解的方程，其解由Weierstrass函数的有理函数构造。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>研究多项式Liénard方程在保纤维仿射变换下的正规形，判定哪些主导平衡对应真正的Painlevé超越函数、哪些可约，并刻画二次子族的约化条件与自治性障碍。</p>
+    <h4>方法</h4><p>采用主导平衡（Painlevé检验）分析正规形 W_{ZZ}=(AW+B)W_Z+CW^3+DW^2+EW+F，计算容许首项对、留数与Fuchs共振；对二次子族证明正规形与自治性障碍定理，并用不变判据区分Painlevé I与椭圆强迫；对可约分支作Riccati约化与线性化；推广deSpautz–Lerman等价。</p>
+    <h4>主要发现</h4><p>该多项式类中真正的Painlevé超越函数仅为 (A,C)=(0,0)（Painlevé I）与 (0,2)（Painlevé II），其余通过检验的平衡可约；二次子族 b_3=0 可约化到 W_{ZZ}=6W^2+S(Z)，存在由 S&#x27;、S&#x27;&#x27; 区分Painlevé I与椭圆强迫的不变判据，且常系数下真正Painlevé I不可实现；KdV–Burgers行波在单一参数关系下达到椭圆退化并重现已有亚纯剖面；Painlevé I平衡给出加速KdV剖面与有界cnoidal波，Painlevé II平衡对应mKdV相似波与KdV Miura约化；(-2,0) 分支有Riccati约化与Airy解，(-3,-1) 分支可三阶线性化；deSpautz–Lerman等价被推广到一般椭圆基。</p>
+    <h4>局限与展望</h4><p>上述结论限于所考虑的多项式Liénard类与保纤维仿射变换；常系数下Painlevé I不可实现是本文明确证明的障碍，其向非自治或更高次情形的推广尚待研究。KdV–Burgers的椭圆退化仅出现在单一参数关系上，适用范围有限。将deSpautz–Lerman等价进一步推广到其他椭圆基或更高阶方程是可能的后续方向，但需另行验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.11821v1">
+  <div class="paper-head">
+    <h2>吸引型三次—五次相互作用下无稳定子亮孤子的坍缩阈值分析<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.11821v1" rel="noopener noreferrer">2612.11821v1</a>
+  </div>
+  <p class="original-title">Collapse Threshold Analysis in Stabilizer-Free Bright Solitons with Attractive Cubic--Quintic Interactions</p>
+  <p class="meta"><strong>作者：</strong>Ikechukwu C. Okoro、Luke O. Joel、Mike O. Osiele、Godfrey E. Akpojotor</p>
+  <p class="meta"><strong>主分类：</strong>quant-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">quant-ph</span> <span class="tag">cond-mat.quant-gas</span> <span class="tag">nlin.PS</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文分析了一维无稳定子非线性薛定谔方程在吸引型三次—五次相互作用下亮孤子的坍缩阈值。采用精确的有理-sech 解（其形状参数 $G$ 由两个耦合常数与逆宽度共同确定）并结合约化拉格朗日密度方法，导出了坍缩判据的解析表达式。精确孤子族的范数随逆宽度单调增加，并在 $G \rightarrow -\frac{1}{2}$ 的极限下饱和于一维五次方程的 Townes 型临界范数 $\mathcal{N}_{T}=1.987$；而普通 sech 试探函数（$G=0$）将该阈值高估了 0.66%。在 $\mathcal{N}_{T}$ 处及之上不存在定态孤子。直接的分步傅里叶模拟证实，精确孤子传播时形状不变，且所模拟的范数低于 $\mathcal{N}_{T}$ 的态均未发生坍缩；模拟还表明，超过 Townes 型临界范数是坍缩的必要而非充分条件。变分模型预测所有高于阈值的态都会坍缩，但范数高达 $1.5\mathcal{N}_{T}$ 的 sech 初始态会以辐射形式释放多余范数并保持局域，坍缩仅在 $1.5$ 至 $1.6$ 倍 $\mathcal{N}_{T}$ 之间出现。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在一维无稳定子非线性薛定谔方程中，吸引型三次—五次相互作用下亮孤子的坍缩阈值如何确定，以及精确孤子解与变分/数值结果对阈值的描述是否一致。</p>
+    <h4>方法</h4><p>采用形状参数由耦合常数与逆宽度确定的精确有理-sech 孤子解，结合约化拉格朗日密度方法导出坍缩判据的解析表达式，并用分步傅里叶数值模拟检验孤子传播与坍缩行为。</p>
+    <h4>主要发现</h4><p>精确孤子族范数随逆宽度单调增加，并在 $G\rightarrow-\frac{1}{2}$ 时饱和于一维五次方程的 Townes 型临界范数 $\mathcal{N}_{T}=1.987$；普通 sech 试探函数（$G=0$）将阈值高估 0.66%；$\mathcal{N}_{T}$ 处及以上不存在定态孤子；数值模拟显示精确孤子传播形状不变，范数低于 $\mathcal{N}_{T}$ 的模拟态均未坍缩；超过临界范数是坍缩的必要而非充分条件，范数达 $1.5\mathcal{N}_{T}$ 的 sech 初始态通过辐射释放多余范数并保持局域，坍缩出现在 $1.5$ 至 $1.6$ 倍 $\mathcal{N}_{T}$ 之间。</p>
+    <h4>局限与展望</h4><p>变分模型预测所有高于阈值的态均坍缩，而数值模拟表明存在一个介于 $1.5\mathcal{N}_{T}$ 与 $1.6\mathcal{N}_{T}$ 之间的实际坍缩区间，提示变分判据在阈值以上偏保守；本文结果限于一维无稳定子情形与所考察的初始态族，向其他维度、含稳定子项或更一般初始条件的推广有待进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.11899v1">
+  <div class="paper-head">
+    <h2>通过非线性积分方程求解Heun方程<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.11899v1" rel="noopener noreferrer">2612.11899v1</a>
+  </div>
+  <p class="original-title">Solving Heun&#x27;s Equation Through a Non-Linear Integral Equation</p>
+  <p class="meta"><strong>作者：</strong>Jonah Baerman、Guido Bonori、Giovanni Ravazzini、Jörg Teschner</p>
+  <p class="meta"><strong>主分类：</strong>math-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">math-ph</span> <span class="tag">gr-qc</span> <span class="tag">hep-th</span> <span class="tag">math.MP</span> <span class="tag">nlin.SI</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文为Heun方程与合流Heun方程构造Floquet解，其Floquet级数的系数由一个非线性积分方程（NLIE）的解表示。该NLIE的解还可将accessory参数表示为单值参数（monodromy parameter）的函数，从而给出Riemann-Hilbert问题某一变体的解析解。作为应用，本文直接证明了与Heun方程及合流Heun方程相关的半经典共形块的积分表示，这些表示此前由瞬子配分函数与共形块之间的已知关系所预言。作者对结果进行了数值实现，在交比 $t$ 较小时，accessory参数的积分表达式与规范场论及共形场论的预言吻合良好。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何借助非线性积分方程构造Heun方程与合流Heun方程的Floquet解，并将accessory参数表示为单值参数的函数，进而用于半经典共形块积分表示的证明。</p>
+    <h4>方法</h4><p>构造Floquet级数，将其系数用非线性积分方程（NLIE）的解表示；利用该NLIE的解把accessory参数写成单值参数的函数，从而给出Riemann-Hilbert问题某一变体的解析解；并对所得积分表达式进行数值实现与比较。</p>
+    <h4>主要发现</h4><p>Floquet级数的系数可由NLIE的解表示；NLIE的解使accessory参数可表示为单值参数的函数，并给出Riemann-Hilbert问题某一变体的解析解；由此直接证明了与Heun及合流Heun方程相关的半经典共形块的积分表示；数值结果表明，在交比 $t$ 较小时，accessory参数的积分表达式与规范场论和共形场论的预言吻合良好。</p>
+    <h4>局限与展望</h4><p>数值验证仅在交比 $t$ 较小时给出良好吻合，原文未说明该积分表示在大 $t$ 或其他参数区域的适用性；后续可合理推断的方向包括考察更广参数范围内的数值表现，以及将NLIE方法推广至其他相关方程，但这些均需进一步研究确认。</p>
+  </section>
+</article><article class="paper" id="paper-2612.12186v1">
+  <div class="paper-head">
+    <h2>可编程向列相膜的学习式塑形<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.12186v1" rel="noopener noreferrer">2612.12186v1</a>
+  </div>
+  <p class="original-title">Learning to Sculpt with Programmable Nematic Membranes</p>
+  <p class="meta"><strong>作者：</strong>Igor Halperin</p>
+  <p class="meta"><strong>主分类：</strong>cond-mat.soft
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">cond-mat.soft</span> <span class="tag">cs.AI</span> <span class="tag">nlin.AO</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>物理智能将信息存储与响应计算置于物体自身的材料之中，而非依赖与物体分离的计算硬件上运行的算法。本文研究其中一种形式：封闭弹性膜存储一个三维形状，并在冷却时从球面恢复该形状。该膜是由向列相弹性体板构成的封闭壳层，内部包裹气体。每块三角形板携带一个编程的静止度量，每对相邻板携带一个静止角，二者均由目标形状计算得到。在最简单的设计中，每块板取其在目标形状中自身的度量，每对板取二者在目标形状中的夹角。这种一步式局部印记类似于 Hopfield 网络中的 Hebbian 存储：关于目标的局部信息固定了每对板的偏好关系，而回忆则是壳层向所存储形状的松弛过程。目标为两个扫描的人头：一个雕刻胸像（头 A）和一个眼睑与嘴唇闭合的头（头 B）。我们将程序保持在现有液晶弹性体的限制之内。在这些限制内，头 A 是一个稳定平衡态，可通过冷却从其球面恢复，也可从凹陷的球面、在存在制造误差以及更快冷却的条件下恢复。头 B 的折叠扫描无法被存储，但一个眼睑与嘴唇封闭、折痕圆化的版本可以被存储，并且同样通过冷却恢复。模拟所用材料参数、壁面尺寸和冷却条件均在现有弹性体与制造方法可及的范围内。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>封闭向列相弹性体膜能否以局部编程的静止度量和静止角存储三维目标形状，并在冷却时从球面恢复该形状。</p>
+    <h4>方法</h4><p>将封闭壳层离散为三角形向列相弹性体板，每块板编程静止度量、每对相邻板编程静止角，二者由目标形状局部计算；通过模拟壳层向存储形状的松弛（冷却）来检验回忆，目标为两个扫描人头，并考察凹陷球面、制造误差和更快冷却的影响。</p>
+    <h4>主要发现</h4><p>在现有液晶弹性体参数限制内，头 A 是稳定平衡态，可从球面、凹陷球面、含制造误差及更快冷却条件下通过冷却恢复；头 B 的折叠扫描无法存储，但眼睑与嘴唇封闭、折痕圆化的版本可以存储并同样通过冷却恢复。</p>
+    <h4>局限与展望</h4><p>结果基于模拟，所用材料参数、壁面尺寸与冷却条件在现有弹性体与制造方法可及范围内，尚未给出实验验证；可合理推断，存储能力受目标形状的折叠程度与折痕锐度限制，后续方向可能包括实验实现及扩展可存储形状的范围。</p>
+  </section>
+</article><article class="paper" id="paper-2612.12508v1">
+  <div class="paper-head">
+    <h2>从容量前沿到复杂网络中的运行速率<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.12508v1" rel="noopener noreferrer">2612.12508v1</a>
+  </div>
+  <p class="original-title">From Capacity Frontiers to Operating Rates in Complex Networks</p>
+  <p class="meta"><strong>作者：</strong>Nicholas Kunz、H. Oliver Gao</p>
+  <p class="meta"><strong>主分类：</strong>physics.soc-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.soc-ph</span> <span class="tag">cs.SI</span> <span class="tag">nlin.AO</span> <span class="tag">physics.data-an</span> <span class="tag">stat.ME</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>从代谢到信息传递、从交通到贸易，复杂网络通常在其经验极限之下运行。估计运行速率传统上需要领域特定知识。本文表明，大量复杂网络在容量与典型活动之间具有大体一致的分离关系。作者通过提出结构容量理论前沿锚定速率（SCT-FAR）将这一规律形式化，该方法是基于结构容量理论（SCT）构建的运行速率估计器。容量前沿即最大速率的经验上界，通过极值理论（EVT）校准与学习到的利用率以对数加性方式被下调。在跨越近6个数量级（约730,000倍）的运行速率范围内，在一组领域上训练的过离散估计器能够在完全不同的领域中估计出每一个预期运行速率，误差在三倍以内。前沿锚定消除了估计器在训练前所需解释的大部分变异。预测质量在不同重采样机制下相当，但当容量前沿被移除、替换或跨系统重新分配时会下降。这些发现支持将容量前沿作为一个可推广的参照点，用以描述网络容量如何为原本不相关的系统中的典型活动提供信息。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>复杂网络的运行速率通常远低于其经验容量上限，而估计运行速率传统上依赖领域特定知识；论文探究不同复杂网络在容量与典型活动之间是否存在可推广的一致关系，并据此构建跨领域的运行速率估计方法。</p>
+    <h4>方法</h4><p>提出结构容量理论前沿锚定速率（SCT-FAR），一种基于结构容量理论（SCT）的运行速率估计器：以容量前沿（最大速率的经验上界）为参照，通过极值理论（EVT）校准与学习到的利用率对其进行对数加性下调；并在跨越近6个数量级的运行速率上，用在一组领域训练的过离散估计器去预测其他领域的运行速率，同时进行重采样以及移除、替换、重新分配前沿的消融比较。</p>
+    <h4>主要发现</h4><p>大量复杂网络在容量与典型活动之间呈现大体一致的分离；在约730,000倍的运行速率范围内，跨领域估计的预期运行速率误差在三倍以内；前沿锚定消除了估计器训练前需解释的大部分变异；预测质量在不同重采样机制下相当，但当容量前沿被移除、替换或跨系统重新分配时下降。</p>
+    <h4>局限与展望</h4><p>论文支持容量前沿作为描述网络容量如何影响典型活动的可推广参照点；其局限与适用范围在原文中未明确展开，后续可合理推断的方向包括检验该前沿锚定关系在更多网络类型与数据条件下的稳健性，以及进一步厘清前沿被替换或重新分配时性能下降的机制。</p>
+  </section>
+</article><article class="paper" id="paper-2612.12562v1">
+  <div class="paper-head">
+    <h2>奇异调制不稳定性谱诱导的超高振幅Akhmediev呼吸子<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.12562v1" rel="noopener noreferrer">2612.12562v1</a>
+  </div>
+  <p class="original-title">Ultra-high-amplitude Akhmediev breathers induced by singular modulational instability spectrum</p>
+  <p class="meta"><strong>作者：</strong>Yu-Hao Wang、Bin-Hao Wang、Jie Liu、Li-Chen Zhao</p>
+  <p class="meta"><strong>主分类：</strong>physics.optics
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.optics</span> <span class="tag">math-ph</span> <span class="tag">math.MP</span> <span class="tag">nlin.PS</span> <span class="tag">nlin.SI</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文系统研究了由平面波背景调制不稳定性谱中的奇异性所诱导的超高振幅基本Akhmediev呼吸子（AB）。在Fokas-Lenells系统中，精确呼吸子解与线性稳定性分析给出相同的临界背景频率，以及峰值振幅与不稳定性增益发散所对应的有限非零极限频率。在呼吸子峰值处，傅里叶谱呈现强不对称性，且正一阶边带振幅与扣除背景后的能量在该极限下均无界增长。对于背景振幅相等、载频相反的耦合系统，同样的对应关系成立：其中一个分量的峰值振幅发散，而另一分量的峰值振幅趋近其背景值。数值模拟表明，对连续波输入施加弱谐波调制可以激发高振幅标量AB；在不稳定性带内，呼吸子频率跟随所施加的调制频率，且当该频率趋近其临界值时峰值振幅增大。这些结果提示了一条在光纤中可能实验观测超高振幅AB的途径。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>研究平面波背景调制不稳定性谱中出现奇异性时所诱导的超高振幅基本Akhmediev呼吸子的性质，以及精确呼吸子解与线性稳定性分析之间的对应关系。</p>
+    <h4>方法</h4><p>在Fokas-Lenells系统中结合精确呼吸子解与线性稳定性分析，并推广至背景振幅相等、载频相反的耦合系统；同时通过数值模拟考察连续波输入在弱谐波调制下的激发行为。</p>
+    <h4>主要发现</h4><p>精确呼吸子解与线性稳定性分析给出相同的临界背景频率及峰值振幅与不稳定性增益发散所对应的有限非零极限频率；呼吸子峰值处傅里叶谱强不对称，正一阶边带振幅与扣除背景后的能量在该极限下无界增长；耦合系统中一个分量峰值振幅发散而另一分量趋近背景值；数值模拟显示弱谐波调制可激发高振幅标量AB，且在不稳定性带内呼吸子频率跟随调制频率、峰值振幅随调制频率趋近临界值而增大。</p>
+    <h4>局限与展望</h4><p>原文结果基于Fokas-Lenells系统及特定耦合情形的解析与数值分析，其适用范围受模型与参数条件限制；作者据此推断这些结果提示了在光纤中实验观测超高振幅AB的可能途径，但该实验可行性尚待进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.13508v1">
+  <div class="paper-head">
+    <h2>对称性破缺下的介观动力学：从量子混沌到拓扑回音壁模式<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.13508v1" rel="noopener noreferrer">2612.13508v1</a>
+  </div>
+  <p class="original-title">Mesoscopic Dynamics under Broken Symmetries: From Quantum Chaos to Topological Whispering-Gallery Modes</p>
+  <p class="meta"><strong>作者：</strong>Tim Rudolph、Jung-Wan Ryu、Martina Hentschel</p>
+  <p class="meta"><strong>主分类：</strong>cond-mat.mes-hall
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">cond-mat.mes-hall</span> <span class="tag">nlin.CD</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>对称性破缺能够深刻改变介观系统的动力学性质，从而产生从量子混沌到拓扑非平庸模式等一系列现象。本文以回音壁模式（WGMs）及其轨迹对应物作为范例，研究这些后果；这类模式与旋转对称性及角动量守恒所关联的规则动力学相对应。我们首先考察它们在实空间和动量空间中旋转对称性破缺下的命运，例如非圆形台球和具有三角翘曲的圆形双层石墨烯腔中所遇到的情形；在这些系统中，角动量守恒的丧失可能引发混沌动力学。作为补充，我们构建了一个破坏时间反演对称性、但仍保留WGM形成关键要素的系统。圆盘形陈绝缘体（CI）将量子反常霍尔（QAH）响应与手性边缘态所提供的本征无耗散电荷输运，与保持角动量的旋转对称几何结构结合起来，因此可以预期WG型模式的出现。通过求解自洽Maxwell问题，我们确实识别出拓扑回音壁模式（TWGMs），其特征为单向传播、强边缘局域化以及异常弱的本征辐射阻尼。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>对称性破缺如何改变介观系统的动力学性质，特别是回音壁模式及其轨迹对应物在旋转对称性破缺和时间反演对称性破缺下的命运，以及能否在破坏时间反演对称性的系统中实现回音壁型模式。</p>
+    <h4>方法</h4><p>以回音壁模式及其轨迹对应物为范例，分析非圆形台球和具有三角翘曲的圆形双层石墨烯腔中旋转对称性破缺对角动量守恒和动力学规则性的影响；并构建圆盘形陈绝缘体这一破坏时间反演对称性但保留旋转对称性的系统，通过求解自洽Maxwell问题来识别拓扑回音壁模式。</p>
+    <h4>主要发现</h4><p>在非圆形台球和具有三角翘曲的圆形双层石墨烯腔中，角动量守恒的丧失可能引发混沌动力学；圆盘形陈绝缘体结合了量子反常霍尔响应与手性边缘态提供的本征无耗散电荷输运以及保持角动量的旋转对称几何结构；求解自洽Maxwell问题识别出拓扑回音壁模式，其特征为单向传播、强边缘局域化以及异常弱的本征辐射阻尼。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限性与适用范围；基于其论证可合理推断，拓扑回音壁模式的实现依赖于圆盘形陈绝缘体的旋转对称几何与量子反常霍尔响应，其在不同材料平台或非理想几何条件下的稳健性尚待进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.13601v1">
+  <div class="paper-head">
+    <h2>超A型移位量子仿射代数的RTT方法<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.13601v1" rel="noopener noreferrer">2612.13601v1</a>
+  </div>
+  <p class="original-title">RTT approach to shifted quantum affine algebras in super type A</p>
+  <p class="meta"><strong>作者：</strong>Kwing Lam Leung、Alexander Tsymbaliuk</p>
+  <p class="meta"><strong>主分类：</strong>math.QA
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">math.QA</span> <span class="tag">hep-th</span> <span class="tag">math-ph</span> <span class="tag">math.MP</span> <span class="tag">math.RT</span> <span class="tag">nlin.SI</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文针对A型反支配移位量子仿射超代数，建立了其RTT实现，从而在超型情形下验证了arXiv:2001.04929中针对非超型所提出的猜想。同时，作者在这些代数上构造了Drinfeld–Jimbo余积的移位版本，推广了arXiv:1708.01795中的构造。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何为A型反支配移位量子仿射超代数建立RTT实现，并在其上构造移位版本的Drinfeld–Jimbo余积。</p>
+    <h4>方法</h4><p>采用RTT方法（RTT approach）构造A型反支配移位量子仿射超代数的实现，并推广既有构造以得到Drinfeld–Jimbo余积的移位版本。</p>
+    <h4>主要发现</h4><p>原文明确建立了A型反支配移位量子仿射超代数的RTT实现，该实现对应arXiv:2001.04929在非超型情形下的猜想；并在这些代数上构造了Drinfeld–Jimbo余积的移位版本，推广了arXiv:1708.01795的构造。</p>
+    <h4>局限与展望</h4><p>原文仅涉及A型反支配移位情形；对其他型、其他移位方向或更一般超代数情形的适用性尚不明确，需进一步研究。可合理推断，后续工作或可探讨该RTT实现与余积构造在表示论及可积系统中的应用。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-09 15:09 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>
