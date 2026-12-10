@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv hep-ph 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>hep-ph · 高能唯象</h1>
+    <p class="lede">官方公告日：2026-12-10</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">52</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">38</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">14</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（38）</h3><ol class="toc-list"><li><a href="#paper-2612.13821v1">旋转场产生的宇宙扰动与重子不对称</a> <small>2612.13821v1</small></li><li><a href="#paper-2612.13825v1">喷注电荷分类器</a> <small>2612.13825v1</small></li><li><a href="#paper-2612.13828v1">强耦合下的热轴子产生</a> <small>2612.13828v1</small></li><li><a href="#paper-2612.13829v1">用于暗物质探测器的分子晶体结构函数</a> <small>2612.13829v1</small></li><li><a href="#paper-2612.13866v1">含质量夸克的精确喷注味标记</a> <small>2612.13866v1</small></li><li><a href="#paper-2612.13926v1">对 \(T_{cc}^{+}\) 衰变有效场论耦合的贝叶斯确定</a> <small>2612.13926v1</small></li><li><a href="#paper-2612.14006v1">MARVEL实验对Migdal效应是否具有所声称的灵敏度？</a> <small>2612.14006v1</small></li><li><a href="#paper-2612.14266v1">在NuWro与NEUT事件发生器中以符合现实关联核子运动学的方式分离平均场与关联谱函数贡献</a> <small>2612.14266v1</small></li><li><a href="#paper-2612.14361v1">热力学约束的改进软墙全息QCD模型中的轻介子性质</a> <small>2612.14361v1</small></li><li><a href="#paper-2612.14439v1">关于中微子的本质与量子魔性</a> <small>2612.14439v1</small></li><li><a href="#paper-2612.14456v1">双希格斯二重态模型中的非可逆CP对称性</a> <small>2612.14456v1</small></li><li><a href="#paper-2612.14500v1">通过大气中微子对地核的层析成像对暗物质进行引力质谱分析</a> <small>2612.14500v1</small></li><li><a href="#paper-2612.14503v1">QCD求和规则下矢量ρ、K*和φ介子的领头扭度横向分布振幅研究</a> <small>2612.14503v1</small></li><li><a href="#paper-2612.14546v1">通过轴子门户的非阿贝尔矢量暗物质</a> <small>2612.14546v1</small></li><li><a href="#paper-2612.14766v1">曲率与/或挠率引力理论的有效场论</a> <small>2612.14766v1</small></li><li><a href="#paper-2612.14845v1">化学势依赖的 Polyakov-Nambu-Jona-Lasinio 模型的热力学</a> <small>2612.14845v1</small></li><li><a href="#paper-2612.14906v1">面向 N_f=0、2 与 2+1+1 味的神经网络全息 QCD：状态方程与临界端点</a> <small>2612.14906v1</small></li><li><a href="#paper-2612.14995v1">ALP与介子混合及由ALP-胶子、ALP-夸克相互作用产生的双光子耦合</a> <small>2612.14995v1</small></li><li><a href="#paper-2612.15015v1">利用独家π⁰产生中的GTMD探测夸克轨道角动量</a> <small>2612.15015v1</small></li><li><a href="#paper-2612.15020v1">利用半轻子 D_(s)、B 衰变探测 φ-ω 混合</a> <small>2612.15020v1</small></li><li><a href="#paper-2612.15080v1">微扰QCD方法下B介子四体半轻衰变至P波轻介子对</a> <small>2612.15080v1</small></li><li><a href="#paper-2612.15090v1">MC@NLO 与 Pythia8 的局域反冲匹配：t 道单顶夸克产生的概念验证</a> <small>2612.15090v1</small></li><li><a href="#paper-2612.15108v1">通过Clockwork机制压低的门户衰变的超重暗物质——用KM3-230213A检验“ν-噩梦暗物质”？</a> <small>2612.15108v1</small></li><li><a href="#paper-2612.15126v1">由偏序集生成的新 web 混合矩阵</a> <small>2612.15126v1</small></li><li><a href="#paper-2612.15164v1">有限 $N_c$ 下至六圈的非全局对数</a> <small>2612.15164v1</small></li><li><a href="#paper-2612.15173v1">一阶相变中成核率计算的收敛性</a> <small>2612.15173v1</small></li><li><a href="#paper-2612.15192v1">弱耦合非阿贝尔规范理论的流体力学——碰撞算符谱、色散关系与非流体力学模式</a> <small>2612.15192v1</small></li><li><a href="#paper-2612.15266v1">Type-I 2HDM+a 模型中带电希格斯玻色子搜寻的基准点</a> <small>2612.15266v1</small></li><li><a href="#paper-2612.15293v1">超周边重离子碰撞中轻子对产生的软光子反冲与库仑修正</a> <small>2612.15293v1</small></li><li><a href="#paper-2612.15294v1">旁观者双夸克模型中的核子赝分布函数</a> <small>2612.15294v1</small></li><li><a href="#paper-2612.15304v1">DUNE 中 μ 中微子消失道中的长波长振荡</a> <small>2612.15304v1</small></li><li><a href="#paper-2612.15350v1">PYTHIA 8.3 中强子重散射的 GPU 加速</a> <small>2612.15350v1</small></li><li><a href="#paper-2612.15353v1">对 $B_s\to\tau^+\tau^-$ 的完美自旋分析</a> <small>2612.15353v1</small></li><li><a href="#paper-2612.15366v1">NLO QCD Laplace 求和规则下的 J^P=2^+ 轻杂化介子</a> <small>2612.15366v1</small></li><li><a href="#paper-2612.15376v1">e^+e^- 中 C-parameter 的 N^4LL+O(α_s^3) 计算</a> <small>2612.15376v1</small></li><li><a href="#paper-2612.15398v1">标准模型希格斯暴胀的标量谱指数</a> <small>2612.15398v1</small></li><li><a href="#paper-2612.15469v1">中微子亲暗费米子的超新星辐射：从自由流到捕获的自洽冷却限制</a> <small>2612.15469v1</small></li><li><a href="#paper-2612.15478v1">暗物质直接探测实验作为X射线频段引力波望远镜</a> <small>2612.15478v1</small></li></ol><h3>交叉列表（14）</h3><ol class="toc-list"><li><a href="#paper-2612.13822v1">打开费曼积分约化的黑箱</a> <small>2612.13822v1</small></li><li><a href="#paper-2612.13826v1">在Horndeski幂律暴胀中由平空间振幅自举领头标量双谱</a> <small>2612.13826v1</small></li><li><a href="#paper-2612.13853v1">黑洞微观态的非线性动力学</a> <small>2612.13853v1</small></li><li><a href="#paper-2612.14011v1">2026年诺贝尔物理学奖：利用南极深冰探索外层空间</a> <small>2612.14011v1</small></li><li><a href="#paper-2612.14036v1">手性费米子：像一双手套那样的基本粒子</a> <small>2612.14036v1</small></li><li><a href="#paper-2612.14079v1">重离子碰撞中喷注-介质相互作用的电磁探针</a> <small>2612.14079v1</small></li><li><a href="#paper-2612.14269v1">\mathcal{N}=4 超杨-米尔斯理论共线极限下三点能量关联子的次领头阶结果</a> <small>2612.14269v1</small></li><li><a href="#paper-2612.14311v1">通过 $\mu^+\to e^+\gamma\gamma$ 与 $\mathrm{M}\to\gamma\gamma$ 探测带电轻子味破坏相互作用</a> <small>2612.14311v1</small></li><li><a href="#paper-2612.14556v1">基于 $N_f=1$ 奇异夸克格点 QCD 对 2.6 GeV 以下赝标量系统的研究</a> <small>2612.14556v1</small></li><li><a href="#paper-2612.14565v1">相对论重离子碰撞中自旋-3/2重子的自旋极化与张量排列</a> <small>2612.14565v1</small></li><li><a href="#paper-2612.14868v1">宇宙微波背景中轻轴子样粒子的首个证据</a> <small>2612.14868v1</small></li><li><a href="#paper-2612.15317v1">探测器设计对利用宇宙探索者与爱因斯坦望远镜开展旋近阶段广义相对论检验的影响</a> <small>2612.15317v1</small></li><li><a href="#paper-2612.15406v1">Yang-Mills理论一阶形式的屏蔽质量展开</a> <small>2612.15406v1</small></li><li><a href="#paper-2612.15414v1">超子、囚禁中微子与等熵原中子星中夸克核的命运</a> <small>2612.15414v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.13821v1">
+  <div class="paper-head">
+    <h2>旋转场产生的宇宙扰动与重子不对称<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.13821v1" rel="noopener noreferrer">2612.13821v1</a>
+  </div>
+  <p class="original-title">Cosmic perturbations and baryon asymmetry from a rotating field</p>
+  <p class="meta"><strong>作者：</strong>Raymond T. Co、Keisuke Harigaya、Taegyu Lee、Aaron Pierce</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">astro-ph.CO</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文提出一种曲率子（curvaton）机制：由 Affleck-Dine 机制诱导的复标量场旋转同时产生宇宙扰动与重子不对称。该场的角向模式充当曲率子。场本身的重子数减轻子数（B-L）为零，但可通过一个破坏 B-L 的源所导致的 B-L 冻结（freeze-in）来解释观测到的重子不对称；该源可能与中微子质量的起源有关，也可能是一种新成分，例如 R 宇称破坏。旋转场携带近似对称性下的电荷，其电荷被破坏对称性的相互作用洗脱，从而产生宇宙的熵。由于熵与重子不对称来自同一来源，重子等曲率扰动可被自然压低；这与径向模式主导且场携带 B-L 的情形不同。作为示例，本文分析最小超对称标准模型中一个平坦方向的旋转动力学，并发展出计算洗脱率、重子不对称与等曲率扰动的形式体系。该情形给出局域非高斯性 f_NL = O(1)，并可通过暴胀期间负的哈勃诱导质量容纳观测到的谱指数。超伴子质量在 1–100 TeV 范围内与该情形相容。重子等曲率扰动可能处于 Simons 天文台观测能力范围之内。本文还讨论了可行的暗物质候选者。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>能否用单一旋转复标量场（由 Affleck-Dine 机制诱导）同时解释宇宙扰动与重子不对称，并避免过大的重子等曲率扰动？</p>
+    <h4>方法</h4><p>提出曲率子情形：场的角向模式作为曲率子；场 B-L 为零，通过破坏 B-L 的源实现 B-L 冻结产生重子不对称；电荷被对称性破坏相互作用洗脱产生熵。以最小超对称标准模型平坦方向为例，建立计算洗脱率、重子不对称与等曲率扰动的形式体系。</p>
+    <h4>主要发现</h4><p>熵与重子不对称同源，重子等曲率扰动被自然压低；给出局域非高斯性 f_NL = O(1)；负的哈勃诱导质量可容纳观测谱指数；超伴子质量 1–100 TeV 与情形相容；重子等曲率扰动可能处于 Simons 天文台观测范围内；并讨论了可行的暗物质候选者。</p>
+    <h4>局限与展望</h4><p>摘要未给出具体数值拟合或完整暗物质分析；该情形的适用范围受近似对称性、B-L 破坏源具体实现及暴胀期间哈勃诱导质量假设的限制。后续可检验 Simons 天文台对重子等曲率扰动的观测能力，并明确暗物质候选者与 B-L 破坏源（如中微子质量起源或 R 宇称破坏）的具体模型实现。</p>
+  </section>
+</article><article class="paper" id="paper-2612.13825v1">
+  <div class="paper-head">
+    <h2>喷注电荷分类器<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.13825v1" rel="noopener noreferrer">2612.13825v1</a>
+  </div>
+  <p class="original-title">Jet Charge Classifiers</p>
+  <p class="meta"><strong>作者：</strong>Katherine Fraser、Rabia Husain、Noah McNeal、Rashmish K. Mishra</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>过去十年间，喷注分类研究取得了巨大进展。然而，对于高度相似的样本，例如由 up 夸克与 down 夸克引发的喷注，或由 W^+ 与 W^- 引发的喷注，现有技术仍难以有效分类。已有工作表明，机器学习方法优于基于可观测量的传统方法（如 p_T 加权喷注电荷），但仍对输入参数化方式敏感。本文表明，洛伦兹等变网络与 Transformer 在分类性能和对输入参数化的鲁棒性两方面均优于先前方法；两类架构之间性能相当；这些改进依赖于对逐粒子电荷相关信息的使用。在 DELPHES 探测器模拟前后，均可观察到上述增益。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何对高度相似的喷注样本（如 up 与 down 夸克引发的喷注、W^+ 与 W^- 引发的喷注）进行有效分类，并降低分类方法对输入参数化方式的敏感性。</p>
+    <h4>方法</h4><p>采用洛伦兹等变网络与 Transformer 两类架构构建喷注电荷分类器，并与基于 p_T 加权喷注电荷的可观测量方法及先前的机器学习方法进行比较；在 DELPHES 探测器模拟前后分别评估性能。</p>
+    <h4>主要发现</h4><p>洛伦兹等变网络与 Transformer 在分类性能和对输入参数化的鲁棒性上均优于先前方法；两类架构之间性能相当；这些改进需要利用逐粒子电荷相关信息；在 DELPHES 探测器模拟前后均观察到上述增益。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限与后续方向。可合理推断：方法依赖逐粒子电荷相关信息，其在真实探测器条件下的可用性与重建质量可能影响实际应用；两类架构性能相当，后续或可进一步比较其计算成本与适用场景（此句为推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.13828v1">
+  <div class="paper-head">
+    <h2>强耦合下的热轴子产生<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.13828v1" rel="noopener noreferrer">2612.13828v1</a>
+  </div>
+  <p class="original-title">Thermal axion production at strong coupling</p>
+  <p class="meta"><strong>作者：</strong>Jondalar Kuß、Bruno Scheihing-Hitschfeld、Eamonn Weitz</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">astro-ph.CO</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>若热轴子曾与早期宇宙等离子体处于平衡态，则对其冻结丰度的测量有望进一步约束轴子模型参数。为此，就QCD轴子而言，必须在QCD相变附近及其以上温区准确建模热产生过程，而该温区微扰方法的适用性存疑。本文启动一项利用全息方法计算该温区轴子相互作用率的计划。作者首先在N=4超对称杨-米尔斯理论中完成计算，并与近期纯胶子格点结果进行比较；随后讨论将该结果外推至QCD的方案，进而计算轴子冻结丰度，这构成对强耦合效应如何影响热轴子对ΔN_eff贡献的首次研究。结果表明，与当前最先进的微扰方法所得结果相比，ΔN_eff的贡献有所降低。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在QCD相变附近及以上温区，微扰方法可靠性存疑，如何准确计算QCD轴子的热产生率及其对ΔN_eff的贡献。</p>
+    <h4>方法</h4><p>采用全息方法，先在N=4超对称杨-米尔斯理论中计算轴子相互作用率并与纯胶子格点结果比较，再提出外推至QCD的方案，据此计算轴子冻结丰度。</p>
+    <h4>主要发现</h4><p>在N=4 SYM中的计算可与近期纯胶子格点结果比较；将结果外推至QCD后计算得到的轴子冻结丰度显示，相较于当前最先进微扰方法，热轴子对ΔN_eff的贡献有所降低。</p>
+    <h4>局限与展望</h4><p>该工作为利用全息方法研究强耦合温区轴子热产生的首步，其外推方案及对ΔN_eff贡献降低的结论仍需进一步检验；后续可合理推断需完善外推至QCD的处理并评估系统不确定性，但原文未给出具体后续计划。</p>
+  </section>
+</article><article class="paper" id="paper-2612.13829v1">
+  <div class="paper-head">
+    <h2>用于暗物质探测器的分子晶体结构函数<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.13829v1" rel="noopener noreferrer">2612.13829v1</a>
+  </div>
+  <p class="original-title">Molecular Crystal Structure Functions for Dark Matter Detectors</p>
+  <p class="meta"><strong>作者：</strong>Carlos Blanco、Benjamin Lillard、Jack D. Shergold</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">cond-mat.mtrl-sci</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>有机分子晶体因其本征各向异性和低激发阈值，是方向性暗物质探测的主要候选材料。然而，分子晶体的响应并非其组成分子响应的简单叠加，而取决于分子的排列方式与相互作用。本文建立 Frenkel 激子模型，并扩展分子形状因子软件包 SCarFFF，以从第一性原理计算分子晶体的动态结构函数。该方法将晶体哈密顿量用分子形状因子表示，利用晶体对称性，并采用自动优化的 Ewald 分裂计算晶格求和；SCarFFF 可在 CPU 上约 2–5 分钟内计算包含前 80 个激子带的晶体结构函数。这一能力为面向方向性直接暗物质探测的分子晶体高通量筛选提供了可能。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何从第一性原理准确计算有机分子晶体用于方向性暗物质探测的动态结构函数，而非仅依赖组成分子的响应。</p>
+    <h4>方法</h4><p>构建 Frenkel 激子模型；将晶体哈密顿量表示为分子形状因子；利用晶体对称性；采用自动优化的 Ewald 分裂计算晶格求和；扩展 SCarFFF 软件包。</p>
+    <h4>主要发现</h4><p>SCarFFF 能够计算分子晶体的结构函数，包括前 80 个激子带，在 CPU 上耗时约 2–5 分钟。</p>
+    <h4>局限与展望</h4><p>原文指出该工作为分子晶体的高通量筛选开辟了道路；其具体适用范围与精度限制未在摘要中详述，需依据全文进一步评估。</p>
+  </section>
+</article><article class="paper" id="paper-2612.13866v1">
+  <div class="paper-head">
+    <h2>含质量夸克的精确喷注味标记<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.13866v1" rel="noopener noreferrer">2612.13866v1</a>
+  </div>
+  <p class="original-title">Precision Jet Flavor Tagging with Massive Quarks</p>
+  <p class="meta"><strong>作者：</strong>Andrew J. Larkoski、Daniel Reichelt</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>Winner-Take-All（WTA）喷注味算法是一种可在微扰论框架下计算的喷注味定义，能够保持目标喷注的精确运动学信息。本文将此前关于 WTA 喷注味的理论分析推广至含质量夸克的情形，并给出 LHCb 实验中 WTA 底味喷注截面的预言；该预言在对数精度上重求和至次领头对数（NLL），并与次领头阶（NLO）计算结果相匹配。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在保持喷注精确运动学的前提下，为含质量夸克的喷注给出可在微扰论框架下计算的喷注味定义，并给出相应的理论预言。</p>
+    <h4>方法</h4><p>将 Winner-Take-All（WTA）喷注味算法从无质量情形推广到含质量夸克情形；对 LHCb 实验中 WTA 底味喷注的截面进行计算，在对数精度上重求和至次领头对数（NLL），并与次领头阶（NLO）结果相匹配。</p>
+    <h4>主要发现</h4><p>原文给出了 LHCb 实验中 WTA 底味喷注截面的预言，该预言在对数精度上重求和至 NLL，并与 NLO 结果相匹配；同时表明 WTA 喷注味定义可推广至含质量夸克的情形，并保持目标喷注的精确运动学。</p>
+    <h4>局限与展望</h4><p>原文未讨论该推广在更高质量夸克味、其他对撞机或更高阶精度下的适用性；这些方向属于可合理推断的后续研究，需进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.13926v1">
+  <div class="paper-head">
+    <h2>对 \(T_{cc}^{+}\) 衰变有效场论耦合的贝叶斯确定<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.13926v1" rel="noopener noreferrer">2612.13926v1</a>
+  </div>
+  <p class="original-title">Bayesian determination of effective field theory couplings for $T_{cc}^{+}$ decays</p>
+  <p class="meta"><strong>作者：</strong>Andreas Kirchner、Jyotirmoy Roy</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文对双粲四夸克态 \(T_{cc}^{+}\) 的实验数据进行贝叶斯校准，以约束 XEFT 的 Wilson 系数。校准基于 LHCb 测量的 \(D^0D^0\) 与 \(D^+D^0\) 不变质量谱，并分别考虑固定结合能与可变结合能两种情形。所得的混合角分布倾向于同位旋 \(I=0\) 的 \(T_{cc}^{+}\)。将结合质量作为参数纳入校准后，得到其值为 \(0.541^{+0.184}_{-0.127}\) MeV，且混合角未发生变化。利用联合后验分布确定接触耦合与磁耦合，并讨论它们的相关性及对校准假设的依赖；特别地，在特定的无量纲归一化下，接触系数的中心值为量级一。最后讨论领头阶提取的局限性及其向已建立次领头阶强衰变计算的推广。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何利用 LHCb 的 \(D^0D^0\) 与 \(D^+D^0\) 不变质量谱数据，在 XEFT 框架下贝叶斯约束 \(T_{cc}^{+}\) 的 Wilson 系数，并确定其同位旋混合角、结合能以及接触耦合与磁耦合。</p>
+    <h4>方法</h4><p>对 LHCb 测量的 \(D^0D^0\) 和 \(D^+D^0\) 不变质量谱进行贝叶斯校准，分别采用固定结合能与可变结合能两种设定；将结合质量作为参数纳入校准，并利用联合后验分布提取接触耦合与磁耦合及其相关性。</p>
+    <h4>主要发现</h4><p>混合角分布倾向于同位旋 \(I=0\)；将结合质量作为参数时得到 \(0.541^{+0.184}_{-0.127}\) MeV，且混合角不变；在特定无量纲归一化下接触系数的中心值为量级一；文中还讨论了接触耦合与磁耦合的相关性及其对校准假设的依赖。</p>
+    <h4>局限与展望</h4><p>作者指出领头阶提取存在局限性，并讨论将其推广到已建立的次领头阶强衰变计算；具体推广效果需后续工作验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14006v1">
+  <div class="paper-head">
+    <h2>MARVEL实验对Migdal效应是否具有所声称的灵敏度？<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.14006v1" rel="noopener noreferrer">2612.14006v1</a>
+  </div>
+  <p class="original-title">Was the MARVEL Experiment Sensitive to the Migdal Effect?</p>
+  <p class="meta"><strong>作者：</strong>Peter Cox、Matthew J. Dolan、Christopher McCabe、Harry M. Quiney</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">physics.atom-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>Migdal效应指原子核突然反冲后引起的原子电离，被广泛用于扩展暗物质直接探测实验的灵敏度，但在中子散射实验中一直难以观测到。MARVEL合作组最近报告了Migdal效应的5σ观测；然而，其赖以作出Migdal解释的理论预言将氢的电离概率替换为氦的电离概率，并在未加证明的情况下断言两者一致。我们利用原子物理中早已确立的结果，计算了原子氢的电离概率，该结果在非相对论极限与突然极限下是精确的。在信号区域内，该概率比MARVEL所采用的值小约100倍。我们发现，预言的总Migdal信号被压低为原来的1/11，即0.42个事件；这与0.23个事件的预期本底一起，难以与观测到的6个事件相协调。因此，基于已发表的数据，MARVEL实验并不具备其所声称的对Migdal效应的灵敏度。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>MARVEL合作组宣称以5σ显著性观测到Migdal效应，但其理论预言依赖将氢的电离概率替换为氦的电离概率这一未经证明的假设；论文据此检验该实验对Migdal效应是否真正具有所声称的灵敏度。</p>
+    <h4>方法</h4><p>利用原子物理中早已确立的结果，在非相对论极限与突然极限下精确计算原子氢的电离概率，并与MARVEL所采用的电离概率及由此得到的预言信号事件数进行比较。</p>
+    <h4>主要发现</h4><p>在信号区域内，原子氢的电离概率比MARVEL采用的值小约100倍；预言的总Migdal信号因此被压低为原来的1/11，即0.42个事件，与0.23个事件的预期本底合计难以与观测到的6个事件相协调。</p>
+    <h4>局限与展望</h4><p>基于已发表数据，MARVEL实验不具备其所声称的对Migdal效应的灵敏度；该结论的适用范围限于论文所考察的信号区域与所采用的理论预言框架，后续需在更完整的原子物理输入与实验数据基础上重新评估。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14266v1">
+  <div class="paper-head">
+    <h2>在NuWro与NEUT事件发生器中以符合现实关联核子运动学的方式分离平均场与关联谱函数贡献<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.14266v1" rel="noopener noreferrer">2612.14266v1</a>
+  </div>
+  <p class="original-title">Separating mean-field and correlated spectral-function contributions with realistic correlated nucleon kinematics in the NuWro and NEUT event generators</p>
+  <p class="meta"><strong>作者：</strong>Rwik Dharmapal Banerjee、Jake McKean</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文给出$^{12}$C、$^{16}$O与$^{40}$Ar的谱函数（SF），其中平均场（MF）贡献与关联（CORR）贡献分别计算并分别存储，并将这些谱函数实现于NuWro与NEUT蒙特卡罗事件发生器中。MF分量由相对论平均场计算得到，并逐壳层分辨；CORR分量采用卷积模型，使CORR伙伴核子可依据被击中核子的动量与移出能进行条件抽样，而不强制严格的背对背运动学。谱函数以 inclusive $(e,e&#x27;)$ 散射数据为基准进行检验，其描述能力与既有谱函数相当。随后，作者将结果与MicroBooNE的 exclusive CC$1\mu2p0\pi$ 测量以及JSNS$^{2}$的单能缺失能量测量进行比较。在MicroBooNE中，采用现实的伙伴核子抽样使所选截面在NuWro中增加7%、在NEUT中增加2%，但这些效应小于两个发生器之间的差异；相比之下，与JSNS$^{2}$的比较显示，两个发生器中伙伴核子处理方式的影响一致，尤其是在双核子阈值附近。结果表明，现实短程关联（SRC）建模的影响依赖于所观测的物理量，并凸显了缺失能量测量在约束此类效应方面的潜力。本文所提出的框架为按下一代实验精度要求改进中微子事件发生器中的核结构与关联核子运动学提供了灵活的基础。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在NuWro与NEUT中微子事件发生器中分别处理并实现平均场与关联核子谱函数贡献，并使关联伙伴核子采用符合现实的运动学，从而评估其对不同观测量的影响。</p>
+    <h4>方法</h4><p>计算$^{12}$C、$^{16}$O与$^{40}$Ar的谱函数，将相对论平均场逐壳层得到的MF分量与基于卷积模型的CORR分量分开存储；在NuWro与NEUT中实现这些谱函数，CORR伙伴核子按被击中核子的动量与移出能条件抽样而非强制背对背；以inclusive $(e,e&#x27;)$ 数据做基准检验，并与MicroBooNE的exclusive CC$1\mu2p0\pi$ 测量及JSNS$^{2}$的单能缺失能量测量比较。</p>
+    <h4>主要发现</h4><p>谱函数对inclusive $(e,e&#x27;)$ 数据的描述与既有谱函数相当；在MicroBooNE中，现实伙伴抽样使所选截面在NuWro中增加7%、在NEUT中增加2%，但该效应小于两个发生器之间的差异；与JSNS$^{2}$的比较显示两个发生器中伙伴处理方式的影响一致，尤其在双核子阈值附近；现实SRC建模的影响依赖于所观测的物理量。</p>
+    <h4>局限与展望</h4><p>原文指出结果凸显缺失能量测量约束SRC建模的潜力，且该框架可为改进中微子事件发生器中的核结构与关联核子运动学提供灵活基础；其适用范围与局限未在摘要中进一步展开，后续方向属可合理推断而非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14361v1">
+  <div class="paper-head">
+    <h2>热力学约束的改进软墙全息QCD模型中的轻介子性质<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.14361v1" rel="noopener noreferrer">2612.14361v1</a>
+  </div>
+  <p class="original-title">Light-meson properties in a thermodynamically constrained holographic QCD model</p>
+  <p class="meta"><strong>作者：</strong>Wen-Yuan Peng、Jin-Yang Shen、Zhen Fang</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在Einstein–dilaton引力背景上构建了一个受热力学约束的改进软墙全息框架。通过选取适当的dilaton势并数值求解背景场方程，得到了零化学势下的QCD状态方程，其结果与格点结果吻合良好。在该背景中，采用改进软墙AdS/QCD模型计算了赝标量、矢量与轴矢介子的质量谱和衰变常数，以及中性π介子的跃迁形状因子，所得预言与实验数据吻合良好。为改进对标量介子谱的描述，进一步通过引入体标量场的z依赖四次耦合并修改其五维质量项来精化软墙部分；这些修改使得能够在统一的全息框架内同时描述赝标量、标量、矢量与轴矢介子谱。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在受热力学约束的全息QCD框架中统一描述轻介子（赝标量、标量、矢量、轴矢）的质量谱、衰变常数及中性π介子跃迁形状因子，并使状态方程与格点QCD一致。</p>
+    <h4>方法</h4><p>构建基于Einstein–dilaton引力背景的改进软墙全息框架：选取dilaton势并数值求解背景场方程得到零化学势QCD状态方程；在该背景中采用改进软墙AdS/QCD模型计算介子谱、衰变常数与跃迁形状因子；并通过引入体标量场的z依赖四次耦合及修改其五维质量项来精化软墙部分。</p>
+    <h4>主要发现</h4><p>所得零化学势QCD状态方程与格点结果吻合良好；赝标量、矢量与轴矢介子的质量谱和衰变常数以及中性π介子跃迁形状因子的预言与实验数据吻合良好；引入z依赖四次耦合和修改五维质量项后，可在统一全息框架内同时描述赝标量、标量、矢量与轴矢介子谱。</p>
+    <h4>局限与展望</h4><p>原文未讨论有限化学势、有限温度下的介子性质或更重介子 sector；所引入的标量 sector 修改属于唯象精化，其物理起源与普适性有待进一步检验；后续可合理推断的方向包括将框架推广至有限化学势与更宽温度范围，并检验其对其他强子观测量（如形状因子与衰变宽度）的预言能力。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14439v1">
+  <div class="paper-head">
+    <h2>关于中微子的本质与量子魔性<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.14439v1" rel="noopener noreferrer">2612.14439v1</a>
+  </div>
+  <p class="original-title">Regarding the Nature of Neutrinos and Quantum Magic</p>
+  <p class="meta"><strong>作者：</strong>Hieu The Pham、Martin Spinrath</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-th</span> <span class="tag">nucl-th</span> <span class="tag">quant-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>中微子是狄拉克费米子还是马约拉纳费米子仍是一个未决问题。近期有迹象表明，自然界可能偏好计算复杂度较低、可用称为“魔性”（magic）的量来度量的参数。本文在一个受早期宇宙启发的简化设定中，讨论狄拉克中微子或马约拉纳中微子的产生是否会导致更多的魔性。对于现实参数，狄拉克中微子所关联的魔性要少得多。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>中微子是狄拉克费米子还是马约拉纳费米子；以及在受早期宇宙启发的简化产生设定中，狄拉克中微子与马约拉纳中微子的产生哪一种对应更多的量子魔性。</p>
+    <h4>方法</h4><p>在一个受早期宇宙启发的简化设定中，分别考察狄拉克中微子与马约拉纳中微子的产生，并以“魔性”（magic）这一量度计算复杂度。</p>
+    <h4>主要发现</h4><p>对于现实参数，狄拉克中微子所关联的魔性远少于马约拉纳中微子。</p>
+    <h4>局限与展望</h4><p>原文仅给出简化设定下的结果，其结论对更完整的早期宇宙模型及更广泛参数范围的适用性尚不明确；后续可合理推断的方向是检验该魔性差异在更真实的中微子产生与演化场景中是否依然成立。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14456v1">
+  <div class="paper-head">
+    <h2>双希格斯二重态模型中的非可逆CP对称性<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.14456v1" rel="noopener noreferrer">2612.14456v1</a>
+  </div>
+  <p class="original-title">Non-Invertible CP Symmetries in the Two-Higgs-Doublet Model</p>
+  <p class="meta"><strong>作者：</strong>Hajime Otsuka</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文利用与超荷流耦合的有限拓扑壁，对可重整化双希格斯二重态模型中广义CP的量子实现进行分类。我们首先判定标量势与汤川相互作用中给定的CP对称性是否作为普通量子对称性存活；若该变换不存在普通实现，则给出有限壁将CP实现为非可逆对称性的充要条件。特别地，我们证明在超荷角 $\theta_Y=\pi/4$ 处，轻子特异性（Type-X）模型具有两个非可逆CP对称性：其一交换两个希格斯真空，其二在每个真空中均保持未破缺并禁止电子电偶极矩。Witten 效应在每个真空中对给定磁探针诱导出电荷；我们发现 $\theta_Y$ 与费米子质量行列式的相位共同确定这两个电荷之和（模基本电荷 $e$）。在最小纯电磁通量 $6\pi/e$ 下，普通CP所要求的相反电荷在两个真空中均不出现。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>可重整化双希格斯二重态模型中广义CP对称性的量子实现分类问题，即给定CP对称性是否作为普通量子对称性存活，以及在不存在普通实现时能否由有限拓扑壁实现为非可逆对称性。</p>
+    <h4>方法</h4><p>采用与超荷流耦合的有限拓扑壁框架，先判定标量势与汤川相互作用中CP变换的普通量子实现，再给出有限壁实现非可逆CP的充要条件；并在 $\theta_Y=\pi/4$ 的轻子特异性（Type-X）模型中具体分析，结合 Witten 效应讨论磁探针上的诱导电荷。</p>
+    <h4>主要发现</h4><p>在 $\theta_Y=\pi/4$ 处，轻子特异性（Type-X）模型具有两个非可逆CP对称性：一个交换两个希格斯真空，另一个在每个真空中均未破缺并禁止电子电偶极矩；Witten 效应在每个真空中对给定磁探针诱导电荷，$\theta_Y$ 与费米子质量行列式的相位确定这两个电荷之和（模基本电荷 $e$）；在最小纯电磁通量 $6\pi/e$ 下，普通CP所要求的相反电荷在两个真空中均不出现。</p>
+    <h4>局限与展望</h4><p>原文结论限于可重整化双希格斯二重态模型及所考察的有限拓扑壁框架，并特别针对 $\theta_Y=\pi/4$ 的轻子特异性（Type-X）情形；对其他超荷角、其他模型变体或非微扰紫外完成的可推广性尚需进一步研究，本文未作断言。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14500v1">
+  <div class="paper-head">
+    <h2>通过大气中微子对地核的层析成像对暗物质进行引力质谱分析<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.14500v1" rel="noopener noreferrer">2612.14500v1</a>
+  </div>
+  <p class="original-title">Gravitational Mass Spectrometry of Dark Matter via Atmospheric Neutrino Tomography of Earth&#x27;s Core</p>
+  <p class="meta"><strong>作者：</strong>Bipin Singh Koranga、Vivek Kumar Nautiyal</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>针对主要与中微子部门相互作用的暗物质（DM），量化其粒子质量在实验上存在显著障碍：天体物理与宇宙学探测仅能限制累积散射率，而对撞机或核反冲实验对中微子亲和的暗部门不敏感。本文提出引力热力学的一般定理：任何处于流体静力学平衡的天体都构成一个玻尔兹曼加权的引力质谱仪，可将非对称暗物质俘获于等温高斯核心内，其标高 $\rth\propto\sqrt{T_c/(\rho_c\mchi)}$ 仅由暗物质粒子质量 $\mchi$ 决定。当该核心束缚组分通过轻媒介子与活跃中微子耦合时，会产生局域物质势，从而对穿过地心的多GeV大气中微子形成依赖于质量的天顶角干涉视界 $\thedge\approx\arcsin(\rth/\Rearth)$。采用连续地球物理模型、与早期宇宙宇宙学一致且无反常的 $U(1)_{L_\mu-L_\tau}$ 基准，以及考虑非高斯角尾与相关通量系统误差的拓扑分辨探测器模拟，我们表明 IceCube-Upgrade 与 KM3NeT/ORCA 的联合6年曝光可解决 $N_\chi$--$\kappa$--$\mchi$ 与 CP 相位简并，同时确定地球内核电子密度 $\rhoIC Y_e$，探测低至 $\kappa=4.5\times10^{-17}\,\mathrm{eV^{-2}}$ 的有效耦合，以 $2.8\sigma$（$\Delta\chi^2=7.9$）排除均匀阶跃密度核心剖面，并将 $\mchi$ 精确重建至25\%精度以内。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何实验量化主要与中微子部门相互作用的暗物质粒子质量，并同时约束相关耦合与地球内部结构参数。</p>
+    <h4>方法</h4><p>提出引力热力学定理，将处于流体静力学平衡的天体视为玻尔兹曼加权引力质谱仪；结合等温高斯核心中暗物质标高与粒子质量的关系、轻媒介子诱导的局域物质势及大气中微子天顶角干涉视界，使用连续地球物理模型、无反常 $U(1)_{L_\mu-L_\tau}$ 基准和拓扑分辨探测器模拟，联合 IceCube-Upgrade 与 KM3NeT/ORCA 六年曝光进行分析。</p>
+    <h4>主要发现</h4><p>联合曝光可解决 $N_\chi$--$\kappa$--$\mchi$ 与 CP 相位简并，同时确定地球内核电子密度 $\rhoIC Y_e$，探测低至 $\kappa=4.5\times10^{-17}\,\mathrm{eV^{-2}}$ 的有效耦合，以 $2.8\sigma$（$\Delta\chi^2=7.9$）排除均匀阶跃密度核心剖面，并将 $\mchi$ 重建至25\%精度以内。</p>
+    <h4>局限与展望</h4><p>结果依赖于所采用的连续地球物理模型、特定 $U(1)_{L_\mu-L_\tau}$ 基准及模拟中的系统误差处理；对其他暗部门耦合结构、非等温核心或不同地球模型的适用性尚需进一步检验，后续可通过更长时间曝光与多探测器联合分析加以验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14503v1">
+  <div class="paper-head">
+    <h2>QCD求和规则下矢量ρ、K*和φ介子的领头扭度横向分布振幅研究<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.14503v1" rel="noopener noreferrer">2612.14503v1</a>
+  </div>
+  <p class="original-title">Leading-twist transverse distribution amplitudes of vector $ρ$, $K^\ast$ and $φ$ mesons within QCD sum rules</p>
+  <p class="meta"><strong>作者：</strong>Wan-Bing Luo、Hai-Jiang Tian、Ru-Meng Pan、Ya-Xiong Wang、Tao Zhong</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在背景场理论框架下，利用QCD求和规则研究轻矢量介子V=ρ、K*、φ的领头扭度横向分布振幅φ_{2;V}^⊥(x,μ)。考虑零阶ξ矩求和规则对Borel参数的依赖性，采用新的求和规则公式，得到了直至14阶的ξ矩⟨ξ^n⟩_{2;V}^⊥的数值。在μ=2 GeV时，结果为⟨ξ^2⟩_{2;ρ}^⊥=0.238^{+0.015}_{-0.014}、⟨ξ^1⟩_{2;K*}^⊥=-0.037^{+0.011}_{-0.010}、⟨ξ^2⟩_{2;K*}^⊥=0.233^{+0.016}_{-0.015}以及⟨ξ^2⟩_{2;φ}^⊥=0.225^{+0.013}_{-0.012}。通过对全部计算得到的⟨ξ^n⟩_{2;V}^⊥进行最小二乘拟合，获得了φ_{2;V}^⊥(x,μ)的行为。作为应用，本文进一步利用光锥QCD求和规则计算了半轻子衰变D→K*ℓν_ℓ的跃迁形状因子和分支比，发现分布振幅φ_{2;K*}^⊥(x,μ)的贡献占主导。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>轻矢量介子ρ、K*和φ的领头扭度横向分布振幅φ_{2;V}^⊥(x,μ)及其ξ矩如何确定，以及这些分布振幅在半轻子衰变D→K*ℓν_ℓ中的作用。</p>
+    <h4>方法</h4><p>在背景场理论框架下采用QCD求和规则，考虑零阶ξ矩求和规则对Borel参数的依赖性并采用新的求和规则公式，计算直至14阶的ξ矩，并用最小二乘法拟合分布振幅；进一步利用光锥QCD求和规则计算D→K*ℓν_ℓ的跃迁形状因子和分支比。</p>
+    <h4>主要发现</h4><p>在μ=2 GeV时得到⟨ξ^2⟩_{2;ρ}^⊥=0.238^{+0.015}_{-0.014}、⟨ξ^1⟩_{2;K*}^⊥=-0.037^{+0.011}_{-0.010}、⟨ξ^2⟩_{2;K*}^⊥=0.233^{+0.016}_{-0.015}、⟨ξ^2⟩_{2;φ}^⊥=0.225^{+0.013}_{-0.012}；通过最小二乘拟合获得了φ_{2;V}^⊥(x,μ)的行为；在D→K*ℓν_ℓ中，分布振幅φ_{2;K*}^⊥(x,μ)的贡献占主导。</p>
+    <h4>局限与展望</h4><p>原文未讨论计算的不确定度来源、高扭度修正或更高阶矩的截断效应；所得分布振幅的适用范围及拟合形式的外推可靠性有待进一步检验。后续可合理推断的方向包括：将类似框架推广至其他介子或更高扭度分布振幅，以及把所得分布振幅用于更多相关衰变过程的理论预言并与实验比较。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14546v1">
+  <div class="paper-head">
+    <h2>通过轴子门户的非阿贝尔矢量暗物质<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.14546v1" rel="noopener noreferrer">2612.14546v1</a>
+  </div>
+  <p class="original-title">Non-Abelian Vector Dark Matter via an Axion Portal</p>
+  <p class="meta"><strong>作者：</strong>Fatemeh Afzalzadeh、Sepehr Hassanabadi、Sara Khatibi</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究一种多组分暗物质框架，其中非阿贝尔 $SU(2)_R$ 隐藏扇区通过类轴子粒子（ALP）门户与标准模型（SM）相互作用。在该构造中，有质量的 $SU(2)_R$ 规范玻色子质量简并，可作为可行的暗物质候选者。由于 ALP 与 SM 费米子场的相互作用是圈图诱导的，并受到对称性破缺标度 $f_a$ 的压低，该模型能够自然地规避严格的直接探测限制。在假定早期宇宙处于热平衡的前提下，我们通过热冻结机制评估暗物质产生，并证明在较宽的暗物质质量和 ALP 质量范围内可以成功重现观测到的遗迹丰度。最后，我们将可行参数空间与来自间接探测、地面对撞机搜寻、束流收集实验和天体物理冷却限制的一系列综合约束进行对照，识别出有前景的近共振窗口和未被排除的窗口。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>研究一个通过类轴子粒子（ALP）门户与标准模型通信的非阿贝尔 $SU(2)_R$ 隐藏扇区多组分暗物质框架，其中质量简并的 $SU(2)_R$ 规范玻色子作为暗物质候选者，并考察其能否重现遗迹丰度并满足现有实验与天体物理约束。</p>
+    <h4>方法</h4><p>在假定早期宇宙热平衡的条件下，采用热冻结机制计算暗物质产生；利用 ALP 与 SM 费米子相互作用为圈图诱导且受对称性破缺标度 $f_a$ 压低的特性分析直接探测规避；并将可行参数空间与间接探测、地面对撞机搜寻、束流收集实验及天体物理冷却限制进行对照。</p>
+    <h4>主要发现</h4><p>原文表明：质量简并的 $SU(2)_R$ 规范玻色子是可行的暗物质候选者；ALP 与 SM 费米子场的圈图诱导、受 $f_a$ 压低的相互作用使模型自然规避严格直接探测限制；通过热冻结机制可在较宽的暗物质与 ALP 质量范围内成功重现观测到的遗迹丰度；综合约束对照识别出有前景的近共振窗口和未被排除的窗口。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论模型局限或后续方向；基于其结论可合理推断，近共振窗口与未被排除窗口可作为未来实验搜寻的优先目标，而更精细的圈图计算、非热产生机制或更广泛的约束组合可能进一步检验该框架，但这些均属推断而非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14766v1">
+  <div class="paper-head">
+    <h2>曲率与/或挠率引力理论的有效场论<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.14766v1" rel="noopener noreferrer">2612.14766v1</a>
+  </div>
+  <p class="original-title">Effective Field Theory for Gravitational Theories with Curvature and/or Torsion</p>
+  <p class="meta"><strong>作者：</strong>Philipp Neckam、Mario Pitschmann</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">gr-qc</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文综述引力的有效场论处理，并将其从纯曲率理论推广至具有非零挠率的理论。我们首先讨论广义相对论、远平行引力与庞加莱引力的规范结构，并分析若干具体模型。随后，我们为所考察的全部理论构造规范固定作用量以及 Faddeev-Popov 鬼场部分，并得到三次与四次鬼场顶点。利用自旋投影算符形式，我们计算传播子并提取各模型所包含的物理自由度。接着，我们给出所有理论的三次与四次引力顶点。作为一致性检验，我们计算树阶的四引力子散射振幅，并与广义相对论的结果进行比较。最后，我们还考虑物质与理论的耦合，给出三次与四次物质-引力顶点。本文给出的传播子与相互作用顶点足以计算至多含一个外线引力子的 $2\to2$ 散射的单圈振幅。所有计算均在补充的 Mathematica 笔记本中自动化实现，可方便地应用于任何以曲率和/或挠率表述的其他引力理论。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何将引力的有效场论处理从纯曲率理论推广到具有非零挠率的引力理论，并系统给出规范固定、鬼场、传播子、引力顶点及物质耦合，以支持相关单圈振幅计算。</p>
+    <h4>方法</h4><p>讨论广义相对论、远平行引力与庞加莱引力的规范结构并分析具体模型；构造规范固定作用量与 Faddeev-Popov 鬼场部分并导出三次、四次鬼场顶点；采用自旋投影算符形式计算传播子并提取物理自由度；导出三次、四次引力顶点；通过树阶四引力子散射振幅与广义相对论结果比较进行一致性检验；给出物质-引力三次、四次顶点；计算在补充 Mathematica 笔记本中自动化实现。</p>
+    <h4>主要发现</h4><p>原文明确给出所考察理论的规范固定作用量、Faddeev-Popov 鬼场部分及三次与四次鬼场顶点；通过自旋投影算符形式得到传播子并提取各模型的物理自由度；给出所有理论的三次与四次引力顶点；完成树阶四引力子散射振幅计算并与广义相对论结果比较；给出物质与理论耦合的三次与四次物质-引力顶点；并指出所给传播子与相互作用顶点足以计算至多含一个外线引力子的 $2\to2$ 散射单圈振幅。</p>
+    <h4>局限与展望</h4><p>原文指出所有计算已在补充 Mathematica 笔记本中自动化，可方便地应用于任何以曲率和/或挠率表述的其他引力理论；其给出的传播子与顶点适用于至多含一个外线引力子的 $2\to2$ 散射单圈振幅计算。关于更一般振幅、更高圈阶或更广泛理论类别的适用性，原文未作明确结论，需谨慎推断。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14845v1">
+  <div class="paper-head">
+    <h2>化学势依赖的 Polyakov-Nambu-Jona-Lasinio 模型的热力学<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.14845v1" rel="noopener noreferrer">2612.14845v1</a>
+  </div>
+  <p class="original-title">Thermodynamics of chemical potential dependent Polyakov-Nambu-Jona-Lasinio model</p>
+  <p class="meta"><strong>作者：</strong>Narayan Singh Yadav、S Somorendro Singh</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>在扩展的 Nambu-Jona-Lasinio 框架中，夸克与由 Polyakov 圈编码的时序胶子背景耦合，本文研究退禁闭与手征对称性恢复之间的联系，并考察 Polyakov 圈动力学如何修正热力学可观测量、如何塑造有限温度与有限夸克化学势下强相互作用物质的相结构。我们计算了两味（Nf = 2）、三色（Nc = 3）的 Polyakov 圈扩展 Nambu-Jona-Lasinio（PNJL）模型在有限温度和有限夸克化学势下的热力学行为。热力学性质通过在有限温度和化学势下采用平均场近似求解热力学方程得到。结果表明，夸克化学势的存在会影响相变与手征对称性恢复：随着密度增加，临界温度向较低值移动；所计算的全部热力学量均表现出这一行为。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在 PNJL 模型中，退禁闭与手征对称性恢复之间有何联系，Polyakov 圈动力学如何修正热力学可观测量并影响有限温度、有限夸克化学势下强相互作用物质的相结构。</p>
+    <h4>方法</h4><p>在 Nf = 2、Nc = 3 的 Polyakov 圈扩展 Nambu-Jona-Lasinio（PNJL）模型中，于有限温度和有限夸克化学势下采用平均场近似求解热力学方程，计算热力学性质。</p>
+    <h4>主要发现</h4><p>夸克化学势的存在影响相变与手征对称性恢复：随密度增加，临界温度向较低值移动；所计算的全部热力学量均表现出这一行为。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论模型局限或后续方向；基于平均场近似与两味、三色设定，可合理推断其结果适用于该近似与参数范围内的定性描述，定量结论可能需超出平均场或考虑更真实夸克质量与更广参数空间的进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14906v1">
+  <div class="paper-head">
+    <h2>面向 N_f=0、2 与 2+1+1 味的神经网络全息 QCD：状态方程与临界端点<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.14906v1" rel="noopener noreferrer">2612.14906v1</a>
+  </div>
+  <p class="original-title">Neural-network holographic QCD for $N_f=0$, $2$, and $2+1+1$ flavors: Equation of state and critical endpoint</p>
+  <p class="meta"><strong>作者：</strong>De-Xing Zhu、De-Fu Hou、Long-Gang Pang</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>直接格点 QCD 模拟无法覆盖相图中可能存在的临界端点（CEP）区域。本文采用神经网络全息框架，从 N_f=0、2 与 2+1+1 味的格点热力学数据重构五维 Einstein–Maxwell–dilaton（EMD）模型的翘曲因子 A(z)；对含动力学夸克的系统，还同时重构规范动能函数 f(z)。在三种系统中，熵密度均对几何结构施加约束；对动力学夸克情形，二阶重子数磁化率 χ_2^B 以及 μ_B/T=1 处重子密度的 Taylor 估计在 μ_B 领头阶之外对规范部分施加约束。重构得到的零密度状态方程在各自的标定区间内与格点结果一致。对 2+1+1 味， crossover 曲率 κ_2≃0.013 与格点 QCD 相符，尽管 crossover 线并未用于拟合。黑洞分支在重π介子的两味拟合中于 (T,μ_B)≈(174,538) MeV 附近合并，在物理质量的 (2+1+1) 味拟合中于 ≈(100,893) MeV 附近合并；本文以这些合并点估计 CEP。物理质量估计位于奇异数中性 QCD 在 2σ 下排除的 μ_B&lt;450 MeV 区域之外。固定 μ_B 的等面积线斜率与 Clausius–Clapeyron 值相差 31%–62%，限制了将其解释为平衡共存边界。在低温强子共振气体（HRG）匹配协议取 5% 容差时，(2+1+1) 味端点中心估计移至约 (95,962) MeV，而低密度 crossover 温度与曲率变化很小。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在格点 QCD 无法直接模拟的有限重子化学势区域，如何从 N_f=0、2 与 2+1+1 味的格点热力学数据确定五维全息 EMD 模型，并据此估计 QCD 临界端点（CEP）的位置。</p>
+    <h4>方法</h4><p>采用神经网络全息框架，从格点热力学量重构翘曲因子 A(z)；对含动力学夸克情形同时重构规范动能函数 f(z)。以熵密度约束几何，并以二阶重子数磁化率 χ_2^B 和 μ_B/T=1 处重子密度的 Taylor 估计约束规范部分；由黑洞分支合并估计 CEP，并与格点 crossover 曲率及 Clausius–Clapeyron 关系比较。</p>
+    <h4>主要发现</h4><p>重构的零密度状态方程在各自标定区间内与格点结果一致；2+1+1 味的 κ_2≃0.013 与格点 QCD 相符，且 crossover 线未用于拟合。黑洞分支合并点估计为：重π介子两味拟合约 (174,538) MeV，物理质量 (2+1+1) 味拟合约 (100,893) MeV；后者位于 2σ 下排除的 μ_B&lt;450 MeV 区域之外。固定 μ_B 等面积线斜率与 Clausius–Clapeyron 值相差 31%–62%。HRG 匹配取 5% 容差时，(2+1+1) 味端点中心估计移至约 (95,962) MeV，低密度 crossover 温度与曲率变化很小。</p>
+    <h4>局限与展望</h4><p>等面积线斜率与 Clausius–Clapeyron 值的显著偏差表明，将其解释为平衡共存边界存在局限；CEP 估计依赖 HRG 匹配容差与拟合方案，物理质量情形下的中心值仍落在格点排除区域之外，提示该全息重构对 CEP 的定量预言尚需独立检验。后续可合理推断的方向包括：改进低温匹配协议、引入更多格点约束量以减小规范部分的不确定性，以及系统评估不同味数与质量设置下合并点估计的稳健性。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14995v1">
+  <div class="paper-head">
+    <h2>ALP与介子混合及由ALP-胶子、ALP-夸克相互作用产生的双光子耦合<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.14995v1" rel="noopener noreferrer">2612.14995v1</a>
+  </div>
+  <p class="original-title">ALP-Meson Mixing and Diphoton Couplings from ALP-Gluon and ALP-Quark Interactions</p>
+  <p class="meta"><strong>作者：</strong>Jin Hao、Jin-Bao Wang、Zhi-Hui Guo</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>双光子衰变是探测类轴子粒子（ALP）的重要途径，其双光子耦合会通过与中性赝标量介子π^0、η和η&#x27;的混合获得显著的强子贡献。本文保留ALP裸质量，并允许ALP-胶子耦合以及味对角ALP导数耦合至轻夸克轴矢流，在U(3)手征微扰理论框架下重新研究ALP–π^0–η–η&#x27;混合，计算至次领头阶的ALP质量移动以及四个态的双光子振幅，其中包含强同位旋破缺的线性项。我们明确验证了ALP质量修正与完整的a→γγ振幅均不依赖于轴矢夸克场旋转的选取。在QCD轴子极限下，轴子-夸克耦合的贡献在轴子质量平方中至O(1/f_a^2)消失，在双光子耦合中至O(1/f_a)消失，其中f_a为轴子衰变常数。由模型无关的轴子-胶子相互作用给出的轴子双光子耦合与近期格点QCD结果完全一致。在ALP情形下，低ALP质量时不同ALP-夸克耦合给出相似的质量修正与双光子耦合；在较高质量时，这两个量对ALP-夸克耦合更为敏感，其对双光子振幅的贡献可与ALP-胶子相互作用所诱导的贡献相当。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>ALP与中性赝标量介子π^0、η、η&#x27;的混合如何影响ALP质量及双光子耦合，以及ALP-胶子与味对角ALP-夸克相互作用在其中扮演何种角色。</p>
+    <h4>方法</h4><p>在U(3)手征微扰理论中保留ALP裸质量，引入ALP-胶子耦合与味对角ALP导数耦合至轻夸克轴矢流，重新处理ALP–π^0–η–η&#x27;混合，并计算至次领头阶（含强同位旋破缺线性项）的ALP质量移动与四个态的双光子振幅；同时检验结果对轴矢夸克场旋转的依赖性。</p>
+    <h4>主要发现</h4><p>ALP质量修正与完整a→γγ振幅不依赖于轴矢夸克场旋转的选取；在QCD轴子极限下，轴子-夸克耦合对轴子质量平方的贡献至O(1/f_a^2)消失、对双光子耦合的贡献至O(1/f_a)消失；由模型无关轴子-胶子相互作用得到的轴子双光子耦合与近期格点QCD结果完全一致；低ALP质量时不同ALP-夸克耦合给出相似的质量修正与双光子耦合，较高质量时二者对ALP-夸克耦合更敏感，且其双光子振幅贡献可与ALP-胶子相互作用诱导的贡献相当。</p>
+    <h4>局限与展望</h4><p>原文未讨论超出所采用有效理论框架的适用范围；可合理推断，在较高质量区间需更细致地处理ALP-夸克耦合以精确预言双光子耦合，且本文结果可为未来与格点QCD及实验数据的进一步对比提供依据。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15015v1">
+  <div class="paper-head">
+    <h2>利用独家π⁰产生中的GTMD探测夸克轨道角动量<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15015v1" rel="noopener noreferrer">2612.15015v1</a>
+  </div>
+  <p class="original-title">Probing quark orbital angular momentum with GTMDs in exclusive $π^0$ production</p>
+  <p class="meta"><strong>作者：</strong>Kauship Saha、Bheemsehan Gurjar</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究了在电子-离子对撞机（EIC）及中国电子-离子对撞机（EicC）能量下，独家π⁰电产生过程中的sin 2φ方位角自旋不对称性，将其作为通过广义横向动量分布（GTMDs）探测夸克轨道角动量（OAM）的探针。该不对称性来源于散射电子的横向动量与反冲质子的横向动量转移之间的关联。在基于软壁AdS/QCD框架的光前旁观者模型内，我们计算了sin 2φ不对称性，并展示了其在EIC和EicC运动学下对偏度参数的依赖。我们发现该不对称性在所考虑的运动学区域内相当可观且保持为负，表明其对夸克OAM具有潜在的可测量敏感性。作为对模型的检验，我们还计算了杰斐逊实验室CLAS实验所探索运动学区域内独家π⁰电产生的非极化截面，并与现有数据取得良好一致。这些结果支持该模型用于研究对OAM敏感的可观测量的适用性，并推动将独家π⁰电产生作为未来EIC和EicC测量中探测夸克轨道动力学的有前景的通道。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在EIC和EicC能量下的独家π⁰电产生中，利用sin 2φ方位角自旋不对称性通过GTMDs探测夸克轨道角动量。</p>
+    <h4>方法</h4><p>在基于软壁AdS/QCD框架的光前旁观者模型中，计算sin 2φ不对称性及其对偏度参数的依赖，并计算非极化截面以与CLAS实验数据对比验证模型。</p>
+    <h4>主要发现</h4><p>在所考虑的运动学区域内，sin 2φ不对称性相当可观且保持为负，表明对夸克OAM具有潜在的可测量敏感性；模型计算的非极化截面与CLAS实验现有数据良好一致。</p>
+    <h4>局限与展望</h4><p>该模型适用于研究对OAM敏感的可观测量，独家π⁰电产生可作为未来EIC和EicC测量中探测夸克轨道动力学的有前景通道；上述结论基于特定模型与运动学范围，实际探测能力仍需实验进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15020v1">
+  <div class="paper-head">
+    <h2>利用半轻子 D_(s)、B 衰变探测 φ-ω 混合<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15020v1" rel="noopener noreferrer">2612.15020v1</a>
+  </div>
+  <p class="original-title">Probing $\unicode{x03D5}$-$ω$ mixing with semileptonic $D_{(s)}, B$ decays</p>
+  <p class="meta"><strong>作者：</strong>Jin-Yang Shen、Shan Cheng、Di Wang、Si-Jia Wen</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>φ-ω 混合为研究同位旋标量矢量介子扇区中 SU(3) 味对称性破缺提供了一种干净的探针，且不受使 η-η′ 混合复杂化的 QCD 轴 U(1)_A 反常影响。本文结合 D_(s)、B → ω, φ 的光锥求和规则计算与相关半轻子衰变的现有数据，并辅以电磁衰变约束，提取混合参数。得到较小的混合角 φ = -3.17^{+4.43}_{-3.69} 度，以及质量乘纵向衰变常数 G_n^∥ = 0.176^{+0.020}_{-0.025} GeV^2、G_s^∥ = 0.225^{+0.009}_{-0.009} GeV^2 和横向衰变常数 f_n^⊥(1 GeV) = 0.160^{+0.018}_{-0.014} GeV、f_s^⊥(1 GeV) = 0.233^{+0.007}_{-0.007} GeV。基于这些结果预测了 OZI 压低道，其中 B(D_s → ωe^+ν_e) 可达 10^{-4} 量级，有望在近期测量中检验，并为区分这些 OZI 压低衰变中的弱湮灭机制与味混合机制提供决定性基准。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何利用半轻子 D_(s)、B 衰变提取 φ-ω 混合参数，并检验 OZI 压低衰变中弱湮灭与味混合两种机制的区分。</p>
+    <h4>方法</h4><p>结合 D_(s)、B → ω, φ 的光锥求和规则计算与相关半轻子衰变的现有实验数据，并辅以电磁衰变约束，联合提取混合角及纵、横向衰变常数。</p>
+    <h4>主要发现</h4><p>得到混合角 φ = -3.17^{+4.43}_{-3.69} 度，G_n^∥ = 0.176^{+0.020}_{-0.025} GeV^2、G_s^∥ = 0.225^{+0.009}_{-0.009} GeV^2、f_n^⊥(1 GeV) = 0.160^{+0.018}_{-0.014} GeV、f_s^⊥(1 GeV) = 0.233^{+0.007}_{-0.007} GeV；并据此预测 OZI 压低道，其中 B(D_s → ωe^+ν_e) 可达 10^{-4} 量级。</p>
+    <h4>局限与展望</h4><p>混合角的不确定度仍较大，结果的可靠性依赖光锥求和规则计算与现有数据的精度；所预测的 OZI 压低道若能在近期实验中测量，可检验弱湮灭与味混合机制的区分，但这一检验潜力属于原文的预期而非已证实结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15080v1">
+  <div class="paper-head">
+    <h2>微扰QCD方法下B介子四体半轻衰变至P波轻介子对<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15080v1" rel="noopener noreferrer">2612.15080v1</a>
+  </div>
+  <p class="original-title">Four-body $B$ meson semileptonic decays to $P$-wave light meson pairs in the perturbative QCD approach</p>
+  <p class="meta"><strong>作者：</strong>Chao-Qi Zhang、Da-Cheng Yan、Zhou Rui、Zhi-Peng Xing、Ya Li、Hsiang-nan Li、Rui-Lin Zhu</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在微扰QCD（PQCD）方法框架下研究四体味改变中性流衰变 $B\to P_1P_2\ell^+\ell^-$，其中 $P$ 波介子对 $P_1P_2$ 包括 $\pi\pi$、$K\pi$ 和 $K\bar{K}$。针对与矢量、轴矢量、张量及赝张量 $b\to q$（$q=d,s$）跃迁相关的 $B\to P_1P_2$ 形状因子，作者在双轻子不变质量平方 $q^2$ 的低值区域，采用包含中间共振有限宽度的双介子分布振幅进行计算。随后，以 $q^2$ 与介子对不变质量平方 $s$ 为变量的双变量参数化形式拟合PQCD结果，并外推至高 $q^2$ 区域。利用在整个相空间得到的形状因子，作者预言了微分与积分分支比、考虑低 $q^2$ 处轻子质量与阈值效应的轻子味普适性比值、直接 $CP$ 不对称性以及不同 $q^2$ 区间内的角观测量，并指出部分角观测量与现有数据存在显著偏离。这些预言可在LHCb与Belle II的未来测量中检验。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究 $B\to P_1P_2\ell^+\ell^-$（$P_1P_2=\pi\pi,K\pi,K\bar{K}$）四体味改变中性流衰变，在PQCD框架下计算相关 $B\to P_1P_2$ 形状因子，并据此预言分支比、轻子味普适性比值、直接 $CP$ 不对称性及角观测量。</p>
+    <h4>方法</h4><p>采用微扰QCD（PQCD）方法，使用包含中间共振有限宽度的双介子分布振幅，在低 $q^2$ 区域计算与矢量、轴矢量、张量及赝张量 $b\to q$ 跃迁相关的形状因子；以 $q^2$ 和介子对不变质量平方 $s$ 的双变量参数化拟合PQCD结果并外推至高 $q^2$，再将全相空间的形状因子用于预言各物理量。</p>
+    <h4>主要发现</h4><p>原文明确报告：得到了全相空间的形状因子，并据此给出微分与积分分支比、计入低 $q^2$ 处轻子质量与阈值效应的轻子味普适性比值、直接 $CP$ 不对称性以及不同 $q^2$ 区间内的角观测量；同时注意到部分角观测量与现有数据存在显著偏离。</p>
+    <h4>局限与展望</h4><p>原文指出相关预言可在LHCb与Belle II的未来测量中检验。形状因子在高 $q^2$ 区域依赖参数化外推，其可靠性受外推方案限制；双变量参数化及双介子分布振幅中共振宽度处理的不确定性亦可能影响预言精度（此点属合理推断，原文未展开讨论）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15090v1">
+  <div class="paper-head">
+    <h2>MC@NLO 与 Pythia8 的局域反冲匹配：t 道单顶夸克产生的概念验证<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15090v1" rel="noopener noreferrer">2612.15090v1</a>
+  </div>
+  <p class="original-title">MC@NLO matching to Pythia8 with local recoil: a proof of concept for t-channel single-top production</p>
+  <p class="meta"><strong>作者：</strong>Rikkert Frederix、Paolo Torrielli</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>在 MadGraph5_aMC@NLO 中，MC@NLO 与 Pythia8 的匹配是针对簇射的全局反冲方案定义的。对于具有 t 道色单态交换的过程（例如 t 道单顶夸克产生），这些全局反冲方案不遵守辐射的色相干性，而簇射的局域反冲则只由发射体的色伴侣吸收反冲。我们给出了针对稳定顶夸克 t 道产生的、采用局域反冲的 MC@NLO 与 Pythia8 匹配的概念验证实现。此外，我们研究了簇射核的两种修正，使簇射具备该过程实发射矩阵元的软极限和共线极限。与全局反冲相比，局域反冲对大多数包容性观测量仅改变百分之几，但使顶夸克与领头喷注之间快度区间内存在第二个喷注的事例率降低约 25% 至 45%。这一降低远大于局域反冲预言对硬标度和簇射起始标度的依赖，而全局反冲预言则强烈依赖于簇射起始标度。对于顶夸克与领头喷注之间快度区间内的辐射，采用局域反冲的 POWHEG 预言介于局域反冲与全局反冲的 MC@NLO 预言之间。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在 t 道单顶夸克产生这类具有 t 道色单态交换的过程中，如何将 MC@NLO 与 Pythia8 簇射以局域反冲方案匹配，并评估其对预言的影響。</p>
+    <h4>方法</h4><p>在 MadGraph5_aMC@NLO 框架下实现 MC@NLO 与 Pythia8 的局域反冲匹配（针对稳定顶夸克的 t 道产生），并研究簇射核的两种修正以再现实发射矩阵元的软极限和共线极限；比较局域反冲与全局反冲的预言，并考察对硬标度和簇射起始标度的依赖。</p>
+    <h4>主要发现</h4><p>局域反冲相对全局反冲使大多数包容性观测量仅变化百分之几，但使顶夸克与领头喷注之间快度区间内存在第二个喷注的事例率降低约 25% 至 45%；该降低远大于局域反冲预言对硬标度和簇射起始标度的依赖，而全局反冲预言强烈依赖簇射起始标度；对于该快度区间内的辐射，采用局域反冲的 POWHEG 预言介于局域反冲与全局反冲的 MC@NLO 预言之间。</p>
+    <h4>局限与展望</h4><p>该工作为概念验证，仅针对稳定顶夸克的 t 道产生，尚未涵盖顶夸克衰变等更真实的情形；其结论向其他具有色单态交换的过程及完整实验模拟的可推广性有待进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15108v1">
+  <div class="paper-head">
+    <h2>通过Clockwork机制压低的门户衰变的超重暗物质——用KM3-230213A检验“ν-噩梦暗物质”？<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15108v1" rel="noopener noreferrer">2612.15108v1</a>
+  </div>
+  <p class="original-title">Superheavy Dark Matter Decaying through Clockwork-Suppressed Portal - Probing &quot;$ν$-Nightmare Dark Matter&quot; with KM3-230213A?</p>
+  <p class="meta"><strong>作者：</strong>O. Deligny</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文提出一种超重暗物质模型，其中决定暗物质寿命的微弱耦合由clockwork机制产生。暗物质粒子为质量 M_χ∼10^9 GeV 的费米子 χ，被认定为clockwork链的手征模；该模在链的一端呈指数局域化，其质量由该端的Majorana项产生，而衰变产物位于相反的一端。因此，其有效耦合随链长指数压低，而基本参数为 O(1) 量级。Z_2 对称性、相互作用的局域性以及近似轻子数对称性禁止了更快的衰变通道，且不会为Higgs质量引入等级问题。主导衰变通道产生一个右手中微子和一个轻的赝Goldstone标量，末态不含标准模型粒子，因此没有电弱或QCD级联，也没有伽马射线。活跃中微子仅通过赝Dirac右手中微子在宇宙学距离上的振荡出现。该模型因此为仅含中微子、河外且各向同性的信号提供了一个可检验框架，其截断能量为 E=M_χ/2。我们在寿命—质量平面上给出Pierre Auger天文台和IceCube的约束，τ_χ≳10^{20} yr，并将该框架应用于超高能事件KM3-230213A。由该单事件推断的通量与这些限制存在张力，根据匹配程序和参数选择的不同，张力因子约为二到数十。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究超重暗物质如何获得足够长的寿命并给出可观测的中微子信号，以及该框架能否解释超高能中微子事件KM3-230213A。</p>
+    <h4>方法</h4><p>构建基于clockwork机制的超重费米子暗物质模型，利用链端指数局域化压低有效耦合，并通过Z_2对称性、相互作用局域性和近似轻子数对称性禁止快速衰变通道；在寿命—质量平面上推导Pierre Auger天文台和IceCube的约束，并将模型应用于KM3-230213A事件。</p>
+    <h4>主要发现</h4><p>模型的主导衰变通道产生右手中微子和轻赝Goldstone标量，末态不含标准模型粒子，因此没有电弱或QCD级联和伽马射线；活跃中微子仅通过赝Dirac右手中微子在宇宙学距离上的振荡出现；信号为仅含中微子、河外且各向同性，截断能量为 E=M_χ/2；由Pierre Auger天文台和IceCube得到 τ_χ≳10^{20} yr 的约束；由KM3-230213A单事件推断的通量与这些限制存在张力，张力因子约为二到数十，具体取决于匹配程序和参数选择。</p>
+    <h4>局限与展望</h4><p>论文明确指出张力依赖于匹配程序和参数选择，因此该单事件解释尚不构成确证；模型适用于超重暗物质通过clockwork压低门户衰变产生仅中微子信号的场景，其可检验性依赖于对KM3-230213A等事件的进一步观测与更精确的通量匹配；后续方向可合理推断为改进事件匹配程序、积累更多超高能中微子事件以检验或排除该框架。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15126v1">
+  <div class="paper-head">
+    <h2>由偏序集生成的新 web 混合矩阵<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15126v1" rel="noopener noreferrer">2612.15126v1</a>
+  </div>
+  <p class="original-title">New web mixing matrices from posets</p>
+  <p class="meta"><strong>作者：</strong>Chris D. White</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>Web 混合矩阵是 QCD 散射振幅中纠缠色自由度与运动学自由度的数学对象，其定义纯属组合性质，因而具有跨学科意义。近期，关于 web 混合矩阵性质的分类研究重新受到关注，包括针对固定胶子数目的新计算工具。受此推动，本文重新审视偏序集（posets）组合学与 web 图之间已知的关联，并显式求解了一类特定的 web 族，其中包含任意数目的胶子。文中将已有结果作为检验予以重现。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何利用偏序集的组合学与 web 图之间的已知关联，显式求解含任意数目胶子的一类特定 web 族，并检验其与已有结果的一致性。</p>
+    <h4>方法</h4><p>重新审视偏序集组合学与 web 图之间的关系，针对一类特定 web 族进行显式求解，并以已有结果作为检验。</p>
+    <h4>主要发现</h4><p>显式求解了一类包含任意数目胶子的特定 web 族，并重现了已有结果作为检验。</p>
+    <h4>局限与展望</h4><p>摘要未讨论该求解方法的局限性或适用范围；后续可合理推断的方向包括将这一偏序集方法推广至更一般的 web 族或用于 web 混合矩阵性质的系统分类，但这仅为推断。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15164v1">
+  <div class="paper-head">
+    <h2>有限 $N_c$ 下至六圈的非全局对数<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15164v1" rel="noopener noreferrer">2612.15164v1</a>
+  </div>
+  <p class="original-title">Non-global logarithms at finite $N_c$ up to six loops</p>
+  <p class="meta"><strong>作者：</strong>K. Khelifa-Kerfa</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文将此前在有限 $N_c$ 下对非全局对数的四圈计算推广至五圈和六圈。所研究的观测量为 $e^+e^-$ 湮灭为双喷注过程中的半球质量分布，并在领头对数精度下处理。与四圈情形相同，唯一需要的输入是在 eikonal 近似下发射软的、能量强排序的实胶子和虚胶子的振幅平方。我们发现非全局对数在五圈和六圈仍保持指数化，且指数的色结构与此前工作中所猜想的形式一致；其大 $N_c$ 极限重现了文献中已知的结果。系数中真正的有限 $N_c$ 修正（四圈时约为 $1.5\%$）在五圈时升至约 $10\%$，在六圈时升至约 $25\%$。我们将所得的指数形式与大 $N_c$ 及有限 $N_c$ 下可用的全阶数值结果进行比较，并评估有限 $N_c$ 修正对分布的影响。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在领头对数精度下，$e^+e^-$ 湮灭为双喷注的半球质量分布中，非全局对数在有限 $N_c$ 下于五圈和六圈是否仍保持指数化，其色结构是否与先前猜想一致，以及有限 $N_c$ 修正的大小与影响如何。</p>
+    <h4>方法</h4><p>将此前有限 $N_c$ 的四圈计算推广至五圈和六圈；在 eikonal 近似下，仅使用发射软的、能量强排序的实胶子和虚胶子的振幅平方作为输入，并在领头对数精度下计算非全局对数。</p>
+    <h4>主要发现</h4><p>非全局对数在五圈和六圈仍保持指数化；指数的色结构与作者此前工作中猜想的形式一致；其大 $N_c$ 极限重现文献已知结果；真正的有限 $N_c$ 修正对系数的贡献在四圈约为 $1.5\%$，五圈升至约 $10\%$，六圈升至约 $25\%$；文中还将所得指数形式与大 $N_c$ 及有限 $N_c$ 下的全阶数值结果进行了比较，并评估了有限 $N_c$ 修正对分布的影响。</p>
+    <h4>局限与展望</h4><p>本文限于领头对数精度和半球质量分布这一观测量，且计算止于六圈；有限 $N_c$ 修正随圈数显著增大，提示在更高圈数或更高对数精度下需谨慎对待大 $N_c$ 近似。后续可合理推断的方向包括将类似方法推广至更高圈数或其他非全局观测量，但需进一步研究验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15173v1">
+  <div class="paper-head">
+    <h2>一阶相变中成核率计算的收敛性<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15173v1" rel="noopener noreferrer">2612.15173v1</a>
+  </div>
+  <p class="original-title">Convergence of nucleation rate calculations for first-order phase transitions</p>
+  <p class="meta"><strong>作者：</strong>Oliver Gould、Anna Kormu、David J. Weir</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">astro-ph.CO</span> <span class="tag">hep-lat</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究实单标量理论中的气泡成核，该理论为具有树势垒的 $\phi^3+\phi^4$ 理论。作者通过格点模拟确定气泡成核率，并给出相变完成时刻热力学相变参数的完整格点计算。将格点结果与微扰论比较，发现在单圈阶均匀热力学可观测量上二者吻合极好。在固定温度下，气泡成核率在不同方法间存在显著更大的分歧，但单圈阶相较树阶有所减小。进一步考察耦合逐次减弱的不同参数点，发现成核率的微扰预言总体上如预期般收敛于格点结果。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究实单标量 $\phi^3+\phi^4$ 理论中一阶相变的气泡成核率，考察微扰论计算与格点模拟结果是否收敛一致。</p>
+    <h4>方法</h4><p>采用格点模拟计算气泡成核率及相变完成时刻的热力学相变参数，并与树阶和单圈阶微扰论结果进行比较；同时选取耦合逐次减弱的不同参数点检验收敛性。</p>
+    <h4>主要发现</h4><p>均匀热力学可观测量在单圈阶即与格点结果吻合极好；固定温度下成核率在方法间分歧显著更大，但单圈阶较树阶减小；随耦合减弱，成核率的微扰预言总体上如预期般向格点结果收敛。</p>
+    <h4>局限与展望</h4><p>原文表明成核率的微扰计算在弱耦合下趋于收敛，但固定温度下方法间仍存在不可忽略的差异；对更强耦合或更复杂模型的适用性尚需进一步检验，后续可合理推断需在更广参数范围及更高阶微扰下评估收敛性。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15192v1">
+  <div class="paper-head">
+    <h2>弱耦合非阿贝尔规范理论的流体力学——碰撞算符谱、色散关系与非流体力学模式<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15192v1" rel="noopener noreferrer">2612.15192v1</a>
+  </div>
+  <p class="original-title">Hydrodynamics for weakly coupled non-abelian gauge theories -- Spectrum of the collision operator, dispersion relation &amp; non-hydrodynamic modes</p>
+  <p class="meta"><strong>作者：</strong>Soeren Schlichting、Ismail Soudi</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-th</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究纯胶子QCD领头阶有效动理学理论中流体力学激发与非流体力学激发的谱结构。研究表明，与标量φ^4理论不同，线性化碰撞算符存在谱隙，在连续谱之下存在孤立模式。我们发现最低的孤立剪切模式主导剪切黏度与弛豫时间，因此二阶流体力学实际上由单一弛豫率控制。我们进一步得到声模式的色散关系以及声道中首个非流体力学激发；线性化碰撞算符的谱隙保证了梯度展开具有有限的收敛半径。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>纯胶子QCD领头阶有效动理学理论中，线性化碰撞算符的谱结构如何，以及流体力学与非流体力学激发（剪切与声道）具有怎样的性质？</p>
+    <h4>方法</h4><p>在纯胶子QCD领头阶有效动理学理论框架下，分析线性化碰撞算符的谱，并推导剪切与声道的色散关系及非流体力学模式。</p>
+    <h4>主要发现</h4><p>线性化碰撞算符存在谱隙，连续谱之下存在孤立模式；最低孤立剪切模式主导剪切黏度与弛豫时间，使二阶流体力学由单一弛豫率控制；得到声模式色散关系与声道首个非流体力学激发；谱隙保证梯度展开具有有限收敛半径。</p>
+    <h4>局限与展望</h4><p>摘要未讨论有限耦合、化学势或包含费米子情形下的适用性；谱隙与单一弛豫率主导的结论是否在更一般规范理论或更高阶展开中保持，需进一步研究（此为推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15266v1">
+  <div class="paper-head">
+    <h2>Type-I 2HDM+a 模型中带电希格斯玻色子搜寻的基准点<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15266v1" rel="noopener noreferrer">2612.15266v1</a>
+  </div>
+  <p class="original-title">Benchmarks for charged Higgs boson searches in the Type-I 2HDM+a model</p>
+  <p class="meta"><strong>作者：</strong>Sofia Zioga</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>2HDM+a 模型是大型强子对撞机（LHC）上暗物质搜寻所采用的主要模型之一。现有基准点已在很大程度上被 Run 2 的搜寻结果排除。本报告指出，当放宽当前基准点所施加的限制时，会出现新的信号特征。我们分析了具有 Type-I Yukawa 部分与非简并 BSM 希格斯部分的基准点中带电希格斯玻色子的衰变模式，表明这些模式会导致新的实验信号特征，包括级联衰变，而这些特征目前仍未被探索。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在 Type-I Yukawa 部分、非简并 BSM 希格斯部分的 2HDM+a 基准点中，放宽现有基准点限制后带电希格斯玻色子会产生哪些尚未被实验探索的信号特征。</p>
+    <h4>方法</h4><p>分析此类基准点中带电希格斯玻色子的衰变模式，并与现有基准点所对应的限制条件进行对比。</p>
+    <h4>主要发现</h4><p>放宽当前基准点限制后会出现新的信号特征；所分析的带电希格斯玻色子衰变模式会导致新的实验信号，包括级联衰变，且这些信号仍未被探索。</p>
+    <h4>局限与展望</h4><p>现有基准点已被 Run 2 搜寻大幅排除，因此需要针对放宽限制后出现的新信号（含级联衰变）设计新的搜寻策略；该方向属于基于原文的合理推断，尚待实验检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15293v1">
+  <div class="paper-head">
+    <h2>超周边重离子碰撞中轻子对产生的软光子反冲与库仑修正<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15293v1" rel="noopener noreferrer">2612.15293v1</a>
+  </div>
+  <p class="original-title">Soft-photon recoil and Coulomb corrections in lepton-pair production in ultraperipheral heavy-ion collisions</p>
+  <p class="meta"><strong>作者：</strong>Xinbai Li、Zebo Tang、Xin Wu、Wangmei Zha</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>在超周边重离子碰撞中，双轻子方位角不对称性在低对横动量区域主要由初始光子线偏振主导，而在远高于相干尺度 1/R_A 的区域则由末态软光子反冲主导。光子能量损失还会降低单径迹接受度。然而，本文所采用的 Sudakov 卷积固定了辐射前的对质量与快度，因而遗漏了这一损失；其二维形式可能违反 |A_n|≤2 的界限。我们将末态辐射（FSR）通过普适的有质量软光子流以及高阶（HO）屏蔽库仑修正纳入多维蒙特卡罗积分，用于 LHC Pb+Pb μ子对与 RHIC Au+Au 电子-正电子对产生，并对辐射后重建的轻子四动量施加实验选择条件。在 ATLAS 0n0n 非共面性尾部（0.004&lt;α&lt;0.020），库仑修正使截面压低 11%–19%，且 FSR 计算比 Sudakov 预言更好地描述数据，后者高估了测量值。光子能量损失降低轻子动量，并在质量分辨的快度谱上减小基准截面。对于 RHIC 电子-正电子对，光子反冲使 A_2 由负变正。在辐射主导区域，FSR 计算得到的方位角谐波 A_2 与 A_4 仍显著小于 Sudakov 预言，其量级更接近 STAR 的初步结果。该框架将产生阶段的强场库仑压低与辐射反冲诱导的角关联区分开来，并为重离子双轻子产生建立了 QED 基线。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>超周边重离子碰撞中双轻子产生的方位角不对称性如何受末态软光子反冲（光子能量损失）与库仑修正影响，以及现有 Sudakov 卷积因固定辐射前对质量与快度而遗漏能量损失、其二维形式可能违反 |A_n|≤2 界限的问题。</p>
+    <h4>方法</h4><p>通过普适的有质量软光子流引入末态辐射（FSR），并加入高阶屏蔽库仑修正，纳入多维蒙特卡罗积分；对 LHC Pb+Pb μ子对与 RHIC Au+Au 电子-正电子对产生进行计算，并对辐射后重建的轻子四动量施加实验选择条件。</p>
+    <h4>主要发现</h4><p>在 ATLAS 0n0n 非共面性尾部（0.004&lt;α&lt;0.020），库仑修正使截面压低 11%–19%；FSR 计算比 Sudakov 预言更好地描述数据，后者高估测量值。光子能量损失降低轻子动量并减小质量分辨快度谱上的基准截面。对 RHIC 电子-正电子对，光子反冲使 A_2 由负变正。在辐射主导区域，FSR 给出的 A_2 与 A_4 显著小于 Sudakov 预言，量级更接近 STAR 初步结果。</p>
+    <h4>局限与展望</h4><p>该框架将产生阶段的强场库仑压低与辐射反冲诱导的角关联区分开，并建立重离子双轻子产生的 QED 基线；其适用范围与结论受所采用的软光子流、高阶屏蔽库仑修正处理及特定实验选择条件限制，向其他碰撞能量、系统与运动学区域的推广需进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15294v1">
+  <div class="paper-head">
+    <h2>旁观者双夸克模型中的核子赝分布函数<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15294v1" rel="noopener noreferrer">2612.15294v1</a>
+  </div>
+  <p class="original-title">Nucleon Pseudodistributions in the Spectator Diquark Model</p>
+  <p class="meta"><strong>作者：</strong>Fatma Aslan、Joe Karpie、Asli Tandogan、Thomas Tarutin</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在双夸克旁观者模型中研究部分子赝分布函数，并以该模型为基准，检验其受控方法与传统光锥部分子分布函数之间的关系。我们推导了赝分布的解析表达式，随后进行数值计算，以考察在该特定模型中，对于现代格点 QCD 计算可达到的能标，赝分布向光锥极限的收敛情况。研究重点包括赝分布如何趋近光锥分布、其在现实能标下的行为，以及这些趋势在不同夸克味之间的差异。这些依赖于模型的幂次修正为简单解析量子场论设定中的收敛系统误差提供了清晰的估计。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在双夸克旁观者模型中，部分子赝分布函数如何趋近传统光锥部分子分布函数，以及在格点 QCD 可达到的能标下其收敛行为与夸克味依赖性如何。</p>
+    <h4>方法</h4><p>在双夸克旁观者模型中推导赝分布函数的解析表达式，并进行数值计算，以考察其向光锥极限的收敛性及不同夸克味之间的差异。</p>
+    <h4>主要发现</h4><p>论文给出了赝分布的解析表达式，并通过数值计算展示了该模型中赝分布在现实能标下趋近光锥分布的行为，以及这些趋势在不同夸克味之间的差异；这些模型相关的幂次修正可用于估计简单解析量子场论设定中的收敛系统误差。</p>
+    <h4>局限与展望</h4><p>所得收敛性结论依赖于双夸克旁观者模型这一特定设定，其适用范围受模型假设限制；相关幂次修正可为理解格点 QCD 中赝分布方法的系统误差提供参考，但向真实 QCD 的推广需进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15304v1">
+  <div class="paper-head">
+    <h2>DUNE 中 μ 中微子消失道中的长波长振荡<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15304v1" rel="noopener noreferrer">2612.15304v1</a>
+  </div>
+  <p class="original-title">Long-Wavelength Oscillations in Muon-Neutrino Disappearance at DUNE</p>
+  <p class="meta"><strong>作者：</strong>Olivia M. Bitter、André de Gouvêa、Samuel Tello</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>随着江门中微子实验（JUNO）的建成以及 Hyper-Kamiokande 和深层地下中微子实验（DUNE）的即将运行，中微子振荡物理正进入精确测量时代。特别是，人们预期将对定义不同振荡通道的参数进行独立测量，并由此对标准的三质量活跃中微子范式开展基本不依赖模型的检验。JUNO 实验通过精确测量 $\bar\nu_e$ 消失，可独立测量两个振荡频率以及轻子混合矩阵的第 $e$ 行。本文研究 DUNE 对 $\nu_\mu$ 消失的精确测量能在多大程度上转化为对两个振荡频率和轻子混合矩阵第 $\mu$ 行的独立测量。我们发现，在没有其他实验输入的情况下，DUNE 实际上只对一个振荡频率和一个混合参数敏感。然而，利用反应堆实验给出的振荡频率信息，DUNE 的 $\nu_\mu$ 消失测量可转化为对 $|U_{\mu2}|^2$ 的非平凡测量，并允许对标准范式进行独特的压力检验。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>DUNE 对 $\nu_\mu$ 消失的精确测量能否独立确定两个振荡频率和轻子混合矩阵第 $\mu$ 行，以及在引入反应堆实验的振荡频率信息后能获得何种测量。</p>
+    <h4>方法</h4><p>基于标准三质量活跃中微子范式，分析 DUNE $\nu_\mu$ 消失道对振荡频率与混合矩阵元素的参数敏感性，并考察结合反应堆实验振荡频率信息后的参数约束。</p>
+    <h4>主要发现</h4><p>在没有其他实验输入时，DUNE 实际上只对一个振荡频率和一个混合参数敏感；利用反应堆实验的振荡频率信息后，DUNE 的 $\nu_\mu$ 消失测量可转化为对 $|U_{\mu2}|^2$ 的非平凡测量，并允许对标准范式进行独特的压力检验。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限或后续方向；可合理推断，DUNE 对标准范式的独立检验依赖于外部（如反应堆实验）提供的振荡频率信息，其实际约束能力将取决于这些外部输入的精度的假设。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15350v1">
+  <div class="paper-head">
+    <h2>PYTHIA 8.3 中强子重散射的 GPU 加速<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15350v1" rel="noopener noreferrer">2612.15350v1</a>
+  </div>
+  <p class="original-title">GPU Acceleration of Hadronic Rescattering in PYTHIA 8.3</p>
+  <p class="meta"><strong>作者：</strong>Dipesh Bhandari、Leif Lönnblad</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">physics.comp-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>重离子事件产生中的强子重散射需要在大量强子对中搜索可能的碰撞。本文提出一种在 PYTHIA 8 中实现的优化异构 CPU–GPU 强子重散射方案：几何候选搜索在 GPU 上执行，而事件的时间演化与随机碰撞判定仍保留在 CPU 上。该优化降低了内存分配、候选构建、同步以及 CPU 与 GPU 之间通信所带来的开销。在 NVIDIA A100 上对 √s_NN = 2.76 TeV 的五事件 Pb–Pb 基准测试中，优化实现相对于原始 GPU 实现取得超过 8 倍的加速，相对于重组后的 CPU 实现超过 12 倍，相对于默认 PYTHIA 重散射超过 40 倍。在所测试的配置下，优化后的 GPU 实现逐字节复现了重组 CPU 实现的全部六项记录验证输出。带电强子纵向产额与鉴别强子横动量谱的比较显示，CPU 与 GPU 实现高度一致，且其包容分布与启用重散射的默认 PYTHIA 相近。散射计数与产生顶点分布揭示出再生延迟抽样上的差异；当对每个候选对分别抽样延迟时，与默认 PYTHIA 的一致性有所改善。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>重离子事件产生中的强子重散射需要对大量强子对进行碰撞候选搜索，计算开销大；论文研究如何在 PYTHIA 8 中高效地实现该过程并评估其正确性与性能。</p>
+    <h4>方法</h4><p>采用异构 CPU–GPU 实现：将几何候选搜索放在 GPU 上，将事件的时间演化与随机碰撞判定保留在 CPU 上，并优化内存分配、候选构建、同步及 CPU–GPU 通信；在 NVIDIA A100 上以 √s_NN = 2.76 TeV 的五事件 Pb–Pb 基准进行测试，并与原始 GPU 实现、重组 CPU 实现及默认 PYTHIA 重散射比较。</p>
+    <h4>主要发现</h4><p>优化实现相对原始 GPU 实现加速超过 8 倍，相对重组 CPU 实现超过 12 倍，相对默认 PYTHIA 重散射超过 40 倍；在所测试配置下逐字节复现重组 CPU 实现的全部六项记录验证输出；带电强子纵向产额与鉴别强子横动量谱在 CPU 与 GPU 实现间高度一致，且与启用重散射的默认 PYTHIA 的包容分布相近；散射计数与产生顶点分布显示再生延迟抽样存在差异，对每个候选对分别抽样延迟时与默认 PYTHIA 的一致性改善。</p>
+    <h4>局限与展望</h4><p>结果基于特定的五事件 Pb–Pb 基准与 NVIDIA A100 配置，向其他系统、能量、事件规模及硬件平台的适用性尚需验证；再生延迟抽样方式对顶点相关观测量的影响值得进一步研究，并可合理推断需在更多观测量与更大统计下检验 GPU 实现与默认 PYTHIA 的一致性。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15353v1">
+  <div class="paper-head">
+    <h2>对 $B_s\to\tau^+\tau^-$ 的完美自旋分析<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15353v1" rel="noopener noreferrer">2612.15353v1</a>
+  </div>
+  <p class="original-title">Perfectly analyzed $B_s\toτ^+τ^-$</p>
+  <p class="meta"><strong>作者：</strong>Zachary Polonsky、Aleks Smolkovič</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>稀有轻子 $B$ 介子衰变是检验标准模型最严格的测试之一，也是探测新物理最干净的探针之一。受未来对撞机前景的激励，本文研究 $B_s\to\tau^+\tau^-$ 衰变的完整自旋依赖性，以分离标量和赝标量衰变振幅并探测其干涉。利用 $\tau^\pm\to\pi^\pm\nu$ 衰变模式完美的自旋分析性质，我们构造了新的时间积分、自旋敏感的观测量，其中若干观测量仅需极少的运动学重建。我们将这些观测量的灵敏度与未标记时间积分率、包容 $CP$ 不对称性以及有效寿命的灵敏度进行比较，表明它们可以探测原本无法触及的参数空间区域，包括三个传统观测量均取标准模型值的那些区域。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何利用 $B_s\to\tau^+\tau^-$ 衰变中 $\tau$ 轻子的自旋信息，分离标量与赝标量衰变振幅并探测其干涉，从而检验标准模型和寻找新物理。</p>
+    <h4>方法</h4><p>基于 $\tau^\pm\to\pi^\pm\nu$ 衰变模式的自旋分析性质，构造新的时间积分、自旋敏感的观测量，并将其灵敏度与未标记时间积分率、包容 $CP$ 不对称性及有效寿命进行比较。</p>
+    <h4>主要发现</h4><p>所构造的自旋敏感观测量可以探测原本无法触及的参数空间区域，包括未标记时间积分率、包容 $CP$ 不对称性和有效寿命这三个传统观测量均取标准模型值的区域。</p>
+    <h4>局限与展望</h4><p>文中指出若干新观测量仅需极少的运动学重建，这暗示它们在未来对撞机实验中可能具有可行性；但原文未给出具体的实验灵敏度预期或系统误差评估，相关可行性仍需进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15366v1">
+  <div class="paper-head">
+    <h2>NLO QCD Laplace 求和规则下的 J^P=2^+ 轻杂化介子<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15366v1" rel="noopener noreferrer">2612.15366v1</a>
+  </div>
+  <p class="original-title">$J^P = 2^{+}$ light hybrid meson from QCD Laplace sum rules at NLO</p>
+  <p class="meta"><strong>作者：</strong>J. Ho、R. T. Kleiv、S. Li、S. Narison、D. Rabetiarivony、T. G. Steele</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在 QCD Laplace 求和规则（LSR）框架下研究轻张量杂化介子，并纳入次领头阶（NLO）微扰（PT）修正。我们在手征极限下计算了直至维度 d=6 的最低阶（LO）非微扰（NP）贡献，以及由 QCD 凝聚引起的 NLO 领头对数项。所得质量 M_{2^+}=2038±190 MeV 与耦合 f_{2^+}=10.5±2.9 MeV 表明 f_2(1950) 和 f&#x27;_2(2030) 具有较大的杂化 λ̄q q g 成分。我们还首次给出零动量处两点函数在 NLO 的估计：Π_{qg}(0)=(2.41±0.43)×10^{-4} GeV^6，该结果可由格点 QCD 或低能定理（LET）检验。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>轻张量（J^P=2^+）杂化介子的质量、耦合及其与 f_2(1950)、f&#x27;_2(2030) 的关系，需要在包含 NLO 微扰修正的 QCD Laplace 求和规则框架下加以检验。</p>
+    <h4>方法</h4><p>采用 QCD Laplace 求和规则，纳入 NLO 微扰修正；在手征极限下计算直至维度 d=6 的 LO 非微扰贡献，以及由 QCD 凝聚引起的 NLO 领头对数项；并给出零动量处两点函数在 NLO 的首次估计。</p>
+    <h4>主要发现</h4><p>预测质量 M_{2^+}=2038±190 MeV、耦合 f_{2^+}=10.5±2.9 MeV，表明 f_2(1950) 与 f&#x27;_2(2030) 具有较大的杂化 λ̄q q g 成分；零动量两点函数估计为 Π_{qg}(0)=(2.41±0.43)×10^{-4} GeV^6。</p>
+    <h4>局限与展望</h4><p>摘要未讨论系统误差来源与适用范围的细节；所给 Π_{qg}(0) 结果可由格点 QCD 或低能定理检验，这属于原文明确提出的可检验方向。杂化成分的定量结论仍依赖求和规则的不确定度，需独立方法交叉验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15376v1">
+  <div class="paper-head">
+    <h2>e^+e^- 中 C-parameter 的 N^4LL+O(α_s^3) 计算<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15376v1" rel="noopener noreferrer">2612.15376v1</a>
+  </div>
+  <p class="original-title">The C-parameter in $e^+e^-$ at N$^4$LL+$O(α_s^3)$</p>
+  <p class="meta"><strong>作者：</strong>Samuel Abreu、Luca Buonocore、Emmet P. Byrne、Julian Y. Eicher、Jonathan R. Gaunt、Matteo Marcoli、Pier Francesco Monni</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>精确的事件形状观测量是未来轻子对撞机上 QCD 研究计划的重要基础。本文针对 C-parameter 计算了三圈软函数，这是实现该观测量高精度理论预言的关键一步。计算采用近期发展的偶极软函数半数值方法，为软-共线有效理论中 N^4LL 重求和提供了所需的关键要素之一；目前唯一仍未知的输入是五圈尖点反常维度，但已有其数值估计。在此基础上，本文首次给出该微扰阶下与 O(α_s^3) 固定阶计算相匹配的 C-parameter 预言，并评估了 N^4LL 修正的数值影响，表明对五圈尖点反常维度的剩余依赖在轻子对撞机唯象中可忽略。该结果使 C-parameter 成为未来高精度事件形状研究的重要基准。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在软-共线有效理论框架下将 C-parameter 这一事件形状观测量的理论预言推进到 N^4LL 精度，并与 O(α_s^3) 固定阶计算匹配，以服务于未来轻子对撞机的高精度 QCD 研究。</p>
+    <h4>方法</h4><p>采用近期发展的偶极软函数半数值方法计算 C-parameter 的三圈软函数，结合软-共线有效理论进行 N^4LL 重求和（其中五圈尖点反常维度采用已有数值估计），并将重求和结果与 O(α_s^3) 固定阶计算相匹配。</p>
+    <h4>主要发现</h4><p>给出了 C-parameter 在 N^4LL+O(α_s^3) 阶的首个预言；评估了 N^4LL 修正的数值影响，并表明对未知五圈尖点反常维度的剩余依赖在轻子对撞机唯象中可忽略。</p>
+    <h4>局限与展望</h4><p>五圈尖点反常维度目前仅有数值估计而尚无精确解析结果，其精确确定有待后续研究；本文结果可合理推断为未来轻子对撞机上高精度事件形状研究提供基准，但具体实验精度下的适用性仍需进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15398v1">
+  <div class="paper-head">
+    <h2>标准模型希格斯暴胀的标量谱指数<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15398v1" rel="noopener noreferrer">2612.15398v1</a>
+  </div>
+  <p class="original-title">The Scalar Spectral Index of Standard Model Higgs Inflation</p>
+  <p class="meta"><strong>作者：</strong>John McDonald</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">astro-ph.CO</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文考察基于未修改标准模型（SM）的希格斯暴胀能否与标量谱指数 $n_s$ 观测值显著增大相兼容。已知当 t 夸克质量至少比基于截面测量得到的 t 夸克极点质量中心值低 $2\sigma$，或强耦合常数至少比其中心值高 $3\sigma$ 时，希格斯标量势足够稳定以支持暴胀。本文研究希格斯势的量子修正如何影响 $n_s$ 的取值。结果表明，在 Jordan 标架下重整化时，除非 t 夸克质量至少比其中心值低 $3\sigma$ 或强耦合常数至少比其中心值高 $4\sigma$（此时 $n_s$ 趋近经典值），$n_s$ 显著低于经典希格斯暴胀值 $n_s=0.966$。在 Einstein 标架下重整化时，当势足够稳定以支持暴胀，$n_s$ 与经典值基本不变。因此，若近期 CMB 与 BAO 观测以及早期暗能量对哈勃张力的解释所暗示的 $n_s$ 观测值较 Planck 2018 值显著增大得到确认，将强烈不利于未修改的标准模型希格斯暴胀，并暗示存在质量在 1–10 TeV 范围的新粒子，以在更大的 $n_s$ 下稳定希格斯势。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>未修改的标准模型希格斯暴胀能否与显著增大的标量谱指数 $n_s$ 观测值相兼容，以及希格斯势的量子修正在不同重整化标架下如何影响 $n_s$。</p>
+    <h4>方法</h4><p>在 Jordan 标架与 Einstein 标架下分别考虑希格斯势的量子修正对 $n_s$ 的影响，并结合 t 夸克质量与强耦合常数偏离中心值的显著性水平分析势的稳定性条件。</p>
+    <h4>主要发现</h4><p>在 Jordan 标架下重整化时，除非 t 夸克质量至少低于中心值 $3\sigma$ 或强耦合常数至少高于中心值 $4\sigma$（此时 $n_s$ 趋近经典值），$n_s$ 显著低于经典值 $n_s=0.966$；在 Einstein 标架下重整化时，当势足够稳定以支持暴胀，$n_s$ 与经典值基本不变。</p>
+    <h4>局限与展望</h4><p>若 $n_s$ 观测值较 Planck 2018 值显著增大得到确认，将强烈不利于未修改的标准模型希格斯暴胀，并暗示 1–10 TeV 质量范围的新粒子可稳定希格斯势；该推断基于原文对观测趋势的假设，尚待进一步观测检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15469v1">
+  <div class="paper-head">
+    <h2>中微子亲暗费米子的超新星辐射：从自由流到捕获的自洽冷却限制<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15469v1" rel="noopener noreferrer">2612.15469v1</a>
+  </div>
+  <p class="original-title">Supernova emission of neutrinophilic dark fermions: self-consistent cooling bounds from free streaming to trapping</p>
+  <p class="meta"><strong>作者：</strong>David Cerdeño、Marina Cermeño、Karen Macías Cárdenas</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">astro-ph.CO</span> <span class="tag">astro-ph.HE</span> <span class="tag">astro-ph.SR</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文提出一种通用方法，通过求解从自由流到捕获的稳态玻尔兹曼方程，计算热背景中成对产生的粒子所对应的超新星冷却限制。该方法被应用于通过 Z&#x27; 矢量媒介子耦合的中微子亲暗费米子。对于轻媒介子，在设定冷却限制的耦合下暗费米子以弹道方式逃逸，因此不能采用黑体近似，所得限制比先前结果强至多一个数量级。对于中等质量媒介子，各能量的暗费米子与其处于非局域平衡的伙伴粒子在各自表面退耦，所得限制比先前结果弱至多三个数量级。对于重媒介子，接触湮灭与等能散射占主导，所得限制与先前结果在数量级上一致；在此区域，完整数值解使限制移动数十个百分点至数倍，主要源于入散射。数值实现已在代码 DarkCooling 中公开。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何自洽地计算热背景中成对产生的粒子（此处为中微子亲暗费米子）所对应的超新星冷却限制，并覆盖从自由流到捕获的整个参数区域。</p>
+    <h4>方法</h4><p>求解稳态玻尔兹曼方程，统一处理从自由流到捕获的输运过程；将该通用方法应用于通过 Z&#x27; 矢量媒介子耦合的中微子亲暗费米子，并给出公开的数值实现 DarkCooling。</p>
+    <h4>主要发现</h4><p>轻媒介子情形下暗费米子以弹道方式逃逸，黑体近似不适用，限制比先前结果强至多一个数量级；中等媒介子质量情形下各能量暗费米子与处于非局域平衡的伙伴粒子在各自表面退耦，限制比先前结果弱至多三个数量级；重媒介子情形下接触湮灭与等能散射占主导，限制与先前结果在数量级上一致，完整数值解使限制移动数十个百分点至数倍，主要源于入散射。</p>
+    <h4>局限与展望</h4><p>摘要未讨论该方法的局限与适用范围；可合理推断，该自洽输运框架可推广至其他热背景成对产生粒子的超新星冷却限制计算，但此推断需进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15478v1">
+  <div class="paper-head">
+    <h2>暗物质直接探测实验作为X射线频段引力波望远镜<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15478v1" rel="noopener noreferrer">2612.15478v1</a>
+  </div>
+  <p class="original-title">Dark Matter Direct-Detection Experiments as Gravitational-Wave Telescopes at X-Ray Frequencies</p>
+  <p class="meta"><strong>作者：</strong>Pablo Figueroa、Camilo García-Cely、Giacomo Landini</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文提出一种探测高频引力波（GW）的新策略：利用引力波在原子微观电场中转化为电磁辐射，从而使暗物质直接探测实验有望充当引力波望远镜。我们推导了原子靶中的转化截面，并表明当满足布拉格条件时，晶体中的转化是相干的。利用液氙实验数据，我们给出了X射线频段引力波的世界领先实验室限制，在 f~10^19 Hz 处达到 (S_h^noise)^{1/2} ~ 10^-36 Hz^-1/2。这些结果显著拓展了此前唯一在 10^17 Hz 以上约束引力波的实验室实验 CAST 的结果。我们还研究了晶体探测器，包括 SuperCDMS 和 RES-NOVA，其中布拉格转化原则上可能实现有方向性的引力波搜寻。尽管探测天体物理和宇宙学引力波信号在高频引力波搜寻中仍是一项挑战，我们的结果为超越传统干涉仪reach的实验新途径提供了可能。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何利用暗物质直接探测实验探测高频（X射线频段）引力波，并给出相应的实验室限制。</p>
+    <h4>方法</h4><p>提出引力波在原子微观电场中转化为电磁辐射的机制，推导原子靶中的转化截面，指出晶体中满足布拉格条件时转化相干；利用液氙实验数据给出限制，并研究 SuperCDMS、RES-NOVA 等晶体探测器中布拉格转化的方向性搜寻潜力。</p>
+    <h4>主要发现</h4><p>在 f~10^19 Hz 处得到 (S_h^noise)^{1/2} ~ 10^-36 Hz^-1/2 的世界领先实验室限制，显著拓展了此前唯一在 10^17 Hz 以上约束引力波的实验室实验 CAST 的结果；晶体中满足布拉格条件时转化相干，原则上可实现有方向性的引力波搜寻。</p>
+    <h4>局限与展望</h4><p>探测天体物理和宇宙学引力波信号在高频引力波搜寻中仍是挑战；本文结果可合理推断为开辟了超越传统干涉仪reach的新实验途径，晶体探测器的方向性搜寻潜力有待进一步研究。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.13822v1">
+  <div class="paper-head">
+    <h2>打开费曼积分约化的黑箱<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.13822v1" rel="noopener noreferrer">2612.13822v1</a>
+  </div>
+  <p class="original-title">Opening the Black Box of Feynman Integral Reduction</p>
+  <p class="meta"><strong>作者：</strong>Ziwen Wang、Li Lin Yang</p>
+  <p class="meta"><strong>主分类：</strong>hep-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-th</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文基于临界点商环揭示了费曼积分约化的一种新数学结构。该结构为构造“良好基”提供了构造性途径，在此类基下约化系数呈现更简单的形式；同时，它将这些系数递归地组织起来，使其广泛存在的共享结构得以显式呈现。作者在最先进的多圈约化问题上展示了计算效率的显著提升。作者认为，该方法有望推动对撞机唯象学取得新结果，并加深对散射振幅的理解。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何为费曼积分约化构造使约化系数形式更简单的“良好基”，并显式刻画约化系数之间的共享结构，从而提升多圈约化的计算效率。</p>
+    <h4>方法</h4><p>基于临界点商环建立费曼积分约化的新数学结构，给出构造“良好基”的构造性途径，并对约化系数进行递归组织。</p>
+    <h4>主要发现</h4><p>该结构提供了构造“良好基”的构造性路线，使约化系数取更简单的形式；递归组织显式呈现了系数间广泛的共享结构；在最先进的多圈约化问题上取得了计算效率的显著提升。</p>
+    <h4>局限与展望</h4><p>原文仅表示该方法有望在对撞机唯象学中带来新结果并加深对散射振幅的理解，这属于作者展望而非已验证结论；其具体适用范围与局限在摘要中未明确说明，需进一步考察。</p>
+  </section>
+</article><article class="paper" id="paper-2612.13826v1">
+  <div class="paper-head">
+    <h2>在Horndeski幂律暴胀中由平空间振幅自举领头标量双谱<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.13826v1" rel="noopener noreferrer">2612.13826v1</a>
+  </div>
+  <p class="original-title">Bootstrapping the leading scalar bispectrum from flat-space amplitudes in Horndeski power-law inflation</p>
+  <p class="meta"><strong>作者：</strong>Yulia A. Ageeva、Maxim A. Stepanov</p>
+  <p class="meta"><strong>主分类：</strong>hep-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-th</span> <span class="tag">gr-qc</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在无boost宇宙学自举框架下，针对三次Horndeski引力中的幂律暴胀，考察原初非高斯性能够在多大程度上由平空间散射振幅重构。研究表明，尽管领头总能量奇异性与软一致性关系一般不足以唯一确定双谱，但背景动力学可隔离出在小声速区域被增强的单一三次相互作用：其导数结构固定动量依赖，而整体归一化由单一平空间振幅确定。有效场论分析筛选出唯一的增强动量结构，其系数随后由平空间振幅极限固定，从而无需计算完整的宇宙学时问积分即可重构领头标量双谱。所得预言与已有直接计算一致，说明有效场论与宇宙学自举可联合地在总能量极限之外约束原初非高斯性。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>原初非高斯性在多大程度上可由平空间散射振幅重构；具体而言，在三次Horndeski引力的幂律暴胀中，能否不依赖完整宇宙学时问积分而确定领头标量双谱。</p>
+    <h4>方法</h4><p>采用无boost宇宙学自举，结合三次Horndeski引力的有效场论分析；利用背景动力学隔离小声速下增强的单一三次相互作用，由其导数结构确定动量依赖，并用平空间振幅极限固定整体归一化。</p>
+    <h4>主要发现</h4><p>领头总能量奇异性与软一致性关系一般不能唯一确定双谱；但背景动力学可隔离出单一增强的三次相互作用，其动量结构由有效场论唯一筛选，系数由平空间振幅确定，从而重构出领头标量双谱，且与已有直接计算结果一致。</p>
+    <h4>局限与展望</h4><p>原文未讨论该重构在非幂律暴胀、非小声速区域或更高阶关联函数中的适用性；可合理推断，将有效场论与自举结合的思路或可推广至其他增强机制与非高斯性结构的检验，但需进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.13853v1">
+  <div class="paper-head">
+    <h2>黑洞微观态的非线性动力学<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.13853v1" rel="noopener noreferrer">2612.13853v1</a>
+  </div>
+  <p class="original-title">Nonlinear dynamics of black-hole microstates</p>
+  <p class="meta"><strong>作者：</strong>Alexandru Dima、Marco Melis、Paolo Pani</p>
+  <p class="meta"><strong>主分类：</strong>gr-qc
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">gr-qc</span> <span class="tag">astro-ph.HE</span> <span class="tag">hep-ph</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>弦论中的模糊球（fuzzball）范式以一族光滑、无视界的微观态几何取代黑洞视界，从而在无奇点、无信息丢失的前提下解释 Bekenstein-Hawking 熵。要使这一图像描述真实黑洞，微观态不仅需与黑洞具有相同电荷，还必须在动力学上可行；此前该问题仅在线性层面得到研究。我们对超引力中的黑洞微观态几何进行了首次非线性演化，将五维孤子的数值相对论模拟与新的解以及用于判定其稳定性的解析转折点判据相结合。所有已知的、与黑洞具有相同电荷的非超对称孤子均不稳定：其 Kaluza-Klein 气泡或膨胀、或迁移至稳定的无视界分支、或坍缩为黑弦，部分情形下的增长率与终态由约化理论的隐藏对偶性固定。这些快速、爆发式的不稳定性表明此类状态具有高度相干性，因而难以作为长寿命黑洞的良好模型。随后我们在五维 Einstein-Maxwell 理论中构造并演化了轴子修饰的拓扑星，据我们所知，其中包含首批与黑弦具有相同守恒电荷且径向稳定的非超对称微观态几何。当它们处于超致密状态时，会以长寿命模式与回声进行铃宕。其在极小超引力中的 Chern-Simons 对应体是解析的，且恰好位于黑弦区域之外。不稳定的微观态会发出广义相对论所禁止的强单极标量爆发，后者激发呼吸模式引力波信号，当前与未来的探测器有可能观测到该信号。这些结果为超引力中的数值相对论开辟了新前沿，从微观态的稳定性普查到其双星并合。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>弦论模糊球范式中的黑洞微观态几何是否不仅在电荷上与黑洞一致，而且在非线性动力学上可行、能否作为真实黑洞的合理模型。</p>
+    <h4>方法</h4><p>对超引力中五维孤子进行数值相对论非线性演化，结合新构造的解与解析转折点稳定性判据；并构造与演化五维 Einstein-Maxwell 理论中轴子修饰的拓扑星，分析其铃宕、回声及标量爆发信号。</p>
+    <h4>主要发现</h4><p>所有已知与黑洞同电荷的非超对称孤子均不稳定，表现为 Kaluza-Klein 气泡膨胀、迁移至稳定无视界分支或坍缩为黑弦，部分增长率与终态由约化理论的隐藏对偶性固定；轴子修饰拓扑星包含首批与黑弦同电荷且径向稳定的非超对称微观态几何，超致密时具有长寿命铃宕模式与回声；不稳定微观态发出广义相对论禁止的强单极标量爆发，并激发呼吸模式引力波信号。</p>
+    <h4>局限与展望</h4><p>原文指出这些结果开启了超引力数值相对论的新方向，包括微观态稳定性普查与双星并合研究；所提出的呼吸模式引力波信号被表述为当前与未来探测器有可能观测到，其实际可探测性尚待进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14011v1">
+  <div class="paper-head">
+    <h2>2026年诺贝尔物理学奖：利用南极深冰探索外层空间<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.14011v1" rel="noopener noreferrer">2612.14011v1</a>
+  </div>
+  <p class="original-title">Physics Nobel Prize 2026: Using deep Antarctic ice to explore outer space</p>
+  <p class="meta"><strong>作者：</strong>Alexis Aguilar-Arevalo、Wolfgang Bietenholz</p>
+  <p class="meta"><strong>主分类：</strong>physics.pop-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.pop-ph</span> <span class="tag">astro-ph.HE</span> <span class="tag">hep-ex</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>2026年诺贝尔物理学奖授予Francis Halzen，以表彰其在主导南极附近IceCube天文台建设中的关键作用。该天文台以约1 km³的南极冰作为探测介质，搜寻中微子事件。自20世纪90年代起，Halzen规划并推动该项目，直至其于2004至2011年间的南极夏季完成建设。共有86个钻孔用于安装光学传感器，钻孔深度延伸至冰下2450 m。2013年，IceCube报告了探测到天体物理来源中微子的强证据，涉及28个高能事件，能量最高达到PeV量级，即最高约O(10^15) eV。这类中微子从天文距离到达地球，途中不被偏转。此后，IceCube已识别出数百个高能中微子候选事件，其中一些可与特定的天体物理源相关联，从而揭示关于这些源直接而有趣的信息。因此，这块南极冰为识别银河系内外强大的遥远事件提供了基础。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何利用南极深冰作为探测介质搜寻高能天体物理中微子，并借此研究遥远天体物理源。</p>
+    <h4>方法</h4><p>在南极冰中建设IceCube中微子天文台：于2004至2011年的南极夏季，通过86个钻孔在冰下最深2450 m处安装光学传感器，以约1 km³的冰作为探测介质探测中微子事件。</p>
+    <h4>主要发现</h4><p>2013年IceCube报告了探测到天体物理来源中微子的强证据，涉及28个高能事件，能量最高达到PeV量级（最高约O(10^15) eV）；这类中微子从天文距离到达地球且不被偏转。此后IceCube已识别出数百个高能中微子候选事件，其中一些可与特定天体物理源相关联，并揭示关于这些源的直接信息。</p>
+    <h4>局限与展望</h4><p>原文为诺贝尔奖介绍性文字，未系统讨论局限或后续方向；可合理推断，随着候选事件增多及与特定源关联的进一步确认，IceCube有望为银河系内外强大遥远事件的识别提供更坚实基础，但这一推断仍需后续观测与独立验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14036v1">
+  <div class="paper-head">
+    <h2>手性费米子：像一双手套那样的基本粒子<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.14036v1" rel="noopener noreferrer">2612.14036v1</a>
+  </div>
+  <p class="original-title">Chiral fermions: Elementary particles like a pair of gloves</p>
+  <p class="meta"><strong>作者：</strong>Wolfgang Bietenholz、José Antonio García-Hernández、Victor Muñoz-Vitelly</p>
+  <p class="meta"><strong>主分类：</strong>physics.pop-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.pop-ph</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>物质世界最终由基本粒子构成，基本粒子分为费米子和玻色子两类。费米子又可按手性区分为左手和右手两种类型（或组分）。本文回顾了在狄拉克理论框架内如何得到这一区分，以及它在现代量子场论形式体系中如何体现。文章特别讨论了这两类费米子在粒子物理标准模型（该模型涵盖了我们关于基本粒子的全部已确立知识）中的作用，以及在超出标准模型的可能扩展中的作用。本文以半科普风格撰写，以便高能物理领域之外的学生和科研人员阅读。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文讨论的问题是：费米子的手性（左手与右手）如何在狄拉克理论中被区分，并在量子场论形式体系中体现，以及这两类费米子在标准模型及超出标准模型的可能扩展中扮演什么角色。</p>
+    <h4>方法</h4><p>论文采用综述与半科普式阐述的方法，在狄拉克理论框架和现代量子场论形式体系下梳理手性费米子的区分方式，并结合标准模型及超出标准模型的可能扩展讨论其作用。</p>
+    <h4>主要发现</h4><p>原文明确指出：物质世界最终由基本粒子构成，基本粒子分为费米子和玻色子；费米子按手性分为左手和右手两种类型；文章回顾了狄拉克理论中这一区分的来源及其在量子场论中的体现，并讨论了这两类费米子在标准模型（涵盖全部已确立的基本粒子知识）以及超出标准模型的可能扩展中的作用。</p>
+    <h4>局限与展望</h4><p>原文以半科普风格撰写，面向非高能物理专家的学生和科研人员，因此其阐述深度和数学细节可能有限；文章涉及超出标准模型的可能扩展，但摘要未给出具体结论。可合理推断，后续方向包括在标准模型扩展框架中进一步探讨手性费米子的角色，但具体方向需以原文正文为准。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14079v1">
+  <div class="paper-head">
+    <h2>重离子碰撞中喷注-介质相互作用的电磁探针<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.14079v1" rel="noopener noreferrer">2612.14079v1</a>
+  </div>
+  <p class="original-title">Electromagnetic probes from jet-medium interactions in heavy-ion collisions</p>
+  <p class="meta"><strong>作者：</strong>Gojko Vujanovic</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>相对论重离子碰撞的现代模拟采用多阶段方法描述核介质。由喷注-介质相互作用产生的光子可用于约束味自由度（flavor）的流体化过程，从而揭示介质从早期 Glasma 阶段向黏性 QGP 流体转变过程中夸克占据数的动力学。本文提出在 $O(e^2 g^2_s)$ 阶、次领头扭度（next-to-leading twist）下对喷注-介质相互作用的电磁辐射进行综合计算，同时纳入 Glauber 胶子与 Glauber 夸克同核介质的散射，以研究味自由度的流体化。文中还给出了与 Glauber 夸克相互作用相关、此前研究较少的喷注-介质输运系数所对应的光子产生。由此，为名为 JETSMITH（Jet and Electromagnetic Tomography in Strongly interacting Medium Inferred Through Higher-twist）的新型蒙特卡罗事件发生器奠定了必要基础，用以研究核物质中的喷注。文中亦展示了 JETSMITH 在真空中的首批结果。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何利用喷注-介质相互作用产生的光子约束重离子碰撞中味自由度的流体化过程，并揭示夸克占据数在从早期 Glasma 向黏性 QGP 流体转变过程中的动力学。</p>
+    <h4>方法</h4><p>提出在 $O(e^2 g^2_s)$ 阶、次领头扭度下综合计算喷注-介质相互作用的电磁辐射，纳入 Glauber 胶子与 Glauber 夸克同核介质的散射；并给出与 Glauber 夸克相互作用相关的喷注-介质输运系数所对应的光子产生，为蒙特卡罗事件发生器 JETSMITH 奠定基础。</p>
+    <h4>主要发现</h4><p>论文提出上述综合计算框架，并给出与 Glauber 夸克相互作用相关的、此前研究较少的喷注-介质输运系数所对应的光子产生；同时展示了 JETSMITH 在真空中的首批结果。</p>
+    <h4>局限与展望</h4><p>摘要未给出介质中 JETSMITH 的定量结果或与实验数据的对比；该框架对味流体化约束的实际效力、以及各输运系数的不确定性影响，尚待后续研究检验（此为推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14269v1">
+  <div class="paper-head">
+    <h2>\mathcal{N}=4 超杨-米尔斯理论共线极限下三点能量关联子的次领头阶结果<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.14269v1" rel="noopener noreferrer">2612.14269v1</a>
+  </div>
+  <p class="original-title">Three-point energy correlator at next-to-leading order in the collinear limit of $\mathcal N=4$ super Yang-Mills theory</p>
+  <p class="meta"><strong>作者：</strong>Kai Yan、Xiaoyuan Zhang</p>
+  <p class="meta"><strong>主分类：</strong>hep-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-th</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文给出了 \mathcal{N}=4 超杨-米尔斯理论共线极限下三点能量关联子次领头阶（NLO）完整形状依赖的首个解析结果。实贡献与虚贡献由同一关联函数被积函数的不同类光极限构造。解析结果以最高权四的单值多重对数函数（由八字母符号字母表刻画）以及椭圆多重对数函数表示。所涉及的椭圆几何源于对重叠分裂道中实辐射的积分，并与一类 \Gamma_0(4) 椭圆曲线族相关联。在挤压极限下，结果重现了自旋三的光线交换，并为光线算符乘积展开提供了新数据。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究 \mathcal{N}=4 超杨-米尔斯理论共线极限下三点能量关联子在次领头阶的完整形状依赖，并给出其首个解析结果。</p>
+    <h4>方法</h4><p>从同一关联函数被积函数的不同类光极限分别构造实贡献与虚贡献；将解析结果用最高权四的单值多重对数函数（八字母符号字母表）和椭圆多重对数函数表示，并分析其中出现的椭圆几何。</p>
+    <h4>主要发现</h4><p>得到了三点能量关联子 NLO 完整形状依赖的首个解析结果；结果由最高权四的单值多重对数函数（八字母符号字母表）与椭圆多重对数函数组成；椭圆几何来自重叠分裂道中实辐射的积分，并与 \Gamma_0(4) 椭圆曲线族相关；在挤压极限下结果重现自旋三的光线交换，并为光线算符乘积展开提供新数据。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限与后续方向；可合理推断，该解析结果可为光线算符乘积展开及椭圆多重对数函数在共线极限下的结构研究提供输入，但其适用范围限于 \mathcal{N}=4 超杨-米尔斯理论的共线极限与 NLO 精度。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14311v1">
+  <div class="paper-head">
+    <h2>通过 $\mu^+\to e^+\gamma\gamma$ 与 $\mathrm{M}\to\gamma\gamma$ 探测带电轻子味破坏相互作用<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.14311v1" rel="noopener noreferrer">2612.14311v1</a>
+  </div>
+  <p class="original-title">Probing Charged Lepton Flavor Violating Interactions via $μ^+\to e^+γγ$ and $\mathrm{M}\toγγ$</p>
+  <p class="meta"><strong>作者：</strong>Siyuan Chen、Shihan Zhao、Yinyuan Huang、Hao Jiang、Guihao Lu、Zhichao Wang、Jian Zhang、Jian Tang</p>
+  <p class="meta"><strong>主分类：</strong>hep-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ex</span> <span class="tag">hep-ph</span> <span class="tag">physics.ins-det</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>无中微子双光子衰变 $\mu^+\to e^+\gamma\gamma$ 与缪子素湮灭 $\mathrm{M}\to\gamma\gamma$ 可用于探测涉及两个光子的带电轻子味破坏。本文给出所提实验的探测器概念与预期灵敏度。基于 Geant4 模拟、McMule 本底计算以及剖面似然分析，在缪子率为 $10^7\,\mu^+/\mathrm{s}$ 的条件下取数一年，预期可在 $90\%$ 置信水平下达到 $\mathcal{B}(\mu^+\to e^+\gamma\gamma)$ 的上限 $9.4\times10^{-14}$ 以及 $\mathcal{B}(\mathrm{M}\to\gamma\gamma)$ 的上限 $7.3\times10^{-13}$。该实验有望将 Crystal Box 对 $\mathcal{B}(\mu^+\to e^+\gamma\gamma)$ 的限制提高近三个数量级，并首次开展对 $\mathrm{M}\to\gamma\gamma$ 的专门搜寻。此类直接搜寻不依赖于与 $\mu^+\to e^+\gamma$ 的圈图级关系；此外，由于局域量纲七 Rayleigh 算符对 $\mathrm{M}\to\gamma\gamma$ 的贡献受到强烈压低，任何观测到的信号都将指向该框架之外的物理。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何通过 $\mu^+\to e^+\gamma\gamma$ 与缪子素湮灭 $\mathrm{M}\to\gamma\gamma$ 直接探测涉及两个光子的带电轻子味破坏，并达到何种灵敏度。</p>
+    <h4>方法</h4><p>提出实验的探测器概念；基于 Geant4 模拟、McMule 本底计算与剖面似然分析，评估在缪子率 $10^7\,\mu^+/\mathrm{s}$ 下取数一年的预期灵敏度。</p>
+    <h4>主要发现</h4><p>预期在 $90\%$ 置信水平下给出 $\mathcal{B}(\mu^+\to e^+\gamma\gamma)&lt;9.4\times10^{-14}$ 与 $\mathcal{B}(\mathrm{M}\to\gamma\gamma)&lt;7.3\times10^{-13}$ 的上限；相对 Crystal Box 对 $\mathcal{B}(\mu^+\to e^+\gamma\gamma)$ 的限制提高近三个数量级，并首次专门搜寻 $\mathrm{M}\to\gamma\gamma$；此类直接搜寻不依赖与 $\mu^+\to e^+\gamma$ 的圈图级关系，且局域量纲七 Rayleigh 算符对 $\mathrm{M}\to\gamma\gamma$ 强烈压低，任何信号都将指向该框架之外的物理。</p>
+    <h4>局限与展望</h4><p>上述灵敏度为基于模拟与本底计算的预期值，实际达到的水平取决于探测器性能、本底控制与运行条件；摘要未给出系统不确定度与具体运行安排的细节。若实验按预期实施，可推动对双光子带电轻子味破坏过程的直接搜寻，并可能对相关有效算符框架给出约束；这些属于基于原文的合理推断。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14556v1">
+  <div class="paper-head">
+    <h2>基于 $N_f=1$ 奇异夸克格点 QCD 对 2.6 GeV 以下赝标量系统的研究<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.14556v1" rel="noopener noreferrer">2612.14556v1</a>
+  </div>
+  <p class="original-title">Pseudoscalar Systems below 2.6 GeV from Lattice QCD with $N_f=1$ Strange Quarks</p>
+  <p class="meta"><strong>作者：</strong>Qingyang Liu、Ying Chen、Long-Cheng Gui、Ming Gong、Wei Sun</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在含一个动力学奇异夸克的格点 QCD 中研究 2.6 GeV 以下的赝标量系统谱。我们引入类似 $s\bar{s}$ 介子、胶球以及赝标量道允许的两介子或三介子系统的插值算符，并由此导出能量本征态及其算符耦合。一个质量约为 2.6 GeV 的态 $X$ 几乎只与赝标量胶子算符耦合，而与 $s\bar{s}$ 及多介子算符耦合很弱。在此意义上，态 $X$ 由最低的赝标量胶球主导，$s\bar{s}$ 成分很少。若 BESIII 观测到的 $X(2370)$ 对应于该 $X$ 态，则可理解其孤立出现及其衰变性质；其产生率远大于纯赝标量胶球，被归因于胶球-粲偶素混合。本工作为概念验证性研究，系统误差尚需通过更精细的格点设置加以控制。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在含一个动力学奇异夸克的格点 QCD 中，2.6 GeV 以下赝标量系统的能谱与态组成如何，特别是质量约 2.6 GeV 的态 $X$ 是否由赝标量胶球主导，以及能否据此理解 $X(2370)$ 的孤立出现与衰变性质。</p>
+    <h4>方法</h4><p>采用 $N_f=1$ 奇异夸克的格点 QCD，引入 $s\bar{s}$ 介子、胶球以及赝标量道允许的两介子或三介子系统的插值算符，计算能量本征态及其与各算符的耦合。</p>
+    <h4>主要发现</h4><p>发现一个质量约 2.6 GeV 的态 $X$ 几乎只与赝标量胶子算符耦合，而与 $s\bar{s}$ 及多介子算符耦合很弱；因此该态由最低赝标量胶球主导，$s\bar{s}$ 成分很少。若 $X(2370)$ 对应此 $X$ 态，其孤立出现和衰变性质可得到理解；其产生率远大于纯赝标量胶球被归因于胶球-粲偶素混合。</p>
+    <h4>局限与展望</h4><p>原文明确指出本工作为概念验证性研究，系统误差需通过更精细的格点设置加以控制；在系统误差受控之前，上述对应与解释应视为初步结果。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14565v1">
+  <div class="paper-head">
+    <h2>相对论重离子碰撞中自旋-3/2重子的自旋极化与张量排列<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.14565v1" rel="noopener noreferrer">2612.14565v1</a>
+  </div>
+  <p class="original-title">Spin polarization and tensor alignment of spin-$3/2$ baryons in relativistic heavy-ion collisions</p>
+  <p class="meta"><strong>作者：</strong>Durgesh Bhatt、Anowar Shaikh、Sadhana Dash</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>自旋-3/2重子的自旋极化与张量排列可为相对论重离子碰撞中的旋转运动、各向异性膨胀及自旋关联提供互补信息。本文采用螺旋度形式，将自旋-3/2密度矩阵的不可约极化矩与实验可及的衰变角分布联系起来。对于衰变为自旋-1/2重子与赝标量介子的宇称守恒两体衰变，在未观测子粒子自旋时，完整角分布可探测全部五个独立的四极矩分量。四极矩贡献与衰变螺旋度不对称性无关，而对矢量矩与八极矩的敏感性则需要非零螺旋度不对称性或额外的子粒子自旋信息。我们研究了有限事件平面分辨率如何混合四极极化张量的笛卡尔分量；在横向对角四极矩分量相等以及事件平面误差对称且可因子化的假设下，得到了自旋-3/2重子的标量事件平面分辨率修正。以 $\Lambda(1520)\rightarrow pK^-$ 作为示例衰变道，对轴对称自旋态的极角分布及相应的事件平面分辨率修正进行了数值检验。与自旋-1矢量介子的比较说明了事件平面分辨率修正共同的二阶张量起源。我们建立了一个包含热涡度、流体力学剪切与各向异性色动力学场涨落的 $\Lambda(1520)$ 自旋排列唯象模型。在所采用的自旋密度矩阵拟设的弱耦合极限下，旋转对四极极化的贡献是热涡度的二次项，而有效剪切贡献是剪切张量的线性项。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何通过自旋-3/2重子的自旋极化与张量排列，探测相对论重离子碰撞中的旋转运动、各向异性膨胀和自旋关联，并将密度矩阵极化矩与实验可观测的衰变角分布及事件平面分辨率效应联系起来。</p>
+    <h4>方法</h4><p>采用螺旋度形式建立自旋-3/2密度矩阵不可约极化矩与两体衰变角分布的关系；分析宇称守恒衰变中四极矩、矢量矩与八极矩的可观测性条件；在横向对角四极矩分量相等及事件平面误差对称可因子化的假设下推导标量事件平面分辨率修正；以 $\Lambda(1520)\rightarrow pK^-$ 为例进行数值检验并与自旋-1矢量介子比较；构建包含热涡度、流体力学剪切和各向异性色动力学场涨落的唯象模型。</p>
+    <h4>主要发现</h4><p>在子粒子自旋未观测时，宇称守恒两体衰变的完整角分布可探测全部五个独立四极矩分量；四极矩贡献与衰变螺旋度不对称性无关，而矢量矩与八极矩的敏感性需要非零螺旋度不对称性或额外子粒子自旋信息；有限事件平面分辨率会混合四极极化张量的笛卡尔分量，在给定假设下得到标量事件平面分辨率修正；与自旋-1矢量介子的比较表明事件平面分辨率修正具有共同的二阶张量起源；在弱耦合极限下，旋转对四极极化的贡献为热涡度的二次项，有效剪切贡献为剪切张量的线性项。</p>
+    <h4>局限与展望</h4><p>事件平面分辨率修正的标量形式依赖于横向对角四极矩分量相等及事件平面误差对称、可因子化等假设，其适用性需在更一般条件下检验；矢量矩与八极矩的提取需要非零螺旋度不对称性或子粒子自旋信息，可能限制实验可及性；唯象模型结论基于特定自旋密度矩阵拟设的弱耦合极限，向强耦合或更一般密度矩阵的推广有待进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14868v1">
+  <div class="paper-head">
+    <h2>宇宙微波背景中轻轴子样粒子的首个证据<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.14868v1" rel="noopener noreferrer">2612.14868v1</a>
+  </div>
+  <p class="original-title">First evidence for a light axion-like particle in the CMB</p>
+  <p class="meta"><strong>作者：</strong>Amogh Srivastav、Rishi Khatri、Subhabrata Majumdar</p>
+  <p class="meta"><strong>主分类：</strong>astro-ph.CO
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">astro-ph.CO</span> <span class="tag">hep-ph</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文报告了在宇宙微波背景（CMB）数据中首次发现轻轴子样粒子（ALP）的证据。CMB光子共振转换为ALP的谱形状与Planck数据中的CMB温度各向异性几乎无法区分。标准成分分离算法无法去除ALP畸变，该畸变表现为CMB温度图中的异常温度下降。CMB光子到ALP的共振转换能够解释近期报道的3–4σ温度下降信号的全部定性特征，包括其随碰撞参数变化的轮廓以及随纤维状结构密度变化的行为。ALP质量决定温度轮廓的形状，而信号幅度取决于光子-ALP耦合g_{aγ}与共振处磁场均方根值B_rms的乘积。最能解释全部观测特征的ALP参数范围为2.8×10^{-14}≲m_a≲3.5×10^{-14} eV和2.7×10^{-10}≲g_{aγ}B_rms≲4.2×10^{-10} GeV^{-1} nG。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>Planck CMB数据中近期报道的3–4σ温度下降信号是否可由CMB光子共振转换为轻轴子样粒子（ALP）来解释。</p>
+    <h4>方法</h4><p>将CMB光子到ALP的共振转换谱形状与Planck数据中的CMB温度各向异性进行比较，分析标准成分分离算法对该ALP畸变的处理能力，并用ALP共振转换模型拟合温度下降信号随碰撞参数和纤维状结构密度的变化特征。</p>
+    <h4>主要发现</h4><p>CMB光子共振转换为ALP的谱形状与Planck数据中的CMB温度各向异性几乎无法区分，标准成分分离算法无法去除该ALP畸变；该机制可解释所报道温度下降信号的全部定性特征，包括其随碰撞参数的轮廓和随纤维状结构密度的行为；ALP质量决定温度轮廓形状，信号幅度取决于g_{aγ}B_rms；最佳解释观测特征的参数范围为2.8×10^{-14}≲m_a≲3.5×10^{-14} eV和2.7×10^{-10}≲g_{aγ}B_rms≲4.2×10^{-10} GeV^{-1} nG。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限性与后续方向；基于其表述可合理推断，该证据的稳健性依赖于对温度下降信号及其纤维状结构环境建模的进一步检验，且ALP质量与g_{aγ}B_rms的简并需通过独立观测或更精细分析加以区分。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15317v1">
+  <div class="paper-head">
+    <h2>探测器设计对利用宇宙探索者与爱因斯坦望远镜开展旋近阶段广义相对论检验的影响<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.15317v1" rel="noopener noreferrer">2612.15317v1</a>
+  </div>
+  <p class="original-title">The impact of detector design on inspiral tests of general relativity with Cosmic Explorer and Einstein Telescope</p>
+  <p class="meta"><strong>作者：</strong>Tayyaba Noureen、Luca Reali、Francesco Iacovelli、Emanuele Berti</p>
+  <p class="meta"><strong>主分类：</strong>gr-qc
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">gr-qc</span> <span class="tag">astro-ph.HE</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>下一代（XG）引力波天文台，如宇宙探索者（CE）和爱因斯坦望远镜（ET），将借助高信噪比观测实现广义相对论的精确检验。本文预测了不同探测器网络对参数化后牛顿（PN）旋近相位偏离的约束能力，并系统评估了CE的镜面镀膜、循环光功率以及不同PN阶次的低频灵敏度所带来的影响。我们在gwfast框架内的IMRPhenomD与IMRPhenomHM波形模型中实现了任意PN阶的偏离，并基于LIGO-Virgo-KAGRA前四个观测运行前半段观测所启发的双黑洞一年期星表，开展Fisher矩阵预测。我们采用三种对偏离的族群分布作出不同假设的统计框架来合并单事件约束，并将所得界限映射到具体的修改引力理论。我们发现，包含CE与ET的网络可将现有约束改善约1.5至3个数量级。将CE的低频截止频率从15 Hz降至7 Hz，可使-4PN与-1PN处的界限分别增强约5倍与3倍，其效果超过镜面镀膜与循环光功率选择所带来的改善。纳入高阶谐波可进一步将族群层面的约束改善1.2至2.4倍。这些结果量化了探测器设计对基础物理目标的影响，并为CE科学可追溯性矩阵工作提供了参考。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>下一代引力波探测器（CE、ET）的探测器设计选择（镜面镀膜、循环光功率、低频截止频率）以及波形中是否包含高阶谐波，会如何影响对旋近阶段参数化后牛顿相位偏离的约束能力，以及这些约束可映射到哪些修改引力理论。</p>
+    <h4>方法</h4><p>在gwfast框架内的IMRPhenomD与IMRPhenomHM波形模型中实现任意PN阶的旋近相位偏离；针对由LIGO-Virgo-KAGRA前四个观测运行前半段观测启发的双黑洞一年期星表进行Fisher矩阵预测；采用三种对偏离族群分布作出不同假设的统计框架合并单事件约束，并将结果映射到具体修改引力理论。</p>
+    <h4>主要发现</h4><p>包含CE与ET的网络可将当前约束改善约1.5至3个数量级；将CE低频截止频率从15 Hz降至7 Hz，可使-4PN与-1PN处的界限分别增强约5倍与3倍，其效果超过镜面镀膜与循环光功率选择带来的改善；纳入高阶谐波可进一步将族群层面约束改善1.2至2.4倍。</p>
+    <h4>局限与展望</h4><p>上述结果为基于Fisher矩阵与特定星表假设的预测，实际约束可能受波形系统误差、族群先验选择及探测器实现细节影响；本文结果可为CE科学可追溯性矩阵提供量化依据，后续可结合更真实的信号模拟与更广泛的修改引力理论进一步评估探测器设计取舍。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15406v1">
+  <div class="paper-head">
+    <h2>Yang-Mills理论一阶形式的屏蔽质量展开<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.15406v1" rel="noopener noreferrer">2612.15406v1</a>
+  </div>
+  <p class="original-title">Screened massive expansion of Yang-Mills theory in first-order form</p>
+  <p class="meta"><strong>作者：</strong>S. Martins-Filho、G. Krein</p>
+  <p class="meta"><strong>主分类：</strong>hep-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-th</span> <span class="tag">hep-lat</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>Yang-Mills理论长期被用作探索引力的实验室。在一阶形式中，这种类比具有特别的结构性：两种理论中引入辅助场都将所有自相互作用约化为单一的动量无关的三次顶点。本文考虑红外行为已由格点模拟确定的Yang-Mills理论，在这一形式下检验屏蔽质量展开——一种仅使用微扰工具的非微扰方法。首先，我们证明：按照二阶理论的方式重整化规范场、鬼场和耦合常数，可使规范场的所有格林函数在所有阶数上有限，而辅助场无需重整化。在一圈阶的屏蔽质量展开中，发散的质量项相互抵消，因此不需要质量抵消项，胶子传播子在零动量处有限且非零，这一行为通常被解释为胶子质量的动力学产生。此外，我们证明带有外部辅助场腿的图在所有阶数上都不贡献于该屏蔽质量。以由SU(3)格点数据固定的质量标度$m$，胶子和鬼场修饰函数被很好地重现。这使我们能够在无额外参数的情况下计算Taylor耦合和Schwinger函数，二者在红外均与格点一致。后者表明胶子传播子违反反射正定性，在$t \simeq 1.2$ fm处变号。尽管质量参数$m$在一阶和二阶形式之间差异显著，胶子传播子的规范无关极点仍保持接近。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在一阶形式的Yang-Mills理论中，屏蔽质量展开这一非微扰方法是否可行，能否重现格点已知的红外行为（胶子传播子、鬼场修饰函数、Taylor耦合与Schwinger函数），并厘清辅助场与质量产生的关系。</p>
+    <h4>方法</h4><p>采用一阶形式表述Yang-Mills理论，将自相互作用约化为单一动量无关的三次顶点；按二阶理论方式对规范场、鬼场与耦合常数进行重整化；在一圈阶实施屏蔽质量展开，并分析带外部辅助场腿的图的贡献；以SU(3)格点数据固定质量标度$m$后计算胶子与鬼场修饰函数、Taylor耦合及Schwinger函数。</p>
+    <h4>主要发现</h4><p>规范场、鬼场与耦合常数按二阶理论重整化后，规范场格林函数在所有阶数上有限，辅助场无需重整化；一圈阶中发散质量项抵消，无需质量抵消项，胶子传播子在零动量处有限且非零；带外部辅助场腿的图在所有阶数上不贡献于屏蔽质量；以格点数据固定$m$后，胶子与鬼场修饰函数被很好重现，Taylor耦合与Schwinger函数在红外与格点一致；Schwinger函数显示胶子传播子违反反射正定性，在$t \simeq 1.2$ fm处变号；尽管$m$在一阶与二阶形式间差异显著，胶子传播子的规范无关极点仍接近。</p>
+    <h4>局限与展望</h4><p>原文未讨论该方法在有限温度、有限密度或其他规范群下的适用性，也未给出截断误差的系统估计；其结论主要基于一圈阶与SU(3)格点数据的比较。可合理推断，后续工作可检验更高阶修正的收敛性，并进一步澄清一阶与二阶形式中质量参数$m$差异显著而极点接近这一现象的结构性原因。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15414v1">
+  <div class="paper-head">
+    <h2>超子、囚禁中微子与等熵原中子星中夸克核的命运<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.15414v1" rel="noopener noreferrer">2612.15414v1</a>
+  </div>
+  <p class="original-title">Hyperons, trapped neutrinos and the fate of quark cores in isentropic proto-neutron stars</p>
+  <p class="meta"><strong>作者：</strong>J. P. Carlomagno、G. A. Contrera、A. G. Grunfeld</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究具有色超导夸克核与超子强子幔的热等熵混合星。夸克物质采用包含标量、矢量与双夸克相互作用的非局域手征夸克模型描述，强子物质采用扩展了超子与φ介子的DD2密度相关相对论平均场模型描述。对冷物质中夸克耦合与袋压强的扫描表明，退禁闭化学势控制夸克核尺寸，而夸克耦合决定最大质量。作者选取夸克相相同且最大质量约为2.06 M_⊙的两组参数，分别对应在超子出现之前（A组）与之后（B组）发生退禁闭的情形，并在熵每重子数s/n_B=1–5、含囚禁中微子（轻子分数Y_l=0.4）以及无中微子物质条件下进行研究。连接各等熵线的混合相两端温度不同：低熵时物质在退禁闭过程中升温，高熵时则降温。在有限熵下两组参数趋于相似：囚禁中微子降低转变密度并抑制超子，而温度则使超子增多，当s/n_B≳3时转变处超子丰度约为10%或更高。在低熵无中微子物质中，超子将B组的退禁闭推迟到星体演化序列末端。退禁闭起始质量随熵增大，而混合星支的最大质量保持在2.0–2.2 M_⊙；A组在高熵无中微子物质中出现类双星构型，若采用纯核子强子相，则在含囚禁中微子时以及B组中亦出现该类构型。沿固定重子质量追踪原中子星演化可见，诞生时存在的夸克核在去轻子化过程中被抹去：对A组，随着星体冷却夸克核重新出现；对B组，超子在一定质量范围内阻止其重新出现。两组参数均未显示向黑洞的延迟坍缩。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>研究含色超导夸克核与超子强子幔的热等熵混合星在原中子星条件下的结构，重点考察超子、囚禁中微子与有限熵如何影响退禁闭转变、夸克核的存在与演化命运。</p>
+    <h4>方法</h4><p>夸克相采用含标量、矢量与双夸克相互作用的非局域手征夸克模型，强子相采用扩展超子与φ介子的DD2密度相关相对论平均场模型；扫描冷物质中的夸克耦合与袋压强以选取两组最大质量约2.06 M_⊙的参数，并在s/n_B=1–5、Y_l=0.4及无中微子条件下计算等熵混合星序列，进而沿固定重子质量追踪原中子星演化。</p>
+    <h4>主要发现</h4><p>退禁闭化学势控制夸克核尺寸，夸克耦合决定最大质量；有限熵下囚禁中微子降低转变密度并抑制超子，温度则增加超子丰度，s/n_B≳3时转变处超子约10%或更多；退禁闭起始质量随熵增大，混合星支最大质量保持在2.0–2.2 M_⊙；A组在高熵无中微子物质中出现类双星构型，纯核子强子相下含囚禁中微子时及B组亦出现；去轻子化会抹去诞生时的夸克核，A组冷却后夸克核重新出现，B组中超子在一定质量范围内阻止其重现；两组均未出现向黑洞的延迟坍缩。</p>
+    <h4>局限与展望</h4><p>结果依赖于所选的两组夸克耦合与袋压强参数以及DD2+超子强子模型，向其他参数区域与模型的外推需谨慎；文中未发现延迟坍缩，但类双星构型与夸克核重现的质量范围提示后续可系统扫描参数与熵、轻子分数，以界定这些现象的适用边界。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-10 21:00 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>

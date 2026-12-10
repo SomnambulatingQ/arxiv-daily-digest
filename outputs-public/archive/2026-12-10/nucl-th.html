@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv nucl-th 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>nucl-th · 核理论</h1>
+    <p class="lede">官方公告日：2026-12-10</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">15</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">8</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">7</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（8）</h3><ol class="toc-list"><li><a href="#paper-2612.14079v1">重离子碰撞中喷注-介质相互作用的电磁探针</a> <small>2612.14079v1</small></li><li><a href="#paper-2612.14179v1">双中子星潮汐形变的分式幂律</a> <small>2612.14179v1</small></li><li><a href="#paper-2612.14357v1">Heavy-flavor hadrons in fluctuating radial flow</a> <small>2612.14357v1</small></li><li><a href="#paper-2612.14565v1">相对论重离子碰撞中自旋-3/2重子的自旋极化与张量排列</a> <small>2612.14565v1</small></li><li><a href="#paper-2612.14979v1">自洽铁磁性与超子谜题</a> <small>2612.14979v1</small></li><li><a href="#paper-2612.15182v1">$K^{-} + {}^{3}\mathrm{He} \to \pi\Sigma d$ 反应中的氘核缺失质量谱：$\Lambda(1405)$ 与 $\bar{K}NN$ 动力学的相互作用</a> <small>2612.15182v1</small></li><li><a href="#paper-2612.15226v1">迈向复合核涌现与演化的微观描述之路</a> <small>2612.15226v1</small></li><li><a href="#paper-2612.15414v1">超子、囚禁中微子与等熵原中子星中夸克核的命运</a> <small>2612.15414v1</small></li></ol><h3>交叉列表（7）</h3><ol class="toc-list"><li><a href="#paper-2612.13835v1">大质量中子星及其磁层的多波段约束</a> <small>2612.13835v1</small></li><li><a href="#paper-2612.14266v1">在NuWro与NEUT事件发生器中以符合现实关联核子运动学的方式分离平均场与关联谱函数贡献</a> <small>2612.14266v1</small></li><li><a href="#paper-2612.14439v1">关于中微子的本质与量子魔性</a> <small>2612.14439v1</small></li><li><a href="#paper-2612.15192v1">弱耦合非阿贝尔规范理论的流体力学——碰撞算符谱、色散关系与非流体力学模式</a> <small>2612.15192v1</small></li><li><a href="#paper-2612.15243v1">通过降维与聚类刻画致密星</a> <small>2612.15243v1</small></li><li><a href="#paper-2612.15293v1">超周边重离子碰撞中轻子对产生的软光子反冲与库仑修正</a> <small>2612.15293v1</small></li><li><a href="#paper-2612.15294v1">旁观者双夸克模型中的核子赝分布函数</a> <small>2612.15294v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.14079v1">
+  <div class="paper-head">
+    <h2>重离子碰撞中喷注-介质相互作用的电磁探针<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.14079v1" rel="noopener noreferrer">2612.14079v1</a>
+  </div>
+  <p class="original-title">Electromagnetic probes from jet-medium interactions in heavy-ion collisions</p>
+  <p class="meta"><strong>作者：</strong>Gojko Vujanovic</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>相对论重离子碰撞的现代模拟采用多阶段方法描述核介质。由喷注-介质相互作用产生的光子可用于约束味自由度（flavor）的流体化过程，从而揭示介质从早期 Glasma 阶段向黏性 QGP 流体转变过程中夸克占据数的动力学。本文提出在 $O(e^2 g^2_s)$ 阶、次领头扭度（next-to-leading twist）下对喷注-介质相互作用的电磁辐射进行综合计算，同时纳入 Glauber 胶子与 Glauber 夸克同核介质的散射，以研究味自由度的流体化。文中还给出了与 Glauber 夸克相互作用相关、此前研究较少的喷注-介质输运系数所对应的光子产生。由此，为名为 JETSMITH（Jet and Electromagnetic Tomography in Strongly interacting Medium Inferred Through Higher-twist）的新型蒙特卡罗事件发生器奠定了必要基础，用以研究核物质中的喷注。文中亦展示了 JETSMITH 在真空中的首批结果。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何利用喷注-介质相互作用产生的光子约束重离子碰撞中味自由度的流体化过程，并揭示夸克占据数在从早期 Glasma 向黏性 QGP 流体转变过程中的动力学。</p>
+    <h4>方法</h4><p>提出在 $O(e^2 g^2_s)$ 阶、次领头扭度下综合计算喷注-介质相互作用的电磁辐射，纳入 Glauber 胶子与 Glauber 夸克同核介质的散射；并给出与 Glauber 夸克相互作用相关的喷注-介质输运系数所对应的光子产生，为蒙特卡罗事件发生器 JETSMITH 奠定基础。</p>
+    <h4>主要发现</h4><p>论文提出上述综合计算框架，并给出与 Glauber 夸克相互作用相关的、此前研究较少的喷注-介质输运系数所对应的光子产生；同时展示了 JETSMITH 在真空中的首批结果。</p>
+    <h4>局限与展望</h4><p>摘要未给出介质中 JETSMITH 的定量结果或与实验数据的对比；该框架对味流体化约束的实际效力、以及各输运系数的不确定性影响，尚待后续研究检验（此为推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14179v1">
+  <div class="paper-head">
+    <h2>双中子星潮汐形变的分式幂律<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.14179v1" rel="noopener noreferrer">2612.14179v1</a>
+  </div>
+  <p class="original-title">A Fractional Power Law for Binary Neutron Star Tides</p>
+  <p class="meta"><strong>作者：</strong>Hisham Anwer</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">astro-ph.HE</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>致密物质中的尖锐相变预言双中子星潮汐形变存在两个相互关联的穿越点。在固定质量比下，随着啁啾质量增大，较重的星体先达到阈值，随后较轻的星体达到阈值。我们在连通的稳定分支上推导了这一模式背后的星体定律。将星体置于相同引力质量下比较，可消除沿稀薄序列的规则位移，仅留下与核心半径三次方成正比的潮汐贡献。当系数非零时，该残余项随超过阈值的质量盈余以二分之三次幂增长。阈值星体与密度跃变共同确定该系数，从而确定两个穿越点的幅度。当两个穿越点趋近等质量时，在非零起始系数情形下，阈值啁啾质量处的双星潮汐对比度按 $(1-4\eta)^{3/4}$ 标度，其中 $\eta$ 为对称质量比。对两个 SFHo 序列的独立积分在 $0.30\%$ 以内重现了预测系数。基于两个质量步长的曲率估计量可分辨两个尖锐穿越点，并量化压强展宽对它们的抑制。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究双中子星潮汐形变中由致密物质尖锐相变所预言的两个关联穿越点（较重星先穿越、较轻星后穿越）背后的星体定律，以及穿越幅度与双星潮汐对比度的标度关系。</p>
+    <h4>方法</h4><p>在连通的稳定分支上推导星体定律；通过将星体置于相同引力质量下比较以消除稀薄序列的规则位移；利用阈值星体与密度跃变确定三次项系数；并对两个 SFHo 状态方程序列进行独立积分以检验预测系数；此外提出基于两个质量步长的曲率估计量来分辨穿越点。</p>
+    <h4>主要发现</h4><p>在相同引力质量下比较后，潮汐贡献表现为核心半径的三次方项；当系数非零时，残余项随超过阈值的质量盈余以二分之三次幂增长；阈值星体与密度跃变共同固定系数，从而固定两个穿越点的幅度；当穿越点趋近等质量时，阈值啁啾质量处的双星潮汐对比度按 $(1-4\eta)^{3/4}$ 标度（$\eta$ 为对称质量比）；对两个 SFHo 序列的独立积分在 $0.30\%$ 以内重现预测系数；曲率估计量可分辨两个尖锐穿越点并量化压强展宽的抑制效应。</p>
+    <h4>局限与展望</h4><p>论文的推导建立在连通稳定分支与非零起始系数等前提之上；其适用范围受状态方程与相变具体参数影响。曲率估计量对压强展宽抑制效应的量化提示，未来可结合更多状态方程序列与观测数据检验该标度律的可探测性（此为合理推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14357v1">
+  <div class="paper-head">
+    <h2>Heavy-flavor hadrons in fluctuating radial flow<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.14357v1" rel="noopener noreferrer">2612.14357v1</a>
+  </div>
+  <p class="original-title">Heavy-flavor hadrons in fluctuating radial flow</p>
+  <p class="meta"><strong>作者：</strong>Lipei Du、Jiaxing Zhao、Shuzhe Shi</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span></div>
+  <p class="warning">⚠ 中文生成失败，本条目需要人工检查。</p>
+  <section>
+    <h3>中文摘要</h3>
+    <p>Event-by-event fluctuations of radial flow tilt the transverse-momentum spectra of hadrons. ATLAS and ALICE have measured this response, $v_0(p_T)$, for light hadrons. Heavy quarks are produced before the medium forms and only partially equilibrate with it, so the response of charm hadrons would probe how strongly heavy quarks couple to the medium. A previous calculation correlated the charm-quark spectrum with the mean transverse momentum of the same charm quarks. In a measurement, with fewer than one reconstructed charm hadron per event on average, a reference built from the charm hadrons is either dominated by self-correlations or limited to rare events with two or more hadrons. We propose instead the mean transverse momentum of charged particles, as in the light-hadron measurements. The correlation then directly measures how charm follows the fluctuating bulk, every event with one reconstructed charm hadron contributes, and charm and light hadrons can be measured against a common charged-hadron reference. In an event-by-event charm transport calculation for Pb+Pb collisions at $\sqrt{s_{NN}}=5.02$ TeV, the charm response extends the light-hadron mass ordering at low transverse momentum. At higher momentum it turns over at a lower kinetic energy than for light hadrons, consistent with the incomplete coupling of charm to the medium. The correlation between the mean momentum of charm hadrons in a momentum window and the bulk changes sign as the window moves up: charm moves with the bulk flow at low momentum but against it for windows starting at higher momentum. The momentum at which this happens probes how the coupling of charm to the medium depends on momentum.</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+    <h4>方法</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+    <h4>主要发现</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+    <h4>局限与展望</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14565v1">
+  <div class="paper-head">
+    <h2>相对论重离子碰撞中自旋-3/2重子的自旋极化与张量排列<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.14565v1" rel="noopener noreferrer">2612.14565v1</a>
+  </div>
+  <p class="original-title">Spin polarization and tensor alignment of spin-$3/2$ baryons in relativistic heavy-ion collisions</p>
+  <p class="meta"><strong>作者：</strong>Durgesh Bhatt、Anowar Shaikh、Sadhana Dash</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>自旋-3/2重子的自旋极化与张量排列可为相对论重离子碰撞中的旋转运动、各向异性膨胀及自旋关联提供互补信息。本文采用螺旋度形式，将自旋-3/2密度矩阵的不可约极化矩与实验可及的衰变角分布联系起来。对于衰变为自旋-1/2重子与赝标量介子的宇称守恒两体衰变，在未观测子粒子自旋时，完整角分布可探测全部五个独立的四极矩分量。四极矩贡献与衰变螺旋度不对称性无关，而对矢量矩与八极矩的敏感性则需要非零螺旋度不对称性或额外的子粒子自旋信息。我们研究了有限事件平面分辨率如何混合四极极化张量的笛卡尔分量；在横向对角四极矩分量相等以及事件平面误差对称且可因子化的假设下，得到了自旋-3/2重子的标量事件平面分辨率修正。以 $\Lambda(1520)\rightarrow pK^-$ 作为示例衰变道，对轴对称自旋态的极角分布及相应的事件平面分辨率修正进行了数值检验。与自旋-1矢量介子的比较说明了事件平面分辨率修正共同的二阶张量起源。我们建立了一个包含热涡度、流体力学剪切与各向异性色动力学场涨落的 $\Lambda(1520)$ 自旋排列唯象模型。在所采用的自旋密度矩阵拟设的弱耦合极限下，旋转对四极极化的贡献是热涡度的二次项，而有效剪切贡献是剪切张量的线性项。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何通过自旋-3/2重子的自旋极化与张量排列，探测相对论重离子碰撞中的旋转运动、各向异性膨胀和自旋关联，并将密度矩阵极化矩与实验可观测的衰变角分布及事件平面分辨率效应联系起来。</p>
+    <h4>方法</h4><p>采用螺旋度形式建立自旋-3/2密度矩阵不可约极化矩与两体衰变角分布的关系；分析宇称守恒衰变中四极矩、矢量矩与八极矩的可观测性条件；在横向对角四极矩分量相等及事件平面误差对称可因子化的假设下推导标量事件平面分辨率修正；以 $\Lambda(1520)\rightarrow pK^-$ 为例进行数值检验并与自旋-1矢量介子比较；构建包含热涡度、流体力学剪切和各向异性色动力学场涨落的唯象模型。</p>
+    <h4>主要发现</h4><p>在子粒子自旋未观测时，宇称守恒两体衰变的完整角分布可探测全部五个独立四极矩分量；四极矩贡献与衰变螺旋度不对称性无关，而矢量矩与八极矩的敏感性需要非零螺旋度不对称性或额外子粒子自旋信息；有限事件平面分辨率会混合四极极化张量的笛卡尔分量，在给定假设下得到标量事件平面分辨率修正；与自旋-1矢量介子的比较表明事件平面分辨率修正具有共同的二阶张量起源；在弱耦合极限下，旋转对四极极化的贡献为热涡度的二次项，有效剪切贡献为剪切张量的线性项。</p>
+    <h4>局限与展望</h4><p>事件平面分辨率修正的标量形式依赖于横向对角四极矩分量相等及事件平面误差对称、可因子化等假设，其适用性需在更一般条件下检验；矢量矩与八极矩的提取需要非零螺旋度不对称性或子粒子自旋信息，可能限制实验可及性；唯象模型结论基于特定自旋密度矩阵拟设的弱耦合极限，向强耦合或更一般密度矩阵的推广有待进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14979v1">
+  <div class="paper-head">
+    <h2>自洽铁磁性与超子谜题<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.14979v1" rel="noopener noreferrer">2612.14979v1</a>
+  </div>
+  <p class="original-title">Self-consistent ferromagnetism and the hyperon puzzle</p>
+  <p class="meta"><strong>作者：</strong>Wazha German、J. P. W. Diener、Tumisang Mello、Gregory Hillhouse</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在相对论平均场框架下研究通过中子星物质中的自洽铁磁性解决超子谜题的可能性。考虑包含完整重子八重态的冷、电中性且处于β平衡的物质，采用NL3、FSUGold、FSU2、FSU2R和FSU2H五种相互作用。平衡磁场通过最小化物质与场的总能量确定，重子磁矩的增强作为唯象控制参数处理。在铁磁平衡（H=0）时，体压强是各向同性的。磁化降低Λ超子比例并有利于带负电的超子。尽管压强可局部升高，但这并不能恢复因超子出现而损失的星体支撑。在FSU2R中，超子将最大质量从2.05降至1.77 M⊙，而重子磁矩增强二十倍的铁磁性进一步将其降至1.73 M⊙；这与先前报道的给定磁场下最大质量增至1.88 M⊙形成对比。在所测试的增强方案中（包括仅对核子增强），均无法在FSU2或FSU2R中恢复两倍太阳质量的支撑。因此，在所考虑的无海相对论平均场模型内，自洽铁磁性并不能解决超子谜题。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在中子星物质的相对论平均场描述中，自洽铁磁性是否能够解决超子谜题，即在包含超子时仍维持约两倍太阳质量的最大质量。</p>
+    <h4>方法</h4><p>采用相对论平均场框架，考虑冷、电中性、β平衡且包含完整重子八重态的物质，使用NL3、FSUGold、FSU2、FSU2R和FSU2H五种相互作用；通过最小化物质与场的总能量确定平衡磁场，并将重子磁矩增强作为唯象控制参数。</p>
+    <h4>主要发现</h4><p>在铁磁平衡（H=0）时体压强各向同性；磁化降低Λ超子比例并有利于带负电超子；压强可局部升高，但不能恢复因超子出现而损失的星体支撑。FSU2R中超子使最大质量从2.05降至1.77 M⊙，二十倍重子磁矩增强的铁磁性进一步降至1.73 M⊙，与给定磁场下增至1.88 M⊙的先前结果相反；所测试的增强方案（包括仅增强核子）均无法在FSU2或FSU2R中恢复两倍太阳质量支撑。</p>
+    <h4>局限与展望</h4><p>在所考虑的无海相对论平均场模型内，自洽铁磁性不能解决超子谜题；该结论的适用范围限于这些模型与所测试的磁矩增强方案，其他框架或机制是否有效需进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15182v1">
+  <div class="paper-head">
+    <h2>$K^{-} + {}^{3}\mathrm{He} \to \pi\Sigma d$ 反应中的氘核缺失质量谱：$\Lambda(1405)$ 与 $\bar{K}NN$ 动力学的相互作用<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15182v1" rel="noopener noreferrer">2612.15182v1</a>
+  </div>
+  <p class="original-title">The Deuteron Missing-Mass Spectrum in the $K^{-} + {}^{3}\mathrm{He} \to πΣd$ Reaction: Interplay of $Λ(1405)$ and $\bar{K}NN$ Dynamics</p>
+  <p class="meta"><strong>作者：</strong>Sajjad Marri、Ahmad Naderi Beni</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在动力学四体 Faddeev AGS 框架下研究 $K^- + {}^{3}\mathrm{He}\to\pi^{0}\Sigma^{0}d$ 反应。计算包含多重散射与耦合道效应，从而对嵌入四体系统中的 $\bar{K}N$ 相互作用给出自洽处理。针对若干入射 $K$ 介子动量，详细分析了与氘核缺失质量分布相对应的 $\pi^{0}\Sigma^{0}$ 不变质量谱。结果表明，该谱主要由与 $\Lambda(1405)$ 共振相关的阈下 $\bar{K}N(I=0)$ 动力学决定，而谱的具体形状则敏感依赖于所采用的 $\bar{K}N$ 相互作用模型以及与其他少体组态的耦合。研究结果提示，可能的 $\bar{K}NN$ 相关效应并不表现为一个独立的分立峰，而是通过改变由 $\Lambda(1405)$ 主导的谱形体现出来。这些结果凸显了在解释 $K$ 介子诱导的实验谱时采用自洽少体处理的重要性。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在 $K^- + {}^{3}\mathrm{He}\to\pi^{0}\Sigma^{0}d$ 反应中，$\pi^{0}\Sigma^{0}$ 不变质量谱（即氘核缺失质量谱）如何由 $\Lambda(1405)$ 相关的阈下 $\bar{K}N(I=0)$ 动力学与可能的 $\bar{K}NN$ 效应共同决定。</p>
+    <h4>方法</h4><p>采用动力学四体 Faddeev AGS 框架，纳入多重散射与耦合道效应，对嵌入四体系统中的 $\bar{K}N$ 相互作用进行自洽处理，并针对多个入射 $K$ 介子动量计算 $\pi^{0}\Sigma^{0}$ 不变质量谱。</p>
+    <h4>主要发现</h4><p>谱形主要由与 $\Lambda(1405)$ 共振相关的阈下 $\bar{K}N(I=0)$ 动力学主导；谱的具体形状敏感依赖于所采用的 $\bar{K}N$ 相互作用模型以及与其他少体组态的耦合；可能的 $\bar{K}NN$ 相关效应不表现为独立的分立峰，而是通过改变 $\Lambda(1405)$ 主导的谱形体现。</p>
+    <h4>局限与展望</h4><p>原文强调自洽少体处理对解释 $K$ 介子诱导实验谱的重要性；由于谱形对 $\bar{K}N$ 模型及少体耦合敏感，可合理推断需借助此类四体计算与实验谱的细致比较来约束 $\bar{K}N$ 相互作用并识别 $\bar{K}NN$ 效应，但原文未给出具体的后续研究方案或定量误差评估。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15226v1">
+  <div class="paper-head">
+    <h2>迈向复合核涌现与演化的微观描述之路<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15226v1" rel="noopener noreferrer">2612.15226v1</a>
+  </div>
+  <p class="original-title">The Road towards a Microscopic Description of the Emergence and of the Evolution of a Compound Nucleus</p>
+  <p class="meta"><strong>作者：</strong>Aurel Bulgac</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>复合核（compound nucleus, CN）概念由 Niels Bohr 于 1936 年提出，其灵感来自 Fermi 及其合作者 1934 年报道的实验结果。迄今尚未形成一个量子微观框架，能够将这一独特的量子对象描述到可给出可验证预言的程度，重核情形尤其如此（2026 年多次报告、现已付印的近期进展除外）。本文主要聚焦于尚待解决、且此前未被考虑的挑战。实现对该核量子对象的完整微观描述仍是一个重要目标，需要付出巨大努力，但这一目标是可以达到的。解决这些挑战将促成对更接近中子滴线元素形成机制的微观理解，或许还能回答 $Z=118$ 以上元素是否存在。复合核的量子复杂性，与化学反应、经典湍流与量子湍流以及 Anderson 局域化中所见的复杂性具有显著的相似性。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何建立复合核（CN）的量子微观描述框架，使其能够给出可验证的预言，尤其是针对重核；以及在此过程中尚待解决、此前未被考虑的挑战是什么。</p>
+    <h4>方法</h4><p>本文为观点/综述性论述，主要梳理并聚焦于实现复合核完整微观描述所面临且尚未被考虑的挑战，并指出复合核的量子复杂性与化学反应、经典与量子湍流、Anderson 局域化之间的相似性；摘要未给出具体计算或模型细节。</p>
+    <h4>主要发现</h4><p>作者指出，除 2026 年多次报告并现已付印的近期进展外，复合核的量子微观框架尚未被发展至可给出可验证预言的程度，重核尤甚；实现完整微观描述仍是重要目标，需要显著努力但可以达到；解决相关挑战有望促成对更接近中子滴线元素形成机制的微观理解，并可能涉及 $Z=118$ 以上元素是否存在的问题。</p>
+    <h4>局限与展望</h4><p>摘要明确指出完整微观描述尚未实现，重核情形尤其缺乏可验证预言，因此现有结论的适用范围有限；作者推断，解决所列挑战后可能获得对近中子滴线元素形成机制的微观理解，并可能回答 $Z=118$ 以上元素是否存在，但这些属于预期性判断而非已证实结论；复合核与化学反应、湍流及 Anderson 局域化的类比亦为作者提出的相似性观察，其可迁移性有待进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15414v1">
+  <div class="paper-head">
+    <h2>超子、囚禁中微子与等熵原中子星中夸克核的命运<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15414v1" rel="noopener noreferrer">2612.15414v1</a>
+  </div>
+  <p class="original-title">Hyperons, trapped neutrinos and the fate of quark cores in isentropic proto-neutron stars</p>
+  <p class="meta"><strong>作者：</strong>J. P. Carlomagno、G. A. Contrera、A. G. Grunfeld</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究具有色超导夸克核与超子强子幔的热等熵混合星。夸克物质采用包含标量、矢量与双夸克相互作用的非局域手征夸克模型描述，强子物质采用扩展了超子与φ介子的DD2密度相关相对论平均场模型描述。对冷物质中夸克耦合与袋压强的扫描表明，退禁闭化学势控制夸克核尺寸，而夸克耦合决定最大质量。作者选取夸克相相同且最大质量约为2.06 M_⊙的两组参数，分别对应在超子出现之前（A组）与之后（B组）发生退禁闭的情形，并在熵每重子数s/n_B=1–5、含囚禁中微子（轻子分数Y_l=0.4）以及无中微子物质条件下进行研究。连接各等熵线的混合相两端温度不同：低熵时物质在退禁闭过程中升温，高熵时则降温。在有限熵下两组参数趋于相似：囚禁中微子降低转变密度并抑制超子，而温度则使超子增多，当s/n_B≳3时转变处超子丰度约为10%或更高。在低熵无中微子物质中，超子将B组的退禁闭推迟到星体演化序列末端。退禁闭起始质量随熵增大，而混合星支的最大质量保持在2.0–2.2 M_⊙；A组在高熵无中微子物质中出现类双星构型，若采用纯核子强子相，则在含囚禁中微子时以及B组中亦出现该类构型。沿固定重子质量追踪原中子星演化可见，诞生时存在的夸克核在去轻子化过程中被抹去：对A组，随着星体冷却夸克核重新出现；对B组，超子在一定质量范围内阻止其重新出现。两组参数均未显示向黑洞的延迟坍缩。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>研究含色超导夸克核与超子强子幔的热等熵混合星在原中子星条件下的结构，重点考察超子、囚禁中微子与有限熵如何影响退禁闭转变、夸克核的存在与演化命运。</p>
+    <h4>方法</h4><p>夸克相采用含标量、矢量与双夸克相互作用的非局域手征夸克模型，强子相采用扩展超子与φ介子的DD2密度相关相对论平均场模型；扫描冷物质中的夸克耦合与袋压强以选取两组最大质量约2.06 M_⊙的参数，并在s/n_B=1–5、Y_l=0.4及无中微子条件下计算等熵混合星序列，进而沿固定重子质量追踪原中子星演化。</p>
+    <h4>主要发现</h4><p>退禁闭化学势控制夸克核尺寸，夸克耦合决定最大质量；有限熵下囚禁中微子降低转变密度并抑制超子，温度则增加超子丰度，s/n_B≳3时转变处超子约10%或更多；退禁闭起始质量随熵增大，混合星支最大质量保持在2.0–2.2 M_⊙；A组在高熵无中微子物质中出现类双星构型，纯核子强子相下含囚禁中微子时及B组亦出现；去轻子化会抹去诞生时的夸克核，A组冷却后夸克核重新出现，B组中超子在一定质量范围内阻止其重现；两组均未出现向黑洞的延迟坍缩。</p>
+    <h4>局限与展望</h4><p>结果依赖于所选的两组夸克耦合与袋压强参数以及DD2+超子强子模型，向其他参数区域与模型的外推需谨慎；文中未发现延迟坍缩，但类双星构型与夸克核重现的质量范围提示后续可系统扫描参数与熵、轻子分数，以界定这些现象的适用边界。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.13835v1">
+  <div class="paper-head">
+    <h2>大质量中子星及其磁层的多波段约束<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.13835v1" rel="noopener noreferrer">2612.13835v1</a>
+  </div>
+  <p class="original-title">Multiwavelength constraints on a massive neutron star and its magnetosphere</p>
+  <p class="meta"><strong>作者：</strong>Chun Huang</p>
+  <p class="meta"><strong>主分类：</strong>astro-ph.HE
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">astro-ph.HE</span> <span class="tag">astro-ph.SR</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>中子星核心密度可达量子色动力学可能允许向解禁闭夸克物质相变的区域。已知质量下的半径测量，尤其是大质量中子星的半径测量，可约束致密物质状态方程并检验这一可能性。相对论效应将恒星质量与半径印记于表面热点的X射线脉冲。磁层电流被认为加热这些热点，从而将其分布与射电偏振和伽马射线所探测的磁场几何联系起来。本文联合建模两倍太阳质量脉冲星PSR J0740+6620的X射线脉冲与射电偏振，将表面加热与无力磁层中的电流相联系。射电偏振限制磁场几何，排除了仅由X射线允许的大半径解。我们推断赤道半径为$11.6\pm0.6$ km，将半径大于14 km的概率从18\%降至0.1\%，并将三倍核饱和密度处压力的可信上限减半。然而，仍存在两种受严格约束的磁场位形。对代表性几何的三维无力模拟预测伽马射线峰值间隔分别为0.464和0.482周期。Fermi-LAT测量值$0.4622\pm0.0029$周期强烈支持第一种位形，且该测量未进入联合推断。因此，多波段观测将致密物质约束与可独立检验的脉冲星磁层重建联系起来。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何利用多波段观测联合约束大质量中子星PSR J0740+6620的质量、半径及磁层几何，并检验核心是否存在向夸克物质相变的可能性。</p>
+    <h4>方法</h4><p>联合建模X射线脉冲与射电偏振，将表面热点加热与无力磁层中的电流相联系；利用射电偏振限制磁场几何；并对代表性几何开展三维无力模拟以预测伽马射线峰值间隔。</p>
+    <h4>主要发现</h4><p>射电偏振排除了仅由X射线允许的大半径解；推断赤道半径为$11.6\pm0.6$ km，将半径大于14 km的概率从18\%降至0.1\%，并将三倍核饱和密度处压力的可信上限减半；仍存在两种受严格约束的磁场位形，其三维无力模拟预测的伽马射线峰值间隔分别为0.464和0.482周期，Fermi-LAT测量值$0.4622\pm0.0029$周期强烈支持第一种位形。</p>
+    <h4>局限与展望</h4><p>伽马射线测量未进入联合推断，因此其支持第一种位形的结论属于独立检验而非联合约束的一部分；两种剩余磁场位形的区分及模型假设的适用范围仍需进一步观测与理论工作检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14266v1">
+  <div class="paper-head">
+    <h2>在NuWro与NEUT事件发生器中以符合现实关联核子运动学的方式分离平均场与关联谱函数贡献<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.14266v1" rel="noopener noreferrer">2612.14266v1</a>
+  </div>
+  <p class="original-title">Separating mean-field and correlated spectral-function contributions with realistic correlated nucleon kinematics in the NuWro and NEUT event generators</p>
+  <p class="meta"><strong>作者：</strong>Rwik Dharmapal Banerjee、Jake McKean</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文给出$^{12}$C、$^{16}$O与$^{40}$Ar的谱函数（SF），其中平均场（MF）贡献与关联（CORR）贡献分别计算并分别存储，并将这些谱函数实现于NuWro与NEUT蒙特卡罗事件发生器中。MF分量由相对论平均场计算得到，并逐壳层分辨；CORR分量采用卷积模型，使CORR伙伴核子可依据被击中核子的动量与移出能进行条件抽样，而不强制严格的背对背运动学。谱函数以 inclusive $(e,e&#x27;)$ 散射数据为基准进行检验，其描述能力与既有谱函数相当。随后，作者将结果与MicroBooNE的 exclusive CC$1\mu2p0\pi$ 测量以及JSNS$^{2}$的单能缺失能量测量进行比较。在MicroBooNE中，采用现实的伙伴核子抽样使所选截面在NuWro中增加7%、在NEUT中增加2%，但这些效应小于两个发生器之间的差异；相比之下，与JSNS$^{2}$的比较显示，两个发生器中伙伴核子处理方式的影响一致，尤其是在双核子阈值附近。结果表明，现实短程关联（SRC）建模的影响依赖于所观测的物理量，并凸显了缺失能量测量在约束此类效应方面的潜力。本文所提出的框架为按下一代实验精度要求改进中微子事件发生器中的核结构与关联核子运动学提供了灵活的基础。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在NuWro与NEUT中微子事件发生器中分别处理并实现平均场与关联核子谱函数贡献，并使关联伙伴核子采用符合现实的运动学，从而评估其对不同观测量的影响。</p>
+    <h4>方法</h4><p>计算$^{12}$C、$^{16}$O与$^{40}$Ar的谱函数，将相对论平均场逐壳层得到的MF分量与基于卷积模型的CORR分量分开存储；在NuWro与NEUT中实现这些谱函数，CORR伙伴核子按被击中核子的动量与移出能条件抽样而非强制背对背；以inclusive $(e,e&#x27;)$ 数据做基准检验，并与MicroBooNE的exclusive CC$1\mu2p0\pi$ 测量及JSNS$^{2}$的单能缺失能量测量比较。</p>
+    <h4>主要发现</h4><p>谱函数对inclusive $(e,e&#x27;)$ 数据的描述与既有谱函数相当；在MicroBooNE中，现实伙伴抽样使所选截面在NuWro中增加7%、在NEUT中增加2%，但该效应小于两个发生器之间的差异；与JSNS$^{2}$的比较显示两个发生器中伙伴处理方式的影响一致，尤其在双核子阈值附近；现实SRC建模的影响依赖于所观测的物理量。</p>
+    <h4>局限与展望</h4><p>原文指出结果凸显缺失能量测量约束SRC建模的潜力，且该框架可为改进中微子事件发生器中的核结构与关联核子运动学提供灵活基础；其适用范围与局限未在摘要中进一步展开，后续方向属可合理推断而非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.14439v1">
+  <div class="paper-head">
+    <h2>关于中微子的本质与量子魔性<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.14439v1" rel="noopener noreferrer">2612.14439v1</a>
+  </div>
+  <p class="original-title">Regarding the Nature of Neutrinos and Quantum Magic</p>
+  <p class="meta"><strong>作者：</strong>Hieu The Pham、Martin Spinrath</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-th</span> <span class="tag">nucl-th</span> <span class="tag">quant-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>中微子是狄拉克费米子还是马约拉纳费米子仍是一个未决问题。近期有迹象表明，自然界可能偏好计算复杂度较低、可用称为“魔性”（magic）的量来度量的参数。本文在一个受早期宇宙启发的简化设定中，讨论狄拉克中微子或马约拉纳中微子的产生是否会导致更多的魔性。对于现实参数，狄拉克中微子所关联的魔性要少得多。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>中微子是狄拉克费米子还是马约拉纳费米子；以及在受早期宇宙启发的简化产生设定中，狄拉克中微子与马约拉纳中微子的产生哪一种对应更多的量子魔性。</p>
+    <h4>方法</h4><p>在一个受早期宇宙启发的简化设定中，分别考察狄拉克中微子与马约拉纳中微子的产生，并以“魔性”（magic）这一量度计算复杂度。</p>
+    <h4>主要发现</h4><p>对于现实参数，狄拉克中微子所关联的魔性远少于马约拉纳中微子。</p>
+    <h4>局限与展望</h4><p>原文仅给出简化设定下的结果，其结论对更完整的早期宇宙模型及更广泛参数范围的适用性尚不明确；后续可合理推断的方向是检验该魔性差异在更真实的中微子产生与演化场景中是否依然成立。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15192v1">
+  <div class="paper-head">
+    <h2>弱耦合非阿贝尔规范理论的流体力学——碰撞算符谱、色散关系与非流体力学模式<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.15192v1" rel="noopener noreferrer">2612.15192v1</a>
+  </div>
+  <p class="original-title">Hydrodynamics for weakly coupled non-abelian gauge theories -- Spectrum of the collision operator, dispersion relation &amp; non-hydrodynamic modes</p>
+  <p class="meta"><strong>作者：</strong>Soeren Schlichting、Ismail Soudi</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-th</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究纯胶子QCD领头阶有效动理学理论中流体力学激发与非流体力学激发的谱结构。研究表明，与标量φ^4理论不同，线性化碰撞算符存在谱隙，在连续谱之下存在孤立模式。我们发现最低的孤立剪切模式主导剪切黏度与弛豫时间，因此二阶流体力学实际上由单一弛豫率控制。我们进一步得到声模式的色散关系以及声道中首个非流体力学激发；线性化碰撞算符的谱隙保证了梯度展开具有有限的收敛半径。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>纯胶子QCD领头阶有效动理学理论中，线性化碰撞算符的谱结构如何，以及流体力学与非流体力学激发（剪切与声道）具有怎样的性质？</p>
+    <h4>方法</h4><p>在纯胶子QCD领头阶有效动理学理论框架下，分析线性化碰撞算符的谱，并推导剪切与声道的色散关系及非流体力学模式。</p>
+    <h4>主要发现</h4><p>线性化碰撞算符存在谱隙，连续谱之下存在孤立模式；最低孤立剪切模式主导剪切黏度与弛豫时间，使二阶流体力学由单一弛豫率控制；得到声模式色散关系与声道首个非流体力学激发；谱隙保证梯度展开具有有限收敛半径。</p>
+    <h4>局限与展望</h4><p>摘要未讨论有限耦合、化学势或包含费米子情形下的适用性；谱隙与单一弛豫率主导的结论是否在更一般规范理论或更高阶展开中保持，需进一步研究（此为推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15243v1">
+  <div class="paper-head">
+    <h2>通过降维与聚类刻画致密星<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.15243v1" rel="noopener noreferrer">2612.15243v1</a>
+  </div>
+  <p class="original-title">Mapping Compact Stars Through Dimensionality Reduction and Clustering</p>
+  <p class="meta"><strong>作者：</strong>D. Neraki、Th. Diakonidis、Ch. C. Moustakidis</p>
+  <p class="meta"><strong>主分类：</strong>astro-ph.HE
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">astro-ph.HE</span> <span class="tag">astro-ph.GA</span> <span class="tag">astro-ph.IM</span> <span class="tag">astro-ph.SR</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>在此前工作中，我们已证明监督机器学习方法能够以较高准确率区分强子星与夸克星位形。本文研究能否利用致密星参数空间的几何结构，通过聚类重新获得这一区分。我们分析了由3991个物态方程（EoS）生成的37528个恒星位形，其由五个特征描述：质量、半径、潮汐形变度的对数、潮汐Love数以及中心压强。我们比较了原始特征空间中的聚类与经主成分分析（PCA）、Isomap、UMAP和PaCMAP降维后的聚类。采用系统网格搜索，以调整兰德指数（ARI）为优化准则，对降维与聚类的超参数进行优化。非线性降维显著改善了所得聚类与已知物理类别之间的一致性。对于完整数据集，UMAP结合高斯混合模型取得最佳性能，ARI约为0.948，聚类准确率为98.69%。我们进一步考察了天体物理上相关的质量区间 $1.2 \leq M/M_\odot \leq 2.0$，在该区间内强子星与夸克星位形重叠更大。在这一受限范围内，PaCMAP取得约0.902的ARI，表明各方法的相对性能依赖于恒星质量范围。我们的结果凸显了非线性降维对于分离强子星与夸克星位形的重要性。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>能否不依赖监督标签，仅利用致密星参数空间的几何结构，通过聚类区分强子星与夸克星位形；以及不同降维方法与质量范围对聚类效果的影响。</p>
+    <h4>方法</h4><p>对由3991个EoS生成的37528个恒星位形，使用质量、半径、潮汐形变度对数、潮汐Love数和中心压强五个特征；比较原始特征空间聚类与PCA、Isomap、UMAP、PaCMAP降维后的聚类；以ARI为准则进行系统网格搜索优化降维与聚类超参数；并单独分析 $1.2 \leq M/M_\odot \leq 2.0$ 质量区间。</p>
+    <h4>主要发现</h4><p>非线性降维显著提高了聚类与已知物理类别的一致性；完整数据集上UMAP结合高斯混合模型最佳，ARI约0.948，聚类准确率98.69%；在 $1.2 \leq M/M_\odot \leq 2.0$ 区间内两类位形重叠更大，PaCMAP取得约0.902的ARI，表明方法相对性能依赖质量范围。</p>
+    <h4>局限与展望</h4><p>原文表明聚类效果依赖于所考察的恒星质量范围，且非线性降维对分离两类位形具有重要性；据此可合理推断，后续工作需针对不同质量区间评估方法稳健性，并检验该方法在更接近真实观测的不确定性条件下的适用性，但这些方向尚未在原文中直接验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15293v1">
+  <div class="paper-head">
+    <h2>超周边重离子碰撞中轻子对产生的软光子反冲与库仑修正<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.15293v1" rel="noopener noreferrer">2612.15293v1</a>
+  </div>
+  <p class="original-title">Soft-photon recoil and Coulomb corrections in lepton-pair production in ultraperipheral heavy-ion collisions</p>
+  <p class="meta"><strong>作者：</strong>Xinbai Li、Zebo Tang、Xin Wu、Wangmei Zha</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>在超周边重离子碰撞中，双轻子方位角不对称性在低对横动量区域主要由初始光子线偏振主导，而在远高于相干尺度 1/R_A 的区域则由末态软光子反冲主导。光子能量损失还会降低单径迹接受度。然而，本文所采用的 Sudakov 卷积固定了辐射前的对质量与快度，因而遗漏了这一损失；其二维形式可能违反 |A_n|≤2 的界限。我们将末态辐射（FSR）通过普适的有质量软光子流以及高阶（HO）屏蔽库仑修正纳入多维蒙特卡罗积分，用于 LHC Pb+Pb μ子对与 RHIC Au+Au 电子-正电子对产生，并对辐射后重建的轻子四动量施加实验选择条件。在 ATLAS 0n0n 非共面性尾部（0.004&lt;α&lt;0.020），库仑修正使截面压低 11%–19%，且 FSR 计算比 Sudakov 预言更好地描述数据，后者高估了测量值。光子能量损失降低轻子动量，并在质量分辨的快度谱上减小基准截面。对于 RHIC 电子-正电子对，光子反冲使 A_2 由负变正。在辐射主导区域，FSR 计算得到的方位角谐波 A_2 与 A_4 仍显著小于 Sudakov 预言，其量级更接近 STAR 的初步结果。该框架将产生阶段的强场库仑压低与辐射反冲诱导的角关联区分开来，并为重离子双轻子产生建立了 QED 基线。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>超周边重离子碰撞中双轻子产生的方位角不对称性如何受末态软光子反冲（光子能量损失）与库仑修正影响，以及现有 Sudakov 卷积因固定辐射前对质量与快度而遗漏能量损失、其二维形式可能违反 |A_n|≤2 界限的问题。</p>
+    <h4>方法</h4><p>通过普适的有质量软光子流引入末态辐射（FSR），并加入高阶屏蔽库仑修正，纳入多维蒙特卡罗积分；对 LHC Pb+Pb μ子对与 RHIC Au+Au 电子-正电子对产生进行计算，并对辐射后重建的轻子四动量施加实验选择条件。</p>
+    <h4>主要发现</h4><p>在 ATLAS 0n0n 非共面性尾部（0.004&lt;α&lt;0.020），库仑修正使截面压低 11%–19%；FSR 计算比 Sudakov 预言更好地描述数据，后者高估测量值。光子能量损失降低轻子动量并减小质量分辨快度谱上的基准截面。对 RHIC 电子-正电子对，光子反冲使 A_2 由负变正。在辐射主导区域，FSR 给出的 A_2 与 A_4 显著小于 Sudakov 预言，量级更接近 STAR 初步结果。</p>
+    <h4>局限与展望</h4><p>该框架将产生阶段的强场库仑压低与辐射反冲诱导的角关联区分开，并建立重离子双轻子产生的 QED 基线；其适用范围与结论受所采用的软光子流、高阶屏蔽库仑修正处理及特定实验选择条件限制，向其他碰撞能量、系统与运动学区域的推广需进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15294v1">
+  <div class="paper-head">
+    <h2>旁观者双夸克模型中的核子赝分布函数<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.15294v1" rel="noopener noreferrer">2612.15294v1</a>
+  </div>
+  <p class="original-title">Nucleon Pseudodistributions in the Spectator Diquark Model</p>
+  <p class="meta"><strong>作者：</strong>Fatma Aslan、Joe Karpie、Asli Tandogan、Thomas Tarutin</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在双夸克旁观者模型中研究部分子赝分布函数，并以该模型为基准，检验其受控方法与传统光锥部分子分布函数之间的关系。我们推导了赝分布的解析表达式，随后进行数值计算，以考察在该特定模型中，对于现代格点 QCD 计算可达到的能标，赝分布向光锥极限的收敛情况。研究重点包括赝分布如何趋近光锥分布、其在现实能标下的行为，以及这些趋势在不同夸克味之间的差异。这些依赖于模型的幂次修正为简单解析量子场论设定中的收敛系统误差提供了清晰的估计。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在双夸克旁观者模型中，部分子赝分布函数如何趋近传统光锥部分子分布函数，以及在格点 QCD 可达到的能标下其收敛行为与夸克味依赖性如何。</p>
+    <h4>方法</h4><p>在双夸克旁观者模型中推导赝分布函数的解析表达式，并进行数值计算，以考察其向光锥极限的收敛性及不同夸克味之间的差异。</p>
+    <h4>主要发现</h4><p>论文给出了赝分布的解析表达式，并通过数值计算展示了该模型中赝分布在现实能标下趋近光锥分布的行为，以及这些趋势在不同夸克味之间的差异；这些模型相关的幂次修正可用于估计简单解析量子场论设定中的收敛系统误差。</p>
+    <h4>局限与展望</h4><p>所得收敛性结论依赖于双夸克旁观者模型这一特定设定，其适用范围受模型假设限制；相关幂次修正可为理解格点 QCD 中赝分布方法的系统误差提供参考，但向真实 QCD 的推广需进一步研究。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-10 21:00 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>
