@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv nucl-th 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>nucl-th · 核理论</h1>
+    <p class="lede">官方公告日：2026-12-11</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">15</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">4</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">11</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（4）</h3><ol class="toc-list"><li><a href="#paper-2612.15590v1">相对论Fokker-Planck动理学中弹道到扩散的渡越与吸引子动力学：数值研究</a> <small>2612.15590v1</small></li><li><a href="#paper-2612.15789v1">面向高分辨率核力相互作用的原子核与中子物质神经量子态</a> <small>2612.15789v1</small></li><li><a href="#paper-2612.16201v1">基于流匹配生成模型采样¹⁶O中的关联核子</a> <small>2612.16201v1</small></li><li><a href="#paper-2612.16570v1">^94-104Zr偶偶同位素链最低集体态的形变演化</a> <small>2612.16570v1</small></li></ol><h3>交叉列表（11）</h3><ol class="toc-list"><li><a href="#paper-2612.15634v1">哪些 DVCS 可观测量约束 Compton 形状因子？</a> <small>2612.15634v1</small></li><li><a href="#paper-2612.15674v1">黑洞—中子星并合中吸积盘抛射物的机器学习模拟</a> <small>2612.15674v1</small></li><li><a href="#paper-2612.15777v1">均匀加速下夸克—介子模型中的手征对称性恢复：从手征极限到物理交叉</a> <small>2612.15777v1</small></li><li><a href="#paper-2612.15794v1">基于高分辨率 $(d,p\gamma)$ 谱涨落分析的模型无关核能级密度及自旋分布约束</a> <small>2612.15794v1</small></li><li><a href="#paper-2612.15925v1">高非弹性极限 y=1（x=Q^2/s）下纵向结构函数的高扭度修正</a> <small>2612.15925v1</small></li><li><a href="#paper-2612.15940v1">一维核子-核子散射的量子计算：基于实时估计量的实现</a> <small>2612.15940v1</small></li><li><a href="#paper-2612.15954v1">无限体积幺正方法中的P波同质异位素及其解析延拓</a> <small>2612.15954v1</small></li><li><a href="#paper-2612.16020v1">高横动量下p-A碰撞中Drell-Yan产生的次领头扭度计算</a> <small>2612.16020v1</small></li><li><a href="#paper-2612.16078v1">旋转格点上的Wilson-Dirac费米子QCD</a> <small>2612.16078v1</small></li><li><a href="#paper-2612.16228v1">切割局域坡密子概率研究</a> <small>2612.16228v1</small></li><li><a href="#paper-2612.17298v1">将小$x$ Wilson线移至靶快度</a> <small>2612.17298v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.15590v1">
+  <div class="paper-head">
+    <h2>相对论Fokker-Planck动理学中弹道到扩散的渡越与吸引子动力学：数值研究<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15590v1" rel="noopener noreferrer">2612.15590v1</a>
+  </div>
+  <p class="original-title">Ballistic-to-diffusive crossover and attractor dynamics in relativistic Fokker-Planck kinetic theory: a numerical study</p>
+  <p class="meta"><strong>作者：</strong>S. M. A. Tabatabaee Mehr、B. Behzadmoghaddam</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">hep-ph</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究一维相对论Fokker--Planck方程在无质量极限下向扩散区的动力学趋近过程。为此，我们对若干类非平衡初始条件数值求解该动理学方程，并利用由相空间分布、其动量矩及相应粒子密度构造的互补诊断量考察其演化。结果表明存在两阶段弛豫过程：先是非扩散动理学结构的快速衰减，随后是与扩散密度剖面相关的较慢演化。我们发现，快速诊断量的晚期衰减率与最低非流体力学弛豫率一致，而较慢演化呈现幂律行为，我们以初始扰动的空间宽度对其进行了分析刻画。此外，对密度的模式分辨分析揭示了振荡特征，其特征时间尺度与无质量粒子的弹道传播一致。我们还考察了这些弛豫特征对初始相空间结构的敏感性。最后，我们通过在两个快速诊断量质心时刻处计算的Fourier数考察扩散系数$D$的作用。我们发现，对每一类初始条件，改变$D$或初始空间宽度$\sigma_x$基本上只通过Knudsen数$\mathrm{Kn}=D/\sigma_x$改变Fourier数，且当$\mathrm{Kn}\to0$时其趋于零。对于$\mathrm{Kn}\gtrsim1$，动理学弛豫与密度重塑之间的分离消失，尽管以$\Delta_{\rm inst}$度量的向扩散流形的趋近在所研究的全部Knudsen数下仍然存在。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>一维无质量极限相对论Fokker--Planck动理学方程如何从弹道区动力学地趋近扩散区，其弛豫过程、时间尺度及对初始条件和扩散系数的依赖如何。</p>
+    <h4>方法</h4><p>对若干类非平衡初始条件数值求解一维相对论Fokker--Planck动理学方程，并使用由相空间分布、其动量矩和粒子密度构造的互补诊断量分析演化；进行密度的模式分辨分析；通过两个快速诊断量质心时刻处的Fourier数考察扩散系数$D$与初始空间宽度$\sigma_x$的作用，并以Knudsen数$\mathrm{Kn}=D/\sigma_x$参数化。</p>
+    <h4>主要发现</h4><p>观察到两阶段弛豫：非扩散动理学结构先快速衰减，随后是与扩散密度剖面相关的较慢演化。快速诊断量的晚期衰减率与最低非流体力学弛豫率一致；较慢演化呈幂律行为，并可按初始扰动空间宽度分析刻画。模式分辨的密度分析显示振荡特征，其特征时间尺度与无质量粒子的弹道传播一致。对每一类初始条件，改变$D$或$\sigma_x$基本上只通过$\mathrm{Kn}=D/\sigma_x$改变Fourier数，且Fourier数随$\mathrm{Kn}\to0$趋于零。当$\mathrm{Kn}\gtrsim1$时，动理学弛豫与密度重塑之间的分离消失，但以$\Delta_{\rm inst}$度量的向扩散流形的趋近在所研究的全部Knudsen数下仍存在。</p>
+    <h4>局限与展望</h4><p>本文限于一维、无质量极限的相对论Fokker--Planck动理学框架及所选取的若干类初始条件，结论向更高维、含质量情形或其他动理学方程的推广需进一步验证；$\mathrm{Kn}\gtrsim1$时弛豫阶段分离消失的物理含义及$\Delta_{\rm inst}$在更宽参数范围内的行为可作为后续研究方向。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15789v1">
+  <div class="paper-head">
+    <h2>面向高分辨率核力相互作用的原子核与中子物质神经量子态<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15789v1" rel="noopener noreferrer">2612.15789v1</a>
+  </div>
+  <p class="original-title">Neural quantum states for atomic nuclei and neutron matter with high-resolution interactions</p>
+  <p class="meta"><strong>作者：</strong>Jose M. Munoz、Andrea Di Donna、Antoine Belley、Ronald F. Garcia Ruiz、Alessandro Lovato、Noemi Rocco</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文提出一种用于描述通过高分辨率势相互作用的原子核与中子物质的神经量子态拟设。作者将神经量子态波函数推广为反对称配对态的叠加，其中基于注意力的神经网络使每个配对幅度依赖于其他核子。该结构使得在有限核中处理完整的手征三核子力成为可能。采用变分蒙特卡罗方法，作者给出了 Argonne AV6&#x27; 与 AV8&#x27; 势以及次次领头阶局域手征相互作用下基态能量的上界。对于 A ≤ 4 的体系，所得能量与格林函数蒙特卡罗基准结果的偏差优于 1%；对于 ^6Li，所得能量低于辅助场扩散蒙特卡罗（AFDMC）相应的中心值。在中子物质中，自旋-轨道力使 AFDMC 的符号问题变得严重，而本文对 AV8&#x27; 的变分能量接近无约束 AFDMC 的结果。上述进展为高分辨率核力提供了一种无需虚时间传播或路径约束的精确变分处理方式。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何为通过高分辨率势（包括完整手征三核子力）相互作用的原子核与中子物质构造精确的变分波函数，并在不依赖虚时间传播或路径约束的情况下获得基态能量上界。</p>
+    <h4>方法</h4><p>提出神经量子态拟设，将波函数推广为反对称配对态的叠加，并用基于注意力的神经网络使配对幅度依赖于其他核子；采用变分蒙特卡罗方法计算基态能量上界，所用相互作用包括 Argonne AV6&#x27;、AV8&#x27; 势以及次次领头阶局域手征相互作用。</p>
+    <h4>主要发现</h4><p>对于 A ≤ 4 的体系，所得能量与格林函数蒙特卡罗基准结果的偏差优于 1%；对于 ^6Li，所得能量低于 AFDMC 相应的中心值；在中子物质中，对 AV8&#x27; 的变分能量接近无约束 AFDMC 的结果。</p>
+    <h4>局限与展望</h4><p>原文指出该方法为高分辨率核力提供了无需虚时间传播或路径约束的精确变分处理；其局限与更广泛适用性（如更大质量核、其他相互作用或计算成本）在摘要中未明确说明，需进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.16201v1">
+  <div class="paper-head">
+    <h2>基于流匹配生成模型采样¹⁶O中的关联核子<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.16201v1" rel="noopener noreferrer">2612.16201v1</a>
+  </div>
+  <p class="original-title">Sampling correlated nucleons in $^{16}$O with flow matching generative model</p>
+  <p class="meta"><strong>作者：</strong>Jia-Nan Lu、Yu-Jing Huang、Long-Gang Pang、Kai Zhou</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>核碰撞中涨落的几何结构需要关联核子位形来描述。生成模型在加速物理模拟的蒙特卡罗采样方面已显示出潜力，但其处理强关联点云数据（如原子核结构）的能力尚不明确，而这直接影响其在核物理模拟中的可靠性。本文以氧-16核为例，系统评估了归一化流、扩散模型和流匹配（FM）等生成模型在学习核结构方面的表现。为构建合适的训练数据，作者开发了一个蒙特卡罗采样器，用于提取并复现基于VMC的从头算位形中的两体和三体关联结构。通过分析单核子分布、两核子相对距离密度和三核子中点密度，研究发现传统模型难以精确复现核子间的短程关联；相比之下，基于Transformer的流匹配模型能够有效捕捉核子关联的潜在模式。研究表明神经网络架构的选择至关重要：Transformer中的注意力机制为建模两体和三体关联提供了关键途径。利用优化后的生成模型，核子位置采样速度提升约32倍。这为高能核碰撞的蒙特卡罗模拟提供了更高效的方案，并有望推动后续的贝叶斯分析和精细定量估计。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>生成模型能否可靠地学习并采样像原子核结构这样强关联的点云数据，具体而言，归一化流、扩散模型和流匹配在复现¹⁶O核子关联结构方面的表现如何。</p>
+    <h4>方法</h4><p>以氧-16核为例，开发蒙特卡罗采样器从基于VMC的从头算位形中提取并复现两体和三体关联结构以构建训练数据；系统比较归一化流、扩散模型和流匹配等生成模型；通过单核子分布、两核子相对距离密度和三核子中点密度进行评估。</p>
+    <h4>主要发现</h4><p>传统模型难以精确复现核子间的短程关联；基于Transformer的流匹配模型能有效捕捉核子关联的潜在模式；Transformer中的注意力机制是建模两体和三体关联的关键途径；优化后的生成模型使核子位置采样速度提升约32倍。</p>
+    <h4>局限与展望</h4><p>该研究为高能核碰撞的蒙特卡罗模拟提供了更高效的采样方案，并有望推动后续贝叶斯分析和精细定量估计；其结论主要基于¹⁶O核，向更重核或更复杂关联结构的推广尚需进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.16570v1">
+  <div class="paper-head">
+    <h2>^94-104Zr偶偶同位素链最低集体态的形变演化<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.16570v1" rel="noopener noreferrer">2612.16570v1</a>
+  </div>
+  <p class="original-title">Shape evolution of the lowest collective states in the $^{94-104}$Zr even-even isotopic chain</p>
+  <p class="meta"><strong>作者：</strong>R. Benjedi、P. Buganu</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>采用具有八次势和轴对称形变的Bohr-Mottelson哈密顿量研究^94-104Zr偶偶同位素，考察其最低态的形变变化以及形状共存与混合现象。观察到从近似球形到轴对称形的基态相变，临界点位于^100Zr，其基态呈现两种形状的混合。另一方面，最低激发态的形变变化更早发生，始于^96Zr，因此该同位素链的整体形状转变并不十分突然。这一行为很好地解释了B(E2;2_1^+→0_1^+)跃迁沿同位素链的演化：该量在^96Zr处取最小值，此时2_1^+态已呈轴对称形变，而0_1^+态仍近似球形；此后，当势的形变极小值降至球形极小值以下时，B(E2;2_1^+→0_1^+)缓慢增大，越过临界点后增大更快，且两态的β_2形变差随质量数A增加而减小。形状共存与混合现象存在于新研究的^98,100,102Zr同位素中，并体现在其态结构上；而^104Zr则显示出明确的γ稳定轴对称转子特征。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>研究^94-104Zr偶偶同位素链中最低集体态的形变演化，包括基态与最低激发态的形状转变、形状共存与混合现象。</p>
+    <h4>方法</h4><p>采用具有八次势和轴对称形变的Bohr-Mottelson哈密顿量对^94-104Zr偶偶同位素进行计算分析。</p>
+    <h4>主要发现</h4><p>观察到从近似球形到轴对称形的基态相变，临界点在^100Zr且其基态为两种形状的混合；最低激发态的形变变化始于^96Zr，使整体形状转变不十分突然；B(E2;2_1^+→0_1^+)在^96Zr处最小，随后缓慢增大，越过临界点后更快增大，两态β_2形变差随A增加而减小；形状共存与混合出现在^98,100,102Zr中，^104Zr呈现γ稳定轴对称转子特征。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论模型局限或后续方向；基于所用轴对称形变假设，可合理推断该框架可能不直接涵盖三轴或γ软自由度，相关效应有待进一步检验。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.15634v1">
+  <div class="paper-head">
+    <h2>哪些 DVCS 可观测量约束 Compton 形状因子？<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.15634v1" rel="noopener noreferrer">2612.15634v1</a>
+  </div>
+  <p class="original-title">Which DVCS Observables Constrain Compton Form Factors?</p>
+  <p class="meta"><strong>作者：</strong>Meilin Ranjan、Brandon B. Le、Dustin Keller</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>Compton 形状因子（CFFs）在深度虚 Compton 散射（DVCS）中处于核心地位，其编码了由广义部分子分布（GPDs）描述的非微扰强子结构。在 Belitsky-Kirchner-Müller（BKM）形式下，从测量到的可观测量反演 CFFs 是一个非线性逆问题；视可用数据与运动学区域的不同，该问题可能约束严重不足。本文研究 BKM Jacobian 的奇异值分解（SVD）能否为评估数值 CFF 提取的局部稳定性提供一种实用诊断工具。作者将若干奇异值度量与伪数据提取结果进行比较，并提出一种约束强度度量，作为该 Jacobian 分析潜在用途的粗略演示。研究发现，约束强度有助于识别在固定运动学条件下哪些可观测量集合约束八个实 CFF 分量，并可预测提取可能固有困难的运动学区域。随后，作者利用 JLab Hall A 的截面与束流自旋不对称测量，将该诊断方法用于检验实验提取结果，发现对大多数 CFFs 而言，约束强度与提取方差之间总体呈反相关。最后，作者讨论了如何通过纳入已有约束以及关于 CFF 量级的先验信息来系统改进该诊断方法。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在 BKM 形式下，DVCS 的哪些可观测量集合能够在固定运动学条件下约束八个实 CFF 分量，以及 BKM Jacobian 的 SVD 能否作为评估数值 CFF 提取局部稳定性的实用诊断工具。</p>
+    <h4>方法</h4><p>对 BKM Jacobian 进行奇异值分解，比较若干奇异值度量与伪数据提取结果，提出约束强度度量；并使用 JLab Hall A 的截面与束流自旋不对称实验数据检验该诊断与提取方差之间的关系。</p>
+    <h4>主要发现</h4><p>约束强度有助于识别在固定运动学条件下哪些可观测量集合约束八个实 CFF 分量，并能预测提取可能固有困难的运动学区域；对大多数 CFFs，约束强度与实验提取方差之间总体呈反相关。</p>
+    <h4>局限与展望</h4><p>该约束强度度量被作者定位为粗略演示；诊断方法可通过纳入已有约束和关于 CFF 量级的先验信息来系统改进。其适用范围与定量可靠性有待进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15674v1">
+  <div class="paper-head">
+    <h2>黑洞—中子星并合中吸积盘抛射物的机器学习模拟<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.15674v1" rel="noopener noreferrer">2612.15674v1</a>
+  </div>
+  <p class="original-title">Emulating Disk Ejecta from Black Hole - Neutron Star Mergers</p>
+  <p class="meta"><strong>作者：</strong>Joseph Bardwell、Rodrigo Fernández</p>
+  <p class="meta"><strong>主分类：</strong>astro-ph.HE
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">astro-ph.HE</span> <span class="tag">astro-ph.SR</span> <span class="tag">gr-qc</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>中子星并合过程中形成的吸积盘是千新星瞬变的重要抛射物来源。然而，盘外流产生机制复杂，涉及多种物理过程，且需要在长时间尺度上进行数值模拟。本文提出一种面向吸积盘抛射物的机器学习模拟方法，旨在为未来多信使观测的快速参数推断提供支持。作为第一步，我们聚焦于黑洞—中子星（BH-NS）并合，并利用两组新的轴对称、长时程粘性流体动力学吸积盘模拟训练模拟器。第一组包含30个模拟，涉及3个输入参数；第二组额外包含70个模拟，涉及7个输入参数；两组均覆盖中子星潮汐瓦解的合理参数范围。这两个训练集构成了迄今对BH-NS并合吸积盘参数空间最密集的采样。在合并数据集上训练的神经网络模拟器可预测关键标量输出量（盘抛射质量分数、平均速度、平均成分），其折外插值平均误差为3%–8%，但不包括可能更大的系统误差。该模拟器还显著降低了计算成本：单次函数评估耗时少于70核微秒，而完整模拟平均需要1.5核年。作为首次应用，我们利用该模拟器区分输入参数的相对重要性，并识别盘外流性质的主要驱动因素。本文结果为未来扩展到更高保真度的中子星并合吸积盘建模以及更复杂的双中子星并合参数空间提供了可扩展框架。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何为黑洞—中子星并合吸积盘抛射物建立快速、可扩展的机器学习模拟方法，以支持未来多信使观测的快速参数推断，并识别盘外流性质的主要驱动参数。</p>
+    <h4>方法</h4><p>采用两组新的轴对称、长时程粘性流体动力学模拟（第一组30个模拟、3个输入参数；第二组70个模拟、7个输入参数，覆盖中子星潮汐瓦解的合理参数范围）训练神经网络模拟器，并在合并数据集上评估其对盘抛射质量分数、平均速度和平均成分等标量输出量的预测能力。</p>
+    <h4>主要发现</h4><p>在合并数据集上训练的神经网络模拟器对关键标量输出量的折外插值平均误差为3%–8%（不包括可能更大的系统误差）；单次函数评估耗时少于70核微秒，而完整模拟平均需要1.5核年；该模拟器被用于区分输入参数的相对重要性并识别盘外流性质的主要驱动因素。</p>
+    <h4>局限与展望</h4><p>原文指出结果可作为未来扩展到更高保真度吸积盘建模及更复杂双中子星并合参数空间的可扩展框架；当前工作限于BH-NS并合的轴对称粘性流体动力学模拟，误差评估未包含可能更大的系统误差，向其他并合类型或更高保真度模型的推广仍需进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15777v1">
+  <div class="paper-head">
+    <h2>均匀加速下夸克—介子模型中的手征对称性恢复：从手征极限到物理交叉<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.15777v1" rel="noopener noreferrer">2612.15777v1</a>
+  </div>
+  <p class="original-title">Chiral Symmetry Restoration in the Quark--Meson Model under Uniform Acceleration: From the Chiral Limit to the Physical Crossover</p>
+  <p class="meta"><strong>作者：</strong>José Victor Teixeira Magnus、Moulindu Kundu、Aritra Bandyopadhyay、Ricardo Luciano Sonego Farias、Maxim Chernodub</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-lat</span> <span class="tag">hep-th</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究有限温度与均匀固有加速度对双味夸克—介子模型中手征对称性恢复的影响。系统在共加速的Rindler参考系中表述，并相对于Rindler时间施加Kubo-Martin-Schwinger条件。介子场在树图层次处理，夸克涨落包含至单圈，并保留对有限组分夸克质量的依赖。我们同时考虑手征极限以及手征恢复通过平滑交叉进行的物理情形，确定手征凝聚、组分夸克质量、热手征磁化率以及主要热力学可观测量。数值结果表明，在固定温度下加速度增强手征对称性破缺并延迟其恢复，从而一致地实现“加速度即制冷”机制。因此，手征极限下的临界温度与物理极限下的赝临界温度均随加速度单调增加，并对加速度表现出相似的归一化依赖；热磁化率峰移向更高温度。由于在加速系综中力学压强与Gibbs压强不同，熵与比热由第一定律在固定加速度下定义。这些结果说明，加速度诱导的制冷在存在显式手征对称性破缺和有限组分夸克质量时仍然持续。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>研究有限温度与均匀固有加速度如何影响双味夸克—介子模型中的手征对称性恢复，并比较手征极限与物理交叉情形。</p>
+    <h4>方法</h4><p>在共加速Rindler参考系中表述系统，对Rindler时间施加Kubo-Martin-Schwinger条件；介子场取树图近似，夸克涨落计入单圈并保留有限组分夸克质量依赖；计算手征凝聚、组分夸克质量、热手征磁化率及主要热力学量，熵与比热在固定加速度下由第一定律定义。</p>
+    <h4>主要发现</h4><p>数值结果显示，固定温度下加速度增强手征对称性破缺并延迟其恢复，体现加速度即制冷机制；手征极限的临界温度与物理情形的赝临界温度均随加速度单调增加且归一化依赖相似；热磁化率峰移向更高温度；加速度诱导的制冷在显式手征对称性破缺与有限组分夸克质量存在时仍持续。</p>
+    <h4>局限与展望</h4><p>原文未讨论模型近似（介子场树图、夸克单圈）及Rindler框架适用范围的定量限制；后续可合理推断的方向包括检验更高阶涨落修正、扩展至其他模型或考虑非均匀加速情形，但这些均需进一步研究确认。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15794v1">
+  <div class="paper-head">
+    <h2>基于高分辨率 $(d,p\gamma)$ 谱涨落分析的模型无关核能级密度及自旋分布约束<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.15794v1" rel="noopener noreferrer">2612.15794v1</a>
+  </div>
+  <p class="original-title">Model-Independent Nuclear Level Densities and Constraints on the Spin Distribution from a Fluctuation Analysis of High-Resolution $(d,pγ)$ Spectra</p>
+  <p class="meta"><strong>作者：</strong>M. Müllenmeister、J. Isaak、S. Goriely、P. von Neumann-Cosel、M. Weinert、A. Zilges</p>
+  <p class="meta"><strong>主分类：</strong>nucl-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文报道了利用对门控至基态 $\gamma$ 衰变的 $\mathrm{^{115,117,119}Sn}(d,p\gamma)$ 反应高分辨率谱进行涨落分析，模型无关地确定偶偶锡同位素 $^{116,118,120}$Sn 的核能级密度。该方法无需对自旋分布函数作假设，即可直接获得 $1^{-}$ 态密度。结果给出了对绝对 $1^-$ 能级密度、其能量依赖关系以及微观模型所预言的 spin-parity 分解的实验约束。此外，所研究锡同位素导出的能级密度与 Oslo 方法的相应数据高度一致，为其分析中所作假设提供了独立支持。这些发现确立了 $(d,p\gamma)$ 涨落方法作为检验微观核能级密度模型及面向奇异核实验研究的有前景工具。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在不依赖自旋分布函数假设的情况下，模型无关地确定偶偶锡同位素 $^{116,118,120}$Sn 的核能级密度，特别是 $1^{-}$ 态密度，并对微观模型预言的自旋-宇称分解给出实验约束。</p>
+    <h4>方法</h4><p>对门控至基态 $\gamma$ 衰变的 $\mathrm{^{115,117,119}Sn}(d,p\gamma)$ 反应高分辨率谱进行涨落分析，直接提取 $1^{-}$ 态密度，无需对自旋分布函数作假设。</p>
+    <h4>主要发现</h4><p>获得了 $^{116,118,120}$Sn 的绝对 $1^-$ 能级密度、其能量依赖关系以及对微观模型自旋-宇称分解的实验约束；导出的能级密度与 Oslo 方法相应数据高度一致，为其分析假设提供了独立支持。</p>
+    <h4>局限与展望</h4><p>原文指出该方法可作为检验微观核能级密度模型及面向奇异核实验研究的有前景工具；其适用范围与系统性局限在摘要中未明确说明，需进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15925v1">
+  <div class="paper-head">
+    <h2>高非弹性极限 y=1（x=Q^2/s）下纵向结构函数的高扭度修正<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.15925v1" rel="noopener noreferrer">2612.15925v1</a>
+  </div>
+  <p class="original-title">Higher-twist corrections to the longitudinal structure function at high-inelasticity limit $y=1$ ($x=Q^2/s$)</p>
+  <p class="meta"><strong>作者：</strong>G. R. Boroun、Yan B. Bandeira</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>在高非弹性极限 y=1 下，约化截面化为 σ_r=F_2-F_L，因此非零的 F_L 会直接影响 F_2 的提取。目前尚缺乏沿高非弹性边界对 F_L 扭度展开收敛性的系统分析。本文在 GBW 色偶极模型框架下，沿 x=Q^2/s 研究该问题，在有效展开参数 ξ=Q_{s,A}^2/Q^2 中计入夸克质量效应，并采用 Q_{s,A}^2=A^{1/3}Q_{s,p}^2 的唯象推广至核靶。我们将截断后的预言与完整结果以及 HERA 对 F_L 的提取值进行比较。结果表明，TW_{2+4} 截断仅在 ξ&lt;1 时能重现完整预言，且截断误差随 ξ→1^{-} 而增大。在固定 Q^2 下，夸克质量使 F_L 减小，并使临界线向更低的 Q^2 移动；而饱和标度的核增强则使临界线向更大的 Q^2 移动。与 HERA 数据的比较显示，截断展开在 ξ&lt;1 区域能够描述数据，而在低 Q^2 区域失效，此时需要采用完整结果。这些结果为扭度展开的有效适用范围提供了系统评估，并指出了未来电子-离子对撞机可探测非线性 QCD 的运动学区域。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在高非弹性极限 y=1 下，纵向结构函数 F_L 的扭度展开沿 x=Q^2/s 边界的收敛性如何，截断展开在何处失效？</p>
+    <h4>方法</h4><p>在 GBW 色偶极模型中计算 F_L，沿 x=Q^2/s 引入包含夸克质量效应的有效展开参数 ξ=Q_{s,A}^2/Q^2，并以 Q_{s,A}^2=A^{1/3}Q_{s,p}^2 唯象推广至核靶；将 TW_{2+4} 截断预言与完整结果及 HERA 的 F_L 提取值进行比较。</p>
+    <h4>主要发现</h4><p>TW_{2+4} 截断仅在 ξ&lt;1 时重现完整预言，截断误差随 ξ→1^{-} 增大；夸克质量在固定 Q^2 下减小 F_L 并使临界线移向更低 Q^2，核增强使临界线移向更大 Q^2；与 HERA 比较表明截断展开在 ξ&lt;1 区域描述数据，在低 Q^2 区域失效而需完整结果。</p>
+    <h4>局限与展望</h4><p>本文结果界定了扭度展开的有效适用范围，并指出未来电子-离子对撞机可探测非线性 QCD 的运动学区域；该分析基于 GBW 模型与特定核靶推广，向其他偶极模型或更真实核几何的推广有待进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15940v1">
+  <div class="paper-head">
+    <h2>一维核子-核子散射的量子计算：基于实时估计量的实现<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.15940v1" rel="noopener noreferrer">2612.15940v1</a>
+  </div>
+  <p class="original-title">Quantum computation of $NN$ scattering in 1+1D à la RESOs</p>
+  <p class="meta"><strong>作者：</strong>Ivan M. Burbano、Anthony N. Ciavarella、Thomas R. Richardson、Ermal Rrapaj、Raúl A. Briceño、André Walker-Loud</p>
+  <p class="meta"><strong>主分类：</strong>quant-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">quant-ph</span> <span class="tag">hep-lat</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文详细阐述了在量子硬件上首次实现散射可观测量的实时估计量（real-time estimators for scattering observables, RESOs）的工作，其初步结果此前已在 arXiv:2609.31889 中报道。研究对象是无π有效场论核子部分的一维类比模型，并通过参数调节引入一个束缚态氘核。该理论被置于离散化的周期性有限体积中，从而使哈密顿量具有便于以作用于量子比特的电路模拟实时演化的高效表示。在对时间演化算符进行 Trotter 化之后，作者利用 IBM 量子计算机计算了该理论的实时关联函数，计算覆盖多个体积，所需量子比特数最高达 109。对时空关联函数作傅里叶变换并对三个总动量取平均后，由关联函数实部与虚部的比值得到物理散射振幅。结果与采用相同正则化方案的解析计算及经典计算结果进行了基准比对；在预期离散化误差与 Trotter 化误差均处于 25% 以内的运动学区域内，量子硬件结果与连续极限结果一致。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在量子硬件上实现散射可观测量的实时估计量（RESOs），并在一维无π有效场论类比模型中计算核子-核子散射振幅。</p>
+    <h4>方法</h4><p>构建含束缚氘核态的一维无π有效场论类比模型，置于离散化周期性有限体积中；将时间演化算符 Trotter 化后映射为量子比特电路，在 IBM 量子计算机上计算实时关联函数（最多 109 个量子比特）；对时空关联函数作傅里叶变换并对三个总动量取平均，由关联函数实部与虚部之比提取散射振幅，并与相同正则化下的解析和经典计算结果比对。</p>
+    <h4>主要发现</h4><p>量子硬件得到的散射结果在预期离散化与 Trotter 化误差均处于 25% 以内的运动学区域内与连续极限结果一致；该计算在多个体积上完成，所需量子比特数最高达 109。</p>
+    <h4>局限与展望</h4><p>原文明确指出误差基准为 25% 量级，因此结果的适用范围限于该误差可接受的运动学区域；离散化与 Trotter 化误差的控制、向更高维或更真实理论（如三维无π有效场论）的推广属于可合理推断的后续方向，但原文未作明确承诺。</p>
+  </section>
+</article><article class="paper" id="paper-2612.15954v1">
+  <div class="paper-head">
+    <h2>无限体积幺正方法中的P波同质异位素及其解析延拓<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.15954v1" rel="noopener noreferrer">2612.15954v1</a>
+  </div>
+  <p class="original-title">$P$-wave isobars in the infinite-volume unitary approach and their analytic continuation</p>
+  <p class="meta"><strong>作者：</strong>Tao-Ran Hu</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-lat</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文考察无限体积幺正方法中P波两体子系统（同质异位素）的实现方式及其对三体振幅解析延拓的影响。对于由纯P波自能构造的、与螺旋度无关的同质异位素传播子，幺正性要求单粒子交换（OPE）核中的衰变顶点必须重现相同的两体不连续性。当同质异位素运动且对不变质量偏离标称质量时，使用固定标称同质异位素质量定义这些顶点中的纵向极化矢量通常会破坏该要求。当同质异位素的两个组分质量相等时，这种不匹配会改变纵向不连续性的强度；当两者质量不等时，还会改变其阈值行为。改用实际对不变质量√σ定义极化矢量可恢复匹配，但会在σ=0处引入奇点。我们表明，一种已有的、对旁观者动量施加的能量依赖截断——其端点固定在σ平面中的两体阈值处——如何使这些极化矢量可沿避开σ=0的围道使用，并为解析延拓提供更干净的区域。在πρ系统中的数值比较展示了固定截断方案的围道限制以及移动端点所带来的改进。改变截断会修改积分方程，因此定量应用需要一致地重新拟合。与不稳定同质异位素相关的支点仍然存在，OPE奇点仍需要适当的围道变形。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在无限体积幺正方法中，如何一致地实现P波两体子系统（同质异位素），并处理其对三体振幅解析延拓的影响，特别是极化矢量定义与幺正性匹配、σ=0奇点及围道限制问题。</p>
+    <h4>方法</h4><p>构造由纯P波自能给出的螺旋度无关同质异位素传播子，分析OPE核中衰变顶点的两体不连续性匹配条件；比较固定标称质量与基于实际对不变质量√σ的纵向极化矢量定义；引入端点固定在σ平面两体阈值处的能量依赖旁观者动量截断，并在πρ系统中进行数值比较。</p>
+    <h4>主要发现</h4><p>使用固定标称同质异位素质量定义纵向极化矢量，在同质异位素运动且对不变质量偏离标称质量时通常违反幺正性匹配；该不匹配在组分质量相等时改变纵向不连续性强度，在质量不等时改变其阈值行为。用√σ定义极化矢量可恢复匹配，但引入σ=0奇点。端点固定在两体阈值的能量依赖截断允许沿避开σ=0的围道使用这些极化矢量，并提供更干净的解析延拓区域；πρ系统数值比较展示了固定截断方案的围道限制及移动端点的改进。</p>
+    <h4>局限与展望</h4><p>改变截断会修改积分方程，定量应用需一致地重新拟合。与不稳定同质异位素相关的支点仍然存在，OPE奇点仍需适当的围道变形；这些限制界定了方法的适用范围，后续工作需在具体定量计算中处理重拟合与围道变形问题。</p>
+  </section>
+</article><article class="paper" id="paper-2612.16020v1">
+  <div class="paper-head">
+    <h2>高横动量下p-A碰撞中Drell-Yan产生的次领头扭度计算<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.16020v1" rel="noopener noreferrer">2612.16020v1</a>
+  </div>
+  <p class="original-title">Drell-Yan production at high transverse momentum in $p$-$A$ at Next-to-Leading Twist</p>
+  <p class="meta"><strong>作者：</strong>Ritoban Datta、Robert Dolan、Eric Kolbusz、Ismail Soudi、Chathuranga Sirimanna、Abhijit Majumder、Syed Afrid Jahan、Syed Faraz Mohd Mehdi、J. Akash Raj</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文计算了Drell-Yan产生在次领头阶（NLO）及核增强次领头扭度下的通用表达式，并将其应用于p-p与p-A碰撞。与以往尝试不同，我们聚焦于硬区域，即双轻子横动量q_⊥与对质量Q同量级：Λ_QCD ≪ q_⊥ ∼ Q。研究涵盖全部图集，包括此前分析中忽略的部分图。入射硬部分子在另一核子内发生硬相互作用之前，先与核子中的胶子或夸克发生软重散射，进而形成高q_⊥双轻子对。在高能极限下，散射带来的最大修正来自被散射胶子具有x ≪ 0.1的图。我们证明，软部分子x可变得极小的领头图仅有24个。在计算这些图并与低q_⊥ ≪ Q区域已知的重求和结果（采用Collins-Soper-Sterman方案）结合后，我们给出了完整的q_⊥微分截面以及R_pA，即p-A与p-p截面按A标度的比值。结果表明，低q_⊥与高q_⊥两种不同函数形式的存在，导致R_pA呈现非单调结构。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在硬区域（Λ_QCD ≪ q_⊥ ∼ Q）下，如何计算Drell-Yan产生在NLO及核增强次领头扭度下的贡献，并理解p-A碰撞中高q_⊥双轻子产生的核效应及R_pA的行为。</p>
+    <h4>方法</h4><p>计算NLO与核增强次领头扭度的通用表达式，涵盖全部图集（包括以往被忽略的图）；分析入射硬部分子与核子内胶子或夸克的软重散射；在高能极限下识别出软部分子x可极小的24个领头图；将高q_⊥结果与低q_⊥ ≪ Q区域基于Collins-Soper-Sterman方案的重求和结果结合，得到完整的q_⊥微分截面与R_pA。</p>
+    <h4>主要发现</h4><p>在高能极限下，散射的最大修正来自被散射胶子x ≪ 0.1的图；软部分子x可变得极小的领头图仅有24个；低q_⊥与高q_⊥两种不同函数形式的存在导致R_pA呈现非单调结构。</p>
+    <h4>局限与展望</h4><p>摘要未明确讨论计算的不确定度、更高阶或更高扭度修正的影响，也未给出与实验数据的定量比较；后续可合理推断的方向包括检验这些高q_⊥次领头扭度图对R_pA非单调结构的定量贡献，以及将框架推广至其他硬过程或更广的运动学区域，但这些均需进一步研究确认。</p>
+  </section>
+</article><article class="paper" id="paper-2612.16078v1">
+  <div class="paper-head">
+    <h2>旋转格点上的Wilson-Dirac费米子QCD<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.16078v1" rel="noopener noreferrer">2612.16078v1</a>
+  </div>
+  <p class="original-title">QCD on Rotating Lattice with Wilson-Dirac Fermions</p>
+  <p class="meta"><strong>作者：</strong>Ji-Chong Yang、Xu-Guang Huang</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-ph</span> <span class="tag">hep-th</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>旋转会影响量子色动力学（QCD）的相结构，例如禁闭与手征对称性破缺。本文利用格点QCD模拟研究旋转如何影响QCD相变。采用满足Dirichlet边界条件的N_f=2动力学Wilson-Dirac费米子，通过引入虚角速度并改变格点参数来考察旋转效应。结果表明，实旋转同时增强禁闭和手征对称性破缺，与已有格点结果一致。此外，手征凝聚和Polyakov圈均通过局部线速度受旋转影响，表明旋转效应是局域的。我们将临界角速度和临界温度映射到Ω^I-T与v^I-T平面，构建相图，其中Ω^I和v^I=Ω^I r分别表示虚角速度和线速度。轨道角动量、自旋角动量以及转动惯量也得到了研究。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>旋转如何影响QCD的禁闭与手征对称性破缺相变，以及这些效应是否具有局域性。</p>
+    <h4>方法</h4><p>采用N_f=2动力学Wilson-Dirac费米子、Dirichlet边界条件的格点QCD模拟，引入虚角速度并改变格点参数，提取手征凝聚、Polyakov圈及临界量以构建相图，并计算轨道角动量、自旋角动量和转动惯量。</p>
+    <h4>主要发现</h4><p>实旋转同时增强禁闭和手征对称性破缺，与先前格点结果一致；手征凝聚和Polyakov圈通过局部线速度受旋转影响，表明旋转效应是局域的；给出了Ω^I-T与v^I-T平面上的相图，其中Ω^I为虚角速度、v^I=Ω^I r为线速度。</p>
+    <h4>局限与展望</h4><p>原文使用虚角速度与Dirichlet边界条件，结论向实角速度及热力学极限的推广需进一步验证；旋转效应的局域性描述及相图结构可作为后续格点研究的检验对象。</p>
+  </section>
+</article><article class="paper" id="paper-2612.16228v1">
+  <div class="paper-head">
+    <h2>切割局域坡密子概率研究<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.16228v1" rel="noopener noreferrer">2612.16228v1</a>
+  </div>
+  <p class="original-title">Probabilities for cut local pomeron</p>
+  <p class="meta"><strong>作者：</strong>M. A. Braun</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在无圈近似下的Regge-Gribov坡密子模型中研究切割坡密子分布。采用其他作者早先提出的方法，即通过为切割与未切割坡密子引入独立场以满足AGK规则，并对相关方程进行数值求解。所得n个切割坡密子的概率P_n表现为C\exp(-Δ(Y,λ)n)的形式，其中Y为快度、λ为耦合常数。这些概率仅在Δ&gt;0的Y与λ的受限区域内存在；在该区域之外，概率解释不再成立。将P_n与单个坡密子的泊松型粒子多重数分布卷积后，可得到粒子产生的概率与熵，其中熵大致按\ln Y增长。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在无圈近似的Regge-Gribov坡密子模型中，切割坡密子分布的概率性质及其适用范围如何，以及由此导出的粒子产生概率与熵具有何种行为。</p>
+    <h4>方法</h4><p>采用为切割与未切割坡密子引入独立场以满足AGK规则的方法，建立相关方程并进行数值求解；再将所得切割坡密子概率与单个坡密子的泊松型粒子多重数分布卷积。</p>
+    <h4>主要发现</h4><p>n个切割坡密子的概率P_n呈C\exp(-Δ(Y,λ)n)形式，其中Y为快度、λ为耦合常数；这些概率仅在Δ&gt;0的Y与λ受限区域内存在，区域外无法作概率解释；卷积后得到的粒子产生熵大致按\ln Y增长。</p>
+    <h4>局限与展望</h4><p>结果基于无圈近似，且概率解释仅适用于Δ&gt;0的受限参数区域；超出该区域时模型需作修正或引入其他机制，其适用范围的扩展有待进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.17298v1">
+  <div class="paper-head">
+    <h2>将小$x$ Wilson线移至靶快度<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.17298v1" rel="noopener noreferrer">2612.17298v1</a>
+  </div>
+  <p class="original-title">Shifting small-$x$ Wilson lines to target rapidity</p>
+  <p class="meta"><strong>作者：</strong>Zhong-Bo Kang、Jani Penttala</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文提出了一种在共线因子化框架下使用靶快度正规化子计算小$x$处次领头阶（NLO）截面的形式。该形式依据快度将硬碰撞冲量因子划分为与弹射物共线的模式和软模式：共线模式与先前使用弹射物快度正规化子的NLO计算一致，而软模式的作用相当于将小$x$ Wilson线关联函数移至靶快度。作者展示了如何将软模式定义为作用于Wilson线上的微分算符，并推导了采用靶快度正规化子的NLO JIMWLK演化。结合已有的使用弹射物快度正规化子的小$x$ NLO计算，该程序为以靶快度正规化子计算NLO截面提供了一种高效方法。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在小$x$物理中采用靶快度正规化子一致地计算次领头阶（NLO）截面，并处理软模式对Wilson线关联函数的快度移动。</p>
+    <h4>方法</h4><p>将硬冲量因子按快度分解为与弹射物共线的模式和软模式；把软模式表示为作用于小$x$ Wilson线上的微分算符，并据此推导采用靶快度正规化子的NLO JIMWLK演化。</p>
+    <h4>主要发现</h4><p>共线模式与先前使用弹射物快度正规化子的NLO计算结果一致；软模式的作用等价于将小$x$ Wilson线关联函数移至靶快度；由此得到采用靶快度正规化子的NLO JIMWLK演化，并与已有的弹射物快度正规化子NLO计算结合，形成计算NLO截面的高效方法。</p>
+    <h4>局限与展望</h4><p>摘要未给出数值检验或与实验数据的比较；该形式的适用范围与具体实现细节需在原文中进一步确认。可合理推断，后续工作可能将该程序应用于具体的小$x$过程，并检验其与弹射物快度正规化子结果的一致性。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-11 22:06 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv nucl-ex 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>nucl-ex · 核实验</h1>
+    <p class="lede">官方公告日：2026-12-11</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">5</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">3</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">2</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（3）</h3><ol class="toc-list"><li><a href="#paper-2612.15794v1">基于高分辨率 $(d,p\gamma)$ 谱涨落分析的模型无关核能级密度及自旋分布约束</a> <small>2612.15794v1</small></li><li><a href="#paper-2612.16131v1">对⁷³Ge中68.75 keV γ射线能量的实验重新评估及推荐核数据值</a> <small>2612.16131v1</small></li><li><a href="#paper-2612.16384v1">面向ALICE Run 3铅-铅碰撞粒子鉴别的探测器感知特征集嵌入注意力网络</a> <small>2612.16384v1</small></li></ol><h3>交叉列表（2）</h3><ol class="toc-list"><li><a href="#paper-2612.15634v1">哪些 DVCS 可观测量约束 Compton 形状因子？</a> <small>2612.15634v1</small></li><li><a href="#paper-2612.16020v1">高横动量下p-A碰撞中Drell-Yan产生的次领头扭度计算</a> <small>2612.16020v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.15794v1">
+  <div class="paper-head">
+    <h2>基于高分辨率 $(d,p\gamma)$ 谱涨落分析的模型无关核能级密度及自旋分布约束<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.15794v1" rel="noopener noreferrer">2612.15794v1</a>
+  </div>
+  <p class="original-title">Model-Independent Nuclear Level Densities and Constraints on the Spin Distribution from a Fluctuation Analysis of High-Resolution $(d,pγ)$ Spectra</p>
+  <p class="meta"><strong>作者：</strong>M. Müllenmeister、J. Isaak、S. Goriely、P. von Neumann-Cosel、M. Weinert、A. Zilges</p>
+  <p class="meta"><strong>主分类：</strong>nucl-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文报道了利用对门控至基态 $\gamma$ 衰变的 $\mathrm{^{115,117,119}Sn}(d,p\gamma)$ 反应高分辨率谱进行涨落分析，模型无关地确定偶偶锡同位素 $^{116,118,120}$Sn 的核能级密度。该方法无需对自旋分布函数作假设，即可直接获得 $1^{-}$ 态密度。结果给出了对绝对 $1^-$ 能级密度、其能量依赖关系以及微观模型所预言的 spin-parity 分解的实验约束。此外，所研究锡同位素导出的能级密度与 Oslo 方法的相应数据高度一致，为其分析中所作假设提供了独立支持。这些发现确立了 $(d,p\gamma)$ 涨落方法作为检验微观核能级密度模型及面向奇异核实验研究的有前景工具。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在不依赖自旋分布函数假设的情况下，模型无关地确定偶偶锡同位素 $^{116,118,120}$Sn 的核能级密度，特别是 $1^{-}$ 态密度，并对微观模型预言的自旋-宇称分解给出实验约束。</p>
+    <h4>方法</h4><p>对门控至基态 $\gamma$ 衰变的 $\mathrm{^{115,117,119}Sn}(d,p\gamma)$ 反应高分辨率谱进行涨落分析，直接提取 $1^{-}$ 态密度，无需对自旋分布函数作假设。</p>
+    <h4>主要发现</h4><p>获得了 $^{116,118,120}$Sn 的绝对 $1^-$ 能级密度、其能量依赖关系以及对微观模型自旋-宇称分解的实验约束；导出的能级密度与 Oslo 方法相应数据高度一致，为其分析假设提供了独立支持。</p>
+    <h4>局限与展望</h4><p>原文指出该方法可作为检验微观核能级密度模型及面向奇异核实验研究的有前景工具；其适用范围与系统性局限在摘要中未明确说明，需进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.16131v1">
+  <div class="paper-head">
+    <h2>对⁷³Ge中68.75 keV γ射线能量的实验重新评估及推荐核数据值<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.16131v1" rel="noopener noreferrer">2612.16131v1</a>
+  </div>
+  <p class="original-title">Experimental Reevaluation of the 68.75 keV $γ$-Ray Energy in $^{73}$Ge and Recommended Nuclear Data Value</p>
+  <p class="meta"><strong>作者：</strong>Ethan Todd、Valentin Fondement、Alexander Kavner、Igor Jovanovic</p>
+  <p class="meta"><strong>主分类：</strong>nucl-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-ex</span> <span class="tag">physics.ins-det</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>理解辐射探测器对核反冲的响应，对于相干弹性中微子-原子核散射测量和暗物质直接探测实验至关重要。近期对高纯锗在255 eV_nr核反冲下响应的测量表明，该低能区的电离产额显著高于预期。然而，这些结果直接依赖于数十年前针对⁷³Ge 7/2⁺ → 9/2⁺跃迁γ射线所确定的核数据值。我们使用现代CdZnTe探测器重新测量了约68.75 keV的γ射线，以避免可能影响以往测量报告的系统效应。我们测得该γ射线能量为68.7523 ± 0.0144 keV，并最终建议未来核数据评估采用68.7544 ± 0.0037 keV。该结果表明，锗对低能反冲高于预期的灵敏度可能是真实的，并为进一步系统研究探测器对中微子和WIMP暗物质的灵敏度提供了动机。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>⁷³Ge 7/2⁺ → 9/2⁺跃迁对应的约68.75 keV γ射线能量此前的核数据值是否准确，以及该值对解释高纯锗低能核反冲电离产额测量结果的影响。</p>
+    <h4>方法</h4><p>使用现代CdZnTe探测器重新测量约68.75 keV γ射线能量，以规避可能影响以往测量报告的系统效应，并据此给出推荐核数据值。</p>
+    <h4>主要发现</h4><p>测得γ射线能量为68.7523 ± 0.0144 keV；建议未来核数据评估采用68.7544 ± 0.0037 keV；该结果提示锗对低能反冲高于预期的灵敏度可能是真实的。</p>
+    <h4>局限与展望</h4><p>原文指出该结果为进一步系统研究探测器对中微子和WIMP暗物质的灵敏度提供了动机；关于新推荐值对既往低能反冲响应测量解释的具体影响，原文未作定量结论，需后续工作验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.16384v1">
+  <div class="paper-head">
+    <h2>面向ALICE Run 3铅-铅碰撞粒子鉴别的探测器感知特征集嵌入注意力网络<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.16384v1" rel="noopener noreferrer">2612.16384v1</a>
+  </div>
+  <p class="original-title">Detector-Aware Feature-Set-Embedding Attention Networks for Particle Identification in ALICE Run 3 Pb-Pb Collisions</p>
+  <p class="meta"><strong>作者：</strong>Robert Forynski for the ALICE Collaboration</p>
+  <p class="meta"><strong>主分类：</strong>nucl-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-ex</span> <span class="tag">physics.data-an</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>精确的粒子鉴别（PID）是ALICE物理研究计划的基础，该计划研究超相对论重离子碰撞中产生的夸克-胶子等离子体。一种将TPC与TOF的$n_\sigma$似然与固定先验相结合的简化贝叶斯基线，在探测器信息不完整的径迹上性能显著下降，而这在Run 3中是常见情形。本文提出一种探测器感知神经网络，将特征集嵌入与分组多头自注意力相结合：每个PID子探测器作为一个token，缺失时被掩蔽，决策边界依据可用的探测器配置进行学习。模型在$\sqrt{s_{\mathrm{NN}}}$ = 5.36 TeV的Run 3铅-铅蒙特卡罗数据上训练，用于区分π介子、K介子、质子和电子，在质量筛选后的径迹上达到95.2%的准确率和0.986的宏平均ROC曲线下面积（AUC），各粒子种类的纯度为0.83–0.96。对所有粒子种类，其F1分数均优于简化贝叶斯基线，并且在基线最不可靠的仅TPC径迹上仍保持准确。模型导出为开放神经网络交换（ONNX）格式，可部署于ALICE分析软件中用于大规模网格推断。文中还展示了真实Run 3铅-铅数据中TPC与TOF的包容性响应作为背景；计划将网络分类的粒子种类与预期带进行核对。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在ALICE Run 3铅-铅碰撞中，当径迹的探测器信息不完整（尤其是仅TPC径迹）时，如何实现准确且可部署的粒子鉴别，并克服简化贝叶斯基线性能下降的问题。</p>
+    <h4>方法</h4><p>提出探测器感知神经网络，将特征集嵌入与分组多头自注意力结合，每个PID子探测器作为token并在缺失时掩蔽，使决策边界以可用探测器配置为条件；在$\sqrt{s_{\mathrm{NN}}}$ = 5.36 TeV的Run 3铅-铅蒙特卡罗数据上训练以区分π介子、K介子、质子和电子，并与简化贝叶斯基线比较，同时导出为ONNX格式。</p>
+    <h4>主要发现</h4><p>在质量筛选后的径迹上达到95.2%准确率和0.986宏平均AUC，各粒子种类纯度为0.83–0.96；对所有粒子种类的F1分数均优于简化贝叶斯基线；在基线最不可靠的仅TPC径迹上仍保持准确；模型可导出为ONNX并部署于ALICE分析软件用于大规模网格推断。</p>
+    <h4>局限与展望</h4><p>原文仅将真实Run 3铅-铅数据中TPC与TOF的包容性响应作为背景展示，并计划将网络分类的粒子种类与预期带进行核对，尚未给出真实数据上的鉴别性能验证；因此模型在真实数据中的表现及系统误差仍需后续检验，其适用范围主要限于本文所描述的Run 3铅-铅碰撞条件与所训练的四类粒子。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.15634v1">
+  <div class="paper-head">
+    <h2>哪些 DVCS 可观测量约束 Compton 形状因子？<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.15634v1" rel="noopener noreferrer">2612.15634v1</a>
+  </div>
+  <p class="original-title">Which DVCS Observables Constrain Compton Form Factors?</p>
+  <p class="meta"><strong>作者：</strong>Meilin Ranjan、Brandon B. Le、Dustin Keller</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>Compton 形状因子（CFFs）在深度虚 Compton 散射（DVCS）中处于核心地位，其编码了由广义部分子分布（GPDs）描述的非微扰强子结构。在 Belitsky-Kirchner-Müller（BKM）形式下，从测量到的可观测量反演 CFFs 是一个非线性逆问题；视可用数据与运动学区域的不同，该问题可能约束严重不足。本文研究 BKM Jacobian 的奇异值分解（SVD）能否为评估数值 CFF 提取的局部稳定性提供一种实用诊断工具。作者将若干奇异值度量与伪数据提取结果进行比较，并提出一种约束强度度量，作为该 Jacobian 分析潜在用途的粗略演示。研究发现，约束强度有助于识别在固定运动学条件下哪些可观测量集合约束八个实 CFF 分量，并可预测提取可能固有困难的运动学区域。随后，作者利用 JLab Hall A 的截面与束流自旋不对称测量，将该诊断方法用于检验实验提取结果，发现对大多数 CFFs 而言，约束强度与提取方差之间总体呈反相关。最后，作者讨论了如何通过纳入已有约束以及关于 CFF 量级的先验信息来系统改进该诊断方法。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在 BKM 形式下，DVCS 的哪些可观测量集合能够在固定运动学条件下约束八个实 CFF 分量，以及 BKM Jacobian 的 SVD 能否作为评估数值 CFF 提取局部稳定性的实用诊断工具。</p>
+    <h4>方法</h4><p>对 BKM Jacobian 进行奇异值分解，比较若干奇异值度量与伪数据提取结果，提出约束强度度量；并使用 JLab Hall A 的截面与束流自旋不对称实验数据检验该诊断与提取方差之间的关系。</p>
+    <h4>主要发现</h4><p>约束强度有助于识别在固定运动学条件下哪些可观测量集合约束八个实 CFF 分量，并能预测提取可能固有困难的运动学区域；对大多数 CFFs，约束强度与实验提取方差之间总体呈反相关。</p>
+    <h4>局限与展望</h4><p>该约束强度度量被作者定位为粗略演示；诊断方法可通过纳入已有约束和关于 CFF 量级的先验信息来系统改进。其适用范围与定量可靠性有待进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.16020v1">
+  <div class="paper-head">
+    <h2>高横动量下p-A碰撞中Drell-Yan产生的次领头扭度计算<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.16020v1" rel="noopener noreferrer">2612.16020v1</a>
+  </div>
+  <p class="original-title">Drell-Yan production at high transverse momentum in $p$-$A$ at Next-to-Leading Twist</p>
+  <p class="meta"><strong>作者：</strong>Ritoban Datta、Robert Dolan、Eric Kolbusz、Ismail Soudi、Chathuranga Sirimanna、Abhijit Majumder、Syed Afrid Jahan、Syed Faraz Mohd Mehdi、J. Akash Raj</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文计算了Drell-Yan产生在次领头阶（NLO）及核增强次领头扭度下的通用表达式，并将其应用于p-p与p-A碰撞。与以往尝试不同，我们聚焦于硬区域，即双轻子横动量q_⊥与对质量Q同量级：Λ_QCD ≪ q_⊥ ∼ Q。研究涵盖全部图集，包括此前分析中忽略的部分图。入射硬部分子在另一核子内发生硬相互作用之前，先与核子中的胶子或夸克发生软重散射，进而形成高q_⊥双轻子对。在高能极限下，散射带来的最大修正来自被散射胶子具有x ≪ 0.1的图。我们证明，软部分子x可变得极小的领头图仅有24个。在计算这些图并与低q_⊥ ≪ Q区域已知的重求和结果（采用Collins-Soper-Sterman方案）结合后，我们给出了完整的q_⊥微分截面以及R_pA，即p-A与p-p截面按A标度的比值。结果表明，低q_⊥与高q_⊥两种不同函数形式的存在，导致R_pA呈现非单调结构。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在硬区域（Λ_QCD ≪ q_⊥ ∼ Q）下，如何计算Drell-Yan产生在NLO及核增强次领头扭度下的贡献，并理解p-A碰撞中高q_⊥双轻子产生的核效应及R_pA的行为。</p>
+    <h4>方法</h4><p>计算NLO与核增强次领头扭度的通用表达式，涵盖全部图集（包括以往被忽略的图）；分析入射硬部分子与核子内胶子或夸克的软重散射；在高能极限下识别出软部分子x可极小的24个领头图；将高q_⊥结果与低q_⊥ ≪ Q区域基于Collins-Soper-Sterman方案的重求和结果结合，得到完整的q_⊥微分截面与R_pA。</p>
+    <h4>主要发现</h4><p>在高能极限下，散射的最大修正来自被散射胶子x ≪ 0.1的图；软部分子x可变得极小的领头图仅有24个；低q_⊥与高q_⊥两种不同函数形式的存在导致R_pA呈现非单调结构。</p>
+    <h4>局限与展望</h4><p>摘要未明确讨论计算的不确定度、更高阶或更高扭度修正的影响，也未给出与实验数据的定量比较；后续可合理推断的方向包括检验这些高q_⊥次领头扭度图对R_pA非单调结构的定量贡献，以及将框架推广至其他硬过程或更广的运动学区域，但这些均需进一步研究确认。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-11 22:06 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>
