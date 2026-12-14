@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv nucl-th 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>nucl-th · 核理论</h1>
+    <p class="lede">官方公告日：2026-12-14</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">6</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">2</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">4</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（2）</h3><ol class="toc-list"><li><a href="#paper-2612.18016v1">夸克-胶子等离子体中热双轻子产生率的次领头阶计算</a> <small>2612.18016v1</small></li><li><a href="#paper-2612.18164v1">利用 $K^{-}p \to \bar{K}_{2}^{*0}(1430)n$ 反应探测高质量超子共振态</a> <small>2612.18164v1</small></li></ol><h3>交叉列表（4）</h3><ol class="toc-list"><li><a href="#paper-2612.17857v1">强耦合等离子体中色屏蔽的动力学</a> <small>2612.17857v1</small></li><li><a href="#paper-2612.18325v1">重夸克势的热NRQCD修正及其对夸克胶子等离子体中夸克偶素的影响</a> <small>2612.18325v1</small></li><li><a href="#paper-2612.18499v1">独占 Υ(1S) 光生过程中质子的胶子引力形状因子</a> <small>2612.18499v1</small></li><li><a href="#paper-2612.18753v1">利用 $g_{9/2}$ 粒子-空穴激发探测 $^{60}$Ca 附近的 $N=40$ 壳层闭合</a> <small>2612.18753v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.18016v1">
+  <div class="paper-head">
+    <h2>夸克-胶子等离子体中热双轻子产生率的次领头阶计算<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.18016v1" rel="noopener noreferrer">2612.18016v1</a>
+  </div>
+  <p class="original-title">Thermal dilepton production rate at next-to-leading order in the quark-gluon plasma</p>
+  <p class="meta"><strong>作者：</strong>Shouxing Zhao、Min He</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">hep-ph</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文从微观动力学散射方法的视角，给出了夸克-胶子等离子体中有限空间动量下热双轻子产生率的次领头阶（NLO，强耦合中的 $\mathcal{O}(\alpha_s)$）微扰计算。在标准树图所给出的实 NLO 贡献之外，我们识别出一类虚 NLO 贡献，其来源于 $2\to1$ 领头阶（LO）图与其单圈顶点/自能修正之间的干涉。随后将这些虚图“切割”为 $3\to2$ 散射振幅，从而把上述干涉改写为完整的树图层次。由此，实与虚 NLO 贡献均以树图振幅表述，并使用纯真空费曼规则计算，而介质效应全部由适当的热因子处理，使微观双轻子产生机制在物理上较为透明。文中引入虚构胶子质量以正规化所涉及的红外发散，并明确证明这些发散在实与虚贡献之间相消，最终得到以部分子能量上的二维积分表示的红外有限 NLO 产生率。对电磁谱函数与双轻子产生率的数值结果与热场论虚时形式下先前所得结果吻合良好。本工作为 NLO 热双轻子产生率提供了独立验证，并通过基本散射过程阐明了其微观产生机制。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在夸克-胶子等离子体中，于有限空间动量下从微观动力学散射方法出发，计算热双轻子产生率的次领头阶（$\mathcal{O}(\alpha_s)$）微扰贡献，并处理其中实与虚贡献的红外发散。</p>
+    <h4>方法</h4><p>采用微观动力学散射方法，在标准树图实 NLO 贡献之外，识别由 $2\to1$ 领头阶图与其单圈顶点/自能修正干涉产生的虚 NLO 贡献；将这些虚图切割为 $3\to2$ 散射振幅，使实与虚贡献均以纯真空费曼规则计算的树图振幅表述，介质效应由热因子处理；引入虚构胶子质量正规化红外发散，并证明其在实与虚贡献间相消，最终将 NLO 产生率表示为部分子能量上的二维积分。</p>
+    <h4>主要发现</h4><p>实与虚 NLO 贡献之间的红外发散被明确证明相消，得到红外有限的 NLO 产生率；电磁谱函数与双轻子产生率的数值结果与热场论虚时形式下的先前结果吻合良好；该工作为 NLO 热双轻子产生率提供了独立验证，并借助基本散射过程阐明了其微观产生机制。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论计算的具体适用范围与局限性；可合理推断，该框架的后续应用可能包括将此类微观散射表述推广至其他热介质观测量或进一步检验更高阶贡献，但这属于推断而非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.18164v1">
+  <div class="paper-head">
+    <h2>利用 $K^{-}p \to \bar{K}_{2}^{*0}(1430)n$ 反应探测高质量超子共振态<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.18164v1" rel="noopener noreferrer">2612.18164v1</a>
+  </div>
+  <p class="original-title">Probing high-mass hyperon resonances with the $K^{-}p \to \bar{K}_{2}^{*0}(1430)n$ reaction</p>
+  <p class="meta"><strong>作者：</strong>Xiao-Yun Wang、Jing Zhang</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文采用有效拉格朗日方法研究 $K^{-}p \to \bar{K}_{2}^{*0}(1430)n$ 反应的产生机制以及中间高质量超子共振态的作用。具体而言，通过对该反应的截面和极化数据进行联合拟合，考察了两种备选方案：对四个候选共振态 $\Sigma(3000)$、$\Sigma(2620)$、$\Sigma(2455)$ 和 $\Lambda(2585)$ 统一赋予相同的自旋宇称 $J^P=1/2^-$ 或 $J^P=3/2^+$。文中还计算了末态张量介子的自旋密度矩阵元（SDMEs），并将 $2\to2$ 散射过程推广至 $2\to3$ 的 Dalitz 分析。结果表明，包含 $s$ 道共振态可改善对已测总截面的描述，而 $t$ 道贡献在前角区占主导；两种方案给出的截面非常相似，但若干 SDMEs 表现出明显差异。这表明极化观测量对自旋结构敏感，可为区分两种自旋宇称赋值以及进一步约束中间重子共振态的量子数提供关键信息。然而，现有 $K^{-}p \to \bar{K}_{2}^{*0}(1430)n$ 数据精度有限，限制了确定中间共振态性质及相关物理量的能力，因此有必要对该反应开展更精确的测量。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究 $K^{-}p \to \bar{K}_{2}^{*0}(1430)n$ 反应的产生机制，以及中间高质量超子共振态（$\Sigma(3000)$、$\Sigma(2620)$、$\Sigma(2455)$、$\Lambda(2585)$）在该反应中的作用，并考察不同自旋宇称赋值方案的可区分性。</p>
+    <h4>方法</h4><p>采用有效拉格朗日方法，对该反应的截面与极化数据进行联合拟合，比较对四个候选共振态统一赋予 $J^P=1/2^-$ 或 $J^P=3/2^+$ 的两种方案；计算末态张量介子的自旋密度矩阵元（SDMEs），并将 $2\to2$ 散射过程推广至 $2\to3$ 的 Dalitz 分析。</p>
+    <h4>主要发现</h4><p>包含 $s$ 道共振态可改善对已测总截面的描述，$t$ 道贡献在前角区占主导；两种自旋宇称方案给出的截面非常相似，但若干 SDMEs 存在明显差异，表明极化观测量对自旋结构敏感，可为区分两种赋值及约束中间重子共振态量子数提供信息。</p>
+    <h4>局限与展望</h4><p>现有 $K^{-}p \to \bar{K}_{2}^{*0}(1430)n$ 数据精度有限，制约了对中间共振态性质及相关物理量的确定；因此，更精确的该反应测量将是有价值的后续方向。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.17857v1">
+  <div class="paper-head">
+    <h2>强耦合等离子体中色屏蔽的动力学<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.17857v1" rel="noopener noreferrer">2612.17857v1</a>
+  </div>
+  <p class="original-title">Dynamics of Color Screening in Strongly Coupled Plasmas</p>
+  <p class="meta"><strong>作者：</strong>Evan Craft、Bruno Scheihing-Hitschfeld</p>
+  <p class="meta"><strong>主分类：</strong>hep-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-th</span> <span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究重夸克-反夸克对在强耦合规范理论等离子体中传播时，单态到单态跃迁振幅的热平均。我们讨论在具有全息对偶的理论中，如何在坐标空间和动量空间计算这些振幅，并处理此类理论中关于夸克-反夸克势虚部计算的一个长期存在的疑难。我们的计算结果在强耦合量子场论的实时量子力学振幅层面，确立了从束缚态物理主导的区域到开放重夸克物理主导的区域之间的清晰过渡。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究强耦合规范理论等离子体中重夸克-反夸克对的单态到单态跃迁振幅的热平均，并关注具有全息对偶的理论中夸克-反夸克势虚部计算的长期疑难。</p>
+    <h4>方法</h4><p>在具有全息对偶的理论中，分别于坐标空间和动量空间讨论并计算单态到单态跃迁振幅的热平均。</p>
+    <h4>主要发现</h4><p>原文明确指出，计算结果在强耦合量子场论的实时量子力学振幅层面，确立了从束缚态物理主导区域到开放重夸克物理主导区域的清晰过渡。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论研究局限或后续方向；其适用范围限于具有全息对偶的强耦合规范理论等离子体。可合理推断，该框架或可用于进一步研究重夸克偶素在强耦合介质中的实时动力学，但这一推断并非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.18325v1">
+  <div class="paper-head">
+    <h2>重夸克势的热NRQCD修正及其对夸克胶子等离子体中夸克偶素的影响<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.18325v1" rel="noopener noreferrer">2612.18325v1</a>
+  </div>
+  <p class="original-title">Thermal NRQCD Corrections to the Heavy-Quark Potential and Their Implications for Quarkonium in Quark-gluon-plasma</p>
+  <p class="meta"><strong>作者：</strong>Sandeepan Sahoo、Diwakar Gaur. Vinod Chandra</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>为考虑热介质中有限重夸克质量效应，本文在夸克间势的实部与虚部中推导并引入至 $\mathcal{O}(1/m_Q^2)$ 阶的非相对论量子色动力学（NRQCD）修正。为研究这些修正对夸克偶素介质内性质的影响，作者对 Karsch-Mehr-Satz（KMS）势数值求解径向薛定谔方程，得到粲偶素与底偶素态的波函数、束缚能、热宽度和离解温度，并将 NRQCD 修正作微扰处理。进一步采用柱对称膨胀的 Bjorken 火球模型计算这些态的存活概率与 $R_{AA}$，考察这些观测量对 QGP 演化与碰撞中心度的依赖，以及 NRQCD 修正所引起的变化。结果表明，相对于未修正结果，修正使 $\Upsilon(1S)$ 的压低 $1-R_{AA}$ 增加 5-13\%，其中边缘碰撞中效应最大；而对 $J/\psi$，仅在边缘碰撞中增加明显（最高 8\%）。在本文对离解温度以下宽度的处理下，引入 NRQCD 修正后 $\Upsilon(1S)$ 的 $R_{AA}$ 在 $\sqrt{s_{NN}}=5.02$~TeV、$N_{\rm part}\gtrsim 130$ 时与 CMS 数据一致；相反，$J/\psi$ 的 $R_{AA}$ 在 2.76~TeV 下除最边缘碰撞外低于 ALICE 数据，这与未考虑再生机制时的预期相符。因此，NRQCD 修正可能对理解热介质中的夸克偶素谱学起关键作用。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>有限重夸克质量效应如何通过至 $\mathcal{O}(1/m_Q^2)$ 阶的 NRQCD 修正影响热介质中夸克间势的实部与虚部，并进而影响粲偶素和底偶素在夸克胶子等离子体中的波函数、束缚能、热宽度、离解温度、存活概率与 $R_{AA}$。</p>
+    <h4>方法</h4><p>在 KMS 势的实部与虚部中引入至 $\mathcal{O}(1/m_Q^2)$ 阶的 NRQCD 修正，并以微扰方式处理；对径向薛定谔方程进行数值求解以获得夸克偶素态性质；采用柱对称膨胀的 Bjorken 火球模型计算存活概率与 $R_{AA}$，并分析其对 QGP 演化、碰撞中心度及 NRQCD 修正的依赖。</p>
+    <h4>主要发现</h4><p>NRQCD 修正使 $\Upsilon(1S)$ 的压低 $1-R_{AA}$ 相对未修正结果增加 5-13\%，边缘碰撞中效应最大；对 $J/\psi$，仅在边缘碰撞中增加明显（最高 8\%）。在作者对离解温度以下宽度的处理下，修正后的 $\Upsilon(1S)$ $R_{AA}$ 在 $\sqrt{s_{NN}}=5.02$~TeV、$N_{\rm part}\gtrsim 130$ 时与 CMS 数据一致；$J/\psi$ 的 $R_{AA}$ 在 2.76~TeV 下除最边缘碰撞外低于 ALICE 数据，与未考虑再生机制时的预期相符。</p>
+    <h4>局限与展望</h4><p>原文指出 NRQCD 修正可能对理解热介质中的夸克偶素谱学起关键作用。其结论依赖于对离解温度以下宽度的具体处理以及未包含再生机制等设定；这些设定对结果的影响及更一般条件下的适用性尚需进一步检验，但原文未明确给出后续研究方案。</p>
+  </section>
+</article><article class="paper" id="paper-2612.18499v1">
+  <div class="paper-head">
+    <h2>独占 Υ(1S) 光生过程中质子的胶子引力形状因子<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.18499v1" rel="noopener noreferrer">2612.18499v1</a>
+  </div>
+  <p class="original-title">Gluon gravitational form factors of the proton in exclusive $Υ(1\mathrm{S})$ photoproduction</p>
+  <p class="meta"><strong>作者：</strong>Xiao-Yun Wang、Yu-Song Chen</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>高能独占 Υ(1S) 光生过程常被视为研究质子胶子引力形状因子的重夸克补充手段，用以与 J/ψ 研究相互对照，但现有数据远高于阈值。在有效双胶子模型中，采用大 x 胶子指数 5 与 50 的拟合对对撞机数据的描述几乎同样好，然而在光子-质子能量为 11 GeV 时，二者外推的截面相差 52 个数量级。本文将外推谱在零动量转移 t=0 处归一化，并利用偶极-三极形式与修正的 z 展开将其匹配到约化的胶子能量-动量张量（EMT）振幅。在最低匹配能量下，两种解在物理前向边界附近给出不同形状，其中中心偶极-三极解出现一个凹陷，其位置对匹配权重和外推衍射斜率敏感。近阈值的 dσ/dt 测量可检验这些形状。在固定胶子动量形状因子 A_g(t) 时，若将胶子 D 项形状因子 D_g(t) 缩放四倍，两种 EMT 近似给出相同的归一化谱。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何利用高能独占 Υ(1S) 光生过程约束质子的胶子引力形状因子，并评估现有对撞机数据外推至近阈值区域时的不确定性。</p>
+    <h4>方法</h4><p>在有效双胶子模型中比较不同大 x 胶子指数的拟合；将外推谱在 t=0 处归一化，并采用偶极-三极形式与修正的 z 展开匹配到约化的胶子能量-动量张量（EMT）振幅。</p>
+    <h4>主要发现</h4><p>指数为 5 和 50 的拟合对现有对撞机数据描述几乎同样好，但在光子-质子能量 11 GeV 处外推截面相差 52 个数量级；在最低匹配能量下，两种解在物理前向边界附近形状不同，中心偶极-三极解存在位置对匹配权重和外推衍射斜率敏感的凹陷；固定 A_g(t) 时，将 D_g(t) 缩放四倍可使两种 EMT 近似给出相同的归一化谱。</p>
+    <h4>局限与展望</h4><p>现有数据远离阈值，外推结果对模型选择高度敏感；近阈值 dσ/dt 测量有望检验上述形状差异。本文结果依赖于有效双胶子模型、偶极-三极形式及修正 z 展开等具体假设，其适用范围需进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.18753v1">
+  <div class="paper-head">
+    <h2>利用 $g_{9/2}$ 粒子-空穴激发探测 $^{60}$Ca 附近的 $N=40$ 壳层闭合<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.18753v1" rel="noopener noreferrer">2612.18753v1</a>
+  </div>
+  <p class="original-title">Probing the $N=40$ Shell Closure Near $^{60}$Ca with $g_{9/2}$ Particle-Hole Excitations</p>
+  <p class="meta"><strong>作者：</strong>T. J. Gray、J. M. Allmond、W. -J. Ong、B. A. Brown、A. Gargano、R. Grzywacz、T. Miyagi、F. Nowacki、B. C. Rasco、H. Schatz、B. M. Sherrill、O. B. Tarasov、S. Ajayi、H. Arora、A. D. Ayangeakaa、H. C. Berg、J. M. Berkman、D. L. Bleuel、K. Bosmpotinis、M. P. Carpenter、G. Cerizza、A. Chester、J. M. Christie、I. Cox、H. L. Crawford、J. Davis、A. A. Doetsch、J. G. Duarte、A. Estrade、A. Fijalkowska、C. Frantzis、K. Fukushima、T. Gaballah、E. C. Good、K. Haak、S. Hanai、J. T. Harke、C. Harris、A. C. Hartley、M. Hausmann、K. Hermansen、J. D. Holt、D. E. M. Hoff、D. Hoskins、J. Huffman、R. Jain、M. Karny、T. T. King、N. Kitamura、K. Kolos、E. Kwan、A. Laminack、S. N. Liddick、B. Longfellow、R. S. Lubna、S. Lyons、A. O. Macchiavelli、M. Madurga、M. J. Mogannam、S. Neupane、A. Nowicki、T. H. Ogunbeku、G. Owens-Fryar、J. R. Palomino、M. Portillo、M. M. Rajabali、A. L. Richard、I. J. Richardson、E. K. Ronning、G. E. Rose、T. J. Ruland、K. P. Rykaczewski、N. D. Scielzo、D. P. Scriven、D. Seweryniak、K. Siegl、M. Singh、A. Spyrou、M. Stepaniuk、A. E. Stuchbery、A. Sweet、V. Tripathi、A. Tsantiri、S. Uthayakumaar、W. B. Walters、S. Watters、M. Wolinska-Cichocka、Z. Y. Xu、R. Yokoyama</p>
+  <p class="meta"><strong>主分类：</strong>nucl-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>在稀有同位素束流装置（FRIB）上，通过三条符合 $\gamma$ 射线跃迁的衰变观测到 $^{59}_{21}$Sc$_{38}$ 中一个新的微秒量级同质异能态，并利用 $\gamma$-$\gamma$ 符合重新解释了 $^{58}_{21}$Sc$_{37}$ 中先前已知的同质异能态。这两个态均被解释为跨 $N=40$ 的中子激发，即从负宇称 $fp$ 壳层激发到正宇称 $sdg$ 壳层，并倾向于占据 $g_{9/2}$ 轨道。因此，它们为约束 $^{60}_{20}$Ca$_{40}$ 附近的对关联能大小和 $N=40$ 能隙提供了依据；$^{60}$Ca 可能是尚待发现的唯一双幻核。$^{59}$Sc 的低激发态与粒子耦合到球形核芯的水平系统学预期一致，而对两个同质异能态能量的经验分析则与一个较弱的约 2.5 MeV 子壳层闭合相符。实验能级纲图还与采用从头算和半经验相互作用的壳模型计算结果进行了比较。综合来看，可以得出：（1）$Z=20$ 处任何潜在的 $N=40$ 子壳层闭合都弱于 $Z=28$ 处的闭合；（2）$^{61}$Ca 应当是束缚的。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究 $^{60}$Ca 附近 $N=40$ 壳层闭合的强度，具体通过 $^{59}$Sc 和 $^{58}$Sc 中涉及 $g_{9/2}$ 粒子-空穴激发的同质异能态来约束 $N=40$ 能隙与对关联能。</p>
+    <h4>方法</h4><p>在 FRIB 上通过三条符合 $\gamma$ 射线跃迁的衰变观测 $^{59}$Sc 的新微秒同质异能态，并利用 $\gamma$-$\gamma$ 符合重新解释 $^{58}$Sc 的已知同质异能态；将实验能级纲图与采用从头算及半经验相互作用的壳模型计算进行比较，并对两个同质异能态能量进行经验分析。</p>
+    <h4>主要发现</h4><p>观测到 $^{59}$Sc 中一个新的微秒量级同质异能态，并重新解释了 $^{58}$Sc 中的已知同质异能态；两者被解释为跨 $N=40$ 从 $fp$ 壳层到 $sdg$ 壳层的中子激发，倾向于占据 $g_{9/2}$。$^{59}$Sc 低激发态与粒子耦合到球形核芯的水平系统学预期一致；经验分析支持约 2.5 MeV 的弱子壳层闭合。综合结果表明，$Z=20$ 处任何潜在的 $N=40$ 子壳层闭合弱于 $Z=28$ 处，且 $^{61}$Ca 应当是束缚的。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论研究局限；其结论基于有限核素（$^{58,59}$Sc）的同质异能态与壳模型比较，适用范围主要限于 $^{60}$Ca 附近。可合理推断，后续需要更直接地确定 $^{60}$Ca 的质量与能级结构以检验上述 $N=40$ 子壳层闭合及 $^{61}$Ca 束缚性结论，但这一方向属于推断而非原文明确陈述。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-14 22:53 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>

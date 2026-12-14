@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv hep-ex 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>hep-ex · 高能实验</h1>
+    <p class="lede">官方公告日：2026-12-14</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">14</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">2</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">12</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（2）</h3><ol class="toc-list"><li><a href="#paper-2612.18558v1">利用IceCube在跨越四个数量级的能量范围内测量中微子-核子截面</a> <small>2612.18558v1</small></li><li><a href="#paper-2612.18576v1">迈向精确PMNS测量及其超越：长基线中微子振荡实验的现状与前景</a> <small>2612.18576v1</small></li></ol><h3>交叉列表（12）</h3><ol class="toc-list"><li><a href="#paper-2612.07892v1">利用VERITAS对矮椭球星系的观测限制Wino与五重态暗物质</a> <small>2612.07892v1</small></li><li><a href="#paper-2612.17524v1">利用神经标度律检测喷注生成模型中的记忆化</a> <small>2612.17524v1</small></li><li><a href="#paper-2612.17530v1">动量依赖的希格斯耦合与自然性</a> <small>2612.17530v1</small></li><li><a href="#paper-2612.17686v1">具有正负两种宇称的 $\Lambda\phi\phi$ 型自旋-5/2 奇异 $s^3q^2\bar{s}^2$ 七夸克态</a> <small>2612.17686v1</small></li><li><a href="#paper-2612.17698v1">基于物理信息量子神经网络的粲偶素谱与衰变可观测量计算</a> <small>2612.17698v1</small></li><li><a href="#paper-2612.17778v1">面向蒙特卡洛样本不均衡的随机模型分箱似然</a> <small>2612.17778v1</small></li><li><a href="#paper-2612.17793v1">双达利兹衰变中虚光子纠缠与全同轻子交换干涉的探测</a> <small>2612.17793v1</small></li><li><a href="#paper-2612.18268v1">利用流形学习提升顶夸克到粲夸克希格斯衰变的搜索灵敏度</a> <small>2612.18268v1</small></li><li><a href="#paper-2612.18385v1">具有 β = π/8 的右向 CKM 幺正三角形</a> <small>2612.18385v1</small></li><li><a href="#paper-2612.18488v1">JUNO时代中微子振荡的全局拟合分析</a> <small>2612.18488v1</small></li><li><a href="#paper-2612.18663v1">在 $D^*K$ 分子图像下对 $D_{s1}(2460)^{+} \to D_s^{+} \pi^{+} \pi^{-}$ 的色散分析</a> <small>2612.18663v1</small></li><li><a href="#paper-2612.18810v1">用于下一代暗物质探测器制造的高灵敏度氡监测装置（RaMEn）</a> <small>2612.18810v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.18558v1">
+  <div class="paper-head">
+    <h2>利用IceCube在跨越四个数量级的能量范围内测量中微子-核子截面<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.18558v1" rel="noopener noreferrer">2612.18558v1</a>
+  </div>
+  <p class="original-title">Measurement of the neutrino-nucleon cross section across four decades in energy with IceCube</p>
+  <p class="meta"><strong>作者：</strong>R. Abbasi、M. Ackermann、J. Adams、J. A. Aguilar、M. Ahlers、S. Ali、O. Altug、N. M. Amin、K. Andeen、C. Arg{ü}elles、S. Athanasiadou、S. N. Axani、R. Babu、X. Bai、A. Balagopal V.、S. W. Barwick、V. Basu、R. Bay、J. J. Beatty、J. Becker Tjus、J. Beise、C. Bellenghi、S. Benkel、S. BenZvi、D. Berley、E. Bernardini、D. Z. Besson、E. Blaufuss、L. Bloom、S. Blot、F. Bontempo、J. Y. Book Motzkin、S. B{ö}ser、O. Botner、J. Braun、B. Brinson、Z. Brisson-Tsavoussis、L. Brusa、A. Burgos Mond{é}jar、R. T. Burley、D. Butterfield、K. Carloni、J. Carpio、N. Chau、Y. C. Chen、Z. Chen、D. Chirkin、S. Choi、A. Chubarov、B. A. Clark、D. A. Coloma Borja、A. Connolly、J. M. Conrad、D. F. Cowen、C. De Clercq、J. J. DeLaunay、D. Delgado、T. Delmeulle、S. Deng、P. Desiati、K. D. de Vries、G. de Wasseige、T. DeYoung、J. C. Díaz-V{é}lez、S. DiKerby、T. Ding、M. Dittmer、A. Domi、L. Draper、L. Dueser、D. Durnford、K. Dutta、M. A. DuVernois、T. Ehrhardt、L. Eidenschink、A. Eimer、C. Eldridge、P. Eller、E. Ellinger、D. Els{ä}sser、R. Engel、H. Erpenbeck、W. Esmail、S. Eulig、J. Evans、P. A. Evenson、K. L. Fan、K. Fang、A. R. Fazely、A. Fedynitch、N. Feigl、C. Finley、C. Fisher、D. Fox、A. Franckowiak、S. Fukami、P. F{ü}rst、J. Gallagher、A. Garcia、M. Garcia、E. Genton、L. Gerhardt、A. Ghadimi、C. Glaser、T. Gl{ü}senkamp、J. G. Gonzalez、S. Goswami、A. Granados、D. Grant、S. J. Gray、S. Griffin、S. Griswold、K. M. Groth、D. Guevel、P. Gutjahr、C. Ha、A. Hallgren、F. Halzen、M. Handt、K. Hanson、J. Hardin、A. A. Harnisch、P. Hatch、A. Haungs、J. H{ä}ußler、K. Helbing、J. Hellrung、B. Henke、L. Hennig、F. Henningsen、G. Herrera、L. Heuermann、R. Hewett、N. Heyer、S. Hickford、A. Hidvegi、C. Hill、G. C. Hill、R. Hmaid、K. D. Hoffman、A. Hollnagel、D. Hooper、S. Hori、K. Hoshina、M. Hostert、W. Hou、M. Hrywniak、T. Huber、K. Hultqvist、K. Hymon、A. Ishihara、W. Iwakiri、J. Jacobsen、M. Jacquart、S. Jain、O. Janik、M. Jansson、M. Jin、N. Kamp、D. Kang、W. Kang、A. Kappes、T. Karg、A. Karle、A. Kastanas、A. Katil、M. Kauer、J. L. Kelley、B. Kern、M. Khanal、A. Khatee Zathul、A. Kheirandish、T. Kim、H. Kimku、F. Kirchner、W. Kirsch、J. Kiryluk、C. Klein、S. R. Klein、Y. Kobayashi、S. Koch、A. Kochocki、R. Koirala、H. Kolanoski、T. Kontrimas、L. K{ö}pke、C. Kopper、D. J. Koskinen、P. Koundal、M. Kowalski、A. Kravka、N. Krieger、T. Krishnan、K. Kruiswijk、E. Krupczak、E. Kun、N. Kurahashi、C. Lagunas Gualda、L. Lallement Arnaud、M. J. Larson、F. Lauber、J. P. Lazar、K. Leonard DeHolton、A. Leszczy{ń}ska、C. Li、J. Liao、C. Lin、Q. R. Liu、Y. T. Liu、M. Liubarska、C. Love、L. Lu、F. Lucarelli、Lukas Liland、W. Luszczak、Y. Lyu、M. Macdonald、F. Machingal、E. Magnus、Y. Makino、E. Manao、S. Mancina、A. Mand、I. C. Mari{ş}、S. Marka、Z. Marka、I. Martinez-Soler、R. Maruyama、J. Mauro、F. Mayhew、F. McNally、K. Meagher、A. Medina、M. Meier、Y. Merckx、L. Merten、J. M. Mitchell、N. Moller、S. Mondal、T. Montaruli、R. W. Moore、A. Mosbrugger、D. Mousadi、E. Moyaux、T. Mukherjee、M. Nakos、U. Naumann、R. Neshat、L. Neste、M. Neumann、M. U. Nisa、K. Noda、A. Noell、A. Novikov、A. Obertacke、V. O&#x27;Dell、A. Olivas、R. Orsoe、J. Osborn、E. O&#x27;Sullivan、B. Owens、V. Palusova、H. Pandya、A. Parenti、C. Parisel、N. Park、V. Parrish、E. N. Paudel、L. Paul、C. P{é}rez de los Heros、T. Pernice、T. C. Petersen、J. Peterson、S. Pick、M. Plum、A. Pont{é}n、V. Poojyam、B. Pries、R. Procter-Murphy、G. T. Przybylski、L. Pyras、C. Raab、J. Rack-Helleis、N. Rad、M. Ravn、K. Rawlins、Z. Rechav、A. Rehman、I. Reistroffer、E. Resconi、C. D. Rho、W. Rhode、L. Ricca、B. Riedel、A. Rifaie、E. J. Roberts、S. Rodan、M. Rongen、A. Rosted、C. Rott、T. Ruhe、L. Ruohan、D. Ryckbosch、J. Saffer、D. Salazar-Gallegos、P. Sampathkumar、A. Sandrock、G. Sanger-Johnson、M. Santander、S. Sarkar、M. Scarnera、M. Schaufel、S. Schellok、H. Schieler、S. Schindler、L. Schlickmann、B. Schl{ü}ter、F. Schl{ü}ter、N. Schmeisser、T. Schmidt、F. Schmitt、A. Scholz、F. G. Schr{ö}der、S. Schwirn、S. Sclafani、D. Seckel、L. Seen、M. Seikh、S. Seunarine、P. A. Sevle Myhr、R. Shah、S. Shah、A. Sharma、S. Shefali、N. Shimizu、M. Shin、R. Singh、B. Skrzypek、R. Snihur、D. Soldin、P. Soldin、G. Sommani、D. Song、C. Spannfellner、G. M. Spiczak、C. Spiering、J. Spinola、J. Stachurska、M. Stamatikos、T. Stanev、T. Stezelberger、T. St{ü}rwald、T. Stuttard、G. W. Sullivan、I. Taboada、S. Ter-Antonyan、A. Terliuk、A. Thakuri、P. Thelen、M. Thiesmeyer、W. G. Thompson、J. Thwaites、W. Tian、S. Tilav、K. Tollefson、J. A. Torres、S. Toscano、D. Tosi、K. Upshaw、A. Vaidyanathan、N. Valtonen-Mattila、J. Valverde、J. Vandenbroucke、T. Van Eeden、N. van Eijndhoven、L. Van Rootselaar、J. van Santen、J. Vara、F. Varsi、M. Velazquez、M. Venugopal、M. Vereecken、S. Vergara Carrasco、S. Verpoest、A. Vijai、J. Villarreal、C. Walck、A. Wang、E. H. S. Warrick、C. Weaver、P. Weigel、A. Weindl、J. Weldert、A. Y. Wen、C. Wendt、J. Werthebach、M. Weyrauch、N. Whitehorn、C. H. Wiebusch、D. R. Williams、L. Witthaus、J. Woodward、G. Wrede、X. W. Xu、J. P. Yanez、Y. Yao、E. Yildizci、S. Yoshida、F. Yu、S. Yu、T. Yuan、S. Yun-C{á}rcamo、A. Zander Jurowitzki、A. Zegarelli、S. Zhang、Z. Zhang、P. Zhelnin、P. Zilberman、C. Zilleruelo Ca{ñ}as、M. Zimmermann</p>
+  <p class="meta"><strong>主分类：</strong>hep-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ex</span> <span class="tag">astro-ph.HE</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>高能中微子会按其中微子-核子相互作用截面的大小被地球衰减，因此地球可作为探测中微子-核子散射的天然实验室。本文利用IceCube十年的数据，给出了从750 GeV到10 PeV能量范围内平均的中微子/反中微子-核子深度非弹性散射截面的测量结果。该结果基于同时包含大气中微子和天体物理中微子的样本，将加速器实验与高能中微子天文台的测量联系起来。通过结合统计独立的径迹型（track-like）和簇射型（shower-like）事件选择，测量在最高至200 TeV的能量范围内达到优于10%的精度，并在最高至10 PeV的能量范围内给出领先的约束。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何利用地球对高能中微子的衰减效应，在从GeV量级到PeV量级的宽能量范围内测量平均的中微子/反中微子-核子深度非弹性散射截面，并将加速器实验与高能中微子天文台的测量衔接起来。</p>
+    <h4>方法</h4><p>使用IceCube十年的观测数据，构建同时包含大气中微子和天体物理中微子的样本，并联合统计独立的径迹型与簇射型事件选择，测量750 GeV至10 PeV范围内的平均中微子/反中微子-核子深度非弹性散射截面。</p>
+    <h4>主要发现</h4><p>给出了750 GeV至10 PeV能量范围内的平均中微子/反中微子-核子深度非弹性散射截面测量；在最高至200 TeV的能量范围内达到优于10%的精度，并在最高至10 PeV的能量范围内给出领先的约束。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限性或后续工作。可合理推断，该测量在200 TeV以上精度下降、在10 PeV附近以约束为主，未来更高统计量或改进的事件选择可能有助于扩展高能端的精度；这一推断并非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.18576v1">
+  <div class="paper-head">
+    <h2>迈向精确PMNS测量及其超越：长基线中微子振荡实验的现状与前景<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.18576v1" rel="noopener noreferrer">2612.18576v1</a>
+  </div>
+  <p class="original-title">To Precision PMNS Measurements and Beyond: the status and prospects of long-baseline neutrino oscillation experiments</p>
+  <p class="meta"><strong>作者：</strong>Stephen Dolan</p>
+  <p class="meta"><strong>主分类：</strong>hep-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>基于加速器的长基线中微子振荡实验目前已在百分之几的水平上约束了PMNS中微子振荡参数中的大部分，CP破坏相位$\delta_{CP}$与中微子质量排序仍是主要未知量。本文综述了T2K与NOvA对这些测量的现状，以及它们与反应堆中微子和大气中微子实验的互补性，随后讨论了Hyper-Kamiokande与DUNE的前景。文中讨论了推动这些精确测量目标的物理动机，以及其统计量所带来的直接推断中微子振荡概率、进而检验三味中微子混合范式的机会。文中还讨论了该研究计划所面临的系统不确定度，其中以中微子相互作用建模为主导。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>加速器长基线中微子振荡实验对PMNS振荡参数的测量现状如何，$\delta_{CP}$与中微子质量排序这两个主要未知量的前景如何，以及这些实验与反应堆、大气中微子实验的互补性和所面临的系统不确定度。</p>
+    <h4>方法</h4><p>综述性分析：总结T2K与NOvA的测量现状，讨论其与反应堆和大气中微子实验的互补性，并展望Hyper-Kamiokande与DUNE的前景，同时讨论物理动机、直接推断振荡概率的机会及系统不确定度。</p>
+    <h4>主要发现</h4><p>加速器长基线实验已在百分之几水平约束了大部分PMNS振荡参数；$\delta_{CP}$与中微子质量排序仍是主要未知量；系统不确定度以中微子相互作用建模为主导；Hyper-Kamiokande与DUNE的统计量有望支持直接推断中微子振荡概率并检验三味中微子混合范式。</p>
+    <h4>局限与展望</h4><p>原文指出系统不确定度（尤其是中微子相互作用建模）是该研究计划面临的主要挑战；Hyper-Kamiokande与DUNE的统计量可能为直接推断振荡概率提供机会。原文未给出具体时间表或定量灵敏度预测，相关后续进展需以未来实验数据为准。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.07892v1">
+  <div class="paper-head">
+    <h2>利用VERITAS对矮椭球星系的观测限制Wino与五重态暗物质<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.07892v1" rel="noopener noreferrer">2612.07892v1</a>
+  </div>
+  <p class="original-title">Limits on Wino and Quintuplet Dark Matter with VERITAS Observations of Dwarf Spheroidal Galaxies</p>
+  <p class="meta"><strong>作者：</strong>A. Archer、P. Bangale、M. Baumgart、W. Benbow、N. R. Bond、J. H. Buckley、O. Calcerano、Y. Chen、J. L. Christiansen、A. J. Chromey、A. Duerr、J. Escudero Pedrosa、S. Feldman、Q. Feng、L. Fortson、A. Furniss、W. Hanlon、C. E. Hinrichs、J. Holder、D. Huang、M. Iskakova、W. Jin、M. Kertzman、M. Kherlakian、D. Kieda、T. K. Kleiner、N. Korzoun、M. Lundy、G. Maier、M. R. Martin、C. E. McGrath、P. Moriarty、R. A. Ong、A. Pandey、M. Pohl、E. Pueschel、J. Quinn、P. L. Rabinowitz、K. Ragan、P. T. Reynolds、E. Roache、I. Sadeh、G. H. Sembroski、D. Tak、J. V. Tucci、V. V. Vassiliev、D. A. Williams、S. L. Wong、T. Yoshikoshi</p>
+  <p class="meta"><strong>主分类：</strong>astro-ph.HE
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">astro-ph.HE</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文利用VERITAS（Very Energetic Radiation Imaging Telescope Array System）对矮椭球星系（dSph）的观测数据，对两种由单一电弱多重态提供弱相互作用大质量粒子（WIMP）暗物质的超出标准模型扩展进行限制：SU(2)_L三重态费米子（wino）与SU(2)_L五重态。研究采用包含谱线与连续谱发射的完整伽马射线湮灭谱，这些贡献由在次领头对数（NLL）阶进行重求和的等效场论计算给出。首先，在VERITAS对17个dSph目标共638小时的观测中搜寻显著的伽马射线超出；在未发现任何伽马射线超出的情况下，进一步对每种候选暗物质粒子的热平均湮灭率给出上限。采用近期计算的各目标J因子，在wino（五重态）的热遗迹质量2.9 TeV（13.6 TeV）处，所得上限分别为1.6×10^-25 cm^3/s（3.9×10^-25 cm^3/s）。该结果与其他近期成像大气切伦科夫望远镜（IACT）的结果相当，但纳入了对wino或五重态暗物质粒子湮灭谱的详细预测。对于质量高于约10 TeV的WIMP，本文给出的限制更强。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究的问题是：利用VERITAS对矮椭球星系的伽马射线观测，对由SU(2)_L三重态费米子（wino）和SU(2)_L五重态构成的WIMP暗物质模型给出观测限制。</p>
+    <h4>方法</h4><p>方法包括：在VERITAS对17个dSph目标共638小时的观测中搜寻显著伽马射线超出；在无超出时，结合包含谱线与连续谱的完整湮灭谱（由NLL阶重求和的等效场论计算得到）以及近期计算的J因子，对热平均湮灭率给出上限。</p>
+    <h4>主要发现</h4><p>原文明确支持的主要结果是：未发现显著的伽马射线超出；在wino（五重态）的热遗迹质量2.9 TeV（13.6 TeV）处，湮灭率上限分别为1.6×10^-25 cm^3/s（3.9×10^-25 cm^3/s）；该结果与其他近期IACT结果相当，且对质量高于约10 TeV的WIMP限制更强。</p>
+    <h4>局限与展望</h4><p>局限与适用范围：结果依赖于所采用的J因子、NLL阶等效场论湮灭谱预测以及VERITAS对17个dSph目标的638小时观测数据；结论针对wino与五重态两种单一电弱多重态暗物质模型。可合理推断的后续方向包括：随着观测时间增加或纳入更多dSph目标，可进一步收紧上述质量区间的限制；但原文未明确讨论具体后续计划。</p>
+  </section>
+</article><article class="paper" id="paper-2612.17524v1">
+  <div class="paper-head">
+    <h2>利用神经标度律检测喷注生成模型中的记忆化<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.17524v1" rel="noopener noreferrer">2612.17524v1</a>
+  </div>
+  <p class="original-title">Detecting memorization in jet generative models with neural scaling laws</p>
+  <p class="meta"><strong>作者：</strong>Gregor Kasieczka、Ian Pang、Agni Purani、David Shih</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">cs.LG</span> <span class="tag">hep-ex</span> <span class="tag">physics.data-an</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>随着生成模型在高能物理多个领域的快速应用，理解其性质与不足（尤其在高维空间中）至关重要。本文在神经网络标度律研究的基础上，提出一种用于识别生成模型对训练事件记忆化的检验方法。该“拐点检验”（kink test）依赖于：当在从生成模型（过）采样得到的合成数据上训练一个额外的分类器模型时，其标度行为会出现可识别的偏离。将该检验应用于 LHC 喷注的生成模型，作者发现基于自回归 GPT 架构的模型存在记忆化的证据，而基于条件流匹配（conditional flow matching）的模型则未发现此类证据。这一结果印证了此前研究中的证据，即通过最先进分类器与 Neyman-Pearson 最优分类得分之间的性能差距所反映的记忆化与过拟合现象。研究结果进一步表明，高维生成模型中的记忆化可能十分隐蔽且难以检测，因此对其性能进行审慎验证十分重要。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何检测高维生成模型（具体为 LHC 喷注生成模型）是否记忆了训练事件，并比较不同生成架构在这一问题上的表现。</p>
+    <h4>方法</h4><p>借鉴神经网络标度律，提出一种“拐点检验”：在从生成模型（过）采样得到的合成数据上训练一个额外的分类器模型，通过其标度行为中出现的特征性偏离来识别记忆化；并将该检验应用于基于自回归 GPT 架构与基于条件流匹配的喷注生成模型。</p>
+    <h4>主要发现</h4><p>在 LHC 喷注生成模型上，基于自回归 GPT 架构的模型显示出记忆化的证据，而基于条件流匹配的模型未显示出此类证据；该结果与此前基于最先进分类器与 Neyman-Pearson 最优分类得分之间性能差距所得到的记忆化与过拟合证据相一致。</p>
+    <h4>局限与展望</h4><p>原文指出高维生成模型中的记忆化可能十分隐蔽且难以检测，强调需审慎验证其性能；据此可合理推断，该检验方法或可推广用于其他高能物理生成模型的验证，但其适用范围与灵敏度仍需进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.17530v1">
+  <div class="paper-head">
+    <h2>动量依赖的希格斯耦合与自然性<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.17530v1" rel="noopener noreferrer">2612.17530v1</a>
+  </div>
+  <p class="original-title">Naturalness from momentum dependent Higgs couplings</p>
+  <p class="meta"><strong>作者：</strong>Pedro Bittar、Gustavo Burdman、Lian-Tao Wang</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究动量依赖的希格斯相互作用如何在保持与LHC数据相容的同时稳定电弱能标。作者从规范不变的非局域有效作用量出发，以形状因子描述顶夸克汤川相互作用，这些形状因子是受对称性和解析性约束的动量依赖函数。作者将其在一组具有物理阈值且紫外衰减受控的基中展开，使顶夸克圈对希格斯质量的修正变为有限。通过在固定微调程度下将形状因子拟合到顶夸克与希格斯产生的包容性和微分测量，作者识别出具有亚TeV新物理能标的参数轮廓，这些轮廓允许20%的顶夸克圈微调，同时与标准模型一样好地描述Run 2数据。作者的投影表明，即使测量结果与标准模型相容，在HL-LHC上8%的顶夸克圈微调仍然可行。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>动量依赖的希格斯相互作用能否在稳定电弱能标的同时与LHC数据相容，以及其可允许的顶夸克圈微调程度如何。</p>
+    <h4>方法</h4><p>从规范不变的非局域有效作用量出发，用受对称性和解析性约束的形状因子描述顶夸克汤川相互作用，并在具有物理阈值和受控紫外衰减的基中展开，使顶夸克圈对希格斯质量的修正有限；随后在固定微调下将形状因子拟合到顶夸克与希格斯产生的包容性和微分测量。</p>
+    <h4>主要发现</h4><p>识别出具有亚TeV新物理能标的参数轮廓，允许20%的顶夸克圈微调，同时与标准模型一样好地描述Run 2数据；投影表明，即使测量与标准模型相容，HL-LHC上8%的顶夸克圈微调仍然可行。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限性与适用范围；基于其投影结果，可合理推断后续可借助HL-LHC更精确的顶夸克与希格斯产生测量进一步检验这些动量依赖耦合轮廓，但该推断并非原文明确结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.17686v1">
+  <div class="paper-head">
+    <h2>具有正负两种宇称的 $\Lambda\phi\phi$ 型自旋-5/2 奇异 $s^3q^2\bar{s}^2$ 七夸克态<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.17686v1" rel="noopener noreferrer">2612.17686v1</a>
+  </div>
+  <p class="original-title">Spin-5/2 strange $s^3q^2\bar{s}^2$ heptaquark of the form $Λφφ$ with both parities</p>
+  <p class="meta"><strong>作者：</strong>K. Azizi、Z. Asmaee</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在 QCD 求和规则框架下研究隐藏奇异数七夸克态，其夸克组成为 $s^3q^2\bar{s}^2$（$q=u,d$），同位旋 $I=0$，奇异数 $-1$，自旋 $J=5/2$，并同时考虑负宇称与正宇称。这些态由局域流插值，该流为一般 $\Lambda$ 型重子流（混合参数 $\beta=\tan\theta$）与两个 $\phi$ 介子矢量流之积。关联函数在 $m_u=m_d=0$ 下计算，保留 $m_s$ 的线性项以及直至凝聚维数 15 的非微扰贡献。在有序 Dirac 基中识别出两个仅由自旋-5/2 态贡献的 Lorentz 结构，并利用宇称投影求和规则分离正、负宇称态。通过要求可观的极点贡献、算符乘积展开最高维项贡献较小以及 Borel 变换后求和规则为正，确定 Borel 参数、连续谱阈值和混合角的工作区间。所得结果为 $m_{5/2^+}=4.56^{+0.13}_{-0.14}~\mathrm{GeV}$ 与 $m_{5/2^-}=4.45^{+0.14}_{-0.15}~\mathrm{GeV}$，归一化留数为 $\tilde\lambda_{5/2^+}=(3.59^{+1.16}_{-1.02})\times10^{-5}~\mathrm{GeV}^9$ 与 $\tilde\lambda_{5/2^-}=(2.51^{+0.87}_{-0.78})\times10^{-5}~\mathrm{GeV}^9$。不确定度主要来自连续谱阈值，质量与其密切相关（$m\simeq\sqrt{s_0}-0.5$~GeV）。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在 QCD 求和规则框架下，具有夸克组成 $s^3q^2\bar{s}^2$、同位旋 $I=0$、奇异数 $-1$、自旋 $J=5/2$ 的隐藏奇异数七夸克态（$\Lambda\phi\phi$ 型）在正、负宇称下的质量与归一化留数为何。</p>
+    <h4>方法</h4><p>采用 QCD 求和规则，以一般 $\Lambda$ 型重子流（混合参数 $\beta=\tan\theta$）与两个 $\phi$ 介子矢量流之积构造局域插值流；在 $m_u=m_d=0$ 下计算关联函数，保留 $m_s$ 线性项及直至凝聚维数 15 的非微扰贡献；在有序 Dirac 基中选取仅由自旋-5/2 态贡献的两个 Lorentz 结构，并用宇称投影求和规则分离正、负宇称态；通过极点贡献、最高维项贡献和 Borel 变换后求和规则正性等条件确定 Borel 参数、连续谱阈值与混合角的工作区间。</p>
+    <h4>主要发现</h4><p>得到 $m_{5/2^+}=4.56^{+0.13}_{-0.14}~\mathrm{GeV}$、$m_{5/2^-}=4.45^{+0.14}_{-0.15}~\mathrm{GeV}$，以及归一化留数 $\tilde\lambda_{5/2^+}=(3.59^{+1.16}_{-1.02})\times10^{-5}~\mathrm{GeV}^9$、$\tilde\lambda_{5/2^-}=(2.51^{+0.87}_{-0.78})\times10^{-5}~\mathrm{GeV}^9$；不确定度主要来自连续谱阈值，质量与阈值密切相关（$m\simeq\sqrt{s_0}-0.5$~GeV）。</p>
+    <h4>局限与展望</h4><p>原文摘要未给出明确结论或后续方向；鉴于结果的不确定度主要受连续谱阈值支配，可合理推断进一步约束阈值及其系统误差将有助于提高质量与留数的精度，但这一推断并非原文明确陈述。</p>
+  </section>
+</article><article class="paper" id="paper-2612.17698v1">
+  <div class="paper-head">
+    <h2>基于物理信息量子神经网络的粲偶素谱与衰变可观测量计算<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.17698v1" rel="noopener noreferrer">2612.17698v1</a>
+  </div>
+  <p class="original-title">Charmonium spectroscopy and decay observables from a physics-informed quantum neural network</p>
+  <p class="meta"><strong>作者：</strong>Tariq Mahmood、Waqas、Aftab Ahmad、Itzel Luviano Soto、Alfredo Raya</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文采用物理信息量子神经网络计算粲偶素能谱及一组衰变可观测量。该混合模型以参数化三量子比特线路（在经典模拟器上求值）表示非相对论薛定谔方程的约化径向波函数；损失函数将薛定谔方程残差与归一化、边界及正交性惩罚项相结合，使径向激发态可由同一拟设依次得到。求解时采用Barnes-Godfrey-Swanson模型的库仑加线性势及涂抹自旋-自旋相互作用进行变分求解，自旋-轨道项与张量项在一阶微扰论中引入。作者得到S、P、D、F波共36个能级，最高至4S、3P、2D和2F多重态。由同一组波函数提取原点处径向波函数及其导数、轻子宽度与双光子宽度，以及电偶极和磁偶极跃迁宽度。作者通过将所得质量与直接对角化结果比较、并将开粲阈值以下的预测质量与实验比较来评估该量子求解器，同时在有实验数据处将计算的电偶极跃迁宽度与测量宽度进行比较。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何用物理信息量子神经网络求解非相对论薛定谔方程，并据此计算粲偶素能谱及轻子、双光子和电/磁偶极跃迁等衰变可观测量，同时评估该量子求解器的可靠性。</p>
+    <h4>方法</h4><p>构建参数化三量子比特线路（经典模拟器求值）表示约化径向波函数，损失函数包含薛定谔残差及归一化、边界、正交性惩罚项；在Barnes-Godfrey-Swanson模型的库仑加线性势与涂抹自旋-自旋相互作用下变分求解，自旋-轨道与张量项按一阶微扰处理；由波函数提取原点处波函数及导数与各类宽度，并与直接对角化、实验质量及已有电偶极跃迁宽度数据比较。</p>
+    <h4>主要发现</h4><p>得到S、P、D、F波共36个能级，最高至4S、3P、2D和2F多重态；由同一组波函数提取了原点处径向波函数及其导数、轻子与双光子宽度以及电偶极和磁偶极跃迁宽度；完成了与直接对角化的质量比较、开粲阈值以下质量与实验的比较，以及在可用数据处电偶极跃迁宽度与测量值的比较。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限；可合理推断，该框架目前限于非相对论势模型与一阶微扰处理，且线路在经典模拟器上求值，其向更高激发态、更复杂相互作用或真实量子硬件的扩展仍需进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.17778v1">
+  <div class="paper-head">
+    <h2>面向蒙特卡洛样本不均衡的随机模型分箱似然<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.17778v1" rel="noopener noreferrer">2612.17778v1</a>
+  </div>
+  <p class="original-title">A binned likelihood for stochastic models with imbalanced Monte Carlo samples</p>
+  <p class="meta"><strong>作者：</strong>Carlos A. Argüelles、Austin Schneider、Tianlu Yuan</p>
+  <p class="meta"><strong>主分类：</strong>physics.data-an
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.data-an</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>在粒子物理分析中，模拟计算代价高昂，因此常使用考虑加权蒙特卡洛（MC）样本有限规模的分箱似然。本文指出，当一个分箱同时接收来自若干权重分布不同的 MC 样本的贡献时（例如模拟充分的信号叠加在模拟稀疏的本底之上），基于边缘化的似然会偏向于产生较低 MC 统计不确定度的假设。以 $\mathcal{L}_{\rm Eff}$ 为例，它假定均匀先验，由分箱内权重和 $\mu$ 与权重平方和 $\sigma^2$ 推断期望计数的后验，并对数据的泊松似然关于该后验积分。在一个基准测试中，当 MC 事件在信号与本底之间均分时，信号强度被高估 $19\%$；当 $90\%$ 的 MC 用于信号时，高估达到两倍。该效应源于边缘化产生的逐分箱、与数据无关的因子 $(1+\sigma^2/\mu)^{-1/2}$。为此，本文提出新的似然 $\mathcal{L}_{\rm MS}$ 作为 $\mathcal{L}_{\rm Eff}$ 的替代，可在不增加计算成本的情况下修正该效应并改善覆盖率。对于等权重事件的单一 MC 样本，它与 Barlow 和 Beeston 提出的剖面似然严格成比例。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>当分箱内包含来自多个权重分布不同的加权 MC 样本的贡献时，考虑 MC 有限样本规模的边缘化分箱似然（如 $\mathcal{L}_{\rm Eff}$）是否会因 MC 统计不确定度而产生偏差，以及如何修正。</p>
+    <h4>方法</h4><p>分析 $\mathcal{L}_{\rm Eff}$ 中由边缘化产生的逐分箱因子 $(1+\sigma^2/\mu)^{-1/2}$，并通过基准测试量化信号强度估计的偏差；进而提出新的似然 $\mathcal{L}_{\rm MS}$，并考察其在等权重单一 MC 样本情形下与 Barlow–Beeston 剖面似然的关系。</p>
+    <h4>主要发现</h4><p>边缘化似然会偏向产生较低 MC 统计不确定度的假设；在基准测试中，MC 事件在信号与本底间均分时信号强度被高估 $19\%$，$90\%$ 的 MC 用于信号时高估达两倍。该效应来自与数据无关的因子 $(1+\sigma^2/\mu)^{-1/2}$。$\mathcal{L}_{\rm MS}$ 可修正该效应并改善覆盖率，且不增加计算成本；对等权重事件的单一 MC 样本，它与 Barlow–Beeston 剖面似然严格成比例。</p>
+    <h4>局限与展望</h4><p>原文未讨论 $\mathcal{L}_{\rm MS}$ 在更一般权重分布、多分箱相关情形或实际分析中的表现，其适用范围与系统误差影响仍需进一步检验；后续可合理推断的方向包括在真实分析流程中验证其覆盖率与偏差，以及推广到更复杂的 MC 样本组合。</p>
+  </section>
+</article><article class="paper" id="paper-2612.17793v1">
+  <div class="paper-head">
+    <h2>双达利兹衰变中虚光子纠缠与全同轻子交换干涉的探测<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.17793v1" rel="noopener noreferrer">2612.17793v1</a>
+  </div>
+  <p class="original-title">Probing virtual-photon entanglement and identical-lepton exchange interference in double-Dalitz decays</p>
+  <p class="meta"><strong>作者：</strong>Yihui Lai、Sitian Qian</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>高能对撞机产生大量轻赝标量介子，其稀有的双达利兹衰变有望成为探测虚光子间量子纠缠的探针。本文提出在 $P\to\gamma^*\gamma^*\to\ell^+\ell^-\ell&#x27;^+\ell&#x27;^-$ 衰变中检验双光子偏振态的可分离性，并证明在类 LHC 实验条件下，$\eta\to\mu^+\mu^-e^+e^-$ 衰变中可实现以 $5\sigma$ 显著性排除可分离性。研究进一步扩展至其他赝标量介子及四轻子衰变，并纳入全同费米子干涉效应，评估了在当前与未来实验中开展量子纠缠测量的前景。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>能否利用赝标量介子的双达利兹衰变 $P\to\gamma^*\gamma^*\to\ell^+\ell^-\ell&#x27;^+\ell&#x27;^-$ 检验两个虚光子偏振态的可分离性，并在类 LHC 实验条件下评估量子纠缠测量的可行性。</p>
+    <h4>方法</h4><p>提出在双达利兹衰变中检验双光子偏振态可分离性的方案；以 $\eta\to\mu^+\mu^-e^+e^-$ 衰变为具体案例，在类 LHC 实验条件下评估排除可分离性的显著性；并将分析扩展至其他赝标量介子与四轻子衰变，同时考虑全同费米子交换干涉效应。</p>
+    <h4>主要发现</h4><p>原文明确表明，在类 LHC 实验条件下，$\eta\to\mu^+\mu^-e^+e^-$ 衰变中可实现以 $5\sigma$ 显著性排除双光子偏振态的可分离性；并给出了在其他赝标量介子及含全同费米子干涉的四轻子衰变中开展量子纠缠测量的前景评估。</p>
+    <h4>局限与展望</h4><p>原文未给出具体实验系统误差、背景控制或统计量假设的细节，因此 $5\sigma$ 结论的适用范围受类 LHC 条件设定限制；对其他介子与四轻子衰变的前景评估亦依赖原文所述假设。可合理推断，后续工作需结合具体探测器性能与背景估计进一步检验该方案，但原文未明确给出此类后续方向。</p>
+  </section>
+</article><article class="paper" id="paper-2612.18268v1">
+  <div class="paper-head">
+    <h2>利用流形学习提升顶夸克到粲夸克希格斯衰变的搜索灵敏度<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.18268v1" rel="noopener noreferrer">2612.18268v1</a>
+  </div>
+  <p class="original-title">Boosting Top-to-charm Higgs decays with Manifold Learning</p>
+  <p class="meta"><strong>作者：</strong>Amandip De、Amit Chakraborty</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>味改变中性流（FCNC）是超出标准模型物理的敏感探针，但其极低的衰变率使其在大型强子对撞机（LHC）上难以被分离。本文提出一个以无监督为主的机器学习框架，利用高维喷注子结构和位移径迹观测量搜索稀有FCNC衰变 $t\to cH$（其中 $H\to b\bar b$）。该方法将非线性降维——具体为 $t$-分布随机邻域嵌入（t-SNE）和均匀流形逼近与投影（UMAP）——与有监督分类及无监督聚类相结合。使用刻画喷注子结构、重味含量、位移径迹、次级顶点和能量关联的观测量，将事件空间投影到二维嵌入中。尽管降维幅度很大，低维表示仍保留了显著的信噪区分能力：仅基于二维坐标训练的LightGBM分类器在t-SNE和UMAP下分别达到约0.90和0.94的AUC。本文进一步通过聚类和特征关联分析考察这些嵌入的几何结构，以定位信号富集区域。结果表明，高亮度LHC可将该稀有顶夸克到粲夸克加希格斯衰变的分支比排除至约0.01%。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在LHC上利用高维喷注子结构与位移径迹观测量，有效分离极低衰变率的FCNC过程 $t\to cH$（$H\to b\bar b$）信号与背景。</p>
+    <h4>方法</h4><p>构建以无监督为主的机器学习框架，将t-SNE与UMAP非线性降维与有监督分类（LightGBM）及无监督聚类结合；输入观测量涵盖喷注子结构、重味含量、位移径迹、次级顶点和能量关联，并将事件空间投影至二维嵌入，再通过聚类与特征关联分析定位信号富集区域。</p>
+    <h4>主要发现</h4><p>二维嵌入虽经大幅降维，仍保留显著的信噪区分能力；仅用二维坐标训练的LightGBM分类器在t-SNE和UMAP下分别取得约0.90和0.94的AUC。聚类与特征关联分析可识别嵌入中的信号富集区域。基于该框架，高亮度LHC可将 $t\to cH$ 的分支比排除至约0.01%。</p>
+    <h4>局限与展望</h4><p>原文未给出系统不确定度、背景建模细节及不同对撞机条件下的完整灵敏度比较，因此上述排除限的适用范围需结合原文假设理解；后续可合理推断的方向包括在更真实探测器模拟与系统误差下检验该框架的稳健性，以及将流形学习表示推广至其他稀有FCNC或重味衰变搜索。</p>
+  </section>
+</article><article class="paper" id="paper-2612.18385v1">
+  <div class="paper-head">
+    <h2>具有 β = π/8 的右向 CKM 幺正三角形<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.18385v1" rel="noopener noreferrer">2612.18385v1</a>
+  </div>
+  <p class="original-title">A right CKM unitarity triangle with $β= π/8$</p>
+  <p class="meta"><strong>作者：</strong>Jean-Marc Gerard、Zhi-zhong Xing</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文采用 CKM 夸克味混合矩阵 V 的一种独特参数化，该参数化保证 CP 破坏相位位于其四个“角”元中。作者重新考察复平面中由 V_ud V*_ub + V_td V*_tb + V_td V*_tb = 0 定义的幺正三角形，并以实数 V_cd V*_cb 为底边。文中探讨了该三角形的“魔幻”极限，其内角为 α = π/2、β = π/8 和 γ = 3π/8，并考察了该极限与 V 的分层结构及非对角不对称性之间的相互关联。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在特定 CKM 参数化下，以实数 V_cd V*_cb 为底边的幺正三角形如何呈现内角为 α = π/2、β = π/8、γ = 3π/8 的“魔幻”极限，以及该极限与 CKM 矩阵的分层结构和非对角不对称性有何关联。</p>
+    <h4>方法</h4><p>采用一种将 CP 破坏相位置于四个“角”元中的 CKM 矩阵参数化，在复平面中分析由 V_ud V*_ub + V_td V*_tb + V_td V*_tb = 0 定义的幺正三角形，并考察其“魔幻”极限。</p>
+    <h4>主要发现</h4><p>原文明确考察了内角为 α = π/2、β = π/8 和 γ = 3π/8 的幺正三角形“魔幻”极限，并讨论了该极限与 V 的分层结构及非对角不对称性之间的相互关联；摘要未给出具体数值结果或实验检验结论。</p>
+    <h4>局限与展望</h4><p>原文摘要未明确讨论局限或后续方向；该“魔幻”极限的物理可实现性、与实验数据的符合程度以及其适用条件，需依据原文正文进一步判断。</p>
+  </section>
+</article><article class="paper" id="paper-2612.18488v1">
+  <div class="paper-head">
+    <h2>JUNO时代中微子振荡的全局拟合分析<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.18488v1" rel="noopener noreferrer">2612.18488v1</a>
+  </div>
+  <p class="original-title">Global fit analysis of neutrino oscillations in the JUNO era</p>
+  <p class="meta"><strong>作者：</strong>M. Beccaria、D. V. Forero、P. Martínez-Miravé、C. A. Ternes、M. Tórtola、J. W. F. Valle</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">astro-ph.CO</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文给出了截至2026年12月更新的三味中微子振荡数据全局拟合。太阳中微子分析采用了更新的先进太阳模型。我们纳入了来自SNO+和JUNO的新反应堆中微子结果，其中JUNO目前提供了拟合对$\Delta m^2_{21}$和$\theta_{12}$的大部分灵敏度，同时纳入了Daya Bay和RENO的最终数据发布。我们还更新了T2K、NOvA和MINOS的长基线分析，并纳入了IceCube DeepCore和Super-Kamiokande近期的大气中微子数据。由此获得了对$\Delta m^2_{21}$、$\theta_{12}$、$\theta_{13}$和$|\Delta m^2_{31}|$的改进测定。数据倾向于$\theta_{23}$的第二八分圆，第一八分圆在正常（倒序）质量排序下仅以略高于$1\sigma$（$2\sigma$）的水平被排除。CP相位的最佳拟合值为正常排序下$\delta=1.08\pi$、倒序排序下$\delta=1.54\pi$。正常质量排序相对倒序排序的偏好为$\Delta\chi^2=14.1$，名义显著性为$3.8\sigma$。加入JUNO数据显著增强了这一偏好，因为在正常排序下大气质量分裂的测定结果更为一致。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在纳入JUNO等最新中微子振荡实验数据后，三味中微子振荡参数（质量平方差、混合角、CP相位）的全局拟合结果如何，以及数据对质量排序和$\theta_{23}$八分圆的偏好程度如何。</p>
+    <h4>方法</h4><p>对截至2026年12月的三味中微子振荡数据进行全局拟合，包括更新的太阳模型、SNO+与JUNO反应堆数据、Daya Bay与RENO最终数据、T2K/NOvA/MINOS长基线数据，以及IceCube DeepCore与Super-Kamiokande大气中微子数据。</p>
+    <h4>主要发现</h4><p>获得了对$\Delta m^2_{21}$、$\theta_{12}$、$\theta_{13}$和$|\Delta m^2_{31}|$的改进测定；数据倾向于$\theta_{23}$第二八分圆，第一八分圆在正常（倒序）排序下仅以略高于$1\sigma$（$2\sigma$）被排除；CP相位最佳拟合为正常排序$\delta=1.08\pi$、倒序排序$\delta=1.54\pi$；正常质量排序相对倒序排序的偏好为$\Delta\chi^2=14.1$（名义$3.8\sigma$），且加入JUNO数据显著增强了该偏好，原因是正常排序下大气质量分裂的测定更为一致。</p>
+    <h4>局限与展望</h4><p>原文未讨论拟合的局限性或后续方向；可合理推断，随着JUNO等实验数据的进一步积累，对质量排序、$\theta_{23}$八分圆和CP相位的约束有望继续增强，但这一推断并非原文明确结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.18663v1">
+  <div class="paper-head">
+    <h2>在 $D^*K$ 分子图像下对 $D_{s1}(2460)^{+} \to D_s^{+} \pi^{+} \pi^{-}$ 的色散分析<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.18663v1" rel="noopener noreferrer">2612.18663v1</a>
+  </div>
+  <p class="original-title">Dispersive analysis of $D_{s1}(2460)^{+} \rightarrow D_s^{+} π^{+} π^{-}$ in the $D^* K$ molecular picture</p>
+  <p class="meta"><strong>作者：</strong>Hai-Long Fu、Feng-Kun Guo、Christoph Hanhart、Yong-Hui Lin、Ulf-G. Meißner、Meng-Na Tang</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在 $D^*K$ 分子图像下研究衰变 $D_{s1}(2460)^+ \to D_s^+ \pi^+ \pi^-$。色散衰变振幅包含同位旋标量 $S$ 波 $\pi\pi$ 末态相互作用，以及来自次领头阶幺正化手征微扰论的同位旋矢量 $DK \to D_s\pi$ 重散射振幅。该计算重现了作者此前工作所预言、并被 LHCb 观测到的双 $\pi$ 双峰结构；同时，在不显式引入 $T_{c\bar{s}}(2327)$ 贡献的情况下，也能描述 $D_s^+\pi^+$ 谱，包括施加双 $\pi$ 不变质量截断后的双峰。由此得到 $D_{s1}(2460)^+ \to D_s^+ \pi^+ \pi^-$ 的分宽度为 $13.0 \pm 0.3$~keV。将同一框架应用于 $D_{s1}(2536)^+ \to D_s^+ \pi^+ \pi^-$ 时，得到与 LHCb 观测一致的单宽双 $\pi$ 峰。这一比较再次表明，$D_{s1}(2460)$ 衰变中双 $\pi$ 不变质量分布的双峰结构可作为其 $D^*K$ 分子结构的判据。本文还更新了同位旋矢量 $S$ 波 $DK$-$D_s\pi$ 振幅的极点内容：一对影子极点位于较远的黎曼面上，并在 $DK$ 阈值处导致尖点，而非 Breit-Wigner 型共振。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在 $D^*K$ 分子图像下，能否通过包含末态相互作用与重散射的色散振幅描述 $D_{s1}(2460)^+ \to D_s^+ \pi^+ \pi^-$ 的双 $\pi$ 双峰及 $D_s^+\pi^+$ 谱，并检验该双峰结构对 $D^*K$ 分子结构的指示作用。</p>
+    <h4>方法</h4><p>构建色散衰变振幅，纳入同位旋标量 $S$ 波 $\pi\pi$ 末态相互作用，以及次领头阶幺正化手征微扰论给出的同位旋矢量 $DK \to D_s\pi$ 重散射振幅；将同一框架应用于 $D_{s1}(2536)^+$ 衰变作比较，并更新同位旋矢量 $S$ 波 $DK$-$D_s\pi$ 振幅的极点分析。</p>
+    <h4>主要发现</h4><p>计算重现了此前预言的 $\pi\pi$ 双峰，并与 LHCb 观测一致；在不显式加入 $T_{c\bar{s}}(2327)$ 贡献时描述了 $D_s^+\pi^+$ 谱（包括双 $\pi$ 不变质量截断后的双峰）；得到 $D_{s1}(2460)^+ \to D_s^+ \pi^+ \pi^-$ 分宽度 $13.0 \pm 0.3$~keV；同一框架对 $D_{s1}(2536)^+$ 给出与 LHCb 一致的单宽双 $\pi$ 峰；同位旋矢量 $S$ 波 $DK$-$D_s\pi$ 振幅中一对影子极点位于较远黎曼面，并在 $DK$ 阈值处产生尖点而非 Breit-Wigner 型共振。</p>
+    <h4>局限与展望</h4><p>原文将 $D_{s1}(2460)$ 衰变中双 $\pi$ 不变质量分布的双峰结构视为 $D^*K$ 分子结构的判据；该结论依赖于所采用的分子图像与色散框架，其适用范围及与其他结构解释的区分仍需进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.18810v1">
+  <div class="paper-head">
+    <h2>用于下一代暗物质探测器制造的高灵敏度氡监测装置（RaMEn）<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.18810v1" rel="noopener noreferrer">2612.18810v1</a>
+  </div>
+  <p class="original-title">A high-sensitivity Radon Monitoring Ensemble (RaMEn) for fabrication of next-generation dark matter detectors</p>
+  <p class="meta"><strong>作者：</strong>Zachary Kronlage、Astrid Anker、Brian Mong</p>
+  <p class="meta"><strong>主分类：</strong>physics.ins-det
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.ins-det</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>随着暗物质探测器灵敏度的提升，尽可能降低非预期放射性本底的需求日益增加。此类实验中不可忽视的放射性本底来源之一是氡子体在探测器表面的沉积，因此探测器部件通常需要在低氡洁净室中制造。现有商用仪器主要针对美国环保署（US-EPA）监管下的高氡空气环境设计。本文提出氡监测装置（Radon Monitoring Ensemble，RaMEn），这是一种便携、低成本且超灵敏的仪器，用于监测低氡洁净室中存在的低水平空气氡。RaMEn 的设计灵敏度约为 0.1 Bq/$\text{m}^3$，其最终目标是作为下一代探测器工具链中的一环，为持续提升基础物理实验灵敏度的努力作出贡献。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在低氡洁净室等低水平空气氡环境中，以便携、低成本的方式实现超灵敏的氡监测，以支持暗物质探测器制造中放射性本底的抑制。</p>
+    <h4>方法</h4><p>提出并设计氡监测装置 RaMEn，一种面向低氡洁净室低水平空气氡监测的便携、低成本、超灵敏仪器；文中给出的设计灵敏度约为 0.1 Bq/$\text{m}^3$。</p>
+    <h4>主要发现</h4><p>原文明确指出：现有商用仪器主要针对美国环保署监管下的高氡空气环境设计；RaMEn 被设计为便携、低成本且超灵敏，用于监测低氡洁净室中的低水平空气氡，其设计灵敏度约为 0.1 Bq/$\text{m}^3$。</p>
+    <h4>局限与展望</h4><p>原文将 RaMEn 定位为下一代探测器工具链中的一环，旨在服务于提升基础物理实验灵敏度的持续努力。原文未报告实测性能数据或具体应用结果；其实际灵敏度、长期稳定性及在洁净室中的部署效果仍需后续验证，这属于基于原文的合理推断。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-14 22:53 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>

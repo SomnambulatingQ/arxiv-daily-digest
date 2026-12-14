@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv nucl-ex 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>nucl-ex · 核实验</h1>
+    <p class="lede">官方公告日：2026-12-14</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">3</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">1</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">2</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（1）</h3><ol class="toc-list"><li><a href="#paper-2612.18753v1">利用 $g_{9/2}$ 粒子-空穴激发探测 $^{60}$Ca 附近的 $N=40$ 壳层闭合</a> <small>2612.18753v1</small></li></ol><h3>交叉列表（2）</h3><ol class="toc-list"><li><a href="#paper-2612.18016v1">夸克-胶子等离子体中热双轻子产生率的次领头阶计算</a> <small>2612.18016v1</small></li><li><a href="#paper-2612.18869v1">杰斐逊实验室CLAS12谱仪低能反冲径迹探测器（ALERT）的设计与制造</a> <small>2612.18869v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.18753v1">
+  <div class="paper-head">
+    <h2>利用 $g_{9/2}$ 粒子-空穴激发探测 $^{60}$Ca 附近的 $N=40$ 壳层闭合<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.18753v1" rel="noopener noreferrer">2612.18753v1</a>
+  </div>
+  <p class="original-title">Probing the $N=40$ Shell Closure Near $^{60}$Ca with $g_{9/2}$ Particle-Hole Excitations</p>
+  <p class="meta"><strong>作者：</strong>T. J. Gray、J. M. Allmond、W. -J. Ong、B. A. Brown、A. Gargano、R. Grzywacz、T. Miyagi、F. Nowacki、B. C. Rasco、H. Schatz、B. M. Sherrill、O. B. Tarasov、S. Ajayi、H. Arora、A. D. Ayangeakaa、H. C. Berg、J. M. Berkman、D. L. Bleuel、K. Bosmpotinis、M. P. Carpenter、G. Cerizza、A. Chester、J. M. Christie、I. Cox、H. L. Crawford、J. Davis、A. A. Doetsch、J. G. Duarte、A. Estrade、A. Fijalkowska、C. Frantzis、K. Fukushima、T. Gaballah、E. C. Good、K. Haak、S. Hanai、J. T. Harke、C. Harris、A. C. Hartley、M. Hausmann、K. Hermansen、J. D. Holt、D. E. M. Hoff、D. Hoskins、J. Huffman、R. Jain、M. Karny、T. T. King、N. Kitamura、K. Kolos、E. Kwan、A. Laminack、S. N. Liddick、B. Longfellow、R. S. Lubna、S. Lyons、A. O. Macchiavelli、M. Madurga、M. J. Mogannam、S. Neupane、A. Nowicki、T. H. Ogunbeku、G. Owens-Fryar、J. R. Palomino、M. Portillo、M. M. Rajabali、A. L. Richard、I. J. Richardson、E. K. Ronning、G. E. Rose、T. J. Ruland、K. P. Rykaczewski、N. D. Scielzo、D. P. Scriven、D. Seweryniak、K. Siegl、M. Singh、A. Spyrou、M. Stepaniuk、A. E. Stuchbery、A. Sweet、V. Tripathi、A. Tsantiri、S. Uthayakumaar、W. B. Walters、S. Watters、M. Wolinska-Cichocka、Z. Y. Xu、R. Yokoyama</p>
+  <p class="meta"><strong>主分类：</strong>nucl-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>在稀有同位素束流装置（FRIB）上，通过三条符合 $\gamma$ 射线跃迁的衰变观测到 $^{59}_{21}$Sc$_{38}$ 中一个新的微秒量级同质异能态，并利用 $\gamma$-$\gamma$ 符合重新解释了 $^{58}_{21}$Sc$_{37}$ 中先前已知的同质异能态。这两个态均被解释为跨 $N=40$ 的中子激发，即从负宇称 $fp$ 壳层激发到正宇称 $sdg$ 壳层，并倾向于占据 $g_{9/2}$ 轨道。因此，它们为约束 $^{60}_{20}$Ca$_{40}$ 附近的对关联能大小和 $N=40$ 能隙提供了依据；$^{60}$Ca 可能是尚待发现的唯一双幻核。$^{59}$Sc 的低激发态与粒子耦合到球形核芯的水平系统学预期一致，而对两个同质异能态能量的经验分析则与一个较弱的约 2.5 MeV 子壳层闭合相符。实验能级纲图还与采用从头算和半经验相互作用的壳模型计算结果进行了比较。综合来看，可以得出：（1）$Z=20$ 处任何潜在的 $N=40$ 子壳层闭合都弱于 $Z=28$ 处的闭合；（2）$^{61}$Ca 应当是束缚的。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究 $^{60}$Ca 附近 $N=40$ 壳层闭合的强度，具体通过 $^{59}$Sc 和 $^{58}$Sc 中涉及 $g_{9/2}$ 粒子-空穴激发的同质异能态来约束 $N=40$ 能隙与对关联能。</p>
+    <h4>方法</h4><p>在 FRIB 上通过三条符合 $\gamma$ 射线跃迁的衰变观测 $^{59}$Sc 的新微秒同质异能态，并利用 $\gamma$-$\gamma$ 符合重新解释 $^{58}$Sc 的已知同质异能态；将实验能级纲图与采用从头算及半经验相互作用的壳模型计算进行比较，并对两个同质异能态能量进行经验分析。</p>
+    <h4>主要发现</h4><p>观测到 $^{59}$Sc 中一个新的微秒量级同质异能态，并重新解释了 $^{58}$Sc 中的已知同质异能态；两者被解释为跨 $N=40$ 从 $fp$ 壳层到 $sdg$ 壳层的中子激发，倾向于占据 $g_{9/2}$。$^{59}$Sc 低激发态与粒子耦合到球形核芯的水平系统学预期一致；经验分析支持约 2.5 MeV 的弱子壳层闭合。综合结果表明，$Z=20$ 处任何潜在的 $N=40$ 子壳层闭合弱于 $Z=28$ 处，且 $^{61}$Ca 应当是束缚的。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论研究局限；其结论基于有限核素（$^{58,59}$Sc）的同质异能态与壳模型比较，适用范围主要限于 $^{60}$Ca 附近。可合理推断，后续需要更直接地确定 $^{60}$Ca 的质量与能级结构以检验上述 $N=40$ 子壳层闭合及 $^{61}$Ca 束缚性结论，但这一方向属于推断而非原文明确陈述。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.18016v1">
+  <div class="paper-head">
+    <h2>夸克-胶子等离子体中热双轻子产生率的次领头阶计算<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.18016v1" rel="noopener noreferrer">2612.18016v1</a>
+  </div>
+  <p class="original-title">Thermal dilepton production rate at next-to-leading order in the quark-gluon plasma</p>
+  <p class="meta"><strong>作者：</strong>Shouxing Zhao、Min He</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">hep-ph</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文从微观动力学散射方法的视角，给出了夸克-胶子等离子体中有限空间动量下热双轻子产生率的次领头阶（NLO，强耦合中的 $\mathcal{O}(\alpha_s)$）微扰计算。在标准树图所给出的实 NLO 贡献之外，我们识别出一类虚 NLO 贡献，其来源于 $2\to1$ 领头阶（LO）图与其单圈顶点/自能修正之间的干涉。随后将这些虚图“切割”为 $3\to2$ 散射振幅，从而把上述干涉改写为完整的树图层次。由此，实与虚 NLO 贡献均以树图振幅表述，并使用纯真空费曼规则计算，而介质效应全部由适当的热因子处理，使微观双轻子产生机制在物理上较为透明。文中引入虚构胶子质量以正规化所涉及的红外发散，并明确证明这些发散在实与虚贡献之间相消，最终得到以部分子能量上的二维积分表示的红外有限 NLO 产生率。对电磁谱函数与双轻子产生率的数值结果与热场论虚时形式下先前所得结果吻合良好。本工作为 NLO 热双轻子产生率提供了独立验证，并通过基本散射过程阐明了其微观产生机制。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在夸克-胶子等离子体中，于有限空间动量下从微观动力学散射方法出发，计算热双轻子产生率的次领头阶（$\mathcal{O}(\alpha_s)$）微扰贡献，并处理其中实与虚贡献的红外发散。</p>
+    <h4>方法</h4><p>采用微观动力学散射方法，在标准树图实 NLO 贡献之外，识别由 $2\to1$ 领头阶图与其单圈顶点/自能修正干涉产生的虚 NLO 贡献；将这些虚图切割为 $3\to2$ 散射振幅，使实与虚贡献均以纯真空费曼规则计算的树图振幅表述，介质效应由热因子处理；引入虚构胶子质量正规化红外发散，并证明其在实与虚贡献间相消，最终将 NLO 产生率表示为部分子能量上的二维积分。</p>
+    <h4>主要发现</h4><p>实与虚 NLO 贡献之间的红外发散被明确证明相消，得到红外有限的 NLO 产生率；电磁谱函数与双轻子产生率的数值结果与热场论虚时形式下的先前结果吻合良好；该工作为 NLO 热双轻子产生率提供了独立验证，并借助基本散射过程阐明了其微观产生机制。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论计算的具体适用范围与局限性；可合理推断，该框架的后续应用可能包括将此类微观散射表述推广至其他热介质观测量或进一步检验更高阶贡献，但这属于推断而非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.18869v1">
+  <div class="paper-head">
+    <h2>杰斐逊实验室CLAS12谱仪低能反冲径迹探测器（ALERT）的设计与制造<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.18869v1" rel="noopener noreferrer">2612.18869v1</a>
+  </div>
+  <p class="original-title">Design and fabrication of a low energy recoil tracker (ALERT) for the CLAS12 spectrometer at Jefferson Laboratory</p>
+  <p class="meta"><strong>作者：</strong>Julien Bettane、Lucien Causse、Gabriel Charles、Thomas O&#x27;Connor、Whitney Armstrong、Raphaël Dupré、Nathan Baltzell、Martine Bony、Amal Contamine、Gail Dodge、Mathieu Ehrhart、Christian Fayard、Carlos Domingues Goncalves、Kawtar Hafidi、Mohammad Hattawy、Thierry Hourat、Miktat Imre、Frédéric Jouve、Henry Klest、Sangbaek Lee、Corentin Levard、Irakli Mandjavidze、Bernard Mathon、Marc McMullen、Marie-Lise Mercier、Zein-Eddine Meziani、Robert Miller、Katia Mocellin、Sébastien Olmo、Mathieu Ouillon、Michael Paolone、Noémie Pilleux、Viktoriya Sergeyeva、Stepan Stepanyan、Félix Touchte-Codjo、Rong Wang、Zhiwan Xu</p>
+  <p class="meta"><strong>主分类：</strong>physics.ins-det
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.ins-det</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>为在杰斐逊实验室CLAS12谱仪中心探测低能核碎片，研制了低能反冲径迹探测器（ALERT）。ALERT由双曲漂移室（AHDC）与飞行时间闪烁体阵列（ATOF）组成，可在减小堆积效应的同时实现精确径迹重建与粒子鉴别。AHDC采用铝丝，按21层并带立体角排布；ATOF由塑料闪烁体构成，提供飞行时间与能量损失测量，以获得精确的粒子鉴别。机械设计保证结构完整性并尽量减少材料干扰。本文详述探测器设计，并给出验证该设计的机械研究、气体模拟、原型制作与束流测试，随后介绍装配流程及探测器的最终机械性能。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在CLAS12谱仪中心探测低能核碎片，并在减小堆积效应的同时实现精确径迹重建与粒子鉴别。</p>
+    <h4>方法</h4><p>设计由21层带立体角铝丝双曲漂移室（AHDC）与塑料闪烁体飞行时间阵列（ATOF）组成的ALERT探测器；通过机械研究、气体模拟、原型制作和束流测试验证设计，并开展装配与最终机械性能评估。</p>
+    <h4>主要发现</h4><p>原文表明ALERT由AHDC和ATOF组成，可提供精确径迹重建、飞行时间与能量损失测量及粒子鉴别，并减小堆积效应；机械设计保证结构完整性并尽量减少材料干扰；所开展的机械研究、气体模拟、原型制作与束流测试验证了该设计，文中还给出了装配流程和最终机械性能。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限与后续方向；其适用范围为CLAS12谱仪中心的低能核碎片探测。可合理推断，后续工作可能涉及基于束流测试结果的性能优化与运行评估，但原文未作此说明。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-14 22:53 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>

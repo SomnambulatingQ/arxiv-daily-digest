@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv hep-lat 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>hep-lat · 格点量子色动力学</h1>
+    <p class="lede">官方公告日：2026-12-14</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">6</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">1</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">5</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（1）</h3><ol class="toc-list"><li><a href="#paper-2612.18300v1">利用格点QCD探索相图</a> <small>2612.18300v1</small></li></ol><h3>交叉列表（5）</h3><ol class="toc-list"><li><a href="#paper-2612.17686v1">具有正负两种宇称的 $\Lambda\phi\phi$ 型自旋-5/2 奇异 $s^3q^2\bar{s}^2$ 七夸克态</a> <small>2612.17686v1</small></li><li><a href="#paper-2612.18298v1">基于泛函重整化群的无数据生成采样</a> <small>2612.18298v1</small></li><li><a href="#paper-2612.18337v1">SAIGA：面向计算物理自动微分的基于技能的软件基础设施</a> <small>2612.18337v1</small></li><li><a href="#paper-2612.18612v1">利用高阶导数K恒等式与K递推关系计算弦论标度破缺</a> <small>2612.18612v1</small></li><li><a href="#paper-2612.18730v1">PyQuantumKit：跨异构软件栈与硬件架构的可移植量子编程</a> <small>2612.18730v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.18300v1">
+  <div class="paper-head">
+    <h2>利用格点QCD探索相图<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.18300v1" rel="noopener noreferrer">2612.18300v1</a>
+  </div>
+  <p class="original-title">Exploring the Phase Diagram with Lattice QCD</p>
+  <p class="meta"><strong>作者：</strong>Jana N. Guenther</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>近年来，随着热力学观测量以及守恒荷涨落计算的精度不断提高，格点QCD对QCD相图的探索取得了显著进展。这些进展加深了人们对有限温度和密度下强相互作用物质的理解，并为QCD相变区域提供了新的认识。本文概述格点QCD相图研究的最新进展，重点讨论有限密度热力学、守恒荷的涨落与关联，以及退禁闭观测量。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文关注格点QCD框架下QCD相图的研究进展，特别是有限温度与有限密度强相互作用物质的性质，以及QCD相变区域的相关认识。</p>
+    <h4>方法</h4><p>本文为综述性概述，总结格点QCD对相图的研究进展，重点涉及热力学观测量与守恒荷涨落的高精度计算、有限密度热力学、守恒荷的涨落与关联，以及退禁闭观测量。</p>
+    <h4>主要发现</h4><p>原文指出，热力学观测量和守恒荷涨落计算的精度不断提高，推动了格点QCD相图研究的显著进展；这些进展改善了对有限温度和密度下强相互作用物质的理解，并为QCD相变区域提供了新的认识。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论具体局限或后续研究方向；作为综述，其内容主要限于格点QCD相图研究的近期进展，重点为有限密度热力学、守恒荷涨落与关联及退禁闭观测量。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.17686v1">
+  <div class="paper-head">
+    <h2>具有正负两种宇称的 $\Lambda\phi\phi$ 型自旋-5/2 奇异 $s^3q^2\bar{s}^2$ 七夸克态<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.17686v1" rel="noopener noreferrer">2612.17686v1</a>
+  </div>
+  <p class="original-title">Spin-5/2 strange $s^3q^2\bar{s}^2$ heptaquark of the form $Λφφ$ with both parities</p>
+  <p class="meta"><strong>作者：</strong>K. Azizi、Z. Asmaee</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在 QCD 求和规则框架下研究隐藏奇异数七夸克态，其夸克组成为 $s^3q^2\bar{s}^2$（$q=u,d$），同位旋 $I=0$，奇异数 $-1$，自旋 $J=5/2$，并同时考虑负宇称与正宇称。这些态由局域流插值，该流为一般 $\Lambda$ 型重子流（混合参数 $\beta=\tan\theta$）与两个 $\phi$ 介子矢量流之积。关联函数在 $m_u=m_d=0$ 下计算，保留 $m_s$ 的线性项以及直至凝聚维数 15 的非微扰贡献。在有序 Dirac 基中识别出两个仅由自旋-5/2 态贡献的 Lorentz 结构，并利用宇称投影求和规则分离正、负宇称态。通过要求可观的极点贡献、算符乘积展开最高维项贡献较小以及 Borel 变换后求和规则为正，确定 Borel 参数、连续谱阈值和混合角的工作区间。所得结果为 $m_{5/2^+}=4.56^{+0.13}_{-0.14}~\mathrm{GeV}$ 与 $m_{5/2^-}=4.45^{+0.14}_{-0.15}~\mathrm{GeV}$，归一化留数为 $\tilde\lambda_{5/2^+}=(3.59^{+1.16}_{-1.02})\times10^{-5}~\mathrm{GeV}^9$ 与 $\tilde\lambda_{5/2^-}=(2.51^{+0.87}_{-0.78})\times10^{-5}~\mathrm{GeV}^9$。不确定度主要来自连续谱阈值，质量与其密切相关（$m\simeq\sqrt{s_0}-0.5$~GeV）。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在 QCD 求和规则框架下，具有夸克组成 $s^3q^2\bar{s}^2$、同位旋 $I=0$、奇异数 $-1$、自旋 $J=5/2$ 的隐藏奇异数七夸克态（$\Lambda\phi\phi$ 型）在正、负宇称下的质量与归一化留数为何。</p>
+    <h4>方法</h4><p>采用 QCD 求和规则，以一般 $\Lambda$ 型重子流（混合参数 $\beta=\tan\theta$）与两个 $\phi$ 介子矢量流之积构造局域插值流；在 $m_u=m_d=0$ 下计算关联函数，保留 $m_s$ 线性项及直至凝聚维数 15 的非微扰贡献；在有序 Dirac 基中选取仅由自旋-5/2 态贡献的两个 Lorentz 结构，并用宇称投影求和规则分离正、负宇称态；通过极点贡献、最高维项贡献和 Borel 变换后求和规则正性等条件确定 Borel 参数、连续谱阈值与混合角的工作区间。</p>
+    <h4>主要发现</h4><p>得到 $m_{5/2^+}=4.56^{+0.13}_{-0.14}~\mathrm{GeV}$、$m_{5/2^-}=4.45^{+0.14}_{-0.15}~\mathrm{GeV}$，以及归一化留数 $\tilde\lambda_{5/2^+}=(3.59^{+1.16}_{-1.02})\times10^{-5}~\mathrm{GeV}^9$、$\tilde\lambda_{5/2^-}=(2.51^{+0.87}_{-0.78})\times10^{-5}~\mathrm{GeV}^9$；不确定度主要来自连续谱阈值，质量与阈值密切相关（$m\simeq\sqrt{s_0}-0.5$~GeV）。</p>
+    <h4>局限与展望</h4><p>原文摘要未给出明确结论或后续方向；鉴于结果的不确定度主要受连续谱阈值支配，可合理推断进一步约束阈值及其系统误差将有助于提高质量与留数的精度，但这一推断并非原文明确陈述。</p>
+  </section>
+</article><article class="paper" id="paper-2612.18298v1">
+  <div class="paper-head">
+    <h2>基于泛函重整化群的无数据生成采样<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.18298v1" rel="noopener noreferrer">2612.18298v1</a>
+  </div>
+  <p class="original-title">Data-Free Generative Sampling from Functional Renormalization Group</p>
+  <p class="meta"><strong>作者：</strong>Kanta Masuki、Yuto Ashida</p>
+  <p class="meta"><strong>主分类：</strong>cond-mat.stat-mech
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">cond-mat.stat-mech</span> <span class="tag">hep-lat</span> <span class="tag">physics.comp-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>直接从微观作用量生成平衡构型仍是相互作用多体系统的核心挑战。本文提出一个利用泛函重整化群（FRG）从微观作用量学习生成采样器、且无需平衡态训练数据的框架。在每个RG尺度上，FRG中Wilsonian相互作用与有效平均作用量之间的Legendre对应关系，可由选定的平均场同时给出场构型及其输运速度，从而无需对每个输入求解逆Legendre问题即可提供监督训练对。学习得到的速度场通过沿反向RG方向输运独立高斯输入来生成微观构型。作者在零维情形验证了该构造，并在局域势近似和简单卷积神经网络下，对一维和二维格点φ^4理论进行了采样演示，包括64×64格点。生成构型再现了局域涨落和集体行为的定性变化，但在二维相变附近仍存在定量偏差。使用相同的速度教师模型预训练连续归一化流，可减少达到相当提议质量所需的反向KL更新次数。在32×32格点上，经Metropolis-Hastings校正后，预训练使磁化强度二阶矩每次提议的有效样本量约提高一倍。这些结果建立了一条从近似有效作用量到生成采样器的路径，并为精确采样提供了具有物理信息的初始化。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在不使用平衡态训练数据的情况下，直接从微观作用量学习生成平衡构型的采样器，并利用FRG提供的有效作用量信息为采样过程提供物理初始化。</p>
+    <h4>方法</h4><p>利用FRG中Wilsonian相互作用与有效平均作用量之间的Legendre对应关系，从选定平均场同时获得场构型及其输运速度，构造无需逐输入求解逆Legendre问题的监督训练对；学习速度场并沿反向RG方向输运独立高斯输入以生成微观构型；在零维验证，并在局域势近似与简单卷积神经网络下对一维、二维格点φ^4理论采样；另以相同速度教师模型预训练连续归一化流，并结合Metropolis-Hastings校正评估采样质量。</p>
+    <h4>主要发现</h4><p>零维构造得到验证；一维和二维格点φ^4理论（含64×64格点）的生成构型再现了局域涨落和集体行为的定性变化，但在二维相变附近存在定量偏差；用相同速度教师模型预训练连续归一化流可减少达到相当提议质量所需的反向KL更新次数；在32×32格点上，经Metropolis-Hastings校正后，预训练使磁化强度二阶矩每次提议的有效样本量约提高一倍。</p>
+    <h4>局限与展望</h4><p>原文指出二维相变附近的定量偏差仍然存在，表明该方法在临界区域附近的精度有限；其验证限于零维及一维、二维格点φ^4理论，并采用局域势近似和简单卷积神经网络。作者将结果表述为从近似有效作用量到生成采样器的路径及精确采样的物理初始化；向更高维、更复杂相互作用或更精确有效作用量近似的推广属于可合理推断的后续方向，但原文未作明确结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.18337v1">
+  <div class="paper-head">
+    <h2>SAIGA：面向计算物理自动微分的基于技能的软件基础设施<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.18337v1" rel="noopener noreferrer">2612.18337v1</a>
+  </div>
+  <p class="original-title">SAIGA: Skill-Based Software Infrastructure for Automatic Differentiation in Computational Physics</p>
+  <p class="meta"><strong>作者：</strong>Yuki Nagai、Akio Tomiya、Hiroshi Ohno、Tsuyoshi Okubo、Takeshi Yamazaki</p>
+  <p class="meta"><strong>主分类：</strong>physics.comp-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.comp-ph</span> <span class="tag">cond-mat.str-el</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文介绍 SAIGA（Scalable Automatic In-place Gradient Architecture），一种基于技能的基础设施，使编码智能体能够为面向大规模 MPI 模拟的既有代码添加自动微分，并对所得导数进行测试。作者在 TeNeS 与 Bridge++ 两个 MPI 并行 C++ 代码以及 Fortran Lattice Tool Kit 的串行计算中演示了 SAIGA，代码规模约为 16,000 至 221,000 行。Enzyme 在 LLVM 层面对局部 C++ 与 Fortran 例程进行微分，包括原地数组更新。SAIGA 提供针对 MPI 通信与收敛解的可复用规则，以及测试原始能量或作用量导数的流程。所得实现可计算张量网络能量梯度与费米子作用量导数，并经有限差分验证。在 Bridge++ 中，智能体还选择了对费米子算符的修改，并利用自动微分得到的力运行了 MPI 并行混合蒙特卡洛模拟。模拟以编译后的数值代码运行，无需进一步调用语言模型。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何使编码智能体能够为面向大规模 MPI 模拟的既有计算物理代码添加自动微分，并对所得导数进行测试。</p>
+    <h4>方法</h4><p>提出基于技能的 SAIGA 基础设施，结合 LLVM 层面的 Enzyme 对局部 C++ 与 Fortran 例程（含原地数组更新）进行微分，提供 MPI 通信与收敛解的可复用规则及导数测试流程，并在 TeNeS、Bridge++ 与 Fortran Lattice Tool Kit 中演示。</p>
+    <h4>主要发现</h4><p>在约 16,000 至 221,000 行的代码库中实现了张量网络能量梯度与费米子作用量导数的计算，并经有限差分验证；在 Bridge++ 中，智能体修改了费米子算符，并用自动微分得到的力运行了 MPI 并行混合蒙特卡洛模拟；模拟以编译后的数值代码运行，无需进一步调用语言模型。</p>
+    <h4>局限与展望</h4><p>原文未讨论该基础设施在更广泛代码库或不同微分场景中的适用性；其可扩展性与通用性仍需进一步评估。后续可合理推断的方向包括将基于技能的流程推广至更多计算物理代码与并行模式，但原文未明确给出此类计划。</p>
+  </section>
+</article><article class="paper" id="paper-2612.18612v1">
+  <div class="paper-head">
+    <h2>利用高阶导数K恒等式与K递推关系计算弦论标度破缺<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.18612v1" rel="noopener noreferrer">2612.18612v1</a>
+  </div>
+  <p class="original-title">Calculating Stringy Scaling Violations by Higher derivative K-identities and K Recurrence relations</p>
+  <p class="meta"><strong>作者：</strong>Sheng-Hong Lai、Jen-Chi Lee、Yi Yang</p>
+  <p class="meta"><strong>主分类：</strong>hep-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-th</span> <span class="tag">hep-lat</span> <span class="tag">hep-ph</span> <span class="tag">math-ph</span> <span class="tag">math.MP</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文提出一组适用于所有能量的无穷高阶导数K恒等式（HDKI）与K递推关系，用于系统计算硬弦散射振幅（HSSA）中的弦论标度破缺或任意高阶修正。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何系统计算硬弦散射振幅（HSSA）中的弦论标度破缺或任意高阶修正。</p>
+    <h4>方法</h4><p>提出适用于所有能量的无穷集合高阶导数K恒等式（HDKI）与K递推关系。</p>
+    <h4>主要发现</h4><p>原文仅声明所提出的HDKI与K递推关系可用于系统计算硬弦散射振幅的弦论标度破缺或任意高阶修正，未给出具体计算结果。</p>
+    <h4>局限与展望</h4><p>原文未讨论方法的适用范围与局限；其实际计算效果及与其他方法的比较有待进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.18730v1">
+  <div class="paper-head">
+    <h2>PyQuantumKit：跨异构软件栈与硬件架构的可移植量子编程<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.18730v1" rel="noopener noreferrer">2612.18730v1</a>
+  </div>
+  <p class="original-title">PyQuantumKit: Portable quantum programming across heterogeneous software stacks and hardware architectures</p>
+  <p class="meta"><strong>作者：</strong>Peixun Long、Wei Sun</p>
+  <p class="meta"><strong>主分类：</strong>quant-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">quant-ph</span> <span class="tag">cs.SE</span> <span class="tag">hep-lat</span> <span class="tag">physics.comp-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>跨平台量子计算既需要可移植的量子线路构建，也需要对测量结果的一致解释。本文提出开源 Python 框架 PyQuantumKit，它结合了平台中立的中间表示、可扩展的后端适配器、高层量子数据类型和统一执行接口，并支持符号与数值线路验证；其带协议标签的结果归一化机制可调和比特序差异以及云量子处理器数据格式的不同。作者通过精确代数检验和五个代表性工作负载评估该框架：GHZ 态制备、量子核估计、横场 Ising 模型的 Trotter 演化、含物质的 Z_2 格点规范理论以及量子整数表示。评估在无需修改代码的情况下，于覆盖超导、光子、囚禁离子和中性原子架构的 14 个处理器上执行，这些处理器分布于五个量子云平台。通过将科学程序与后端实现分离，PyQuantumKit 减少了前端重写和测量解析歧义，为可复现的量子计算实验提供了实用基础。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何实现跨异构软件栈与硬件架构的可移植量子线路构建，并对不同平台和云量子处理器的测量结果进行一致解释。</p>
+    <h4>方法</h4><p>提出开源 Python 框架 PyQuantumKit，包含平台中立的中间表示、可扩展后端适配器、高层量子数据类型、统一执行接口、符号与数值线路验证，以及带协议标签的结果归一化；采用精确代数检验和五个代表性工作负载，在 14 个处理器、五个量子云平台上进行无需修改代码的评估。</p>
+    <h4>主要发现</h4><p>原文报告该框架可在不修改代码的情况下，于覆盖超导、光子、囚禁离子和中性原子架构的 14 个处理器上执行五个代表性工作负载；通过分离科学程序与后端实现，减少了前端重写和测量解析歧义，并为可复现量子计算实验提供实用基础。</p>
+    <h4>局限与展望</h4><p>原文未报告性能基准、可扩展性上限或误差分析等定量结果；其适用范围主要限于所评估的五个工作负载和 14 个处理器。后续可合理推断的方向包括扩展更多后端与工作负载，并进一步量化跨平台结果一致性和性能开销，但这些并非原文明确结论。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-14 22:53 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>
