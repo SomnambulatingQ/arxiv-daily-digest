@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv hep-lat 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>hep-lat · 格点量子色动力学</h1>
+    <p class="lede">官方公告日：2026-12-16</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">6</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">2</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">4</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（2）</h3><ol class="toc-list"><li><a href="#paper-2612.23631v1">磁场空间估计量用于磁极化率：验证及淬火格点QCD中的中子</a> <small>2612.23631v1</small></li><li><a href="#paper-2612.24595v1">格点QCD中强子真空极化的坐标空间表示：截断效应的树级分析</a> <small>2612.24595v1</small></li></ol><h3>交叉列表（4）</h3><ol class="toc-list"><li><a href="#paper-2612.22575v1">准横动量依赖分布的三圈硬匹配系数</a> <small>2612.22575v1</small></li><li><a href="#paper-2612.23117v1">e^+e^-→π^+π^-中的非弹性效应及其对强子真空极化的影响</a> <small>2612.23117v1</small></li><li><a href="#paper-2612.23140v1">含非弹性效应的π介子矢量形状因子</a> <small>2612.23140v1</small></li><li><a href="#paper-2612.23284v1">库仑规范准广义部分子分布的一圈匹配</a> <small>2612.23284v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.23631v1">
+  <div class="paper-head">
+    <h2>磁场空间估计量用于磁极化率：验证及淬火格点QCD中的中子<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.23631v1" rel="noopener noreferrer">2612.23631v1</a>
+  </div>
+  <p class="original-title">Field-space estimators for magnetic polarizabilities: validation and the neutron in quenched lattice QCD</p>
+  <p class="meta"><strong>作者：</strong>Scott Moerschbacher、Frank X. Lee</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究如何从背景场格点关联函数中提取磁极化率，提出场空间估计量：若干场强下能量移动的固定线性组合（其中三场估计量可精确消去 $B^4$ 与 $B^6$ 项），以及对所假设场响应的无权重零检验。我们将这些方法应用于存档的淬火关联函数（$24^3\times48$，$\beta=6.0$，$m_\pi=338$–$693$ MeV）中的中子，并给出三点方法学结论。第一，这些模板组合多个场强而几乎不损失精度，其零检验揭示了存档方案中算术自旋平均的伪影，该伪影使表观 $\beta_M$ 约增大一倍。第二，核子质量出现平台并不意味着极化率出现平台：场偶宇称移动随欧氏时间持续上升，且在每个场强下该上升均由 $B^2$ 系数承载；$\Delta$ 关联函数的场响应支持将其解释为场诱导的与 $\Delta^0$ 的混合。第三，修正该混合需要将其从 $\Delta^0$ 通道转移到中子；我们用模拟数据展示了这种转移可能失败，以及配对的中子侧拟合如何检测该失败。作为一个示例性计算，采用基于模拟的偏差去除的两能级修正给出条件性估计：在 $m_\pi=338$ MeV 时 $\beta_n=3.24(26)^{+0.17}_{-0.20}(52)$，在 693 MeV 时 $3.73(21)^{+0.17}_{-0.20}(60)$，单位为 $10^{-4}$ fm$^3$（依次为统计误差、两能级时间模型内的分析系统误差、标度误差）。分析误差未包含尚未解决的时间模型依赖性：起始时间更晚的仅中子拟合给出更高值，且 693 MeV 处的窗口模式未被三个基线模拟模型中的两个所重现。这些数值是该淬火、重π介子、单体积设置（壁距源约 1 fm）下的响应，未作外推。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何从背景场格点关联函数中稳健地提取磁极化率，并检验所假设的场响应；在淬火格点QCD的中子数据中，场诱导的 $\Delta^0$ 混合如何影响极化率提取。</p>
+    <h4>方法</h4><p>构造场空间估计量，即若干场强下能量移动的固定线性组合（三场估计量精确消去 $B^4$ 与 $B^6$ 项），并采用无权重零检验；将其应用于存档淬火关联函数（$24^3\times48$，$\beta=6.0$，$m_\pi=338$–$693$ MeV）中的中子，结合 $\Delta$ 关联函数的场响应分析混合，并用模拟数据研究从 $\Delta^0$ 通道向中子的转移及配对中子侧拟合的检测能力。</p>
+    <h4>主要发现</h4><p>模板组合多个场强几乎不损失精度，其零检验暴露了存档方案中算术自旋平均的伪影，使表观 $\beta_M$ 约增大一倍；核子质量平台不意味着极化率平台，场偶宇称移动随欧氏时间持续上升且在每个场强下由 $B^2$ 系数承载，$\Delta$ 关联函数的场响应支持其解释为场诱导的与 $\Delta^0$ 的混合；从 $\Delta^0$ 通道向中子的混合转移可能失败，配对中子侧拟合可检测该失败。示例性两能级修正给出条件性估计 $\beta_n=3.24(26)^{+0.17}_{-0.20}(52)$（$m_\pi=338$ MeV）与 $3.73(21)^{+0.17}_{-0.20}(60)$（693 MeV），单位为 $10^{-4}$ fm$^3$。</p>
+    <h4>局限与展望</h4><p>所给数值仅适用于该淬火、重π介子、单体积且壁距源约 1 fm 的设置，未作外推；分析误差未包含尚未解决的时间模型依赖性，起始时间更晚的仅中子拟合给出更高值，且 693 MeV 处的窗口模式未被三个基线模拟模型中的两个重现。因此，后续工作可合理推断为需要进一步厘清时间模型依赖、检验混合转移的稳健性，并在更接近物理条件的设置中验证这些估计量。</p>
+  </section>
+</article><article class="paper" id="paper-2612.24595v1">
+  <div class="paper-head">
+    <h2>格点QCD中强子真空极化的坐标空间表示：截断效应的树级分析<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.24595v1" rel="noopener noreferrer">2612.24595v1</a>
+  </div>
+  <p class="original-title">Coordinate-space representation of the hadronic vacuum polarization in lattice QCD: a tree-level analysis of cut-off effects</p>
+  <p class="meta"><strong>作者：</strong>Georg von Hippel、Harvey B. Meyer、Cornelia Tölle</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>格点QCD对强子真空极化（HVP）的计算是标准模型预言缪子反常磁矩和电磁耦合常数跑动的重要输入。连续极限外推是主要的系统误差来源之一；对于已确立的时间-动量表示（TMR）方法，已知其存在对数增强的截断效应。本文在格点微扰论领头阶下分析协变坐标空间（CCS）方法的连续极限，发现与TMR不同，CCS中不存在 $O(a^2\log(aQ))$ 的截断效应。为此，我们利用一个更一般的框架推导了Wilson传播子在位置空间中连续展开的显式表达式，该框架有助于理解位置空间连续展开的结构。我们还给出了可用于完整格点QCD计算中树级改进的数值结果。解析与数值结果均表明，时空积分原则上可以在不产生截断效应的情况下进行离散化。这些发现使我们预期，CCS表示将有助于以短距离为主的HVP观测量进行连续极限外推。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在格点QCD的强子真空极化计算中，协变坐标空间（CCS）方法在连续极限下是否与时间-动量表示（TMR）一样存在对数增强的截断效应，以及其树级截断效应的结构如何。</p>
+    <h4>方法</h4><p>在格点微扰论领头阶下分析CCS方法的连续极限；利用更一般的框架推导Wilson传播子在位置空间中连续展开的显式表达式；并给出可用于完整格点QCD计算树级改进的数值结果。</p>
+    <h4>主要发现</h4><p>在领头阶格点微扰论中，CCS方法不存在 $O(a^2\log(aQ))$ 截断效应，这与TMR形成对比；解析与数值结果均表明时空积分原则上可在无截断效应的情况下离散化。</p>
+    <h4>局限与展望</h4><p>本文分析限于格点微扰论领头阶（树级），尚未涉及完整格点QCD中的非微扰效应；作者据此预期CCS表示有助于以短距离为主的HVP观测量的连续极限外推，但该预期尚需在完整格点QCD计算中检验。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.22575v1">
+  <div class="paper-head">
+    <h2>准横动量依赖分布的三圈硬匹配系数<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.22575v1" rel="noopener noreferrer">2612.22575v1</a>
+  </div>
+  <p class="original-title">Three-loop hard matching coefficient for quasi-TMDs</p>
+  <p class="meta"><strong>作者：</strong>Alberto M. Clavero、Vicent Mateu</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>准横动量依赖分布（quasi-TMDs）是可在格点QCD中计算的等时关联函数，在大强子动量下可因子化为物理TMD、非微扰软因子和微扰硬函数 $C_{11}=|C_1|^2$。裸系数 $C_1$ 与所谓重轻Sudakov形状因子一致，后者控制准PDF的阈值因子化以及准TMD波函数的因子化。本文在一般协变规范下采用自动化多圈计算框架计算了 $C_1$ 至 $\mathcal{O}(\alpha_s^3)$，重现了此前的两圈结果，并首次直接计算了 $C_1$ 的三圈非尖点反常维度，确认了基于因子化定理一致性所作的预言。文中给出了确定 $C_1$ 对数项的全阶关系，并讨论了Wilson线类空性质所产生的 $\pi^2$ 项的作用。此外，本文在大 $\beta_0$ 极限下计算了 $C_1$，即所有形如 $\alpha_s^{n+1}n_f^n$ 的项，确认 $C_1$ 的 $u=1/2$ renormalon 为纯虚数因而在 $C_{11}$ 中抵消，并表明 $\pi^2$ 重求和并未改善级数行为。最后，本文计算了次级大质量夸克的两圈修正，给出闭合解析结果以及收敛的阈值、小质量和大质量展开，并进行了 N$^3$LL$^\prime$ 阶唯象分析，讨论了其对格点确定Collins-Soper核的影响。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究准TMD因子化中微扰硬匹配系数 $C_1$（及 $C_{11}=|C_1|^2$）的高阶微扰计算问题，重点在于三圈非尖点反常维度、对数项的全阶结构、大 $\beta_0$ 极限下的renormalon行为，以及次级大质量夸克的两圈修正。</p>
+    <h4>方法</h4><p>在一般协变规范下使用自动化多圈计算框架计算 $C_1$ 至 $\mathcal{O}(\alpha_s^3)$；给出确定对数项的全阶关系；在大 $\beta_0$ 极限下计算所有 $\alpha_s^{n+1}n_f^n$ 项；计算次级大质量夸克的两圈修正并给出闭合解析结果及阈值、小质量和大质量展开；进行 N$^3$LL$^\prime$ 阶唯象分析。</p>
+    <h4>主要发现</h4><p>计算重现了此前两圈结果，并首次直接得到 $C_1$ 的三圈非尖点反常维度，确认了基于因子化定理一致性的预言；给出了确定 $C_1$ 对数项的全阶关系并讨论了Wilson线类空性质产生的 $\pi^2$ 项；在大 $\beta_0$ 极限下确认 $C_1$ 的 $u=1/2$ renormalon 为纯虚数并在 $C_{11}$ 中抵消，且 $\pi^2$ 重求和未改善级数行为；给出了次级大质量夸克两圈修正的闭合解析结果与收敛展开，并讨论了其对格点确定Collins-Soper核的影响。</p>
+    <h4>局限与展望</h4><p>论文的结论主要针对微扰硬匹配系数及其在因子化框架中的行为；其唯象分析在 N$^3$LL$^\prime$ 阶进行，对格点确定Collins-Soper核的影响属于文中讨论的推论。后续可合理推断的方向包括将高阶系数与格点计算进一步结合检验，以及在其他质量区域或更高阶上扩展相关计算，但这些并非原文明确给出的结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.23117v1">
+  <div class="paper-head">
+    <h2>e^+e^-→π^+π^-中的非弹性效应及其对强子真空极化的影响<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.23117v1" rel="noopener noreferrer">2612.23117v1</a>
+  </div>
+  <p class="original-title">Inelastic effects in $e^+e^-\toπ^+π^-$ and implications for hadronic vacuum polarization</p>
+  <p class="meta"><strong>作者：</strong>George Chanturia、Leon A. Heuser、Christoph Hanhart、Martin Hoferichter、Bastian Kubis</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">hep-lat</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>目前对e^+e^-→π^+π^-截面的测量之间存在张力，使得基于数据的强子真空极化对缪子反常磁矩的贡献无法达到实验所需的精度。基于以下观察：由此产生的π介子矢量形状因子差异主要出现在与ππ再散射效应无关的非弹性贡献中，我们发展了一种耦合道形式体系，可统一描述e^+e^-→{ππ, 4π, K\bar K, ηππ, πK\bar K}，同时保证与解析性、幺正性约束以及ππ散射相移的一致性。我们对所有专属道的数集进行了全面分析，以评估该形式体系描述多道的能力，以及不同高精度ππ数集与非弹性道数据之间的一致性。我们发现，非弹性数据倾向于支持更大的e^+e^-→π^+π^-截面，有利于CMD-3数集，并对KLOE测量产生向上的拉动。我们概述了耦合道形式体系的未来改进方向，以进一步佐证这些观察，并使关于e^+e^-→π^+π^-截面与非弹性数据一致性的结论更加稳健。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>e^+e^-→π^+π^-截面测量之间的张力阻碍了基于数据的强子真空极化贡献评估达到实验所需精度；论文旨在检验这些差异是否主要源于与ππ再散射无关的非弹性贡献，并评估不同ππ数集与非弹性道数据的一致性。</p>
+    <h4>方法</h4><p>发展耦合道形式体系，统一描述e^+e^-→{ππ, 4π, K\bar K, ηππ, πK\bar K}，并施加解析性、幺正性约束及ππ散射相移一致性；对所有专属道的数集进行综合分析。</p>
+    <h4>主要发现</h4><p>非弹性数据倾向于支持更大的e^+e^-→π^+π^-截面，有利于CMD-3数集，并对KLOE测量产生向上的拉动。</p>
+    <h4>局限与展望</h4><p>论文指出需进一步改进耦合道形式体系，以佐证上述观察并使关于ππ截面与非弹性数据一致性的结论更稳健；具体改进方案与最终结论尚待后续工作确认。</p>
+  </section>
+</article><article class="paper" id="paper-2612.23140v1">
+  <div class="paper-head">
+    <h2>含非弹性效应的π介子矢量形状因子<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.23140v1" rel="noopener noreferrer">2612.23140v1</a>
+  </div>
+  <p class="original-title">The pion vector form factor with inelasticities</p>
+  <p class="meta"><strong>作者：</strong>G. Chanturia、L. A. Heuser、C. Hanhart、M. Hoferichter、B. Kubis</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">hep-lat</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>在共振区精确理解强子振幅本身就是一个具有挑战性的问题，而当涉及大量强子道时尤为如此，例如能量高于 $1\,\text{GeV}$ 的π介子矢量形状因子。在该能区，其幺正关系不再由弹性 $\pi\pi$ 中间态主导，非弹性道开始发挥重要作用。本文发展了一种耦合道形式体系，可在满足解析性和幺正性约束的前提下描述这些非弹性道，并将其应用于π介子矢量形状因子，计入 $\pi\pi$、$4\pi$、$K\bar K$、$\eta\pi\pi$ 和 $\pi K\bar K$ 中间态，其中 $4\pi$ 道被分解为共振的 $\pi\omega$ 贡献与以 $a_1\pi$ 近似的非共振剩余部分。作者对现有数据进行了大量拟合，以评估该方法的性能并量化其与数据库的整体一致性。作为关键应用，本文研究了当前相互矛盾的高精度 $e^+e^-\to\pi^+\pi^-$ 数据在多大程度上能够与各专属道的数据相协调。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在满足解析性与幺正性约束的条件下，描述能量高于 $1\,\text{GeV}$ 时π介子矢量形状因子中的多道非弹性效应，并检验相互矛盾的高精度 $e^+e^-\to\pi^+\pi^-$ 数据能否与各专属道数据相协调。</p>
+    <h4>方法</h4><p>发展耦合道形式体系，计入 $\pi\pi$、$4\pi$、$K\bar K$、$\eta\pi\pi$ 和 $\pi K\bar K$ 中间态，并将 $4\pi$ 道分解为共振 $\pi\omega$ 贡献与以 $a_1\pi$ 近似的非共振剩余部分；对现有数据进行大量拟合以评估方法性能与数据一致性。</p>
+    <h4>主要发现</h4><p>原文明确报告了对现有数据的广泛拟合，用以评估该耦合道方法的性能并量化其与数据库的整体一致性；并以此研究了当前相互矛盾的高精度 $e^+e^-\to\pi^+\pi^-$ 数据与各专属道数据之间的协调程度。摘要未给出具体数值结果或明确的协调结论。</p>
+    <h4>局限与展望</h4><p>原文摘要未明确讨论局限性或后续方向。可合理推断，该耦合道框架的适用范围受所纳入中间态及 $4\pi$ 道近似方式（$\pi\omega$ 加 $a_1\pi$）的限制；进一步纳入更多强子道或改进非共振部分描述，可能有助于检验结论的稳健性，但这属于推断而非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.23284v1">
+  <div class="paper-head">
+    <h2>库仑规范准广义部分子分布的一圈匹配<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.23284v1" rel="noopener noreferrer">2612.23284v1</a>
+  </div>
+  <p class="original-title">One-loop matching of Coulomb-gauge quasi-generalized parton distributions</p>
+  <p class="meta"><strong>作者：</strong>Wei-Yang Liu、Swagato Mukherjee、Fei Yao、Yong Zhao</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在大动量有效理论框架下，利用等时库仑规范关联函数构造了味非单态准广义部分子分布（quasi-GPDs），并确定了非极化、螺旋度和横向度三个通道到光锥广义部分子分布的一圈匹配。在正向极限和交叉极限下，非前向匹配核分别退化为库仑规范准部分子分布函数和介子分布振幅的匹配核。除动量空间结果外，本文在坐标空间中的直接计算表明，库仑规范匹配核除依赖短距离间隔外，还以非平凡方式依赖于部分子纵向动量。这些结果为采用库仑规范方法进行广义部分子分布的格点QCD计算提供了理论基础。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在大动量有效理论框架下，为基于等时库仑规范关联函数的味非单态准广义部分子分布建立到光锥广义部分子分布的一圈匹配，并考察其匹配核的结构与极限行为。</p>
+    <h4>方法</h4><p>采用等时库仑规范关联函数构造味非单态准广义部分子分布，在大动量有效理论框架下计算非极化、螺旋度和横向度通道的一圈匹配核；同时进行坐标空间直接计算，并与动量空间结果互补。</p>
+    <h4>主要发现</h4><p>给出了三个通道的一圈匹配核；在正向极限和交叉极限下，非前向匹配核分别退化为库仑规范准部分子分布函数和介子分布振幅的匹配核；坐标空间直接计算显示，库仑规范匹配核除依赖短距离间隔外，还非平凡地依赖于部分子纵向动量。</p>
+    <h4>局限与展望</h4><p>原文指出这些结果为采用库仑规范方法进行广义部分子分布的格点QCD计算提供了理论基础；其实际格点应用及更高阶修正尚需进一步研究，属于可合理推断的后续方向。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-16 16:08 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>
