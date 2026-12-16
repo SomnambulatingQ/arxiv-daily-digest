@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv hep-lat 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>hep-lat · 格点量子色动力学</h1>
+    <p class="lede">官方公告日：2026-12-15</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">9</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">7</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">2</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（7）</h3><ol class="toc-list"><li><a href="#paper-2612.19261v1">含费米子的格点规范理论的基本量子门</a> <small>2612.19261v1</small></li><li><a href="#paper-2612.19469v1">2+1维含动力学费米子的SU(2)格点规范理论的统一神经拟设</a> <small>2612.19469v1</small></li><li><a href="#paper-2612.20993v1">基于矩阵乘积态的双味Schwinger模型中π介子衰变常数的确定</a> <small>2612.20993v1</small></li><li><a href="#paper-2612.21178v1">基于智能硬件高效量子计算的2+1维含动力学物质SU(2)规范理论</a> <small>2612.21178v1</small></li><li><a href="#paper-2612.21530v1">HAL QCD方法作为核散射的量子-经典混合算法</a> <small>2612.21530v1</small></li><li><a href="#paper-2612.21721v1">极高温下QCD中非静态介子屏蔽质量</a> <small>2612.21721v1</small></li><li><a href="#paper-2612.22400v1">费米子-转子模型的格点实现</a> <small>2612.22400v1</small></li></ol><h3>交叉列表（2）</h3><ol class="toc-list"><li><a href="#paper-2612.22533v1">任意洛伦兹指标下准与赝胶子广义部分子分布的一圈领头扭度匹配核</a> <small>2612.22533v1</small></li><li><a href="#paper-2612.22961v1">全息QCD中的复合世界面轴子</a> <small>2612.22961v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.19261v1">
+  <div class="paper-head">
+    <h2>含费米子的格点规范理论的基本量子门<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.19261v1" rel="noopener noreferrer">2612.19261v1</a>
+  </div>
+  <p class="original-title">Primitive Quantum Gates for Lattice Gauge Theories with Fermions</p>
+  <p class="meta"><strong>作者：</strong>Luis Hidalgo、Edison M. Murairi、Henry Lamm、Erik J. Gustafson</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">quant-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>格点规范理论的量子模拟需要处理费米子相互作用。本文针对常见格点规范理论哈密顿量中 Wilson 费米子和交错费米子的规范不变相互作用，列举了一组不依赖于群和离散化方案的基本量子门。以多种离散子群近似为例，作者明确构造了 SU(2) 和 SU(3) 情形下的这些量子门，并给出了容错量子模拟的资源估计。对于在 10^3 格点上、采用 50 个 Trotter 步、单费米子味的基准三维模拟，所需资源为：交错费米子情形下 7.6×10^8 至 3.7×10^10 个 T 门，Wilson 费米子情形下 2.6×10^9 至 8.7×10^10 个 T 门，具体数值取决于所采用的子群。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何为含 Wilson 费米子和交错费米子的格点规范理论哈密顿量中的规范不变相互作用，构造不依赖于群和离散化方案的基本量子门，并估计其容错量子模拟资源。</p>
+    <h4>方法</h4><p>列举一组群无关、离散化无关的基本量子门；以多种离散子群近似为例，显式构造 SU(2) 和 SU(3) 情形下的这些门；并基于基准三维模拟给出 T 门资源估计。</p>
+    <h4>主要发现</h4><p>作者显式构造了 SU(2) 和 SU(3) 情形下用于 Wilson 费米子和交错费米子规范不变相互作用的基本量子门，并给出资源估计：在 10^3 格点、50 个 Trotter 步、单费米子味的基准三维模拟中，交错费米子需要 7.6×10^8 至 3.7×10^10 个 T 门，Wilson 费米子需要 2.6×10^9 至 8.7×10^10 个 T 门，具体取决于所采用的子群。</p>
+    <h4>局限与展望</h4><p>原文的构造以离散子群近似为例，资源估计针对特定基准模拟参数；其适用范围和更一般群或离散化方案下的表现需进一步检验。可合理推断，后续工作可探索其他离散子群近似或优化门构造以降低资源开销，但原文未明确给出此类结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.19469v1">
+  <div class="paper-head">
+    <h2>2+1维含动力学费米子的SU(2)格点规范理论的统一神经拟设<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.19469v1" rel="noopener noreferrer">2612.19469v1</a>
+  </div>
+  <p class="original-title">Unified Neural Ansatz for SU(2) Lattice Gauge Theory with Dynamical Fermions in 2+1 Dimensions</p>
+  <p class="meta"><strong>作者：</strong>Thomas Spriggs、Simon Hands、Juan Carrasquilla、Eliska Greplova、Jannes Nys</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">cond-mat.dis-nn</span> <span class="tag">quant-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>对格点规范理论进行高效数值模拟面临诸多挑战。模拟夸克与胶子、量子自旋液体以及铜氧化物超导体，都需要对含动力学费米子的规范理论进行受控模拟，而在存在符号问题的区域实现实时模拟仍是一条漫长而艰难的道路。本文在这一方向上取得进展：提出一种统一的神经网络拟设，能够在从强耦合到弱耦合的整个范围内表示含交错费米子的SU(2)格点规范理论的基态。通过将规范等变神经网络与一族灵活的费米子变分态相结合，我们构造了一个表达力强的波函数拟设，它精确满足规范自由度，无需对规范场进行截断，并可用于在大格点上高效计算可观测量。得益于其有原则的构造，该拟设在数值精度范围内与精确解一致；得益于良好的标度行为，我们给出了最大至$28\times 28$个格点的系统上的介子关联函数。着眼于使这些模拟更接近其所代表的物理系统，我们表明即使采用交错费米子，费米子质量仍存在加性重整化，且该理论中的质量项并非天然具有宇称不变性。我们还通过将基态能量与纯规范情形进行比较，展示了动力学费米子经由真空极化对Yang-Mills耦合的影响。因此，我们的拟设不仅具有良好的标度行为和灵活性，也朝着在受符号问题影响的区域提取物理参数迈出了步伐。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何构造一个统一的神经网络波函数拟设，以表示2+1维含交错费米子的SU(2)格点规范理论在强耦合至弱耦合全范围内的基态，并用于大格点上的可观测量计算与物理参数提取。</p>
+    <h4>方法</h4><p>将规范等变神经网络与一族灵活的费米子变分态相结合，构造精确满足规范自由度、无需截断规范场的波函数拟设；通过数值计算检验其与精确解的一致性，并计算介子关联函数、费米子质量的重整化以及动力学费米子对Yang-Mills耦合的影响。</p>
+    <h4>主要发现</h4><p>该拟设在数值精度范围内与精确解一致；在最大至$28\times 28$个格点的系统上给出了介子关联函数；表明即使采用交错费米子，费米子质量仍存在加性重整化，且质量项并非天然宇称不变；通过比较基态能量与纯规范情形，展示了动力学费米子经由真空极化对Yang-Mills耦合的影响。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论该拟设在符号问题区域进行实时模拟的具体能力或误差来源；可合理推断，其后续方向包括将该框架推广至更大格点或其他规范群与费米子模型，并进一步用于受符号问题影响区域中的物理参数提取，但这些均属推断而非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.20993v1">
+  <div class="paper-head">
+    <h2>基于矩阵乘积态的双味Schwinger模型中π介子衰变常数的确定<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.20993v1" rel="noopener noreferrer">2612.20993v1</a>
+  </div>
+  <p class="original-title">The pion decay constant in the two-flavor Schwinger model from matrix product states</p>
+  <p class="meta"><strong>作者：</strong>João Barata、Andreas Jüttner、Joseph Moscoso、Enrique Rico</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-ph</span> <span class="tag">hep-th</span> <span class="tag">quant-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文利用矩阵乘积态方法确定双味Schwinger模型中的π介子衰变常数。我们直接计算真空到π介子的轴流矩阵元，并给出系统的不确定度预算，涵盖有限键维数、有限体积、格点间距以及手征外推。我们得到手征极限下的值 $F_\pi=0.3991(41)$，精度约为1%，与sine-Gordon预言及流代数界 $F_\pi\leq1/\sqrt{2\pi}$ 一致。π介子质量和重整化凝聚也重现了解析预言。相比之下，Gell-Mann-Oakes-Renner比值给出 $F_{\rm GMOR}=0.447(20)$。谱求和规则通过π介子以外态的贡献解释了这一差异，这些态在手征极限下仍然相关。我们的结果展示了受控的、百分之一量级的强子矩阵元哈密顿量计算，并为未来的量子模拟提供了基准。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究双味Schwinger模型中π介子衰变常数的确定问题，并考察直接计算轴流矩阵元与Gell-Mann-Oakes-Renner比值所得结果之间的差异。</p>
+    <h4>方法</h4><p>采用矩阵乘积态方法直接计算真空到π介子的轴流矩阵元，并系统评估有限键维数、有限体积、格点间距和手征外推带来的不确定度；同时利用谱求和规则分析不同结果之间的差异。</p>
+    <h4>主要发现</h4><p>在手征极限下得到 $F_\pi=0.3991(41)$，精度约为1%，与sine-Gordon预言及流代数界 $F_\pi\leq1/\sqrt{2\pi}$ 一致；π介子质量和重整化凝聚重现解析预言；Gell-Mann-Oakes-Renner比值给出 $F_{\rm GMOR}=0.447(20)$，谱求和规则表明该差异源于π介子以外态的贡献，这些态在手征极限下仍然相关。</p>
+    <h4>局限与展望</h4><p>论文表明该方法可实现受控的、百分之一量级的强子矩阵元哈密顿量计算，并为未来量子模拟提供基准；其适用范围与后续方向可合理推断为在类似哈密顿量框架下进一步开展受控计算与量子模拟基准测试，但原文未明确给出具体后续计划。</p>
+  </section>
+</article><article class="paper" id="paper-2612.21178v1">
+  <div class="paper-head">
+    <h2>基于智能硬件高效量子计算的2+1维含动力学物质SU(2)规范理论<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.21178v1" rel="noopener noreferrer">2612.21178v1</a>
+  </div>
+  <p class="original-title">$2+1$D SU$(2)$ Gauge Theory with Dynamical Matter via Intelligent Hardware-Efficient Quantum Computing</p>
+  <p class="meta"><strong>作者：</strong>Paulo F. Bedaque、Juan Antonio Gil Fraile、Md Habib E Islam、Taku Izubuchi、Methun Kamruzzaman、Raza Sabbir Sufian、Kwangmin Yu</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-th</span> <span class="tag">quant-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>2+1维SU(2)规范理论为研究禁闭与弦断裂提供了包含电通量和磁格点动力学的最小框架。本文采用物理信息驱动与人工智能辅助的工作流程，在IBM超导量子处理器上以较高精度计算了含动力学费米子的实时通量弦动力学。通过规范不变测量追踪位于晶格对角静态电荷之间的弦演化，同时出现的屏蔽效应以及所有链路上通量的消失标志着弦断裂。作者在电通量截断后的完整规范不变扇区中与精确演化进行基准对比，并考察了更高的通量截断。该工作流程将Krylov约化与直接线路合成相结合，避免了Trotter化误差；线路优化使单格点和双格点联合测量的原生CZ门数量分别减少61%–73%。这为人工智能辅助的量子色动力学量子计算奠定了基础，其中经典计算成本的上升促使人们追求量子优势。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在超导量子处理器上以高精度模拟2+1维SU(2)规范理论中通量弦的实时动力学，并刻画弦断裂现象。</p>
+    <h4>方法</h4><p>采用物理信息驱动与人工智能辅助的工作流程，将Krylov约化与直接线路合成相结合以避免Trotter化误差，并在电通量截断后的完整规范不变扇区中与精确演化进行基准对比，同时考察更高通量截断。</p>
+    <h4>主要发现</h4><p>在IBM超导量子处理器上以较高精度计算了含动力学费米子的实时通量弦动力学；规范不变测量追踪了静态电荷间弦的演化，屏蔽效应与所有链路通量消失共同指示弦断裂；线路优化使单格点和双格点联合测量的原生CZ门数量减少61%–73%。</p>
+    <h4>局限与展望</h4><p>该工作为人工智能辅助的量子色动力学量子计算奠定了基础；其适用范围受电通量截断与当前硬件规模限制，更高通量截断下的表现仍需进一步考察。经典计算成本上升是追求量子优势的动机，但原文未明确给出后续具体方案。</p>
+  </section>
+</article><article class="paper" id="paper-2612.21530v1">
+  <div class="paper-head">
+    <h2>HAL QCD方法作为核散射的量子-经典混合算法<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.21530v1" rel="noopener noreferrer">2612.21530v1</a>
+  </div>
+  <p class="original-title">HAL QCD method as a quantum-classical hybrid algorithm for nuclear scattering</p>
+  <p class="meta"><strong>作者：</strong>Arata Yamamoto</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">quant-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>散射问题是格点量子色动力学（QCD）中量子模拟的重要目标。直接模拟需要深量子线路来制备入射波包并实时追踪其碰撞过程。本文将HAL QCD方法表述为一种用于散射问题的量子-经典混合算法。该算法通过在量子计算机上测量静态振幅，避免了此类深量子线路；经典计算机则利用这些振幅计算有效相互作用和散射相移。对于编码在$N$个量子比特上的系统，我们估计该算法需要$O(N)$次线路执行，每次线路包含$O(N^2)$个门。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何将HAL QCD方法表述为量子-经典混合算法，以在格点QCD散射问题中避免直接实时模拟所需的深量子线路。</p>
+    <h4>方法</h4><p>在量子计算机上测量静态振幅，并由经典计算机利用这些振幅计算有效相互作用与散射相移。</p>
+    <h4>主要发现</h4><p>该混合算法避免了制备入射波包和实时追踪碰撞所需的深量子线路；对于编码在$N$个量子比特上的系统，估计需要$O(N)$次线路执行，每次线路含$O(N^2)$个门。</p>
+    <h4>局限与展望</h4><p>原文仅给出线路执行次数与门数的估计，未报告具体数值实现或误差分析；其实际资源开销与适用条件仍需进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.21721v1">
+  <div class="paper-head">
+    <h2>极高温下QCD中非静态介子屏蔽质量<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.21721v1" rel="noopener noreferrer">2612.21721v1</a>
+  </div>
+  <p class="original-title">Non-static mesonic screening masses in QCD at very high temperatures</p>
+  <p class="meta"><strong>作者：</strong>Marco Cè、Leonardo Giusti、Michele Pepe、Pietro Rescigno</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文确定了具有 $N_{\mathrm{f}}=3$ 个无质量夸克味的QCD在温度范围1 GeV至165 GeV内非静态Matsubara扇区中的介子屏蔽质量。计算采用格点QCD的Monte Carlo模拟，使用 $O(a)$ 改进的Wilson费米子，并利用近期提出的在极高温下非微扰研究QCD的策略。介子关联函数使用随机源计算，该方法在有限温度下尤为高效，从而能够高精度地确定屏蔽关联函数。为使命限体积效应可忽略，采用了非常大的空间尺度。在每个温度下，最多模拟了四个格点间距值，以便有把握地进行连续极限外推。文中报告了前两个非静态Matsubara扇区中赝标量和矢量通道的全面结果，并显著改进了静态屏蔽质量及其超精细劈裂的确定。手征对称性恢复表现为矢量与轴矢量通道的简并，以及标量与赝标量通道的简并。与次领头阶微扰预测的比较表明，虽然屏蔽质量的层级关系在定性上得到再现，但在所探索的整个温度范围内仍存在显著偏差。这些发现提供了证据，表明即使在如此高的温度下，解释非静态扇区中夸克-胶子等离子体的动力学也需要微扰贡献之外的效应。本文结果还为等离子体的实时动力学提供了互补的、模型无关的约束。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在1 GeV至165 GeV的极高温范围内，具有三个无质量夸克味的QCD在非静态Matsubara扇区中的介子屏蔽质量如何，以及其与次领头阶微扰预测的符合程度如何。</p>
+    <h4>方法</h4><p>采用 $O(a)$ 改进Wilson费米子的格点QCD Monte Carlo模拟，利用近期提出的极高温非微扰研究策略；使用随机源计算介子关联函数，采用大空间尺度以抑制有限体积效应，并在每个温度下最多模拟四个格点间距值以进行连续极限外推。</p>
+    <h4>主要发现</h4><p>报告了前两个非静态Matsubara扇区中赝标量和矢量通道的全面结果，并改进了静态屏蔽质量及其超精细劈裂的确定；手征对称性恢复表现为矢量与轴矢量通道以及标量与赝标量通道的简并；与次领头阶微扰预测相比，屏蔽质量的层级关系在定性上得到再现，但在整个温度范围内仍存在显著偏差。</p>
+    <h4>局限与展望</h4><p>原文指出这些结果提供了证据，表明即使在极高温下，解释非静态扇区中夸克-胶子等离子体的动力学也需要微扰贡献之外的效应，并为等离子体实时动力学提供模型无关的约束；后续可合理推断的方向包括进一步研究这些非微扰贡献的来源及其对实时动力学的影响，但原文未明确给出具体后续研究计划。</p>
+  </section>
+</article><article class="paper" id="paper-2612.22400v1">
+  <div class="paper-head">
+    <h2>费米子-转子模型的格点实现<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.22400v1" rel="noopener noreferrer">2612.22400v1</a>
+  </div>
+  <p class="original-title">Lattice realization of the fermion-rotor model</p>
+  <p class="meta"><strong>作者：</strong>Lento Nagano、Atsushi Ueda、Fumika Suzuki、Koji Terashi、Aaron Chou</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">cond-mat.str-el</span> <span class="tag">hep-ph</span> <span class="tag">hep-th</span> <span class="tag">quant-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>费米子-转子模型是 Polchinski 作为连续理论提出的一个简单 (1+1) 维单极子-费米子散射玩具模型。本文构造了该模型的格点描述。首先证明费米子与转子之间的相互作用项可映射为带有 Andreev 反射边界条件的自由费米子哈密顿量，该边界条件保持轴矢对称性；利用此前 Andreev 反射的格点实现，得到格点费米子-转子哈密顿量。此外，在格点模型中找到与连续理论中组合 U(1) 对称性相对应的严格守恒荷。实时张量网络模拟表明，入射费米子产生具有不同味荷的出射波包（N_f=2），并在 N_f=3 和 4 时产生分数味荷。转子修饰的传播子进一步支持将这些激发解释为扭曲扇区态。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何为作为连续理论的 (1+1) 维费米子-转子模型构造格点描述，并考察其对称性与散射激发性质。</p>
+    <h4>方法</h4><p>将费米子-转子相互作用项映射为带 Andreev 反射边界条件的自由费米子哈密顿量，借助已有的 Andreev 反射格点实现构造格点哈密顿量；寻找严格守恒荷；并用实时张量网络模拟研究散射过程及转子修饰传播子。</p>
+    <h4>主要发现</h4><p>格点模型存在与连续理论组合 U(1) 对称性对应的严格守恒荷；实时张量网络模拟显示入射费米子产生出射波包，N_f=2 时味荷不同，N_f=3 和 4 时为分数味荷；转子修饰传播子支持将这些激发解释为扭曲扇区态。</p>
+    <h4>局限与展望</h4><p>原文未讨论格点离散化误差、有限尺寸效应及模拟的适用范围，这些方面有待进一步检验；所构造的格点框架是否可推广至更高维或其他边界条件，属于可合理推断的后续方向。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.22533v1">
+  <div class="paper-head">
+    <h2>任意洛伦兹指标下准与赝胶子广义部分子分布的一圈领头扭度匹配核<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.22533v1" rel="noopener noreferrer">2612.22533v1</a>
+  </div>
+  <p class="original-title">One-loop leading-twist matching kernel for quasi and pseudo gluon GPDs for arbitrary Lorentz indices</p>
+  <p class="meta"><strong>作者：</strong>Yao Ji、Jakob Schoenleber、Raza Sabbir Sufian、Sergey Syritsyn</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文给出保留全部洛伦兹指标开放的离前向胶子矩阵元的一圈微扰匹配核计算，为在格点QCD中从第一性原理确定胶子广义部分子分布（GPDs）提供了关键一步。我们计算了在动量空间和坐标空间中，将准分布与赝分布连接到其领头扭度光锥对应量的次领头阶匹配核。该计算扩展了此前仅限于特定指标组合的离前向结果以及涉及全部指标的前向计算，从而能够系统构造对胶子GPDs的投影，并可能降低高扭度污染。在前向极限下，我们的结果与Monahan和Neumann近期的计算一致，并确认与Balitsky、Morris和Radyushkin的坐标空间匹配核之间存在有限差异。我们还复现了Yao、Ji和Zhang针对其特定胶子算符的独立离前向结果。我们的结果建立了格点QCD计算胶子GPDs的一般微扰匹配框架，推进了对强子三维胶子结构与力学性质的研究。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在保留全部洛伦兹指标开放的情况下，计算离前向胶子矩阵元的一圈次领头阶微扰匹配核，以将格点QCD中的准分布和赝分布连接到领头扭度光锥胶子GPDs。</p>
+    <h4>方法</h4><p>对保留全部洛伦兹指标的离前向胶子矩阵元进行一圈微扰计算，在动量空间和坐标空间中导出次领头阶匹配核，并与已有前向及离前向结果进行比对。</p>
+    <h4>主要发现</h4><p>给出了任意洛伦兹指标下准与赝胶子分布到领头扭度光锥对应量的次领头阶匹配核；前向极限下与Monahan和Neumann的结果一致，并确认与Balitsky、Morris和Radyushkin的坐标空间匹配核存在有限差异；同时复现了Yao、Ji和Zhang针对其特定胶子算符的独立离前向结果。</p>
+    <h4>局限与展望</h4><p>该工作建立了格点QCD计算胶子GPDs的一般微扰匹配框架，并可能通过系统构造投影降低高扭度污染；其实际应用效果及对强子三维胶子结构与力学性质研究的贡献仍需后续格点计算检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.22961v1">
+  <div class="paper-head">
+    <h2>全息QCD中的复合世界面轴子<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.22961v1" rel="noopener noreferrer">2612.22961v1</a>
+  </div>
+  <p class="original-title">A composite worldsheet axion in holographic QCD</p>
+  <p class="meta"><strong>作者：</strong>Edwan Préau</p>
+  <p class="meta"><strong>主分类：</strong>hep-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-th</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究大&#x27;t Hooft耦合λ下Witten-Yang-Mills全息模型中禁闭弦的世界面理论，并识别其首个有质量激发。除两个声子外，雪茄尖端处Green-Schwarz超弦的涨落包括内部四球面的无质量Goldstone模，以及均携带Kaluza-Klein荷的有质量玻色子和费米子。因此，胶子扇区的有质量激发必须作为束缚态出现。静态弦的离散对称性禁止所有含奇数个玻色子的顶点，使得阈值附近两个费米子之间的相互作用为接触项。本文从IIA型Green-Schwarz作用量出发，在费米子四阶计算该接触项。它在所有带Kaluza-Klein荷的通道中消失，并在中性赝标量通道中最具吸引力；该通道包含一个具有世界面轴子量子数的窄束缚态。其衰变为声子的过程由与世界面自交密度的耦合描述。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在大&#x27;t Hooft耦合λ的Witten-Yang-Mills全息模型中，禁闭弦世界面理论的首个有质量激发是什么，以及胶子扇区的有质量激发如何作为束缚态出现。</p>
+    <h4>方法</h4><p>分析雪茄尖端处Green-Schwarz超弦涨落的质量谱与Kaluza-Klein荷；利用静态弦的离散对称性约束顶点；从IIA型Green-Schwarz作用量出发，在费米子四阶计算阈值附近的接触相互作用。</p>
+    <h4>主要发现</h4><p>除两个声子外，涨落包含内部四球面的无质量Goldstone模以及携带Kaluza-Klein荷的有质量玻色子和费米子；离散对称性禁止奇数个玻色子的顶点，使两费米子阈值相互作用为接触项；该接触项在所有带Kaluza-Klein荷的通道中为零，在中性赝标量通道中最具吸引力，并包含一个具有世界面轴子量子数的窄束缚态；其衰变为声子由与自交密度的耦合描述。</p>
+    <h4>局限与展望</h4><p>原文未讨论该结果的适用范围与局限；可合理推断，后续工作或可进一步检验该束缚态的稳定性、衰变宽度及其在其他全息模型中的普适性，但这些均非原文结论。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-16 01:24 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>
