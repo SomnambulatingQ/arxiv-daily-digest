@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv nucl-ex 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>nucl-ex · 核实验</h1>
+    <p class="lede">官方公告日：2026-12-18</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">3</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">2</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">1</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（2）</h3><ol class="toc-list"><li><a href="#paper-2612.27308v1">高重子密度下的K介子飞秒关联测量</a> <small>2612.27308v1</small></li><li><a href="#paper-2612.28339v1">NA61/SHINE实验中Ar+Sc碰撞带电与中性K介子的测量</a> <small>2612.28339v1</small></li></ol><h3>交叉列表（1）</h3><ol class="toc-list"><li><a href="#paper-2612.28001v1">高强γ射线源绝对光子通量测量新系统</a> <small>2612.28001v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.27308v1">
+  <div class="paper-head">
+    <h2>高重子密度下的K介子飞秒关联测量<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.27308v1" rel="noopener noreferrer">2612.27308v1</a>
+  </div>
+  <p class="original-title">Kaon Femtoscopy at High Baryon Density</p>
+  <p class="meta"><strong>作者：</strong>STAR Collaboration</p>
+  <p class="meta"><strong>主分类：</strong>nucl-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>与π介子不同，K介子受共振态衰变贡献的影响较小，且强子截面更小，因而可作为探测粒子发射源的更干净探针。本文报道了RHIC上STAR实验在Au+Au碰撞中、质心能量$\sqrt{s_{\rm NN}}$ = 3.0、3.2、3.5、3.9和4.5 GeV下对全同K介子飞秒关联的首次能量依赖测量。我们对一维K介子关联函数（CF）进行了系统分析，并与π介子关联函数进行比较。提取的半径参数（$R_{\rm inv}$）和关联强度（$\lambda$）在带电与中性K介子之间在不确定度范围内一致，且仅表现出较弱的能量依赖。两种K介子的$R_{\rm inv}$值均小于π介子，而其$\lambda$值则更大。作为对横质量（$m_{\rm T}$）的函数，K介子源尺寸与π介子源尺寸存在偏离，这可能表明此类碰撞中奇异强子与轻强子之间未完全热化；但当π介子拟合排除最低$m_{\rm T}$数据点时，该偏离变小。此外，$K^{0}\mbox{-}\bar{K}^{0}$丰度不对称性（$\epsilon$）随碰撞能量升高呈下降趋势，提示在高重子密度下关联产生可能起重要作用。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在高重子密度Au+Au碰撞中，全同K介子飞秒关联所反映的粒子发射源性质如何随碰撞能量变化，并与π介子源性质有何异同；同时考察$K^{0}\mbox{-}\bar{K}^{0}$丰度不对称性随能量的行为。</p>
+    <h4>方法</h4><p>利用RHIC上STAR实验在$\sqrt{s_{\rm NN}}$ = 3.0、3.2、3.5、3.9和4.5 GeV的Au+Au碰撞数据，对一维全同K介子关联函数进行系统分析，提取半径参数$R_{\rm inv}$与关联强度$\lambda$，并与π介子关联函数及源参数进行比较；同时分析$K^{0}\mbox{-}\bar{K}^{0}$丰度不对称性$\epsilon$随碰撞能量的变化。</p>
+    <h4>主要发现</h4><p>带电与中性K介子提取的$R_{\rm inv}$和$\lambda$在不确定度范围内一致，且仅表现出较弱的能量依赖；两种K介子的$R_{\rm inv}$均小于π介子，而$\lambda$均大于π介子。作为对横质量（$m_{\rm T}$）的函数，K介子源尺寸与π介子源尺寸存在偏离；当π介子拟合排除最低$m_{\rm T}$数据点时，该偏离变小。$K^{0}\mbox{-}\bar{K}^{0}$丰度不对称性$\epsilon$随碰撞能量升高呈下降趋势。</p>
+    <h4>局限与展望</h4><p>原文指出，K介子与π介子源尺寸的偏离可能表明奇异强子与轻强子之间未完全热化，但该解释受π介子拟合中最低$m_{\rm T}$数据点选择的影响，需谨慎对待；$\epsilon$随能量下降提示高重子密度下关联产生可能起重要作用。后续可合理推断的方向包括：进一步检验不同$m_{\rm T}$区间与拟合方案对源尺寸偏离的影响，以及结合更多能量点或模型计算澄清关联产生与热化机制；这些均属推断，原文未作明确结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.28339v1">
+  <div class="paper-head">
+    <h2>NA61/SHINE实验中Ar+Sc碰撞带电与中性K介子的测量<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.28339v1" rel="noopener noreferrer">2612.28339v1</a>
+  </div>
+  <p class="original-title">Measurement of charged and neutral kaons in Ar+Sc collisions at the NA61/SHINE experiment</p>
+  <p class="meta"><strong>作者：</strong>Angelika Tefelska for the NA61/SHINE Collaboration</p>
+  <p class="meta"><strong>主分类：</strong>nucl-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-ex</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>带电与中性K介子产额的测量可直接检验强相互作用的近似同位旋对称性。NA61/SHINE合作组此前报道，在75 A GeV/c的Ar+Sc碰撞中最中心10%的事件中，带电K介子相对中性K介子存在过量。本报告给出150 A GeV/c（每核子对质心能量√s_NN=16.8 GeV）Ar+Sc碰撞中最中心10%事件的中性K介子（K^0_S）产额的新初步结果，并将该中性K介子测量与同一碰撞系统及中心度区间已发表的带电K介子数据进行比较。在中间快度区，初步的带电与中性K介子比值为R_K=(K^+ + K^-)/(2K^0_S)=1.209±0.065，所给不确定度为总不确定度。该新结果将NA61/SHINE对带电K介子相对中性K介子过量的观测扩展至Ar+Sc系统可用的最高超级质子同步加速器（SPS）能量。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在Ar+Sc碰撞中，带电K介子与中性K介子的产额比值是否偏离近似同位旋对称性所预期的关系，以及此前在75 A GeV/c观测到的带电K介子过量是否在更高SPS能量下仍然存在。</p>
+    <h4>方法</h4><p>在NA61/SHINE实验中测量150 A GeV/c（√s_NN=16.8 GeV）Ar+Sc碰撞最中心10%事件的中性K介子（K^0_S）产额，并与同一碰撞系统和中心度区间已发表的带电K介子数据比较，在中间快度区计算比值R_K=(K^+ + K^-)/(2K^0_S)。</p>
+    <h4>主要发现</h4><p>在中间快度区得到初步比值R_K=1.209±0.065（总不确定度），表明在该能量下带电K介子相对中性K介子存在过量；该结果将此前75 A GeV/c的观测扩展至Ar+Sc系统可用的最高SPS能量。</p>
+    <h4>局限与展望</h4><p>原文结果标注为初步结果，且仅针对最中心10%的Ar+Sc碰撞及中间快度区；其统计与系统不确定度、其他中心度区间及更高能量下的行为尚需进一步研究。基于现有信息可合理推断，后续工作可能包括完善系统误差评估并检验该过量随碰撞能量和中心度的演化，但这属于推断而非原文结论。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.28001v1">
+  <div class="paper-head">
+    <h2>高强γ射线源绝对光子通量测量新系统<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.28001v1" rel="noopener noreferrer">2612.28001v1</a>
+  </div>
+  <p class="original-title">A New System for Measurement of Absolute Photon Flux at the High Intensity $γ$-Ray Source</p>
+  <p class="meta"><strong>作者：</strong>F. Q. L. Friesen、S. W. Finch、M. W. Ahmed、A. Banu、L. Cressman、A. Ebner、D. Godagama、C. R. Howell、S. Jia、S. Estupinan Jimenez、H. J. Karwowski、R. C. Malone、E. Mancil、R. Mendez、S. Mikhailov、R. E. Pywell、A. P. D. Ramirez、J. A. Silano、W. Tornow、A. P. Tonchev、N. Walton、Y. K. Wu、J. Zhou</p>
+  <p class="meta"><strong>主分类：</strong>physics.ins-det
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.ins-det</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>针对高强γ射线源（High Intensity Gamma-ray Source）设施，研制了一套用于测量绝对γ射线通量的新系统，在4–100 MeV光子能量范围内测量不确定度≤3%。该方法在透射式闪烁板探测器上下游分别配置可远程调节的高精度铜衰减器，并在束线末端配置探测效率接近100%的NaI探测器。系统调试中投用了若干新部件，包括测量腔镜光子散射的探测器、下游铜衰减器组、重建的基于4块闪烁板的符合测量系统以及专用数据采集系统。一项重要的新能力是对通量测量装置在其全动态范围内进行绝对刻度，从而可在加速器可产生的最大通量下表征计数率线性。文中还报告了包含原子与核成分的^{nat}Cu(γ,tot)截面，可用于约束光子衰减计算。调试过程包括采用光子活化技术测量^{197}Au(γ,n)^{196}Au截面，测量结果与文献值高度一致。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在高强γ射线源设施上实现4–100 MeV能区绝对γ射线通量的高精度测量，并对其测量装置进行全动态范围绝对刻度。</p>
+    <h4>方法</h4><p>在透射式闪烁板探测器上下游布置可远程调节的高精度铜衰减器，结合束线末端近100%效率的NaI探测器；投用腔镜光子散射探测器、下游铜衰减器组、重建的4板符合测量系统和专用数据采集系统；通过光子活化技术测量^{197}Au(γ,n)^{196}Au截面以检验调试结果。</p>
+    <h4>主要发现</h4><p>新系统在4–100 MeV能区实现不确定度≤3%的绝对γ射线通量测量；可对通量测量装置在全动态范围内进行绝对刻度，并表征至加速器最大通量下的计数率线性；报告的^{nat}Cu(γ,tot)截面包含原子与核成分；^{197}Au(γ,n)^{196}Au截面测量值与文献值高度一致。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论系统局限或后续工作；所报告的^{nat}Cu(γ,tot)截面可能有助于约束光子衰减计算，全动态范围绝对刻度能力可能适用于其他高强γ射线束流条件下的通量测量，但这些均为基于原文的合理推断。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-18 11:29 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>

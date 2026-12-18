@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv nucl-th 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>nucl-th · 核理论</h1>
+    <p class="lede">官方公告日：2026-12-18</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">9</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">4</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">5</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（4）</h3><ol class="toc-list"><li><a href="#paper-2612.27411v1">在含噪声数字量子硬件上模拟$^6$Be、$^8$He与$^{18}$O</a> <small>2612.27411v1</small></li><li><a href="#paper-2612.27696v1">对$^{110,112,114}$Cd正常态中类球形$\gamma$-软谱的确认</a> <small>2612.27696v1</small></li><li><a href="#paper-2612.28546v1">Bjorken背景上电阻性电磁场的精确解：通解、晚期吸引子及夸克-胶子等离子体中的场驱动纵向加速</a> <small>2612.28546v1</small></li><li><a href="#paper-2612.28651v1">具有同位旋矢量对相互作用的质子—中子系统中的模式纠缠与关联</a> <small>2612.28651v1</small></li></ol><h3>交叉列表（5）</h3><ol class="toc-list"><li><a href="#paper-2612.27868v1">pγ*→N*过程中N(1680)与N(1720)共振态螺旋度振幅的研究</a> <small>2612.27868v1</small></li><li><a href="#paper-2612.28328v1">普适的间接少激子束缚态</a> <small>2612.28328v1</small></li><li><a href="#paper-2612.28490v1">利用泛函重整化群确定各向同性 Lifshitz 点的下临界维数</a> <small>2612.28490v1</small></li><li><a href="#paper-2612.28553v1">面向有限分子与低维材料的精确投影量子蒙特卡洛方法</a> <small>2612.28553v1</small></li><li><a href="#paper-2612.29279v1">从手征夸克有效理论到色超导：匹配到夸克-介子-双夸克模型</a> <small>2612.29279v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.27411v1">
+  <div class="paper-head">
+    <h2>在含噪声数字量子硬件上模拟$^6$Be、$^8$He与$^{18}$O<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.27411v1" rel="noopener noreferrer">2612.27411v1</a>
+  </div>
+  <p class="original-title">Simulation of $^6$Be, $^8$He and $^{18}$O in Noisy Digital Quantum Hardware</p>
+  <p class="meta"><strong>作者：</strong>Arnau Morón、Emanuele Costa、Joan Ainaud-Fondevila、Kerman Gallego-Lizarribar、Javier Menéndez、Arnau Rios</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>在当前量子硬件上模拟核结构需要浅层线路并谨慎处理噪声。本文针对价空间仅含质子或仅含中子的原子核，采用对编码（pair encoding）进行核壳模型模拟，该编码将所需量子比特数减半，并大幅简化双核子相互作用的表示。我们使用ADAPT变分量子本征求解器算法，在IonQ Forte离子阱处理器和Qmio超导处理器上运行模拟；对后者实施了读出误差与基平均误差缓解技术。我们采用贪心无梯度方法制备基态，并通过一次计算基测量加一次旋转基下的符号测量来测量能量。在两个平台上，$^6$Be基态能量的结果相对于精确值的相对误差均小于0.5%；对于$^8$He和$^{18}$O，相对误差分别达到5.6%和3.3%。总体而言，我们发现限制精度的是硬件噪声而非统计（shot）噪声。我们遇到的主要误差会改变核子对占据的轨道、不守恒核子数，并翻转部分能量贡献的符号。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在当前含噪声数字量子硬件上，以浅层线路和可控噪声实现价空间仅含质子或仅含中子的原子核（$^6$Be、$^8$He、$^{18}$O）的核壳模型基态能量模拟。</p>
+    <h4>方法</h4><p>采用对编码将量子比特数减半并简化双核子相互作用表示；使用ADAPT变分量子本征求解器算法，在IonQ Forte离子阱与Qmio超导处理器上运行；对Qmio实施读出误差与基平均误差缓解；以贪心无梯度方法制备基态，并用一次计算基测量加一次旋转基符号测量获取能量。</p>
+    <h4>主要发现</h4><p>两个平台上$^6$Be基态能量相对精确值的相对误差均小于0.5%；$^8$He和$^{18}$O的相对误差分别为5.6%和3.3%。硬件噪声而非统计噪声是精度限制因素；主要误差表现为改变核子对占据轨道、不守恒核子数以及翻转部分能量贡献的符号。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论适用范围与后续方向；可合理推断，进一步降低硬件噪声及改进误差缓解可能提升精度，但该推断需后续工作验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.27696v1">
+  <div class="paper-head">
+    <h2>对$^{110,112,114}$Cd正常态中类球形$\gamma$-软谱的确认<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.27696v1" rel="noopener noreferrer">2612.27696v1</a>
+  </div>
+  <p class="original-title">Confirmation of the spherical-like $γ$-soft spectra in the normal states of $^{110,112,114}$Cd</p>
+  <p class="meta"><strong>作者：</strong>Guo-quan Jiang、Suo-chang Jin、Tie Wang、Tao Wang</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文进一步检验了新提出的类球形$\gamma$-软谱，检验对象为$^{110,112,114}$Cd中选定的较高激发正常态，最高至$12_1^+$态。比较重点在于能级的相对位置以及能带的整体排列方式。计算再现了能级特征和主要的相对E2跃迁强度，也再现了相关实验能级所形成的主要下降式阶梯状轮廓。其中$^{112}$Cd给出最一致的比较结果，相邻的$^{110}$Cd和$^{114}$Cd保持相同的主要组织方式。近乎完美的拟合效果确认了对Cd核的类球形$\gamma$-软解释。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>新提出的类球形$\gamma$-软谱能否描述$^{110,112,114}$Cd中选定的较高激发正常态（最高至$12_1^+$态）的能级相对位置、能带整体排列及主要E2跃迁强度。</p>
+    <h4>方法</h4><p>将类球形$\gamma$-软谱的计算结果与$^{110,112,114}$Cd的实验能级进行比较，重点考察能级相对位置、能带整体排列、主要相对E2跃迁强度以及相关实验能级形成的下降式阶梯状轮廓。</p>
+    <h4>主要发现</h4><p>计算再现了所考察能级的特征和主要相对E2跃迁强度，并再现了相关实验能级形成的主要下降式阶梯状轮廓；$^{112}$Cd的比较最为一致，$^{110}$Cd和$^{114}$Cd保持相同的主要组织方式。原文据此认为近乎完美的拟合效果确认了对Cd核的类球形$\gamma$-软解释。</p>
+    <h4>局限与展望</h4><p>原文的检验限于$^{110,112,114}$Cd中选定的较高激发正常态，最高至$12_1^+$态，且比较集中于能级相对位置、能带整体排列和主要相对E2跃迁强度；其结论的适用范围应据此理解。后续可合理推断的方向包括将检验扩展至更多能级或其他Cd同位素，但原文未明确给出此类计划。</p>
+  </section>
+</article><article class="paper" id="paper-2612.28546v1">
+  <div class="paper-head">
+    <h2>Bjorken背景上电阻性电磁场的精确解：通解、晚期吸引子及夸克-胶子等离子体中的场驱动纵向加速<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.28546v1" rel="noopener noreferrer">2612.28546v1</a>
+  </div>
+  <p class="original-title">Exact resistive electromagnetic fields on a Bjorken background: general solution, late-time attractor, and field-driven longitudinal acceleration in quark-gluon plasma</p>
+  <p class="meta"><strong>作者：</strong>M. Haddadi Moghaddam</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文给出了固定Bjorken背景上横向电磁场电阻性Maxwell方程的精确通解，适用于任意初始快度分布（流体响应仅在线性阶处理）。每个模式由$στ$的Kummer函数组合表示，其系数由闭式Wronskian给出。在晚期，解趋于吸引子$b_y=c_\infty(\eta)/\tau$、$e_x=-c_\infty&#x27;(\eta)/(στ^2)$，其中$c_\infty(\eta)$由初始数据的Gamma函数比值给出；该吸引子仅在$\tau\gg1/\sigma\approx43$ fm时达到，已超出等离子体寿命。该解扩展并推广了arXiv:2002.09752的可分离加速膨胀解（其Maxwell部分即为此吸引子）以及arXiv:1911.05455的整数模式解，并可推广至$\sigma\propto\tau^{-a}$（$a&lt;1$）。将精确场与线性化流体耦合后，本文分离出场驱动的纵向加速。对于RHIC和LHC的合理初始场，在$\tau=1$ fm、$\eta=1$处得到$|Y-\eta|\le2.3\times10^{-5}$和$\lambda-1=(3.8$-$5.3)\times10^{-6}$；非线性Cauchy演化表明，可分离解中的大加速由其初始纵向流携带。在RHIC冻结时，对于$\tau_{fo}=5$-10 fm，中快度$\bar{\Lambda}$-$\Lambda$极化分裂为0.01-0.03%，与STAR相容；在2.5 fm时为0.12%，高于STAR值1.6-2.5$\sigma$。电荷奇定向流斜率在周边碰撞中具有STAR观测到的符号。对于$\tau_{fo}=5$-10 fm，分裂在$y=0$与3之间增长3-5倍，而可分离分布给出近乎平坦的分裂，构成可检验的特征。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在固定Bjorken背景上，电阻性横向电磁场的精确解是什么，其晚期行为如何，以及这些场对线性化流体纵向加速和可观测极化、定向流有何影响？</p>
+    <h4>方法</h4><p>求解固定Bjorken背景上电阻性Maxwell方程的横向电磁场通解，以Kummer函数和闭式Wronskian表示模式；将精确场与线性化流体耦合以分离场驱动纵向加速；对RHIC和LHC的合理初始场进行数值评估，并进行非线性Cauchy演化；计算RHIC冻结时的$\bar{\Lambda}$-$\Lambda$极化分裂和电荷奇定向流斜率。</p>
+    <h4>主要发现</h4><p>通解适用于任意初始快度分布，每个模式为$στ$的Kummer函数组合，系数由闭式Wronskian给出；晚期趋于吸引子$b_y=c_\infty(\eta)/\tau$、$e_x=-c_\infty&#x27;(\eta)/(στ^2)$，但仅在$\tau\gg1/\sigma\approx43$ fm达到，超出等离子体寿命。该解推广了arXiv:2002.09752和arXiv:1911.05455的相关解，并可推广至$\sigma\propto\tau^{-a}$（$a&lt;1$）。在$\tau=1$ fm、$\eta=1$处，合理初始场给出$|Y-\eta|\le2.3\times10^{-5}$和$\lambda-1=(3.8$-$5.3)\times10^{-6}$；非线性Cauchy演化表明可分离解的大加速由其初始纵向流携带。RHIC冻结时，$\tau_{fo}=5$-10 fm的中快度$\bar{\Lambda}$-$\Lambda$极化分裂为0.01-0.03%，与STAR相容；2.5 fm时为0.12%，高于STAR值1.6-2.5$\sigma$。电荷奇定向流斜率在周边碰撞中具有STAR观测到的符号；$\tau_{fo}=5$-10 fm时分裂在$y=0$与3之间增长3-5倍，而可分离分布近乎平坦。</p>
+    <h4>局限与展望</h4><p>流体响应仅在线性阶处理，且晚期吸引子所需时间超出等离子体寿命，因此吸引子本身在RHIC/LHC实际演化中可能不可达；非线性Cauchy演化提示可分离解的大加速主要来自初始纵向流。极化分裂随快度的增长与可分离分布的平坦行为之间的差异被提出为可检验特征，但需进一步与实验数据比较；将解推广至$\sigma\propto\tau^{-a}$（$a&lt;1$）是原文明确给出的扩展方向。</p>
+  </section>
+</article><article class="paper" id="paper-2612.28651v1">
+  <div class="paper-head">
+    <h2>具有同位旋矢量对相互作用的质子—中子系统中的模式纠缠与关联<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.28651v1" rel="noopener noreferrer">2612.28651v1</a>
+  </div>
+  <p class="original-title">Mode entanglement and correlations in proton--neutron systems with isovector pairing interaction</p>
+  <p class="meta"><strong>作者：</strong>P. Salamon、A. T. Kruppa、Ö. Legeza、J. Kovács</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究具有同位旋矢量对相互作用的核系统基态中的模式纠缠与关联，采用单模熵、单体纠缠熵、互信息、双模占据数关联和四模占据数关联等量进行刻画。在动力学破缺 SO(5) 对称性的可解析求解情形下，对于无多重性的单粒子模型空间，研究表明自共轭核的单体纠缠熵与总关联相等并取最大值，其原因在于各单模熵相等。在此之外，本文给出了 sd 壳层的全组态相互作用计算，并计入了非简并单粒子能量。在自共轭核的互信息中，观察到特征性的关联模式以及奇偶交错效应。对于 seniority 为零的态，通过双模关联研究了四模关联的若干方面。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在具有同位旋矢量对相互作用的质子—中子核系统基态中，模式纠缠与关联呈现何种结构，特别是在动力学破缺 SO(5) 对称性的可解析情形以及 sd 壳层非简并单粒子能量条件下。</p>
+    <h4>方法</h4><p>使用单模熵、单体纠缠熵、互信息、双模占据数关联和四模占据数关联等量；在动力学破缺 SO(5) 对称性的可解析情形下分析无多重性单粒子模型空间，并对计入非简并单粒子能量的 sd 壳层进行全组态相互作用计算；对 seniority 为零的态通过双模关联研究四模关联的若干方面。</p>
+    <h4>主要发现</h4><p>在动力学破缺 SO(5) 对称性的可解析情形下，对于无多重性单粒子模型空间，自共轭核的单体纠缠熵与总关联相等并取最大值，原因是各单模熵相等。在 sd 壳层的全组态相互作用计算中，自共轭核的互信息呈现特征性关联模式和奇偶交错效应。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限或后续方向；可合理推断，本文结果主要针对所考虑的相互作用、模型空间与 sd 壳层计算条件，向其他壳层、相互作用或更一般组态的推广仍需进一步检验。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.27868v1">
+  <div class="paper-head">
+    <h2>pγ*→N*过程中N(1680)与N(1720)共振态螺旋度振幅的研究<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.27868v1" rel="noopener noreferrer">2612.27868v1</a>
+  </div>
+  <p class="original-title">Helicity amplitudes of $N(1680)$ and $N(1720)$ resonances in $pγ^*\to N^*$ process</p>
+  <p class="meta"><strong>作者：</strong>Attaphon Kaewsnod、Kai Xu、Zheng Zhao、Warintorn Sreethawong、Ayut Limphirat、Khanchai Khosonthongkee、Yupeng Yan</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究质子与虚光子相互作用产生N(1680)和N(1720)共振态的电磁跃迁过程pγ*→N(1680)、N(1720)。作者显式地同时计入组分夸克核与介子云两部分的贡献，计算螺旋度振幅A_{1/2}、A_{3/2}和S_{1/2}；其中介子-夸克相互作用采用手征夸克模型描述，介子圈图通过Pauli-Villars方法进行正则化。结果表明，在较小的Q^2处，介子云贡献约占总振幅的一半。将模型结果拟合到实验电产生数据后，两个共振态呈现出不同的空间结构：对N(1680)，对称的L=2组态占主导；而N(1720)则表现为对称与混合对称L=2成分的近乎等量混合，且混合对称成分对于再现N(1720)的低Q^2数据是必不可少的。这些结果凸显了介子云与空间组态在理解重子结构中的关键作用。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在pγ*→N*电磁跃迁中，N(1680)与N(1720)共振态的螺旋度振幅（A_{1/2}、A_{3/2}、S_{1/2}）如何由组分夸克核与介子云共同决定，以及这两个共振态对应的空间组态结构有何差异。</p>
+    <h4>方法</h4><p>显式计入组分夸克核与介子云贡献计算螺旋度振幅；介子-夸克相互作用采用手征夸克模型，介子圈图用Pauli-Villars方法正则化；并将模型结果与实验电产生数据进行拟合比较。</p>
+    <h4>主要发现</h4><p>在小Q^2处，介子云贡献约占总振幅的一半；拟合实验电产生数据后，N(1680)以对称L=2组态为主，N(1720)则是对称与混合对称L=2成分的近等量混合，且混合对称成分对再现N(1720)的低Q^2数据是必要的。</p>
+    <h4>局限与展望</h4><p>原文强调介子云与空间组态对理解重子结构的重要性；其模型依赖手征夸克模型与Pauli-Villars正则化方案，适用范围与系统误差未在摘要中给出。可合理推断，进一步检验该图像需要更多高精度电产生数据及对其他共振态的系统研究，但原文未明确给出后续工作方向。</p>
+  </section>
+</article><article class="paper" id="paper-2612.28328v1">
+  <div class="paper-head">
+    <h2>普适的间接少激子束缚态<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.28328v1" rel="noopener noreferrer">2612.28328v1</a>
+  </div>
+  <p class="original-title">Universal indirect few-exciton bound states</p>
+  <p class="meta"><strong>作者：</strong>Julian Führer、Hans-Werner Hammer、Dam Thanh Son</p>
+  <p class="meta"><strong>主分类：</strong>cond-mat.mes-hall
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">cond-mat.mes-hall</span> <span class="tag">cond-mat.quant-gas</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>二维电子-空穴双层中的间接双激子已知在临界层间距 d_c 以上解束缚。本文指出，在略低于 d_c 时，双激子是一种普适的指数浅二维晕态，这意味着存在具有普适性质的多激子态。通过求解携带电子与空穴自旋指标的激子的广义 Skorniakov-Ter-Martirosian 方程，并采用共振的单重态-单重态对相互作用，作者表明领头阶理论恰好存在一个三激子束缚态，其束缚能为 B_3=1.2256847162(1) B_2，其中 B_N 表示相对于 N 个自由激子的总束缚能。在此情形下，该领头阶态对任意固定的正电子-空穴质量比都存在于阈值附近，且其解离阈值与 d_c 重合。重整化群改进的平均场论证预测，在 1 &lt;&lt; N &lt;&lt; N_crit 范围内存在自束缚多激子，满足 B_{N+1}/B_N -&gt; 1.711，特征半径满足 R_{N+1}/R_N -&gt; 0.765；粒子数上限尺度 N_crit 随 d_c-d 成反比增长。作者将普适标度与 N=3-8 的显式关联高斯结果进行比较：能量序列趋近标度极限并呈现明显的奇偶模式，其数值不确定性与接触极限不确定性被分别评估。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>二维电子-空穴双层中，间接双激子在临界层间距 d_c 附近是否表现为普适的浅束缚晕态，以及由此是否可推出具有普适性质的三激子和多激子束缚态。</p>
+    <h4>方法</h4><p>求解携带电子和空穴自旋指标的激子的广义 Skorniakov-Ter-Martirosian 方程，采用共振的单重态-单重态对相互作用；并结合重整化群改进的平均场论证，以及与 N=3-8 的显式关联高斯计算进行比较。</p>
+    <h4>主要发现</h4><p>略低于 d_c 时双激子为普适的指数浅二维晕态；领头阶理论恰好有一个三激子束缚态，B_3=1.2256847162(1) B_2，该态对任意固定正电子-空穴质量比均存在于阈值附近，解离阈值与 d_c 重合；重整化群改进的平均场预测在 1 &lt;&lt; N &lt;&lt; N_crit 时存在自束缚多激子，B_{N+1}/B_N -&gt; 1.711，R_{N+1}/R_N -&gt; 0.765，N_crit 随 d_c-d 成反比增长；N=3-8 的关联高斯能量序列趋近标度极限并呈现明显奇偶模式，数值与接触极限不确定性被分别评估。</p>
+    <h4>局限与展望</h4><p>原文未给出实验验证或超出所述理论框架的结论。可合理推断的后续方向包括：在更接近 d_c 的条件下检验多激子标度律与奇偶模式，以及评估有限粒子数、接触极限和数值不确定性对预测的影响；这些均属推断而非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.28490v1">
+  <div class="paper-head">
+    <h2>利用泛函重整化群确定各向同性 Lifshitz 点的下临界维数<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.28490v1" rel="noopener noreferrer">2612.28490v1</a>
+  </div>
+  <p class="original-title">Lower critical dimension of the isotropic Lifshitz point from the functional renormalization group</p>
+  <p class="meta"><strong>作者：</strong>Konrad Kockler、Vladimir V. Skokov</p>
+  <p class="meta"><strong>主分类：</strong>hep-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-th</span> <span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文利用泛函重整化群研究 $\mathbb{Z}_2$ 对称标量场论在上临界维数 $d=8$ 以下的各向同性 Lifshitz 点，并确定其下临界维数。我们保留适用于 Lifshitz 点的导数展开中直至 $\mathcal{O}(\partial^{4})$ 阶的全部算符，即有效势以及乘以二导数和四导数算符的四个依赖场的函数，并在完整场依赖下求解不动点方程。在 $d=8$ 附近，反常维数较小且为负，与两圈 $\varepsilon$ 展开的预言一致；它在 $d\simeq6.29$ 处变号，并在 $d=4$ 附近增长至 $\eta\simeq0.3$。经最小敏感度原理优化后，$\eta$ 几乎不依赖于调节子的形状。对于过大或过小的调节子振幅，Lifshitz 不动点在依赖于调节子的维数处通过折叠消失；在两者之间存在一个振幅窗口，其中不动点可延续至 $d=4$ 以下，且其场维数 $\Delta_\phi$ 平滑下降至数值计算的解析极限，但该极限使我们无法直接达到 $\Delta_\phi=0$。因此，我们通过外推确定 $\Delta_\phi$ 消失处的下临界维数，得到 $d_l=3.51^{+0.14}_{-0.03}$，以及在下临界维数处的 $\eta=0.49^{+0.03}_{-0.14}$ 和 $\nu\simeq0.33$。我们猜测精确值为有理数，即 $d_l=7/2$、$\eta=1/2$ 和 $\nu=1/3$。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究 $\mathbb{Z}_2$ 对称标量场论中各向同性 Lifshitz 点在上临界维数 $d=8$ 以下的行为，并确定其下临界维数。</p>
+    <h4>方法</h4><p>采用泛函重整化群，在导数展开中保留直至 $\mathcal{O}(\partial^{4})$ 阶的全部算符（有效势及四个依赖场的函数），在完整场依赖下求解不动点方程；利用最小敏感度原理优化结果，并通过外推确定场维数 $\Delta_\phi$ 消失处的下临界维数。</p>
+    <h4>主要发现</h4><p>在 $d=8$ 附近反常维数较小且为负，与两圈 $\varepsilon$ 展开一致；$\eta$ 在 $d\simeq6.29$ 处变号，并在 $d=4$ 附近增至 $\eta\simeq0.3$。经最小敏感度原理优化后，$\eta$ 几乎不依赖于调节子形状。调节子振幅过大或过小时，Lifshitz 不动点在依赖于调节子的维数处通过折叠消失；在中间振幅窗口内，不动点可延续至 $d=4$ 以下，$\Delta_\phi$ 平滑下降至数值解析极限。通过外推得到 $d_l=3.51^{+0.14}_{-0.03}$，以及下临界维数处的 $\eta=0.49^{+0.03}_{-0.14}$ 和 $\nu\simeq0.33$。作者猜测精确值为 $d_l=7/2$、$\eta=1/2$、$\nu=1/3$。</p>
+    <h4>局限与展望</h4><p>数值计算无法直接达到 $\Delta_\phi=0$，下临界维数依赖外推，且结果受调节子振幅窗口限制；作者关于精确值为有理数的说法仅为猜测，尚需进一步验证。可合理推断的后续方向包括改进数值方法以直接追踪 $\Delta_\phi\to0$，以及检验该猜测的精确性。</p>
+  </section>
+</article><article class="paper" id="paper-2612.28553v1">
+  <div class="paper-head">
+    <h2>面向有限分子与低维材料的精确投影量子蒙特卡洛方法<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.28553v1" rel="noopener noreferrer">2612.28553v1</a>
+  </div>
+  <p class="original-title">Precision Projection Quantum Monte Carlo for Finite Molecules and Low-Dimensional Materials</p>
+  <p class="meta"><strong>作者：</strong>Fabian Hildenbrand、Thomas C. Luu、Ulf-G. Meißner</p>
+  <p class="meta"><strong>主分类：</strong>cond-mat.str-el
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">cond-mat.str-el</span> <span class="tag">hep-lat</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文介绍零温微正则量子蒙特卡洛方法（亦称投影量子蒙特卡洛，pQMC）在低维凝聚态体系中的应用。pQMC 已在核格点有效场论等核物理与强子物理研究中得到成功应用。本文在此基础上，特别是借鉴其在激发态处理方面的进展，将 pQMC 应用于若干选定的凝聚态体系：苝（perylene）、C$_{20}$、C$_{40}$、C$_{60}$ 以及 $(7,5)$ 碳纳米管。这些例子涵盖了二分与非二分几何结构，并考虑了 Hubbard 在位相互作用与屏蔽库仑相互作用，以及非零化学势 $\mu$。结果表明，对于许多感兴趣的观测量，pQMC 的符号问题相比巨正则（或行列式）量子蒙特卡洛显著减轻。由于模拟直接在零温下进行，pQMC 无需进行零温外推，从而避免了与之相关的系统误差。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何将零温微正则（投影）量子蒙特卡洛方法应用于低维凝聚态体系，并评估其相对于巨正则（行列式）量子蒙特卡洛在符号问题与零温外推方面的表现。</p>
+    <h4>方法</h4><p>采用零温微正则量子蒙特卡洛（pQMC），借鉴核格点有效场论中处理激发态等进展，对苝、C$_{20}$、C$_{40}$、C$_{60}$ 和 $(7,5)$ 碳纳米管等体系进行模拟；体系涵盖二分与非二分几何，相互作用包括 Hubbard 在位相互作用与屏蔽库仑相互作用，并考虑非零化学势 $\mu$。</p>
+    <h4>主要发现</h4><p>原文表明，对于许多感兴趣的观测量，pQMC 的符号问题相比巨正则（或行列式）量子蒙特卡洛显著减轻；由于模拟在零温下进行，pQMC 无需零温外推，从而消除了与之相关的系统误差。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限性或后续工作；可合理推断，pQMC 在更广泛低维凝聚态体系中的适用性、计算成本及符号问题在不同观测量与参数下的表现仍需进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.29279v1">
+  <div class="paper-head">
+    <h2>从手征夸克有效理论到色超导：匹配到夸克-介子-双夸克模型<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.29279v1" rel="noopener noreferrer">2612.29279v1</a>
+  </div>
+  <p class="original-title">From chiral quark effective theory to color superconductivity: Matching onto the quark-meson-diquark model</p>
+  <p class="meta"><strong>作者：</strong>Jens O. Andersen</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>Nambu-Jona-Lasinio（NJL）模型常被用作有限温度与密度下QCD的低能有效模型。该模型不可重整化，因为圈修正会产生无法通过重新定义拉氏量参数消除的紫外发散；这些发散通常用硬截断调节，从而在有限重子密度下（例如QCD的色超导相中）引入截断人为效应。将NJL拉氏量视为低能手征夸克有效理论（NJL-EFT）系统展开的首项是有利的。该纯费米子理论在强子化标度 $\Lambda_{\mathrm{had}}$ 与紫外截断标度 $\Lambda_{\mathrm{UV}}$ 之间有效，在 $\Lambda_{\mathrm{UV}}$ 以上动力学胶子和夸克作为活跃自由度传播。在 $\Lambda_{\mathrm{had}}$ 标度，夸克-反夸克与夸克-夸克关联变为共振，必须玻色化为涌现的介子和双夸克自由度；在该标度以下，系统可由可重整化的夸克-介子-双夸克（QMD）模型描述。通过在强子化标度匹配两个理论，可将流夸克质量、四夸克与八夸克耦合用π介子质量、σ介子质量、π介子衰变常数和组分夸克质量表示。QMD模型中的双夸克质量与双夸克耦合同NJL-EFT中的四双夸克与八双夸克耦合之间存在一一对应。强子化通过为QMD模型中的双夸克生成包含相关化学势的动能项，解决了NJL模型的截断人为效应；随后通过对QMD热力学势中的双夸克场进行重整化消除紫外发散。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>NJL模型作为有限温度与密度下QCD的低能有效模型时不可重整化，硬截断会引入截断人为效应（尤其在有限重子密度的色超导相中）；如何通过系统的手征夸克有效理论框架与可重整化的夸克-介子-双夸克模型匹配来处理这一问题。</p>
+    <h4>方法</h4><p>将NJL拉氏量视为低能手征夸克有效理论（NJL-EFT）展开的首项，在强子化标度 $\Lambda_{\mathrm{had}}$ 处将纯费米子理论与可重整化的夸克-介子-双夸克（QMD）模型进行匹配，把流夸克质量及四夸克、八夸克耦合表示为π介子质量、σ介子质量、π介子衰变常数和组分夸克质量的函数，并建立双夸克质量与耦合同四双夸克、八双夸克耦合之间的一一对应。</p>
+    <h4>主要发现</h4><p>原文明确给出：在强子化标度匹配后，流夸克质量、四夸克与八夸克耦合可由π介子质量、σ介子质量、π介子衰变常数和组分夸克质量表示；QMD模型中的双夸克质量与双夸克耦合同NJL-EFT中的四双夸克与八双夸克耦合存在一一对应；强子化通过为QMD模型中的双夸克生成包含相关化学势的动能项，解决了NJL模型的截断人为效应；随后通过对QMD热力学势中的双夸克场进行重整化消除紫外发散。</p>
+    <h4>局限与展望</h4><p>原文未报告数值结果或与格点QCD等数据的定量比较，因此该匹配方案的定量精度与适用范围尚需进一步检验；可合理推断的后续方向包括在有限温度与密度下对匹配后的QMD模型进行数值求解，并检验其对色超导相及截断人为效应的改善程度。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-18 11:29 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>

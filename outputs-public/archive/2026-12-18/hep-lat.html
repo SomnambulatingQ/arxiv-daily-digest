@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv hep-lat 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>hep-lat · 格点量子色动力学</h1>
+    <p class="lede">官方公告日：2026-12-18</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">11</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">7</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">4</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（7）</h3><ol class="toc-list"><li><a href="#paper-2612.28122v1">杨-米尔斯质量间隙与非阿贝尔比安基恒等式的破坏</a> <small>2612.28122v1</small></li><li><a href="#paper-2612.28300v1">从局域气泡成核到全局转化：三维空间中假真空衰变的实时研究</a> <small>2612.28300v1</small></li><li><a href="#paper-2612.28592v1">含θ项的3+1维哈密顿量格点规范理论的更新结果</a> <small>2612.28592v1</small></li><li><a href="#paper-2612.28672v1">含拓扑θ项的(3+1)维SU(2)哈密顿格点规范理论的数值模拟</a> <small>2612.28672v1</small></li><li><a href="#paper-2612.28805v1">Quark masses and non-perturbative renormalisation of quark bilinear operators with $N_{f}=2+1+1$ Wilson-clover twisted mass fermions</a> <small>2612.28805v1</small></li><li><a href="#paper-2612.29381v1">基于神经网络量子态的含θ项3+1维SU(3)杨-米尔斯理论研究</a> <small>2612.29381v1</small></li><li><a href="#paper-2612.29425v1">哈密顿量SU(3)格点模拟的混合电磁基</a> <small>2612.29425v1</small></li></ol><h3>交叉列表（4）</h3><ol class="toc-list"><li><a href="#paper-2612.27362v1">从量子可积性到引力</a> <small>2612.27362v1</small></li><li><a href="#paper-2612.27410v1">模糊球面上的解禁闭量子临界点：带Wess-Zumino-Witten项的SO(5)非线性σ模型中不存在对称不动点</a> <small>2612.27410v1</small></li><li><a href="#paper-2612.28553v1">面向有限分子与低维材料的精确投影量子蒙特卡洛方法</a> <small>2612.28553v1</small></li><li><a href="#paper-2612.29370v1">量子硬件上三临界点附近的假真空衰变</a> <small>2612.29370v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.28122v1">
+  <div class="paper-head">
+    <h2>杨-米尔斯质量间隙与非阿贝尔比安基恒等式的破坏<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.28122v1" rel="noopener noreferrer">2612.28122v1</a>
+  </div>
+  <p class="original-title">The Yang-Mills Mass Gap and Violation of Non-Abelian Bianchi Identity</p>
+  <p class="meta"><strong>作者：</strong>Tsuneo Suzuki</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-ph</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>当杨-米尔斯（YM）规范场包含狄拉克型线状奇点时，非阿贝尔比安基恒等式被破坏，其破坏项（VNABI）J_μ(x) 被发现等于满足阿贝尔守恒条件的阿贝尔磁单极流 k_μ(x)，从而在 SU(2) YM 中产生磁 (U(1)_m)^3 运动学对称性。本文主要基于作者及其合作者的工作，综述如何解释 YM 质量间隙。在格点框架下，已有多种有趣结果表明确实存在有限质量间隙。当采用块自旋重整化群以及用于减少格点伪影磁单极的附加光滑规范固定时，可以证明 SU(2) 和 SU(3) 中关于 VNABI 阿贝尔磁单极的连续极限存在。磁单极密度 ρ 与红外有效磁单极作用的耦合常数 f_i≡F(i) 原本是格点距离 a(β)、块变换次数 n 和格点体积 V 的函数，但研究发现它们表现出清晰的标度行为，即 ρ(a(β),n,V)→ρ(b=na(β)) 以及 f_i(a(β),n,V)→f_i(b=na(β))。在 SU(2) 中，ρ(b) 和 f_i(b) 与为抑制格点伪影磁单极所采用的附加规范固定无关。当利用磁单极环分布数据评估磁单极熵时，能量-熵论证也被发现适用于 YM 理论。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文关注的问题是：在杨-米尔斯规范场存在狄拉克型线状奇点、非阿贝尔比安基恒等式被破坏的框架下，如何解释杨-米尔斯质量间隙，以及 VNABI 阿贝尔磁单极在格点与连续极限中的标度行为。</p>
+    <h4>方法</h4><p>论文采用综述性论述，主要基于作者及其合作者的工作；在格点框架下结合块自旋重整化群、用于减少格点伪影磁单极的附加光滑规范固定，并利用磁单极环分布数据评估磁单极熵，进行能量-熵论证。</p>
+    <h4>主要发现</h4><p>原文明确支持：VNABI J_μ(x) 等于满足阿贝尔守恒条件的阿贝尔磁单极流 k_μ(x)，并在 SU(2) YM 中产生磁 (U(1)_m)^3 运动学对称性；格点框架下存在多种表明有限质量间隙的结果；在采用块自旋重整化群和附加光滑规范固定时，可证明 SU(2) 与 SU(3) 中 VNABI 阿贝尔磁单极的连续极限存在；磁单极密度 ρ 与耦合常数 f_i 表现出标度行为 ρ(a(β),n,V)→ρ(b=na(β))、f_i(a(β),n,V)→f_i(b=na(β))；在 SU(2) 中 ρ(b) 与 f_i(b) 不依赖于所采用的附加规范固定；能量-熵论证在利用磁单极环分布数据评估磁单极熵时也适用于 YM 理论。</p>
+    <h4>局限与展望</h4><p>原文为综述性说明，未给出新的定量结论；其局限与适用范围主要取决于所依赖的格点结果及附加光滑规范固定条件。可合理推断的后续方向包括：进一步检验该标度行为与连续极限证明在更一般规范群或不同格点设置下的适用性，以及将磁单极熵与能量-熵论证更系统地用于质量间隙的定量研究；这些均为推断，并非原文明确结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.28300v1">
+  <div class="paper-head">
+    <h2>从局域气泡成核到全局转化：三维空间中假真空衰变的实时研究<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.28300v1" rel="noopener noreferrer">2612.28300v1</a>
+  </div>
+  <p class="original-title">From local bubble nucleation to global conversion: real-time false-vacuum decay in three spatial dimensions</p>
+  <p class="meta"><strong>作者：</strong>Haiyang Wang、Ligong Bian</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">astro-ph.CO</span> <span class="tag">hep-ph</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文利用朗之万动力学与哈密顿量格点动力学，在三维空间中研究热假真空衰变。对每条轨迹，我们记录增长中的畴首次达到参考尺寸的时刻（团簇穿越）以及体积平均标量场达到阈值的时刻（全局转化）。在朗之万模拟中，穿越的等待时间随温度下降的速率快于穿越与转化之间的后续延迟，而团簇穿越率与全局转化率在整个温度扫描范围内保持接近。更强的阻尼会减慢气泡膨胀并延长这一延迟。对于哈密顿量演化，我们从软约束的混合蒙特卡洛系综制备初态，随后通过重加权近似对返回概率施加硬约束。哈密顿量穿越率与朗之万温度扫描中测得的速率相当，但其随温度上升更陡峭，在最高温度下约为朗之万速率的两倍。在参考重整化标度下，匹配的一圈计算能够定性再现朗之万穿越率的温度依赖关系，但显著低估其数值大小。结果表明，相近的衰变率可以与气泡形成及后续增长时间尺度上的显著差异共存。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究三维空间中热假真空衰变的实时动力学，重点比较气泡成核（团簇穿越）与全局转化两个时间尺度，并考察温度、阻尼以及不同动力学方法对衰变率的影响。</p>
+    <h4>方法</h4><p>采用朗之万动力学与哈密顿量格点动力学进行三维模拟；在每条轨迹上分别记录团簇穿越与全局转化事件。哈密顿量演化使用软约束混合蒙特卡洛系综制备初态，并通过重加权近似硬约束返回概率；同时与参考重整化标度下的一圈计算进行比较。</p>
+    <h4>主要发现</h4><p>朗之万模拟中，穿越等待时间随温度下降快于穿越到转化的延迟，团簇穿越率与全局转化率在整个温度扫描中保持接近；更强阻尼减慢气泡膨胀并延长延迟。哈密顿量穿越率与朗之万温度扫描结果相当，但随温度上升更陡峭，在最高温度下约为朗之万速率的两倍。匹配的一圈计算定性再现朗之万穿越率的温度依赖，但显著低估其大小。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限性或后续方向。可合理推断的是，软约束重加权近似硬约束的精度、阻尼与温度扫描范围以及一圈计算的适用性可能影响结论的外推；后续工作或可进一步检验这些近似与参数范围对穿越率和全局转化时间尺度的影响。</p>
+  </section>
+</article><article class="paper" id="paper-2612.28592v1">
+  <div class="paper-head">
+    <h2>含θ项的3+1维哈密顿量格点规范理论的更新结果<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.28592v1" rel="noopener noreferrer">2612.28592v1</a>
+  </div>
+  <p class="original-title">Updated Results of 3+1D Hamiltonian Lattice Gauge Theories with a $θ$-Term</p>
+  <p class="meta"><strong>作者：</strong>Emil Otis Rosanowski、Giovanni Cataldi、M. Cristina Diamantini、Lena Funcke、Karl Jansen、Pietro Silvi、Carlo A. Trugenberger</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-th</span> <span class="tag">quant-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>由于符号问题，用蒙特卡洛方法模拟(3+1)维格点规范理论的拓扑θ项较为困难，但可借助张量网络、神经量子态和量子模拟等哈密顿量方法实现。本文重新审视文献[PRD 104, 034504 (2021)]中通过转移矩阵方法导出的(3+1)维格点θ项哈密顿量表述，并补入此前遗漏的一个正比于θ^2的项以作修正。我们将所得格点哈密顿量与直接离散化连续哈密顿量得到的版本进行比较，表明二者在朴素连续极限下一致。针对单个立方体上的纯紧致U(1)格点规范理论，我们对两个哈密顿量进行精确对角化，并计算包括拓扑荷与磁化率在内的观测量。最后，本文讨论了近期一项提议，即在存在θ项时，紧致QED具有由弦理论描述的强耦合连续极限。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何修正(3+1)维格点规范理论中θ项的哈密顿量表述，并检验其与连续极限离散化结果的一致性及在单立方体紧致U(1)模型中的表现。</p>
+    <h4>方法</h4><p>基于转移矩阵方法重新推导并补入遗漏的θ^2项；将修正后的格点哈密顿量与直接离散化连续哈密顿量所得版本在朴素连续极限下比较；对单立方体纯紧致U(1)格点规范理论的两个哈密顿量进行精确对角化并计算拓扑荷与磁化率等观测量。</p>
+    <h4>主要发现</h4><p>原文明确表明：此前导出的(3+1)维格点θ项哈密顿量遗漏了一个正比于θ^2的项，补入后得到修正；修正后的格点哈密顿量与直接离散化连续哈密顿量所得版本在朴素连续极限下一致；在单立方体纯紧致U(1)格点规范理论中，对两个哈密顿量精确对角化并计算了拓扑荷与磁化率等观测量。</p>
+    <h4>局限与展望</h4><p>原文仅讨论了单立方体纯紧致U(1)情形下的精确对角化，并提及关于含θ项时紧致QED强耦合连续极限由弦理论描述的近期提议；该提议在原文中的具体结论未在摘要中给出。可合理推断，后续工作或需在更大格点与更复杂规范群上检验修正哈密顿量，但原文未明确陈述此类计划。</p>
+  </section>
+</article><article class="paper" id="paper-2612.28672v1">
+  <div class="paper-head">
+    <h2>含拓扑θ项的(3+1)维SU(2)哈密顿格点规范理论的数值模拟<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.28672v1" rel="noopener noreferrer">2612.28672v1</a>
+  </div>
+  <p class="original-title">Simulating (3+1)D SU(2) Hamiltonian lattice gauge theory with a topological $θ$-term</p>
+  <p class="meta"><strong>作者：</strong>Giovanni Cataldi、Emil Otis Rosanowski、Pietro Silvi、Lena Funcke</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-th</span> <span class="tag">quant-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文采用无符号问题的哈密顿格点表述、单个周期立方体上的精确对角化以及最小场截断，对(3+1)维纯SU(2)杨-米尔斯理论中的拓扑θ项进行数值研究。在强耦合下，基态在依赖截断的能级交叉处由电真空转变为绕行磁通环，随后出现进一步交叉；这些变化均可在电通量、磁能和拓扑荷中观察到。文中还分析了纠缠熵，以评估在更大体积下开展张量网络与量子计算研究的可行性。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在(3+1)维纯SU(2)杨-米尔斯理论的哈密顿格点表述中，拓扑θ项如何影响强耦合基态及其可观测性质，并评估更大体积下张量网络与量子计算研究的可行性。</p>
+    <h4>方法</h4><p>采用无符号问题的哈密顿格点表述，在单个周期立方体上进行精确对角化，并使用最小场截断；通过电通量、磁能和拓扑荷观察基态变化，并分析纠缠熵。</p>
+    <h4>主要发现</h4><p>在强耦合下，基态在依赖截断的能级交叉处由电真空转变为绕行磁通环，随后出现进一步交叉；这些交叉均可在电通量、磁能和拓扑荷中观察到。</p>
+    <h4>局限与展望</h4><p>研究限于单个周期立方体、最小场截断和强耦合区域，结果对截断的依赖表明需谨慎外推；纠缠熵分析仅用于评估更大体积下张量网络与量子计算研究的可行性，是否可行尚需进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.28805v1">
+  <div class="paper-head">
+    <h2>Quark masses and non-perturbative renormalisation of quark bilinear operators with $N_{f}=2+1+1$ Wilson-clover twisted mass fermions<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.28805v1" rel="noopener noreferrer">2612.28805v1</a>
+  </div>
+  <p class="original-title">Quark masses and non-perturbative renormalisation of quark bilinear operators with $N_{f}=2+1+1$ Wilson-clover twisted mass fermions</p>
+  <p class="meta"><strong>作者：</strong>Constantia Alexandrou、Simone Bacchio、Matteo Di Carlo、Petros Dimopoulos、Antonio Evangelista、Jacob Finkenrath、Roberto Frezzotti、Giuseppe Gagliardi、Marco Garofalo、Bartosz Kostrzewa、Vittorio Lubicz、Lorenzo Maio、Guido Martinelli、Bhavna Prasad、Francesco Sanfilippo、Gregoris Spanoudes、Cecilia Tarantino</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-ph</span></div>
+  <p class="warning">⚠ 中文生成失败，本条目需要人工检查。</p>
+  <section>
+    <h3>中文摘要</h3>
+    <p>We present a non-perturbative computation of the renormalisation constants of quark bilinear operators and of the renormalised quark masses for the lattice QCD setup employed by the Extended Twisted Mass Collaboration (ETMC), with $N_f=2+1+1$ dynamical quarks ($ud$, $s$, $c$) tuned to the isospin-symmetric limit (isoQCD). The renormalisation constants are computed in the mass-independent RI&#x27;-MOM scheme, starting from a set of $N_f=4$ gauge ensembles with mass-degenerate sea quarks, generated at five bare gauge couplings matching those of the $N_f=2+1+1$ isoQCD ensembles. Particular care is devoted to controlling and subtracting hadronic contaminations affecting the RI&#x27;-MOM estimators, as well as to removing residual lattice artefacts, allowing us to reach sub-percent precision for the renormalisation constants of the quark field and of the axial and vector currents, and $\mathcal{O}(1\%)$ precision for those of the pseudoscalar, scalar, and tensor bilinears. For the scale- and scheme-independent quantities $Z_V$, $Z_A$, and $Z_S/Z_P$, we additionally employ hadronic methods and cross-check the two sets of results, finding the differences at finite lattice spacing to be consistent with vanishing lattice artefacts in the continuum limit. Exploiting this comprehensive control of systematic effects, we combine two complementary determinations of the mass renormalisation constant to obtain the renormalised $ud$, $s$, and $c$ quark masses in the $\overline{\text{MS}}$ scheme with a precision of about $2\%$: ${m_{ud}(4\,{\rm GeV}^2)=3.363\,(71)\,{\rm MeV}}$, ${m_{s}(4\,{\rm GeV}^2)=93.0\,(1.9)\,{\rm MeV}}$, and ${m_{c}(9\,{\rm GeV}^2)=983\,(17)\,{\rm MeV}}$. We also obtain the renormalisation-independent quark-mass ratios ${m_s/m_{ud}=27.384\,(33)}$ and ${m_c/m_s=11.666\,(61)}$, with a precision of a few permille.</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+    <h4>方法</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+    <h4>主要发现</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+    <h4>局限与展望</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+  </section>
+</article><article class="paper" id="paper-2612.29381v1">
+  <div class="paper-head">
+    <h2>基于神经网络量子态的含θ项3+1维SU(3)杨-米尔斯理论研究<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.29381v1" rel="noopener noreferrer">2612.29381v1</a>
+  </div>
+  <p class="original-title">3+1d SU(3) Yang-Mills with the theta-term using neural-network quantum states</p>
+  <p class="meta"><strong>作者：</strong>Joshua Lin、Jane Kim、Alessandro Lovato、Yong Zhao</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-ph</span> <span class="tag">quant-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>理解QCD对θ的依赖关系对QCD轴子唯象学至关重要。在常规欧几里得格点QCD计算中引入θ项会导致符号问题，使非零θ下的计算具有挑战性。哈密顿量表述提供了一种替代途径，但现有基于精确对角化和量子计算的方法受限于小体积和希尔伯特空间的严重截断。本文转而采用变分蒙特卡洛方法，以规避复欧几里得作用量带来的符号问题，从而直接在非零θ下研究SU(3)杨-米尔斯理论。我们使用神经网络量子态（NQS）参数化波函数，以连续SU(3)规范自由度上的非线性变分流形替代显式的线性希尔伯特空间截断。我们首次展示了3+1维SU(3)格点规范理论中系统可控的NQS参数化，并给出了通向含θ依赖物理量的哈密顿量计算的路径。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在非零θ下研究3+1维SU(3)杨-米尔斯理论，同时规避欧几里得格点计算中的符号问题，并克服现有哈密顿量方法在小体积和希尔伯特空间严重截断方面的限制。</p>
+    <h4>方法</h4><p>采用变分蒙特卡洛方法，以神经网络量子态（NQS）参数化波函数，用连续SU(3)规范自由度上的非线性变分流形替代显式的线性希尔伯特空间截断，直接在非零θ下研究SU(3)杨-米尔斯理论。</p>
+    <h4>主要发现</h4><p>原文明确报告首次展示了3+1维SU(3)格点规范理论中系统可控的NQS参数化，并给出了通向含θ依赖物理量的哈密顿量计算的路径；摘要未给出具体数值结果。</p>
+    <h4>局限与展望</h4><p>原文指出该方法为含θ依赖物理量的哈密顿量计算提供了路径；其实际计算精度、可扩展性及对更大体积和连续极限的适用性尚需进一步验证，这些属于基于原文的合理推断而非已证实结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.29425v1">
+  <div class="paper-head">
+    <h2>哈密顿量SU(3)格点模拟的混合电磁基<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.29425v1" rel="noopener noreferrer">2612.29425v1</a>
+  </div>
+  <p class="original-title">Mixed electric-magnetic basis for Hamiltonian SU(3) simulations</p>
+  <p class="meta"><strong>作者：</strong>Irian D&#x27;Andrea、Dorota M. Grabowska、Christian W. Bauer</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">quant-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>非阿贝尔规范理论的哈密顿量格点模拟在接近连续极限时，需要分辨在大量电本征态上具有显著支撑的低能波函数，因此传统的电基截断在弱耦合下效率日益降低。该困难的根源在于波函数局域于规范群的单位元附近。为此，本文将SU(2)的混合基构造推广至SU(3)格点规范理论，将连续磁坐标与离散电量子数相结合。对于任意格点数，推导了磁环算符、左/右电场以及电Casimir算符的闭式矩阵元。针对单格点问题构造并研究了一族截断哈密顿量。采用自适应采样网格与36个基态，在0.001≤g≤1.5范围内每个采样裸耦合下的基态能量相对误差均低于10^{-6}，且在g≤0.3时低于10^{-8}。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在接近连续极限的哈密顿量格点模拟中，传统电基截断因低能波函数局域于规范群单位元附近而效率下降；如何为SU(3)格点规范理论构造更有效的混合基表示。</p>
+    <h4>方法</h4><p>将SU(2)的混合基构造推广到SU(3)，结合连续磁坐标与离散电量子数；对任意格点数推导磁环算符、左/右电场和电Casimir算符的闭式矩阵元；针对单格点问题构造并研究一族截断哈密顿量，采用自适应采样网格与36个基态进行数值检验。</p>
+    <h4>主要发现</h4><p>在0.001≤g≤1.5的每个采样裸耦合下，基态能量相对误差均低于10^{-6}；在g≤0.3时低于10^{-8}。</p>
+    <h4>局限与展望</h4><p>原文结果针对单格点问题与所采用的截断方案；向多格点、更高维或更接近连续极限的推广效果尚需进一步检验。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.27362v1">
+  <div class="paper-head">
+    <h2>从量子可积性到引力<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.27362v1" rel="noopener noreferrer">2612.27362v1</a>
+  </div>
+  <p class="original-title">From Quantum Integrability to Gravity</p>
+  <p class="meta"><strong>作者：</strong>Martina Bártová、Samuel Valach</p>
+  <p class="meta"><strong>主分类：</strong>hep-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-th</span> <span class="tag">cond-mat.str-el</span> <span class="tag">gr-qc</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文提出某些量子可积格点系统与半经典引力之间的一种结构性对应。所讨论的格点系统是一类具有底层 Onsager 代数的特殊可积模型。通过将 Onsager 生成元表示为协变导数，作者把该代数的定义条件映射为半经典引力中黎曼曲率张量的广义 Klein-Gordon 方程。作者在 Minkowski、AdS$_3$ 与 dS$_3$ 时空以及平面 AdS 黑洞中求解这些条件；对于一类自然的解，Onsager 生成元是等距生成元。在弯曲时空例子中，对易荷的塔似乎发生坍缩；作者表明这些荷在 $\mathbb{C}$ 上仍线性无关，并指出量子 Ising 链在其动量块内也表现出同样的坍缩，其中时空扮演布里渊区的角色，而引力转移矩阵重现 Onsager 色散关系。对于 BTZ 黑洞，Ising 耦合由左右温度设定，布里渊区成为黑洞视界之间的区域，临界点则是非旋转黑洞。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究的问题是：具有底层 Onsager 代数的量子可积格点系统与半经典引力之间是否存在结构性对应，以及该对应在具体时空与黑洞背景中如何体现。</p>
+    <h4>方法</h4><p>将 Onsager 生成元表示为协变导数，把 Onsager 代数的定义条件映射为半经典引力中黎曼曲率张量的广义 Klein-Gordon 方程，并在 Minkowski、AdS$_3$、dS$_3$ 时空、平面 AdS 黑洞及 BTZ 黑洞中求解和分析这些条件。</p>
+    <h4>主要发现</h4><p>原文明确表明：在 Minkowski、AdS$_3$、dS$_3$ 时空和平面 AdS 黑洞中可求解上述条件，且对一类自然解，Onsager 生成元是等距生成元；在弯曲例子中，对易荷的塔看似坍缩，但这些荷在 $\mathbb{C}$ 上仍线性无关；量子 Ising 链在其动量块内也出现同样的坍缩，时空对应布里渊区，引力转移矩阵重现 Onsager 色散关系；对 BTZ 黑洞，Ising 耦合由左右温度设定，布里渊区为黑洞视界之间的区域，临界点为非旋转黑洞。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论该对应的适用范围与局限。可合理推断的后续方向包括：进一步检验该结构对应在其他可积模型或引力背景中的适用性，以及澄清弯曲时空中对易荷塔“看似坍缩”与线性无关性之间的机制；这些均为推断，并非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.27410v1">
+  <div class="paper-head">
+    <h2>模糊球面上的解禁闭量子临界点：带Wess-Zumino-Witten项的SO(5)非线性σ模型中不存在对称不动点<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.27410v1" rel="noopener noreferrer">2612.27410v1</a>
+  </div>
+  <p class="original-title">Deconfined quantum critical points on the fuzzy sphere: absence of symmetric fixed points in the SO(5) nonlinear sigma model with Wess-Zumino-Witten term</p>
+  <p class="meta"><strong>作者：</strong>Lidia Stocker、Emilie Huffman、Johannes S. Hofmann</p>
+  <p class="meta"><strong>主分类：</strong>cond-mat.str-el
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">cond-mat.str-el</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>解禁闭量子临界性描述的是自发破缺不同对称性的状态之间的连续量子相变，这类相变与常规Landau范式不相容。其典型实现是Néel反铁磁体到价键固体（VBS）的相变；尽管已有近似标度不变性和统一Néel与VBS序参量的涌现SO(5)对称性的有力迹象，该相变的连续性仍未得到解决。带Wess-Zumino-Witten项的非线性σ模型是Néel–VBS相变的主要候选场论之一。本文研究其与Néel–VBS相变相关的SO(5) ≅ Sp(2)/Z_2实现，并将其推广到一族Sp(N)模型。我们采用模糊球面正则化与混合蒙特卡洛方法，可处理高达N_orb = 193的大系统尺寸。通过有限尺寸重整化群（RG）构造，我们计算了beta函数，发现Sp(2)不存在对称的实不动点，而在所研究的耦合与系统尺寸范围内存在一个延展的慢流区域。相比之下，更高Sp(N)模型表现出一对实不动点，其随N的演化与N=2和N=4之间的不动点碰撞相一致。这表明SO(5)对称模型的RG流由一对复不动点控制，从而解释了Néel–VBS相变中观察到的表观标度不变性和涌现SO(5)对称性。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>带Wess-Zumino-Witten项的SO(5)非线性σ模型（即Sp(2)/Z_2实现）是否存在对称的实不动点，以及其RG流行为如何与Néel–VBS解禁闭量子临界性相关。</p>
+    <h4>方法</h4><p>采用模糊球面正则化与混合蒙特卡洛模拟，系统尺寸最高达N_orb = 193；通过有限尺寸重整化群构造计算beta函数，并比较Sp(2)与更高Sp(N)模型的不动点结构。</p>
+    <h4>主要发现</h4><p>在所研究的耦合与系统尺寸范围内，Sp(2)模型不存在对称的实不动点，而是呈现延展的慢流区域；更高Sp(N)模型存在一对实不动点，其随N的演化与N=2和N=4之间的不动点碰撞相一致；据此推断SO(5)对称模型的RG流可能由一对复不动点控制，从而解释表观标度不变性与涌现SO(5)对称性。</p>
+    <h4>局限与展望</h4><p>原文结论基于有限尺寸RG构造与所研究的耦合范围，复不动点的存在是由不动点碰撞趋势推断而来，尚需进一步验证；后续可考虑更大系统尺寸、更广耦合范围或不同正则化方案以检验该推断，并进一步厘清复不动点与Néel–VBS相变连续性之间的关系。</p>
+  </section>
+</article><article class="paper" id="paper-2612.28553v1">
+  <div class="paper-head">
+    <h2>面向有限分子与低维材料的精确投影量子蒙特卡洛方法<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.28553v1" rel="noopener noreferrer">2612.28553v1</a>
+  </div>
+  <p class="original-title">Precision Projection Quantum Monte Carlo for Finite Molecules and Low-Dimensional Materials</p>
+  <p class="meta"><strong>作者：</strong>Fabian Hildenbrand、Thomas C. Luu、Ulf-G. Meißner</p>
+  <p class="meta"><strong>主分类：</strong>cond-mat.str-el
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">cond-mat.str-el</span> <span class="tag">hep-lat</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文介绍零温微正则量子蒙特卡洛方法（亦称投影量子蒙特卡洛，pQMC）在低维凝聚态体系中的应用。pQMC 已在核格点有效场论等核物理与强子物理研究中得到成功应用。本文在此基础上，特别是借鉴其在激发态处理方面的进展，将 pQMC 应用于若干选定的凝聚态体系：苝（perylene）、C$_{20}$、C$_{40}$、C$_{60}$ 以及 $(7,5)$ 碳纳米管。这些例子涵盖了二分与非二分几何结构，并考虑了 Hubbard 在位相互作用与屏蔽库仑相互作用，以及非零化学势 $\mu$。结果表明，对于许多感兴趣的观测量，pQMC 的符号问题相比巨正则（或行列式）量子蒙特卡洛显著减轻。由于模拟直接在零温下进行，pQMC 无需进行零温外推，从而避免了与之相关的系统误差。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何将零温微正则（投影）量子蒙特卡洛方法应用于低维凝聚态体系，并评估其相对于巨正则（行列式）量子蒙特卡洛在符号问题与零温外推方面的表现。</p>
+    <h4>方法</h4><p>采用零温微正则量子蒙特卡洛（pQMC），借鉴核格点有效场论中处理激发态等进展，对苝、C$_{20}$、C$_{40}$、C$_{60}$ 和 $(7,5)$ 碳纳米管等体系进行模拟；体系涵盖二分与非二分几何，相互作用包括 Hubbard 在位相互作用与屏蔽库仑相互作用，并考虑非零化学势 $\mu$。</p>
+    <h4>主要发现</h4><p>原文表明，对于许多感兴趣的观测量，pQMC 的符号问题相比巨正则（或行列式）量子蒙特卡洛显著减轻；由于模拟在零温下进行，pQMC 无需零温外推，从而消除了与之相关的系统误差。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限性或后续工作；可合理推断，pQMC 在更广泛低维凝聚态体系中的适用性、计算成本及符号问题在不同观测量与参数下的表现仍需进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.29370v1">
+  <div class="paper-head">
+    <h2>量子硬件上三临界点附近的假真空衰变<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.29370v1" rel="noopener noreferrer">2612.29370v1</a>
+  </div>
+  <p class="original-title">False vacuum decay near a tricritical point on quantum hardware</p>
+  <p class="meta"><strong>作者：</strong>Joana Fraxanet、James Ingoldby、Michael Spannowsky、Simon Williams、Matthew Wingate</p>
+  <p class="meta"><strong>主分类：</strong>quant-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">quant-ph</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>假真空衰变是一种典型的非微扰现象，其实时动力学在经典模拟中仍具挑战性。量子计算机提供了有前景的替代方案，但在含噪硬件上解析此类动力学需要仔细验证。O&#x27;Brien-Fendley 自旋链为检验半经典预言和评估现有量子处理器能力提供了受控平台。该模型在其三临界点附近支持三个共存真空的相，纵向对称性破缺磁场可解除其简并并产生亚稳态。我们利用张量网络模拟表明，衰变率呈现预期的半经典标度行为，与基于独立计算的扭结质量所作的预言一致。我们在 IBM 量子处理器上使用 80 个量子比特实现了相应的 Trotter 化动力学。将硬件结果与 TDVP 及无噪声 Trotter 化张量网络模拟进行基准比较，可区分 Trotter 化误差与硬件噪声，并识别电路深度带来的限制。在所测试的误差缓解技术中，算符退相干重整化显著改善了与无噪声电路模拟的一致性，使硬件测量能够解析假真空动力学对磁场强度的依赖关系。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究三临界点附近 O&#x27;Brien-Fendley 自旋链中假真空衰变的实时动力学，检验半经典衰变率标度预言，并评估现有含噪量子处理器解析此类动力学的能力与限制。</p>
+    <h4>方法</h4><p>采用张量网络模拟计算衰变率并与基于独立计算的扭结质量的半经典预言比较；在 IBM 量子处理器上用 80 个量子比特实现 Trotter 化动力学；将硬件结果与 TDVP 及无噪声 Trotter 化张量网络模拟进行基准比较，并测试包括算符退相干重整化在内的误差缓解技术。</p>
+    <h4>主要发现</h4><p>张量网络模拟显示衰变率呈现预期的半经典标度行为，与基于独立计算的扭结质量的预言一致；基准比较可区分 Trotter 化误差与硬件噪声并识别电路深度的限制；算符退相干重整化在所测试技术中显著改善了与无噪声电路模拟的一致性，使硬件测量能够解析假真空动力学对磁场强度的依赖。</p>
+    <h4>局限与展望</h4><p>论文未明确讨论局限或后续方向；可合理推断，电路深度限制与硬件噪声仍是当前量子处理器解析此类实时动力学的关键约束，而误差缓解技术的进一步改进可能有助于扩展可解析的动力学范围。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-18 11:29 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>
