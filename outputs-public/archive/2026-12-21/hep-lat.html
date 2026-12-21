@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv hep-lat 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>hep-lat · 格点量子色动力学</h1>
+    <p class="lede">官方公告日：2026-12-21</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">10</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">6</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">4</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（6）</h3><ol class="toc-list"><li><a href="#paper-2612.29591v1">边界条件并行回火方法的探索</a> <small>2612.29591v1</small></li><li><a href="#paper-2612.29608v1">转动胶子等离子体的负转动惯量与相结构之关联</a> <small>2612.29608v1</small></li><li><a href="#paper-2612.30922v1">交错费米子Schwinger模型哈密顿量表述中的O(a)改进</a> <small>2612.30922v1</small></li><li><a href="#paper-2612.31037v1">从1到n：格点关联函数的局域等高线形变拼接</a> <small>2612.31037v1</small></li><li><a href="#paper-2612.31192v1">多分辨率归一化流与训练中的临界慢化</a> <small>2612.31192v1</small></li><li><a href="#paper-2612.31274v1">异构量子数字架构上 $\Sigma(36\times 3)$ 的原始门构造</a> <small>2612.31274v1</small></li></ol><h3>交叉列表（4）</h3><ol class="toc-list"><li><a href="#paper-2612.29514v1">用局域化方法对矩阵量子力学进行自举：从BMN到BFSS</a> <small>2612.29514v1</small></li><li><a href="#paper-2612.30406v1">P_ψ^N(4312)^+ 与 P_{ψs}^Λ(4338)^0 五夸克态的电荷形状因子和电荷半径</a> <small>2612.30406v1</small></li><li><a href="#paper-2612.31128v1">基于夸克引力形状因子的质子力学稳定性与能量结构</a> <small>2612.31128v1</small></li><li><a href="#paper-2612.31314v1">三维Ising模型的精确解：算术构造</a> <small>2612.31314v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.29591v1">
+  <div class="paper-head">
+    <h2>边界条件并行回火方法的探索<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.29591v1" rel="noopener noreferrer">2612.29591v1</a>
+  </div>
+  <p class="original-title">Exploration of parallel tempering on boundary conditions</p>
+  <p class="meta"><strong>作者：</strong>Víctor Granados-Pinto、Jacob Finkenrath、Fernando Romero-López</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究边界条件并行回火（PTBC）作为缓解四维纯规范 SU(3) Yang-Mills 理论中拓扑冻结的方法。我们以冷却后拓扑荷平方的积分自相关时间为指标，将 PTBC 与标准混合蒙特卡洛（HMC）进行比较。首先，我们在不进行副本交换的情况下，模拟具有不同缺陷尺寸和缺陷系数的链，以研究边界缺陷如何改变自相关时间。基于这些结果，我们选定一个缺陷尺寸，并在约固定物理体积下，于从 0.0686 到 0.0458 fm 的五个格距上比较 PTBC 与 HMC。在该范围内，HMC 的自相关时间增长因子为 17.2(21)，PTBC 为 5.89(54)，表明 PTBC 的拓扑冻结程度较轻。在最细格距下，PTBC 将自相关时间降低为原来的 1/16.6(23)。计入其 14 个副本后，估计的 PTBC 与 HMC 计算成本之比为 0.84(12)。因此，PTBC 的相对效率随格距变细而改善，但在所研究范围内尚未确立具有统计显著性的计算成本优势。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在四维纯规范 SU(3) Yang-Mills 理论中，边界条件并行回火（PTBC）能否缓解拓扑冻结，以及其相对于标准混合蒙特卡洛（HMC）的效率如何随格距变化。</p>
+    <h4>方法</h4><p>以冷却后拓扑荷平方的积分自相关时间为指标，先在不进行副本交换的条件下模拟不同缺陷尺寸和缺陷系数的链以考察边界缺陷的影响，再选定缺陷尺寸，在约固定物理体积下于五个格距（0.0686 至 0.0458 fm）比较 PTBC 与 HMC，并计入 PTBC 的 14 个副本估计计算成本比。</p>
+    <h4>主要发现</h4><p>在所研究的格距范围内，HMC 的自相关时间增长因子为 17.2(21)，PTBC 为 5.89(54)，表明 PTBC 的拓扑冻结程度较轻；在最细格距下，PTBC 将自相关时间降低为原来的 1/16.6(23)；计入 14 个副本后，估计的 PTBC 与 HMC 计算成本之比为 0.84(12)。</p>
+    <h4>局限与展望</h4><p>原文指出，PTBC 的相对效率随格距变细而改善，但在所研究范围内尚未确立具有统计显著性的计算成本优势；其结论限于四维纯规范 SU(3) Yang-Mills 理论及所考察的格距与缺陷设置，向更细格距或其他理论的可推广性需进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.29608v1">
+  <div class="paper-head">
+    <h2>转动胶子等离子体的负转动惯量与相结构之关联<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.29608v1" rel="noopener noreferrer">2612.29608v1</a>
+  </div>
+  <p class="original-title">Relating negative moment of inertia and phase structure of vortical gluon plasma</p>
+  <p class="meta"><strong>作者：</strong>V. V. Braguta、M. N. Chernodub、E. I. Eremeev、A. A. Roenko</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-ph</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>数值模拟表明，转动的胶子等离子体具有若干显著特征：退禁闭临界温度随转动而升高；出现一种不符合 Tolman-Ehrenfest 图像的非均匀相；在退禁闭相变以上有限且具有唯象相关性的温度区间内存在负转动惯量。本文指出这些性质彼此相互关联。作者从解析上把转动胶子介质中退禁闭相变的曲率与一阶 Yang-Mills 相变处比转动惯量的不连续性和潜热联系起来，并通过数值计算确认了该公式的有效性。文中还给出了该公式向 QCD 交叉相变和二阶相变的推广。作者进一步将转动等离子体的这种反常行为解释为：在转动惯量为负的温度区间内，胶子和夸克受到有效负离心力的作用。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>转动胶子等离子体的退禁闭临界温度升高、非均匀相的出现以及负转动惯量等特征之间是否存在内在联系，以及能否用解析关系刻画退禁闭相变曲率与转动惯量、潜热之间的关系。</p>
+    <h4>方法</h4><p>解析推导转动胶子介质中退禁闭相变曲率与一阶 Yang-Mills 相变处比转动惯量不连续性及潜热之间的关系，并用数值计算验证该公式；同时给出向 QCD 交叉相变和二阶相变的推广，并以有效负离心力解释负转动惯量区间的反常行为。</p>
+    <h4>主要发现</h4><p>原文表明上述转动胶子等离子体的性质相互关联；所推导的公式将退禁闭相变曲率与一阶 Yang-Mills 相变处比转动惯量的不连续性和潜热联系起来，并得到数值验证；该公式可推广至 QCD 交叉相变和二阶相变；负转动惯量区间内的反常行为可解释为胶子和夸克受到有效负离心力。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论该解析关系的适用边界与误差来源；可合理推断，其向 QCD 交叉相变和二阶相变的推广仍需进一步数值检验，而有效负离心力的解释也有待在更完整的动力学框架中加以验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.30922v1">
+  <div class="paper-head">
+    <h2>交错费米子Schwinger模型哈密顿量表述中的O(a)改进<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.30922v1" rel="noopener noreferrer">2612.30922v1</a>
+  </div>
+  <p class="original-title">$O(a)$ in the Hamiltonian formulation of the Schwinger model with staggered fermions</p>
+  <p class="meta"><strong>作者：</strong>Paul Ludwig、Carsten Urbach</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>基于Symanzik有效哈密顿量，本文表明：在采用交错费米子的Schwinger模型哈密顿量表述中，若结合周期性边界条件并使用Dempsey等人[arXiv:2206.05308]提出的平移裸费米子质量，则模拟可实现O(a)改进。文中讨论了该改进对交错凝聚、π介子衰变常数以及轴矢Ward恒等式等可观测量的适用性，并给出论证说明开放边界条件的对应情形可通过使用有效系统尺寸实现改进。此外，作者提供了支持上述理论结论的数值证据。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在采用交错费米子的Schwinger模型哈密顿量表述中，如何实现O(a)改进，以及该改进对交错凝聚、π介子衰变常数和轴矢Ward恒等式等可观测量的适用性。</p>
+    <h4>方法</h4><p>基于Symanzik有效哈密顿量进行理论分析，考察平移裸费米子质量与周期性边界条件的组合，并辅以数值证据；对开放边界情形则通过有效系统尺寸进行论证。</p>
+    <h4>主要发现</h4><p>使用Dempsey等人提出的平移裸费米子质量并结合周期性边界条件，可使交错费米子Schwinger模型哈密顿量表述的模拟实现O(a)改进；文中讨论了该改进对交错凝聚、π介子衰变常数和轴矢Ward恒等式的适用性，并给出开放边界情形可通过有效系统尺寸改进的论证及支持理论结论的数值证据。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限性与后续方向；可合理推断，开放边界条件下基于有效系统尺寸的改进方案仍需进一步验证，且所讨论改进对其他可观测量的适用性有待考察。</p>
+  </section>
+</article><article class="paper" id="paper-2612.31037v1">
+  <div class="paper-head">
+    <h2>从1到n：格点关联函数的局域等高线形变拼接<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.31037v1" rel="noopener noreferrer">2612.31037v1</a>
+  </div>
+  <p class="original-title">From 1 to n: gluing local contour deformations for lattice correlation functions</p>
+  <p class="meta"><strong>作者：</strong>Gurtej Kanwar、Rajnandini Mukherjee</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>路径积分的等高线形变在缓解格点场论中的符号问题与噪声问题方面已显示出良好前景。本文针对如何优化此类等高线形变以最小化 $n$ 点关联函数的方差，提出若干实用进展。我们表明，在大间距下，$n$ 点函数的噪声可分解为来自各插值算符的贡献，从而将任务简化为为每个算符学习一个最优形变；由此，任意关联函数几何构型的等高线可通过拼接得到。随后，我们引入一系列用于优化等高线形状的近似目标函数，仅保留一个振幅参数，并在最后少数几次迭代中使用完整目标函数对其进行优化。该方法在一维、二维和三维的复标量理论、$XY$ 模型和 $\mathbb{CP}^2$ 模型中进行了检验，并报告了可实现方差缩减随连续极限的标度行为。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何优化路径积分的等高线形变，以最小化格点场论中 $n$ 点关联函数的方差，并降低优化成本。</p>
+    <h4>方法</h4><p>利用大间距下 $n$ 点函数噪声按插值算符分解的性质，为每个算符学习最优形变并通过拼接构造任意关联函数几何构型的等高线；引入一系列近似目标函数优化等高线形状，仅保留一个振幅参数，并在最后少数迭代中使用完整目标函数优化该振幅。</p>
+    <h4>主要发现</h4><p>在大间距下，$n$ 点函数的噪声可分解为各插值算符的贡献，使优化任务可简化为逐算符学习最优形变；所提近似目标函数序列与少量完整目标函数迭代的组合在复标量理论、$XY$ 模型和 $\mathbb{CP}^2$ 模型（一、二、三维）中进行了检验，并报告了可实现方差缩减随连续极限的标度行为。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论方法的局限性或适用范围；基于其大间距噪声分解的设定，可合理推断该方法主要适用于大间距关联函数，其在更小间距或更复杂理论中的表现仍需进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.31192v1">
+  <div class="paper-head">
+    <h2>多分辨率归一化流与训练中的临界慢化<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.31192v1" rel="noopener noreferrer">2612.31192v1</a>
+  </div>
+  <p class="original-title">Multiresolution normalizing flows and training critical slowing down</p>
+  <p class="meta"><strong>作者：</strong>Antonin Portelli</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">cond-mat.stat-mech</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>归一化流已成为格点场论中一种有望克服临界慢化的机器学习技术。本文表明，该问题会在归一化流的训练过程中重新出现：在二维 $\phi^4$ 理论中，由标准仿射耦合层构建的流在给定训练预算下，随着关联长度增大，对长程物理的学习效果越来越差。为此，作者提出一类新模型——多分辨率流，利用小波变换逐尺度生成场构型；在相同训练预算下，该模型在不同关联长度上均能同样好地学习长程物理，并在重加权后于关联长度超过一千个格点间距时给出精确结果。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>归一化流在格点场论中用于克服临界慢化时，其训练过程本身是否会出现临界慢化；以及如何设计模型以在给定训练预算下学习长程物理。</p>
+    <h4>方法</h4><p>在二维 $\phi^4$ 理论中比较标准仿射耦合层归一化流与所提出的多分辨率流；后者利用小波变换逐尺度生成场构型，并结合重加权获得精确结果。</p>
+    <h4>主要发现</h4><p>标准仿射耦合层流在给定训练预算下，随关联长度增大对长程物理的学习效果变差；多分辨率流在相同训练预算下于不同关联长度上均能同样好地学习长程物理，且重加权后在关联长度超过一千个格点间距时给出精确结果。</p>
+    <h4>局限与展望</h4><p>原文结果基于二维 $\phi^4$ 理论；向更高维或其他场论模型的推广尚需验证。多分辨率流与重加权的结合是否能在更大规模或更复杂理论中保持训练效率与精确性，是可合理推断的后续研究方向。</p>
+  </section>
+</article><article class="paper" id="paper-2612.31274v1">
+  <div class="paper-head">
+    <h2>异构量子数字架构上 $\Sigma(36\times 3)$ 的原始门构造<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.31274v1" rel="noopener noreferrer">2612.31274v1</a>
+  </div>
+  <p class="original-title">Primitive Gates for $Σ(36\times 3)$ on a Heterogeneous Qudit Architecture</p>
+  <p class="meta"><strong>作者：</strong>Denis Bitnaya、Henry Lamm、Edison M. Murairi</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">quant-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文针对纯 SU(3) 规范理论的模拟，在由一个 quheptacosadit（$d=27$）寄存器和一个 ququart（$d=4$）寄存器组成的异构量子数字架构上，构造了 108 阶离散子群 $\Sigma(36\times 3)$ 的原始门。原生门取每个玻色模式上的 SNAP 门与位移门，纠缠门取作用于两个模式的联合 SNAP 门。乘法门需要在两个 $d=27$ 模式上使用该联合 SNAP 门，而这一操作尚未被实验演示。作者将每个组成部分编译为这些门的层，并在 120 个 Fock 能级上评估保真度。当编译后各组成部分的总不保真度不超过 $10^{-3}$ 时，单个 plaquette 的一个 Trotter 步需要 2437 层。这些数值为硬件设定了目标：采用已测得的最快 SNAP 门时，一个 Trotter 步耗时毫秒量级；若要求每步总误差为 1\%，则每层的硬件误差需约为 $4\times10^{-6}$。仅考虑被作用寄存器中的光子损耗，在层时间为 $1.55~\mu$s（假设采用模拟的快速 SNAP 门）时，这意味着腔寿命约为 5~s；若空闲寄存器以相同速率损耗光子，则约为 20~s。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在由一个 $d=27$ 模式和一个 $d=4$ 模式构成的异构量子数字架构上，为纯 SU(3) 规范理论模拟中的 108 阶离散子群 $\Sigma(36\times 3)$ 构造原始门，并评估其编译代价与硬件误差要求。</p>
+    <h4>方法</h4><p>以每个玻色模式上的 SNAP 门和位移门为原生门，以两模式联合 SNAP 门为纠缠门，将 $\Sigma(36\times 3)$ 的各个门组成部分编译为这些原生门的层；在 120 个 Fock 能级上评估保真度，并据此估算单个 plaquette 的一个 Trotter 步所需层数、耗时及误差预算。</p>
+    <h4>主要发现</h4><p>当编译后各组成部分的总不保真度不超过 $10^{-3}$ 时，单个 plaquette 的一个 Trotter 步需要 2437 层；采用已测得的最快 SNAP 门时，一个 Trotter 步耗时毫秒量级；若每步总误差为 1\%，则每层硬件误差需约为 $4\times10^{-6}$。仅考虑被作用寄存器中的光子损耗，在层时间为 $1.55~\mu$s 时，腔寿命需约为 5~s；若空闲寄存器以相同速率损耗光子，则需约为 20~s。</p>
+    <h4>局限与展望</h4><p>乘法门所需的两个 $d=27$ 模式上的联合 SNAP 门尚未被实验演示，因此上述编译方案与误差目标目前属于对硬件的设定，而非已实现的模拟。文中给出的腔寿命与层时间数值依赖于对快速 SNAP 门的假设，其适用范围限于所考虑的寄存器与光子损耗模型；后续工作可合理推断为演示该联合 SNAP 门并检验实际硬件能否达到所要求的每层误差与腔寿命。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.29514v1">
+  <div class="paper-head">
+    <h2>用局域化方法对矩阵量子力学进行自举：从BMN到BFSS<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.29514v1" rel="noopener noreferrer">2612.29514v1</a>
+  </div>
+  <p class="original-title">Bootstrapping Matrix Quantum Mechanics with Localisation: From BMN to BFSS</p>
+  <p class="meta"><strong>作者：</strong>José Matos、João Vilas Boas、Xiang Zhao</p>
+  <p class="meta"><strong>主分类：</strong>hep-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-th</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究BFSS束缚态如何从N=2 BMN矩阵模型的两个基态中涌现。作者计算了超对称局域化的瞬子修正，并将受保护关联函数作为矩阵自举的输入，从而对每个基态中的非受保护可观测量给出界。在强耦合下，其中一个态描述谐振势阱中两个分离的D0膜。作者提出，另一个在弱耦合下为模糊球面的态会演化为BFSS束缚态：其受保护矩恢复了SO(9)不变性，其径向矩的界与BFSS结果相容，并且在g=10^4时其与BFSS基态的平方重叠至少为99.99%。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>BFSS束缚态如何从N=2 BMN矩阵模型的两个基态中涌现，以及如何对每个基态中的非受保护可观测量给出界。</p>
+    <h4>方法</h4><p>计算超对称局域化的瞬子修正，并将受保护关联函数作为矩阵自举的输入，以约束非受保护可观测量。</p>
+    <h4>主要发现</h4><p>在强耦合下，一个基态描述谐振势阱中两个分离的D0膜；作者提出另一个在弱耦合下为模糊球面的基态演化为BFSS束缚态，其受保护矩恢复SO(9)不变性，径向矩的界与BFSS结果相容，且在g=10^4时与BFSS基态的平方重叠至少为99.99%。</p>
+    <h4>局限与展望</h4><p>原文将模糊球面态演化为BFSS束缚态作为提议提出；其适用性及向其他耦合或参数范围的推广仍需进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.30406v1">
+  <div class="paper-head">
+    <h2>P_ψ^N(4312)^+ 与 P_{ψs}^Λ(4338)^0 五夸克态的电荷形状因子和电荷半径<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.30406v1" rel="noopener noreferrer">2612.30406v1</a>
+  </div>
+  <p class="original-title">Charge form factors and radii of the $P_ψ^{N}(4312)^+$ and $P_{ψs}^Λ(4338)^0$ pentaquarks</p>
+  <p class="meta"><strong>作者：</strong>Ulaş Özdem</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">hep-lat</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文利用三点QCD求和规则研究隐粲五夸克候选态 P_ψ^N(4312)^+ 与 P_{ψs}^Λ(4338)^0 的电荷形状因子和电荷半径。每个态分别由双夸克-双夸克-反夸克流以及 J^P=1/2^- 的介子-重子流描述，并在领头阶将算符乘积展开计算至十三维。通过宇称投影去除正宇称贡献，并取三点与两点求和规则之比以消去质量和流耦合常数。电荷形状因子被分解为单位电荷夸克线的贡献，各条线的半径由偶极拟合提取，其中每条线的电荷在 Q^2=0 处固定。仅对质量和形状因子求和规则均满足极点主导与收敛判据的流给出结果。我们得到粲夸克与反粲夸克线的 ⟨r^2⟩ ≃ 0.06–0.08 fm^2，轻夸克线的 ⟨r^2⟩ ≃ 0.54–0.94 fm^2。对于 P_ψ^N 态，两个双夸克-双夸克-反夸克流和介子-重子流分别给出 ⟨r^2⟩ = 0.89^{+0.24}_{-0.13}、0.64^{+0.24}_{-0.07} 和 0.57^{+0.25}_{-0.07} fm^2，与质子电荷半径处于同一量级。对于中性 P_{ψs}^Λ 态，轻夸克贡献大部分相消，同类流分别给出 ⟨r^2⟩ = 0.02^{+0.08}_{-0.06}、0.10^{+0.04}_{-0.02} 和 0.09^{+0.07}_{-0.02} fm^2。在不确定度范围内，所得半径不能区分这些态的紧致构型与分子构型。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>隐粲五夸克候选态 P_ψ^N(4312)^+ 与 P_{ψs}^Λ(4338)^0 的电荷形状因子和电荷半径是多少，以及这些半径能否区分紧致五夸克构型与分子构型。</p>
+    <h4>方法</h4><p>采用三点QCD求和规则，分别以双夸克-双夸克-反夸克流和 J^P=1/2^- 的介子-重子流描述各态；在领头阶将算符乘积展开计算至十三维，通过宇称投影去除正宇称贡献，取三点与两点求和规则之比消去质量和流耦合常数；将电荷形状因子分解为单位电荷夸克线的贡献，并由在 Q^2=0 处固定各线电荷的偶极拟合提取线半径；仅保留质量和形状因子求和规则均满足极点主导与收敛判据的流。</p>
+    <h4>主要发现</h4><p>粲夸克与反粲夸克线的 ⟨r^2⟩ ≃ 0.06–0.08 fm^2，轻夸克线的 ⟨r^2⟩ ≃ 0.54–0.94 fm^2。P_ψ^N 态的两个双夸克-双夸克-反夸克流和介子-重子流分别给出 ⟨r^2⟩ = 0.89^{+0.24}_{-0.13}、0.64^{+0.24}_{-0.07} 和 0.57^{+0.25}_{-0.07} fm^2，与质子电荷半径同量级。中性 P_{ψs}^Λ 态中轻夸克贡献大部分相消，同类流分别给出 ⟨r^2⟩ = 0.02^{+0.08}_{-0.06}、0.10^{+0.04}_{-0.02} 和 0.09^{+0.07}_{-0.02} fm^2。在不确定度范围内，所得半径不能区分紧致构型与分子构型。</p>
+    <h4>局限与展望</h4><p>结果仅针对满足极点主导与收敛判据的流，且带有求和规则方法固有的不确定度；原文明确指出在不确定度范围内无法区分紧致与分子构型。可合理推断，减小求和规则不确定度或结合其他方法可能有助于进一步判别构型，但这并非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.31128v1">
+  <div class="paper-head">
+    <h2>基于夸克引力形状因子的质子力学稳定性与能量结构<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.31128v1" rel="noopener noreferrer">2612.31128v1</a>
+  </div>
+  <p class="original-title">Mechanical stability and energy structure of the proton from quark gravitational form factors</p>
+  <p class="meta"><strong>作者：</strong>Z. Asmaee、K. Azizi</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文利用光锥QCD求和规则给出的质子味分解夸克引力形状因子（GFFs），研究能量-动量张量（EMT）的夸克部分如何贡献于质子的力学平衡；此处的“稳定性”指内部力的平衡，而非抵抗衰变的稳定性。我们推导了各味的迹形状因子，将夸克能量分解为无迹部分与迹部分，并得到子系统维里关系以及胶子施加于夸克的局域力密度。在这一领头阶、仅含价夸克的计算中，夸克携带质子能量的0.807 GeV，其中0.545 GeV为无迹部分。净夸克压强为-0.080 GeV，需要径向矩为0.240 GeV的向外胶子力，其峰值位于约0.34 fm处。我们还用味分离的D项表示深度虚康普顿散射减除常数，并表明常用的D^u=D^d假设可能显著高估|D^{u+d}|。进一步按Hawking–Ellis方案对夸克EMT进行分类并检验能量条件，结果表明部分EMT的Hawking–Ellis类型及零能量条件与其非守恒形状因子\bar c无关。在分辨区域r≳0.06 fm内，同位旋标量夸克张量被归类为I型，并在至0.88 fm范围内满足零、弱和强能量条件，而单个d夸克张量则表现出IV型行为。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究质子中夸克部分的能量-动量张量如何贡献于质子的力学平衡（内部力平衡），以及其能量结构、D项与能量条件性质。</p>
+    <h4>方法</h4><p>采用光锥QCD求和规则得到的味分解夸克引力形状因子，推导各味迹形状因子，将夸克能量分解为无迹与迹部分，建立子系统维里关系与胶子对夸克的局域力密度；用味分离D项表示深度虚康普顿散射减除常数；按Hawking–Ellis方案分类夸克EMT并检验能量条件。</p>
+    <h4>主要发现</h4><p>在领头阶、仅含价夸克的计算中，夸克携带0.807 GeV质子能量，其中0.545 GeV为无迹部分；净夸克压强为-0.080 GeV，需要径向矩0.240 GeV的向外胶子力，峰值约在0.34 fm；常用D^u=D^d假设可能显著高估|D^{u+d}|；部分EMT的Hawking–Ellis类型与零能量条件不依赖于非守恒形状因子\bar c；在r≳0.06 fm的分辨区域，同位旋标量夸克张量为I型，并在至0.88 fm内满足零、弱、强能量条件，而单个d夸克张量呈IV型行为。</p>
+    <h4>局限与展望</h4><p>该计算为领头阶且仅含价夸克，其结论的适用范围受此近似限制；文中未讨论海夸克、高阶修正或胶子EMT的完整处理，因此这些因素对力学平衡与能量条件判定的影响有待进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.31314v1">
+  <div class="paper-head">
+    <h2>三维Ising模型的精确解：算术构造<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.31314v1" rel="noopener noreferrer">2612.31314v1</a>
+  </div>
+  <p class="original-title">An exact solution to the three-dimensional Ising model: the arithmetic construction</p>
+  <p class="meta"><strong>作者：</strong>Jinzheng Li、Yuqi Li、Yidi Qi、Hao-Yu Sun</p>
+  <p class="meta"><strong>主分类：</strong>hep-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-th</span> <span class="tag">cond-mat.stat-mech</span> <span class="tag">cond-mat.str-el</span> <span class="tag">hep-lat</span> <span class="tag">math-ph</span> <span class="tag">math.MP</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文给出了简单立方晶格上具有铁磁最近邻相互作用的三维Ising模型无量纲压强的精确解。该解在所有正温度以及任意实均匀磁场下成立，包括临界点。在各向同性情形下，我们证明了压强级数表示中多项式的唯一性，并利用微分Galois理论为每个整数系数导出了显式迹公式。基于这些系数，我们得到了临界温度、自发磁化强度以及比热临界指数的精确表达式。我们已在Lean 4中形式化验证了主要定理。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究简单立方晶格上具有铁磁最近邻相互作用的三维Ising模型无量纲压强的精确求解问题，并关注各向同性情形下压强级数表示中多项式的唯一性及其整数系数的显式表达。</p>
+    <h4>方法</h4><p>论文构造了压强的级数表示，在各向同性情形下证明其中多项式的唯一性，并运用微分Galois理论为每个整数系数导出显式迹公式；同时使用Lean 4对主要定理进行形式化验证。</p>
+    <h4>主要发现</h4><p>原文明确给出：该精确解在所有正温度和任意实均匀磁场下成立，包括临界点；在各向同性情形下证明了压强级数表示中多项式的唯一性，并得到每个整数系数的显式迹公式；基于这些系数获得了临界温度、自发磁化强度和比热临界指数的精确表达式；主要定理已在Lean 4中形式化验证。</p>
+    <h4>局限与展望</h4><p>原文未讨论该解在非铁磁相互作用、非简单立方晶格或非均匀磁场等情形下的适用性，也未说明计算复杂度或实际数值实现方面的限制；这些方面是否可推广或需进一步研究，属于合理推断而非原文结论。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-21 13:12 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>

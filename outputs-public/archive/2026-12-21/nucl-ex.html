@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv nucl-ex 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>nucl-ex · 核实验</h1>
+    <p class="lede">官方公告日：2026-12-21</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">6</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">0</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">6</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>交叉列表（6）</h3><ol class="toc-list"><li><a href="#paper-2612.29623v1">小 $x$ 区域轨道角动量中的多部分子关联</a> <small>2612.29623v1</small></li><li><a href="#paper-2612.29726v1">Au+Au碰撞中机器学习估计碰撞参数与横向球度的模型依赖性</a> <small>2612.29726v1</small></li><li><a href="#paper-2612.30318v1">低能K介子-氘核散射中反冲效应的再审视</a> <small>2612.30318v1</small></li><li><a href="#paper-2612.30642v1">非线性拟合中的多项式搜索路径与一维多项式极小化</a> <small>2612.30642v1</small></li><li><a href="#paper-2612.31008v1">暗物质探测器的核反冲能量标度现场校准：以 ANAIS-112 为例</a> <small>2612.31008v1</small></li><li><a href="#paper-2612.31124v1">208Pb上带电流中微子反应截面的估计</a> <small>2612.31124v1</small></li></ol></section>
+    <h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.29623v1">
+  <div class="paper-head">
+    <h2>小 $x$ 区域轨道角动量中的多部分子关联<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.29623v1" rel="noopener noreferrer">2612.29623v1</a>
+  </div>
+  <p class="original-title">Multiparton Correlations in Orbital Angular Momentum at Small $x$</p>
+  <p class="meta"><strong>作者：</strong>Brandon Manley</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>质子轨道角动量（OAM）的一部分来源于夸克-胶子-夸克关联和三胶子关联，这些关联没有简单的部分子解释。本文将 OAM 分布的小 $x$ 演化分解为由螺旋度分布决定的 Wandzura--Wilczek（WW）部分，以及由多部分子关联产生的真正 twist-3 部分。通过解析求解该演化，我们发现，在渐近小 $x$ 极限下，后者相对于 WW 部分受到幂次压低；但在电子-离子对撞机（EIC）的运动学条件下，这种压低强烈依赖于初始条件。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>质子轨道角动量中由夸克-胶子-夸克关联和三胶子关联贡献的部分，在小 $x$ 演化下如何与由螺旋度分布决定的 Wandzura--Wilczek 部分相区分，以及其相对大小如何随 $x$ 变化。</p>
+    <h4>方法</h4><p>将 OAM 分布的小 $x$ 演化分解为 Wandzura--Wilczek（WW）部分与真正的 twist-3 部分，并对该演化方程进行解析求解。</p>
+    <h4>主要发现</h4><p>在渐近小 $x$ 极限下，由多部分子关联产生的真正 twist-3 部分相对于 WW 部分受到幂次压低；在电子-离子对撞机（EIC）运动学条件下，这种压低的程度强烈依赖于初始条件。</p>
+    <h4>局限与展望</h4><p>原文未讨论具体初始条件的形式及其对 EIC 可观测量的定量影响；后续工作可进一步研究初始条件依赖性的来源，并评估在 EIC 运动学范围内 twist-3 多部分子关联贡献的可观测性。</p>
+  </section>
+</article><article class="paper" id="paper-2612.29726v1">
+  <div class="paper-head">
+    <h2>Au+Au碰撞中机器学习估计碰撞参数与横向球度的模型依赖性<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.29726v1" rel="noopener noreferrer">2612.29726v1</a>
+  </div>
+  <p class="original-title">Model dependence of machine-learning estimates of impact parameter and transverse spherocity in $\mathrm{Au+Au}$ collisions</p>
+  <p class="meta"><strong>作者：</strong>M. U. Ashraf、G. Nigmatkulov、J. Singh</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究在√s_NN=200 GeV的Au+Au碰撞中，利用机器学习逐事件估计碰撞参数（b）和横向球度（S_0）。研究分别使用多相输运模型（AMPT，含弦熔化机制）、PYTHIA 8 Angantyr和HIJING生成的事件，训练梯度提升决策树（XGBoost）和深度神经网络（DNN）。训练后的模型在不重新训练的情况下应用于其他事件生成器，以考察预测对输入观测量及训练所用事件生成器的依赖性。仅使用前向带电粒子多重数时，b的估计平均绝对误差（MAE）为0.41–0.47 fm，比使用中快度输入约低10–15%。对于S_0，带电粒子多重数与约化二阶流矢量（q_2）给出的MAE为0.046–0.051，并在中心度类内重现其约50–60%的方差。XGBoost与DNN结果相近，表明输入观测量的选择比回归方法更重要。基于前向多重数的b估计器应用于不同事件生成器时偏差较小，而S_0估计器表现出较弱的生成器依赖性。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在Au+Au碰撞中，基于机器学习逐事件估计碰撞参数b和横向球度S_0时，预测结果对输入观测量以及训练所用事件生成器的依赖程度如何。</p>
+    <h4>方法</h4><p>使用AMPT（含弦熔化）、PYTHIA 8 Angantyr和HIJING生成√s_NN=200 GeV的Au+Au事件，分别训练XGBoost和DNN回归模型，并在不重新训练的情况下将模型应用于其他生成器，比较不同输入观测量与不同训练生成器下的估计性能。</p>
+    <h4>主要发现</h4><p>仅用前向带电粒子多重数估计b时MAE为0.41–0.47 fm，较中快度输入约低10–15%；用带电粒子多重数和约化二阶流矢量q_2估计S_0时MAE为0.046–0.051，并在中心度类内重现约50–60%的方差；XGBoost与DNN结果相近；基于前向多重数的b估计器跨生成器应用时偏差较小，S_0估计器的生成器依赖性较弱。</p>
+    <h4>局限与展望</h4><p>原文结果表明输入观测量的选择比回归方法更关键，且不同估计器的跨生成器稳健性存在差异；据此可合理推断，后续工作可进一步检验这些估计器在其他碰撞能量、碰撞系统及实验数据上的适用性，但原文未对此作出结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.30318v1">
+  <div class="paper-head">
+    <h2>低能K介子-氘核散射中反冲效应的再审视<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.30318v1" rel="noopener noreferrer">2612.30318v1</a>
+  </div>
+  <p class="original-title">Revisiting Recoil Effects in Low-Energy Kaon-Deuteron Scattering</p>
+  <p class="meta"><strong>作者：</strong>Tian-Rong Cheng、Zhan-Wei Liu、Anthony W. Thomas</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文采用哈密顿量有效场论中的非可分离\bar{K}N振幅，以及基于S波CD-Bonn氘核构建的秩一NN相互作用，求解满足弹性幺正性的K^-d散射三体Faddeev方程。完整解给出a_{K^-d}=-1.66+1.42i fm，对应kaonic deuterium的ε_{1s}=-874 eV和Γ_{1s}=997 eV，与实验测量一致。核子反冲使\bar{K}N能量向Λ(1405)降低，从而增强吸收，而核子再散射补偿了这一增强。若同时关闭核子反冲与再散射效应，则可得到固定中心近似，其结果与完整解仅略有偏差，但违反弹性幺正性。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在低能K^-d散射中，核子反冲与核子再散射对\bar{K}N相互作用及kaonic deuterium能级与宽度的影响如何，以及固定中心近似的适用性与局限。</p>
+    <h4>方法</h4><p>求解满足弹性幺正性的三体Faddeev方程，输入为哈密顿量有效场论的非可分离\bar{K}N振幅和基于S波CD-Bonn氘核的秩一NN相互作用；并通过关闭核子反冲与再散射效应得到固定中心近似以作比较。</p>
+    <h4>主要发现</h4><p>完整解给出a_{K^-d}=-1.66+1.42i fm，对应ε_{1s}=-874 eV、Γ_{1s}=997 eV，与实验测量一致；核子反冲使\bar{K}N能量向Λ(1405)降低并增强吸收，核子再散射补偿该增强；固定中心近似结果与完整解仅略有偏差，但违反弹性幺正性。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论模型适用范围与后续工作；可合理推断，固定中心近似虽在数值上接近完整解，但因违反弹性幺正性，其适用性需谨慎评估，而反冲与再散射的补偿机制值得在更广泛条件下进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.30642v1">
+  <div class="paper-head">
+    <h2>非线性拟合中的多项式搜索路径与一维多项式极小化<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.30642v1" rel="noopener noreferrer">2612.30642v1</a>
+  </div>
+  <p class="original-title">Polynomial search paths and one-dimensional polynomial minimization in a nonlinear fit</p>
+  <p class="meta"><strong>作者：</strong>Wulf Krümpelmann、Yong-Hui Lin、Ulf-G. Meißner</p>
+  <p class="meta"><strong>主分类：</strong>physics.comp-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.comp-ph</span> <span class="tag">hep-ph</span> <span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>当目标函数包含宽阔的谷地和浅的次级极小值时，非线性拟合可能变得困难。本文在参数空间中比较了三种搜索路径——直线负梯度路径、二次路径和三次路径——并结合区间、抛物线和四次一维极小化方法。多项式路径系数由当前参数向量在三个小的共同相对扰动处的有限差分梯度获得。四次线极小化器采样五个步长，并通过三个最近采样点的抛物线对每个检测到的四次极小值进行细化；每个建议步长均用实际拟合目标函数进行检验。本文报告了一个七参数形状因子拟合的比较结果：在基于最小 Gari--Krümpelmann 模型并显式包含双介子连续谱、使用 $N_{\rm data} = 1680$ 个实验数据点确定核子电磁形状因子的应用中，四个参数变化、三个参数固定。在 CPU 并行化下、900~s 墙钟时间预算内（约 $1.5 \times 10^5$ 次 FCN 调用），从相同的初始参数向量 ${\bf x}_0$ 出发，采用抛物线极小化的直线路径产生了最低的新代码目标值，$\chi^2_{\rm reported} = 1.73$，而传统 Levenberg--Marquardt 拟合为 $2.73$。这一 $\chi^2_{\rm reported}$ 的 $36.7\%$ 降低伴随约 $14\%$ 更多的 FCN 调用和 $12\%$ 更多的耗时。在所观察的运行中，高阶弯曲路径有时每个宏步下降更快，但其嵌套的有限差分梯度评估减少了评估预算内的宏迭代次数。它们的最终目标值 $\chi^2_{\rm reported} \approx 2.61-2.88$ 与过早陷入局部极小值相一致，但现有运行并未确立这是其原因。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在目标函数存在宽阔谷地和浅次级极小值的非线性拟合中，不同参数空间搜索路径与一维极小化方法的组合表现如何，以及它们能否在给定计算预算内改善拟合目标值。</p>
+    <h4>方法</h4><p>比较直线负梯度路径、二次路径和三次路径三种搜索路径，并结合区间、抛物线和四次一维极小化；多项式路径系数由当前参数向量在三个小的共同相对扰动处的有限差分梯度获得；四次线极小化器采样五个步长，并用三个最近采样点的抛物线细化检测到的四次极小值，每个建议步长均以实际拟合目标函数检验。在七参数形状因子拟合中变化四个参数、固定三个参数，使用最小 Gari--Krümpelmann 模型并显式包含双介子连续谱，基于 $N_{\rm data} = 1680$ 个实验数据点，在 CPU 并行化和 900~s 墙钟时间预算（约 $1.5 \times 10^5$ 次 FCN 调用）下从相同初始参数向量 ${\bf x}_0$ 比较各方法。</p>
+    <h4>主要发现</h4><p>采用抛物线极小化的直线路径产生了最低的新代码目标值，$\chi^2_{\rm reported} = 1.73$，而传统 Levenberg--Marquardt 拟合为 $2.73$；该 $36.7\%$ 的 $\chi^2_{\rm reported}$ 降低伴随约 $14\%$ 更多的 FCN 调用和 $12\%$ 更多的耗时。在所观察的运行中，高阶弯曲路径有时每个宏步下降更快，但其嵌套有限差分梯度评估减少了评估预算内的宏迭代次数；其最终目标值 $\chi^2_{\rm reported} \approx 2.61-2.88$ 与过早陷入局部极小值相一致，但现有运行并未确立这是其原因。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限或后续方向。基于所报告结果可合理推断：高阶弯曲路径的嵌套有限差分梯度评估可能限制其在固定评估预算内的宏迭代次数，而直线路径配合抛物线极小化在该预算下表现较好；但这一推断仅适用于本文所考察的拟合设置，且高阶路径目标值较高的原因尚未被现有运行确立。</p>
+  </section>
+</article><article class="paper" id="paper-2612.31008v1">
+  <div class="paper-head">
+    <h2>暗物质探测器的核反冲能量标度现场校准：以 ANAIS-112 为例<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.31008v1" rel="noopener noreferrer">2612.31008v1</a>
+  </div>
+  <p class="original-title">Calibrating $\textit{on-site}$ the nuclear recoil energy scale of dark matter detectors: the ANAIS-112 case</p>
+  <p class="meta"><strong>作者：</strong>T. Pardo、J. Amaré、J. Apilluelo、S. Bharat、S. Cebrián、D. Cintas、I. Coarasa、E. García、S. Hollick、M. Martínez、Y. Ortigoza、A. Ortiz de Solórzano、M. Pellicer、J. Puimedón、M. L. Sarsa、C. Seoane、A. Sola</p>
+  <p class="meta"><strong>主分类：</strong>astro-ph.IM
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">astro-ph.IM</span> <span class="tag">hep-ex</span> <span class="tag">nucl-ex</span> <span class="tag">physics.ins-det</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>核反冲淬灭因子的不确定性会影响暗物质搜寻和相干弹性中微子-原子核散射实验中对低能信号的解释。不同淬灭因子（QF）模型可通过将中子校准数据与详细模拟进行比较，在实验现场（in situ）加以约束。本文以 ANAIS-112 实验为例演示了该方法。ANAIS-112 在西班牙 Canfranc 地下实验室运行 112.5 kg 的 NaI(Tl) 探测器，旨在使用与 DAMA/LIBRA 相同的靶材料检验其年度调制信号。六年的 ANAIS-112 数据强烈不支持对长期存在的 DAMA/LIBRA 调制的暗物质解释，对于产生电子反冲的相互作用存在显著不相容性；然而，产生核反冲的相互作用需要确认 NaI(Tl) 中钠和碘反冲的本征闪烁 QF 性质，或对每个探测器准确测定这些 QF。核反冲能量标度的校准直接依赖于这一点，进而影响用于推导 WIMP 排除限以及评估与 DAMA/LIBRA 不相容性的信号解释。本文介绍了在 ANAIS-112 中使用 $^{252}$Cf 源开展的现场中子校准、基于 Geant4 的模拟，以及将模拟探测器响应与实验数据进行的验证。比较结果明确支持钠和碘 QF 模型随反冲能量降低而减小的趋势，而不支持与能量无关的取值，尤其是 DAMA/LIBRA 所采用的取值。受支持的模型与早先使用单色中子束对来自 ANAIS-112 同一供应商的小晶体测量所得到的模型相容。两种独立方法之间的这一一致性有力地支持了该方法的有效性。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何通过实验现场的校准约束 NaI(Tl) 暗物质探测器中钠和碘核反冲的淬灭因子（QF）模型，从而校准核反冲能量标度并影响对 DAMA/LIBRA 调制信号的解释。</p>
+    <h4>方法</h4><p>在 ANAIS-112 中使用 $^{252}$Cf 源开展现场中子校准，结合基于 Geant4 的探测器响应模拟，并将模拟结果与实验数据进行对比验证，以约束钠和碘的 QF 模型。</p>
+    <h4>主要发现</h4><p>比较结果明确支持钠和碘 QF 模型随反冲能量降低而减小的趋势，不支持与能量无关的取值，尤其是 DAMA/LIBRA 所采用的取值；受支持的模型与早先使用单色中子束对同一供应商小晶体测量得到的模型相容。</p>
+    <h4>局限与展望</h4><p>两种独立方法的一致性支持该现场校准方法的有效性；该方法是否可推广至其他探测器或实验尚需进一步验证，且 QF 模型的不确定性仍会影响核反冲信号解释及 WIMP 排除限的推导。</p>
+  </section>
+</article><article class="paper" id="paper-2612.31124v1">
+  <div class="paper-head">
+    <h2>208Pb上带电流中微子反应截面的估计<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.31124v1" rel="noopener noreferrer">2612.31124v1</a>
+  </div>
+  <p class="original-title">Estimation of charged-current neutrino cross sections on $^{208}$Pb</p>
+  <p class="meta"><strong>作者：</strong>N. D. Pathirana、R. Smolovic、E. Litvinova、N. Paar、A. Ravlic、R. G. T. Zegers</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究了中微子能量在0至80 MeV范围内的208Pb(νe,e−)反应。研究将电荷交换实验中测得的Gamow-Teller和Fermi强度分布与质子-中子相对论随机相位近似及相对论时间阻塞近似下的理论计算进行比较和结合。理论计算对于估计其他多极性跃迁对中微子-核截面的贡献是必要的，这些跃迁在高能区占主导。将完整计算得到的中微子-核截面与零动量转移近似下的计算进行了比较。零动量转移近似在中微子能量高于30 MeV时会导致截面被大幅高估。另一方面，在完整计算中纳入Gamow-Teller和Fermi以外的跃迁贡献，其使截面增加的幅度与有限动量转移效应导致的截面减小幅度大致相当。因此，尽管本工作获得了明显改进的截面估计，COHERENT合作组测量的带电流中微子-208Pb截面与基于零动量转移近似的估计之间已报道的差异仍未得到解决。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何更可靠地估计0至80 MeV中微子能量范围内208Pb上的带电流中微子反应截面，并检验零动量转移近似及仅考虑Gamow-Teller和Fermi跃迁的近似是否充分。</p>
+    <h4>方法</h4><p>将电荷交换实验测得的Gamow-Teller和Fermi强度分布与质子-中子相对论随机相位近似及相对论时间阻塞近似下的理论计算进行比较和结合，以估计其他多极性跃迁的贡献，并将完整计算结果与零动量转移近似下的结果进行比较。</p>
+    <h4>主要发现</h4><p>零动量转移近似在中微子能量高于30 MeV时大幅高估截面；在完整计算中纳入Gamow-Teller和Fermi以外的跃迁贡献，其使截面增加的幅度与有限动量转移效应导致的截面减小幅度大致相当；因此，COHERENT合作组测量的带电流中微子-208Pb截面与基于零动量转移近似的估计之间已报道的差异仍未得到解决。</p>
+    <h4>局限与展望</h4><p>原文指出，尽管本工作获得了明显改进的截面估计，上述差异仍未解决；据此可合理推断，需要进一步研究以厘清该差异的来源，但原文未明确给出具体后续方案。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-21 13:12 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>
