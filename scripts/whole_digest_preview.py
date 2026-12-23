@@ -73,23 +73,31 @@ def build_overview(client: Any, provider: str, model: str, papers: list[dict[str
         f"今天是 {date}。下面是 arXiv 当天在 hep-th, hep-ph, hep-lat, hep-ex, nucl-ex, nucl-th "
         f"这批 {len(papers)} 篇论文的标题和主分类（按 arXiv id 排序）：\n\n"
         + "\n".join(lines)
-        + "\n\n请完成两件事，输出一个 JSON 对象：\n"
-        '1) "overview": 260–400 字的「今日导读」。像一个高能物理同行在组会里随口介绍今天 arXiv 的感觉：'
-        "按主题归纳今天大家在关注什么（2–4 条主线），点出值得注意的亮点、趋势或有趣的工作。"
-        "不要逐篇罗列，不要用 Markdown，不要用列表符号。\n"
-        '2) "featured": 挑 4 篇最值得高能物理读者看的工作（新颖、重要或有趣），'
+        + "\n\n请写一份「今日导读」，读者是懒得分篇读论文的高能物理研究者。"
+        "要求口语、像组会里同事随口讲两句的感觉，不要官腔，不要堆术语。\n"
+        "返回一个 JSON 对象：\n"
+        '{"intro": "一句总起（≤50字）",\n'
+        ' "themes": [{"title": "主线标题（≤12字）", "text": "60–100字"}],\n'
+        ' "terms": [{"term": "名词", "meaning": "≤35字的解释"}],\n'
+        ' "featured": [{"id": "...", "why": "一句话（≤30字）为什么选它"}]}\n'
+        "要求：\n"
+        "- themes 写 3–4 条主线，每条单独成段；每条只举 1–2 个例子（中文短名或 arXiv id 都行），别像报菜名一样罗列。\n"
+        "- 说人话：能不用术语就不用；一定要用的术语（比如 LaMET、NNLO、可积性）要在 terms 里用大白话解释。\n"
+        "- terms 列 4–8 条导读里出现的、读者可能不熟的名词。\n"
+        "- featured 挑 4 篇最值得高能物理读者看的工作（新颖、重要或有趣），"
         '返回 [{"id":"...","why":"一句话（≤30字）为什么选它"}]。'
         "id 必须取自上面列表（带 v 号的原样 id），不要编造。\n"
-        f"背景数字（主分类篇数）：{top_counts}。数字要准确，不要编造列表里没有的内容。"
+        "- 不要用 Markdown，不要用列表符号；所有数字要准确，不要编造列表里没有的内容。\n"
+        f"背景数字（主分类篇数）：{top_counts}。"
     )
     print(f"overview prompt chars: {len(user)}", flush=True)
     data = call_json(
         client,
         provider,
         model,
-        "你是高能物理文献编辑，写中文导读简洁、有判断力、不浮夸。只输出 JSON。",
+        "你是高能物理文献编辑，写中文导读口语、简洁、有判断力、不浮夸。只输出 JSON。",
         user,
-        max_tokens=1600,
+        max_tokens=1800,
     )
     return data
 
@@ -140,7 +148,7 @@ P = 'style="font-size:16px;line-height:1.9;margin:10px 0;word-break:normal;"'
 def render_page(
     papers: list[dict[str, Any]],
     date: str,
-    overview: str,
+    overview: dict[str, Any],
     featured: list[tuple[dict[str, Any], dict[str, Any]]],
     cn_titles: dict[str, str],
 ) -> str:
@@ -161,9 +169,35 @@ def render_page(
     parts.append(
         '<p style="font-size:15px;font-weight:700;color:#2459a6;margin:16px 0 4px;">今日导读</p>'
     )
-    parts.append(
-        f'<p style="font-size:16px;line-height:1.9;margin:4px 0;padding:8px 12px;background:#eef4fd;border-radius:8px;word-break:normal;">{esc(overview)}</p>'
-    )
+    ov = overview if isinstance(overview, dict) else {"intro": str(overview or "")}
+    intro = str(ov.get("intro", "") or "").strip()
+    themes = [t for t in (ov.get("themes") or []) if isinstance(t, dict)]
+    terms = [t for t in (ov.get("terms") or []) if isinstance(t, dict) and t.get("term")]
+    if intro:
+        parts.append(
+            f'<p style="font-size:16px;line-height:1.9;margin:4px 0;padding:8px 12px;background:#eef4fd;border-radius:8px;word-break:normal;">{esc(intro)}</p>'
+        )
+    marks = "①②③④⑤⑥⑦⑧"
+    for i, theme in enumerate(themes):
+        title = str(theme.get("title", "") or "").strip()
+        text = str(theme.get("text", "") or "").strip()
+        if not text:
+            continue
+        mark = marks[i] if i < len(marks) else str(i + 1)
+        parts.append(
+            f'<p style="font-size:16px;font-weight:700;line-height:1.6;margin:18px 0 2px;">{mark} {esc(title)}</p>'
+        )
+        parts.append(
+            f'<p style="font-size:16px;line-height:1.9;margin:0 0 8px;word-break:normal;">{esc(text)}</p>'
+        )
+    if terms:
+        rows = "<br>".join(
+            f'{esc(t.get("term"))}：{esc(t.get("meaning", ""))}' for t in terms
+        )
+        parts.append(
+            '<details class="w-fold"><summary>▸ 名词解释（点开）</summary>'
+            f'<p>{rows}</p></details>'
+        )
 
     parts.append(
         '<p style="font-size:15px;font-weight:700;color:#2459a6;margin:22px 0 4px;">今日精选（4 篇）</p>'
@@ -282,9 +316,8 @@ def main() -> int:
         return 0
 
     ov = build_overview(llm, provider, model, papers, date)
-    overview = ov.get("overview", "")
-    print("overview chars:", len(overview), flush=True)
-    print("overview:", overview[:300], flush=True)
+    print("overview intro:", (ov.get("intro") or "")[:120], flush=True)
+    print("themes:", len(ov.get("themes") or []), "terms:", len(ov.get("terms") or []), flush=True)
 
     by_id = {p["id"]: p for p in papers}
     by_base = {p["base_id"]: p for p in papers}
@@ -308,14 +341,14 @@ def main() -> int:
         details.append((p, d))
         print("  one_liner:", (d.get("one_liner") or "")[:80], flush=True)
 
-    content = render_page(papers, date, overview, details, cn_titles)
+    content = render_page(papers, date, ov, details, cn_titles)
     print("content chars:", len(content), flush=True)
     if len(content) >= 20000:
         raise RuntimeError(f"content too long for PushPlus: {len(content)}")
     print("=====CONTENT_START=====", flush=True)
     print(content, flush=True)
     print("=====CONTENT_END=====", flush=True)
-    title = f"【整arXiv·新样式预览】{date} · {len(papers)} 篇"
+    title = f"【整arXiv·预览 v2】{date} · {len(papers)} 篇 · 导读改进"
     if args.dry_run:
         return 0
     send_pushplus(title, content)
