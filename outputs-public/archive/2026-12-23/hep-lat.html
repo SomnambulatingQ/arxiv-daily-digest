@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv hep-lat 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>hep-lat · 格点量子色动力学</h1>
+    <p class="lede">官方公告日：2026-12-23</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">10</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">3</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">7</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（3）</h3><ol class="toc-list"><li><a href="#paper-2612.35849v1">极化准分布与伪分布的一圈匹配：胶子关联函数的分解及γ5/ε方案</a> <small>2612.35849v1</small></li><li><a href="#paper-2612.36933v1">有限密度双色QCD中有限温度效应对胶子屏蔽质量与传播子的影响</a> <small>2612.36933v1</small></li><li><a href="#paper-2612.37505v1">从哈密顿量稳健估计能量本征值</a> <small>2612.37505v1</small></li></ol><h3>交叉列表（7）</h3><ol class="toc-list"><li><a href="#paper-2612.35624v1">从格点自举法得到强子质量</a> <small>2612.35624v1</small></li><li><a href="#paper-2612.35678v1">修改的Villain格点上二维半阿贝尔Cardy–Rabinovici模型中的单极子–希格斯相</a> <small>2612.35678v1</small></li><li><a href="#paper-2612.35876v1">QCD弦模型中的双重重味四夸克态</a> <small>2612.35876v1</small></li><li><a href="#paper-2612.35996v1">紧致阿贝尔希格斯模型中的遍历性与量子资源</a> <small>2612.35996v1</small></li><li><a href="#paper-2612.36064v1">ππ散射奇异S波中不存在2 GeV四夸克态</a> <small>2612.36064v1</small></li><li><a href="#paper-2612.36900v1">基于软-共线手征微扰论的大反冲下 $B_{(s)}\to(\pi,K)$ 形状因子中的 $SU(3)$ 破缺</a> <small>2612.36900v1</small></li><li><a href="#paper-2612.37677v1">Quantum Fourier Transforms over Unitary Groups</a> <small>2612.37677v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.35849v1">
+  <div class="paper-head">
+    <h2>极化准分布与伪分布的一圈匹配：胶子关联函数的分解及γ5/ε方案<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.35849v1" rel="noopener noreferrer">2612.35849v1</a>
+  </div>
+  <p class="original-title">One-loop matching of polarized quasi- and pseudo-distributions: gluon correlator decomposition and the $γ_5/\varepsilon$ scheme</p>
+  <p class="meta"><strong>作者：</strong>Christopher J. Monahan、Tobias Neumann</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>格点QCD对胶子螺旋度的确定需要将等时关联函数匹配到光锥部分子分布函数（PDF），而该匹配同时依赖于算符和维数正则化中的γ5/ε方案。本文在HVBM方案下计算了全部四个通道中极化夸克与胶子准分布和伪分布的一圈匹配，并采用有限夸克重整化至全局拟合的MS-bar方案。我们将非对偶胶子关联函数分解为六个形状因子和一个解耦的evanescent项，并给出其紫外混合矩阵；该矩阵可确定任何具有非零树级矩阵元的胶子算符的匹配核，而无需新的圈图计算。所有匹配核均以附件形式提供。本文还澄清了伪分布的支撑证明，该证明保证洛伦兹不变形状因子的支撑区间为[-1,1]；格点分析中将固定分量除以运动学因子，由此引入的依赖于Ioffe时间的权重不在该证明的适用范围之内。在x空间中，零Ioffe时间极点会在[-1,1]之外产生常数项，除非其振幅在该处为零；虚Ioffe时间极点（例如有限质量下的1/(P^0)^2）则产生指数尾。对于无质量部分子的一圈情形，仅在夸克中的胶子匹配中出现零Ioffe时间极点，其留数正比于夸克轴荷，且对当前格点所用算符为零。对于有质量强子，协变分解中出现运动学奇点，其中包括零Ioffe时间极点。对于当前格点确定中所用的算符，本文的极化匹配核重现了Balitsky、Morris和Radyushkin（BMR）的结果。在比值方案中，以零动量非极化关联函数进行归一化会使用BMR早期的非极化匹配核；其与本文MS-bar匹配核之间的有限差异在典型格点参数下于O(α_s)阶使提取的胶子螺旋度分布和总螺旋度降低约20--40%。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究格点QCD中极化夸克与胶子准分布和伪分布的一圈匹配问题，重点在于胶子关联函数的形状因子分解、γ5/ε方案依赖性，以及伪分布支撑证明的适用范围与极点结构。</p>
+    <h4>方法</h4><p>在HVBM方案下计算全部四个通道的极化夸克与胶子准分布和伪分布的一圈匹配，采用有限夸克重整化至全局拟合的MS-bar方案；将非对偶胶子关联函数分解为六个形状因子和一个解耦的evanescent项，并给出紫外混合矩阵；同时分析伪分布支撑证明及x空间中的极点行为。</p>
+    <h4>主要发现</h4><p>给出了可确定任意具有非零树级矩阵元的胶子算符匹配核的紫外混合矩阵，所有匹配核见附件；澄清了伪分布支撑证明仅保证洛伦兹不变形状因子的[-1,1]支撑，而格点分析中依赖Ioffe时间的权重不在其范围内；指出零Ioffe时间极点可在[-1,1]外产生常数项，虚Ioffe时间极点产生指数尾；无质量部分子一圈情形下仅夸克中的胶子匹配出现零Ioffe时间极点，其留数正比于夸克轴荷且对当前格点算符为零；有质量强子协变分解中出现包括零Ioffe时间极点在内的运动学奇点；对当前格点所用算符，极化匹配核重现BMR结果；比值方案中归一化所用BMR早期非极化核与本文MS-bar核的有限差异在O(α_s)阶使提取的胶子螺旋度分布和总螺旋度降低约20--40%。</p>
+    <h4>局限与展望</h4><p>本文结果适用于所考虑的HVBM方案、有限夸克重整化至MS-bar以及所述算符与匹配设置；对于其他γ5/ε方案、其他算符或超出所分析阶次的情形，需另行验证。伪分布支撑证明不涵盖格点分析中依赖Ioffe时间的权重，因此相关格点提取的适用范围需谨慎界定。比值方案中约20--40%的差异提示，在典型格点参数下归一化核的选择对胶子螺旋度提取有不可忽略的影响；后续工作可进一步评估该差异在不同格点参数与方案下的表现，但这一方向属于合理推断而非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.36933v1">
+  <div class="paper-head">
+    <h2>有限密度双色QCD中有限温度效应对胶子屏蔽质量与传播子的影响<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.36933v1" rel="noopener noreferrer">2612.36933v1</a>
+  </div>
+  <p class="original-title">Finite temperature effect on gluon screening masses and propagators in finite-density QC$_2$D</p>
+  <p class="meta"><strong>作者：</strong>Kei Iida、Etsuko Itou、Daiki Suenaga、Hideo Suganuma、Kei Tohme</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文利用格点模拟研究双色QCD（QC$_2$D）中胶子传播子与胶子屏蔽质量对夸克化学势（$\mu_q$）的依赖关系。此前两项采用不同格点作用量的格点研究给出了相互矛盾的结果：一项认为屏蔽质量几乎与$\mu_q$无关，另一项则报告电屏蔽质量随$\mu_q$增大而增加。为澄清这一分歧，本文采用单一格点作用量，在Landau规范下系统计算了$0 \le \mu_q/M_\pi \le 1.2$范围内、三个温度（$T\simeq39$、$103$和$124$~MeV）下的胶子传播子。结果表明，磁屏蔽质量对$\mu_q$不敏感，且仅弱依赖于$T$；相比之下，电屏蔽质量在最低温度下与$\mu_q$无关，而在两个较高温度下明显随$\mu_q$增大而增加。结合本文结果与文献中的后续进展，作者认为上述分歧源于有限温度效应：两种行为之间的分界似乎位于高密度下的退禁闭温度$T_d\simeq100$~MeV附近。这表明，电屏蔽质量的增加即使在高温密度区域也可作为禁闭与退禁闭的有用探针。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在双色QCD（QC$_2$D）中，胶子传播子与胶子屏蔽质量如何依赖于夸克化学势$\mu_q$，以及此前两项格点研究关于电屏蔽质量是否随$\mu_q$增加而相互矛盾的结果应如何解释。</p>
+    <h4>方法</h4><p>采用单一格点作用量进行格点模拟，在Landau规范下计算胶子传播子，覆盖$0 \le \mu_q/M_\pi \le 1.2$的化学势范围以及$T\simeq39$、$103$和$124$~MeV三个温度，并据此提取磁屏蔽质量与电屏蔽质量。</p>
+    <h4>主要发现</h4><p>磁屏蔽质量对$\mu_q$不敏感，且仅弱依赖于温度$T$；电屏蔽质量在最低温度（$T\simeq39$~MeV）下与$\mu_q$无关，而在两个较高温度（$T\simeq103$和$124$~MeV）下明显随$\mu_q$增大而增加。结合文献后续进展，作者认为先前结果的分歧源于有限温度效应，两种行为的分界似乎位于高密度退禁闭温度$T_d\simeq100$~MeV附近。</p>
+    <h4>局限与展望</h4><p>作者指出，电屏蔽质量的增加可作为禁闭与退禁闭的有用探针，包括在高密度区域。本文结果基于单一格点作用量与所考察的温度、化学势范围；分界位于$T_d\simeq100$~MeV附近属于结合文献的推断，其精确位置及在更宽参数范围内的适用性仍需进一步研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.37505v1">
+  <div class="paper-head">
+    <h2>从哈密顿量稳健估计能量本征值<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.37505v1" rel="noopener noreferrer">2612.37505v1</a>
+  </div>
+  <p class="original-title">Robust estimation of energy eigenvalues from the Hamiltonian</p>
+  <p class="meta"><strong>作者：</strong>Martí Rovira、Assumpta Parreño、Robert J. Perry</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>能量本征值的计算对于格点场论等数值方法而言仍是一项非平凡的任务。一种传统方法需要利用蒙特卡洛技术估计两点关联函数，但这类随机估计量通常在早期欧几里得时间存在激发态污染，并在大欧几里得时间出现指数级恶化的信噪比，从而给低能本征态信息的稳健提取带来困难。本文采用变分蒙特卡洛方法确定哈密顿量的低能本征值。低能本征态由神经量子态表示，后者为场论波泛函提供了灵活的变分参数化，并直接通过哈密顿量期望值进行优化。在该方法中，统计不确定度与激发态污染可以同时得到降低。此外，可直接由数值数据计算能量本征值位置的严格双侧界，从而保证所估计的能量不依赖于所选用的拟设。作者在一个可解场论中验证了该方法，其中某些两点关联函数表现出与量子色动力学（QCD）中所遇情形定性相似的激发态污染和信噪比问题。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何从哈密顿量稳健地提取低能能量本征值，以克服基于蒙特卡洛两点关联函数估计时出现的激发态污染和大欧几里得时间信噪比恶化问题。</p>
+    <h4>方法</h4><p>采用变分蒙特卡洛方法，以神经量子态表示低能本征态并对场论波泛函进行灵活变分参数化，直接通过哈密顿量期望值优化参数；同时由数值数据计算能量本征值位置的严格双侧界。</p>
+    <h4>主要发现</h4><p>该方法可同时降低统计不确定度与激发态污染；严格双侧界使能量估计不依赖于所选拟设；并在一个可解场论中得到验证，该场论中某些两点关联函数表现出与QCD定性相似的激发态污染和信噪比问题。</p>
+    <h4>局限与展望</h4><p>原文仅在可解场论中进行了验证，其在更复杂场论（如QCD）中的实际表现尚需进一步检验；可合理推断，将神经量子态变分蒙特卡洛方法与严格双侧界结合，可能为格点场论中低能谱的稳健提取提供一条可行途径。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.35624v1">
+  <div class="paper-head">
+    <h2>从格点自举法得到强子质量<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.35624v1" rel="noopener noreferrer">2612.35624v1</a>
+  </div>
+  <p class="original-title">Hadron masses from the lattice bootstrap</p>
+  <p class="meta"><strong>作者：</strong>Andrea Guerrieri、Alessio Miscioscia、Leonardo Rastelli</p>
+  <p class="meta"><strong>主分类：</strong>hep-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-th</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>我们表明，格点规范理论的谱可以从其哈密顿量 Schwinger-Dyson 方程得到界。一个假设的质量隙会对交换子的真空期望值施加正性条件；排除该假设即可在固定格距、无限体积、有限 $N$ 或直接在 $N=\infty$ 下给出质量的严格上界。同一方法还可估计衰变常数和三次强子耦合。在 &#x27;t Hooft 模型中，对最低四个介子的界接近精确的格点能级，并可外推至 &#x27;t Hooft 谱。我们还给出了大 $N$ 下伴随 QCD$_2$ 中最轻两个玻色子的界，并首次给出 $2+1$ 维大 $N$ 介子和胶球的结果。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何从格点规范理论的哈密顿量 Schwinger-Dyson 方程出发，对强子谱（质量）以及衰变常数和三次强子耦合给出严格界，并检验该方法在可解模型和更高维理论中的表现。</p>
+    <h4>方法</h4><p>利用假设质量隙所蕴含的交换子真空期望值正性条件，通过排除该假设得到固定格距、无限体积下有限 $N$ 或 $N=\infty$ 的质量严格上界；并将同一方法用于估计衰变常数与三次强子耦合。</p>
+    <h4>主要发现</h4><p>在 &#x27;t Hooft 模型中，最低四个介子的界接近精确格点能级并可外推至 &#x27;t Hooft 谱；给出了大 $N$ 伴随 QCD$_2$ 中最轻两个玻色子的界；并首次给出 $2+1$ 维大 $N$ 介子和胶球的结果。</p>
+    <h4>局限与展望</h4><p>原文结果主要体现为严格上界及初步数值结果；其局限与适用范围包括固定格距、无限体积以及有限 $N$ 或 $N=\infty$ 的设定。可合理推断的后续方向是进一步改进界并扩展到更多强子态与更高维理论，但原文未明确给出这些后续工作的具体结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.35678v1">
+  <div class="paper-head">
+    <h2>修改的Villain格点上二维半阿贝尔Cardy–Rabinovici模型中的单极子–希格斯相<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.35678v1" rel="noopener noreferrer">2612.35678v1</a>
+  </div>
+  <p class="original-title">Monopole-Higgs phase in a $2$d semi-Abelian Cardy--Rabinovici model on the modified Villain lattice</p>
+  <p class="meta"><strong>作者：</strong>Nagare Katayama、Yui Hayashi、Yuya Tanizaki</p>
+  <p class="meta"><strong>主分类：</strong>hep-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-th</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>Wilson–&#x27;t Hooft分类依据1-形式对称性刻画(3+1)维有能隙相。据此，某些带伴随物质的SU(4)规范理论应允许存在一种有能隙相，其中电磁荷W^2与H^2各自独立地退禁闭，本文称之为单极子–希格斯相。这种屏蔽模式超出了标准对偶超导图像，后者假定规范动力学已完全阿贝尔化，且电磁荷不能同时凝聚。为处理该问题，本文将二维Cardy–Rabinovici模型推广为具有S_{N=4}置换规范对称性的“半阿贝尔”模型。通过加入适当的中心对称相互作用，我们实现了单极子–希格斯相的二维对应物，并研究了序算符与无序算符，其中twist-vortex dressing起关键作用。我们给出了由twist vortices修饰的相应&#x27;t Hooft算符的修改Villain格点构造，并将经典真空构造推广至N=m^2（m为素数）。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在二维Cardy–Rabinovici模型的半阿贝尔推广中实现并刻画单极子–希格斯相，即W^2与H^2电磁荷独立退禁闭的屏蔽模式，并构造相应的&#x27;t Hooft算符。</p>
+    <h4>方法</h4><p>将二维Cardy–Rabinovici模型推广为具有S_{N=4}置换规范对称性的半阿贝尔模型；加入适当的中心对称相互作用；研究序算符与无序算符，并利用twist-vortex dressing；在修改的Villain格点上构造由twist vortices修饰的&#x27;t Hooft算符；将经典真空构造推广至N=m^2（m为素数）。</p>
+    <h4>主要发现</h4><p>原文明确报告：通过加入适当的中心对称相互作用，实现了单极子–希格斯相的二维对应物；twist-vortex dressing在序算符与无序算符的研究中起关键作用；给出了由twist vortices修饰的&#x27;t Hooft算符的修改Villain格点构造；并将经典真空构造推广至N=m^2（m为素数）。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限或后续方向。可合理推断，该二维半阿贝尔构造可为理解(3+1)维SU(4)规范理论中超出标准对偶超导图像的单极子–希格斯相提供格点层面的研究框架；但这一推断并非原文明确结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.35876v1">
+  <div class="paper-head">
+    <h2>QCD弦模型中的双重重味四夸克态<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.35876v1" rel="noopener noreferrer">2612.35876v1</a>
+  </div>
+  <p class="original-title">Doubly heavy tetraquarks in the QCD string model</p>
+  <p class="meta"><strong>作者：</strong>Alexey Nefediev</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文采用QCD弦模型研究量子数为$J^P=1^+$的双重重味紧致四夸克态。计算在格点计算所支持的双夸克-反双夸克图像下进行。研究发现，同位旋标量、非奇异双底四夸克态及其奇异伙伴位于相应双介子阈值以下约40-50 MeV处；其他紧致双重重味四夸克态则出现在双介子阈值以上。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在QCD弦模型框架下，量子数为$J^P=1^+$的双重重味紧致四夸克态相对于双介子阈值的能级位置如何。</p>
+    <h4>方法</h4><p>采用QCD弦模型，并在格点计算所支持的双夸克-反双夸克图像下进行计算。</p>
+    <h4>主要发现</h4><p>同位旋标量、非奇异双底四夸克态及其奇异伙伴位于相应双介子阈值以下约40-50 MeV；其他紧致双重重味四夸克态位于双介子阈值以上。</p>
+    <h4>局限与展望</h4><p>原文未讨论模型误差、参数依赖性或实验可观测性；这些方面可作为后续研究的方向，但需进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.35996v1">
+  <div class="paper-head">
+    <h2>紧致阿贝尔希格斯模型中的遍历性与量子资源<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.35996v1" rel="noopener noreferrer">2612.35996v1</a>
+  </div>
+  <p class="original-title">Ergodicity and quantum resources in the compact Abelian Higgs model</p>
+  <p class="meta"><strong>作者：</strong>Zane Ozzello</p>
+  <p class="meta"><strong>主分类：</strong>quant-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">quant-ph</span> <span class="tag">cond-mat.stat-mech</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>量子遍历性及其破缺通常出现在具有某种动力学约束的量子多体系统中。然而，像紧致阿贝尔希格斯模型这样哈密顿量中未内建动力学约束的模型，仍可随耦合参数变化表现出与满足本征态热化假设（ETH）及其破缺相一致的行为。本文使用称为概率泄漏（probability leakage）的量来追踪这一行为，该量衡量一个态在多大程度上属于某个指定特征，并借此观察在较低耦合极限下母键能值（parent bond energy values）对应的本征态如何混合。进一步，我们将泄漏的变化与全谱范围内二分纠缠形成典型 ETH 穹顶状特征的程度联系起来。随后，我们表明，以反平坦度（antiflatness）刻画、在全能谱上测量的非局域 magic 的相对降低，也可以与遍历性相关联，正如纠缠和概率泄漏一样。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究的问题是：在哈密顿量中未内建动力学约束的紧致阿贝尔希格斯模型中，随耦合参数变化是否仍可表现出与 ETH 及其破缺相一致的行为，以及概率泄漏、二分纠缠和非局域 magic（以反平坦度刻画）等量如何与遍历性相关联。</p>
+    <h4>方法</h4><p>采用概率泄漏衡量态属于指定特征的程度，追踪较低耦合极限下母键能值对应本征态的混合；将泄漏变化与全谱二分纠缠形成 ETH 穹顶状特征的程度相联系；并在全能谱上测量以反平坦度刻画的非局域 magic 的相对降低，考察其与遍历性的关联。</p>
+    <h4>主要发现</h4><p>原文明确支持：紧致阿贝尔希格斯模型虽无内建动力学约束，仍可随耦合参数变化表现出与满足 ETH 及其破缺相一致的行为；概率泄漏可用于观察较低耦合极限下母键能值对应本征态的混合；泄漏变化与二分纠缠在全谱上形成 ETH 穹顶状特征的程度相关；以反平坦度测量的非局域 magic 的相对降低也可与遍历性相关联，正如纠缠和概率泄漏一样。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限或后续方向。可合理推断：概率泄漏、二分纠缠与反平坦度所刻画的非局域 magic 可作为追踪此类模型遍历性及其破缺的互补指标；这些关联在其他耦合区间或其他无内建动力学约束模型中的适用性仍需进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.36064v1">
+  <div class="paper-head">
+    <h2>ππ散射奇异S波中不存在2 GeV四夸克态<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.36064v1" rel="noopener noreferrer">2612.36064v1</a>
+  </div>
+  <p class="original-title">There is no 2 GeV tetraquark in the exotic $S$-wave of $ππ$ scattering</p>
+  <p class="meta"><strong>作者：</strong>Gilberto Colangelo</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-lat</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文重新审视Guerrieri、Häring与Su基于S矩阵自举方法提出的论断，即ππ散射奇异S波中存在一个约2 GeV的共振态。通过将自举振幅与Roy方程表示进行比较，我们发现该极点的主要驱动因素是P波虚部在约1.4 GeV处出现的一个巨大且非物理的隆起，作者将其归因于ρ(1450)。这一隆起被实验所排除；其在自举框架中的出现可追溯至优化过程如何同时补偿高能区的不足——源于参数化在渐近行为上的非物理衰减——以及1 GeV以下S0波的不足。该补偿机制可通过Olsson求和规则理解：保持该求和规则平衡会同时产生非物理的ρ(1450)隆起，并将奇异S波拉向2 GeV附近的零点，从而产生所声称的共振。这表明所声称的四夸克态没有物理基础。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>Guerrieri、Häring与Su基于S矩阵自举方法声称ππ散射奇异S波中存在约2 GeV的共振（四夸克态），本文检验这一论断是否具有物理基础。</p>
+    <h4>方法</h4><p>将S矩阵自举振幅与Roy方程表示进行比较，分析极点产生的来源，并借助Olsson求和规则解释优化过程中的补偿机制。</p>
+    <h4>主要发现</h4><p>所声称极点的出现主要源于P波虚部在约1.4 GeV处一个被实验排除的非物理隆起（作者将其归因于ρ(1450)）；该隆起源于优化过程对高能区参数化非物理渐近衰减以及1 GeV以下S0波不足的补偿。Olsson求和规则表明，维持平衡会同时产生该非物理隆起并将奇异S波拉向2 GeV附近的零点，从而产生共振。因此，所声称的四夸克态没有物理基础。</p>
+    <h4>局限与展望</h4><p>本文的结论针对该特定自举分析及其所声称的2 GeV奇异S波共振；其分析提示，在S矩阵自举中需谨慎处理高能渐近行为与低能S0波约束，以避免优化过程产生非物理补偿。是否可将类似诊断推广至其他自举研究，需进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.36900v1">
+  <div class="paper-head">
+    <h2>基于软-共线手征微扰论的大反冲下 $B_{(s)}\to(\pi,K)$ 形状因子中的 $SU(3)$ 破缺<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.36900v1" rel="noopener noreferrer">2612.36900v1</a>
+  </div>
+  <p class="original-title">$SU(3)$ breaking in $B_{(s)}\to(π,K)$ form factors at large recoil from soft-collinear chiral perturbation theory</p>
+  <p class="meta"><strong>作者：</strong>Thorsten Feldmann、Jack Jenkins、Jaime del Palacio Lirola</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究大强子反冲下 ${B\to\pi}$、${B_s\to K}$ 与 ${B\to K}$ 形状因子中 $SU(3)$ 味对称性破缺的模式，采用作者近期为具有非局域部分子算符的 SCET-2 问题所发展的手征微扰论变体。工作在同位旋极限下进行，并在单圈阶确定各形状因子对轻夸克与奇异夸克质量的依赖，同时纳入由有限组次领头流在同一手征阶诱导的解析修正。在重夸克极限下，三个通道由两个手征极限贡献和三个独立的次领头项组合描述，即五个依赖反冲的函数，需由非微扰方法确定。总体而言，本文为在系统分析格点数据的框架下对所有所考虑形状因子进行手征与运动学外推提供了理论基础。文中还识别出不同夸克质量下形状因子之间对较少次领头项敏感的特定关系。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在大强子反冲下，${B\to\pi}$、${B_s\to K}$ 与 ${B\to K}$ 形状因子中的 $SU(3)$ 味对称性破缺呈现何种模式，以及如何用适用于非局域部分子算符的手征微扰论描述其轻、奇异夸克质量依赖。</p>
+    <h4>方法</h4><p>采用作者近期为 SCET-2 非局域部分子算符问题发展的手征微扰论变体，在同位旋极限下于单圈阶计算各形状因子对轻夸克和奇异夸克质量的依赖，并纳入有限组次领头流在同一手征阶诱导的解析修正；在重夸克极限下对三个通道进行参数化。</p>
+    <h4>主要发现</h4><p>在重夸克极限下，三个通道由两个手征极限贡献和三个独立的次领头项组合描述，共五个依赖反冲的函数，需非微扰确定；文中还识别出不同夸克质量下形状因子之间对较少次领头项敏感的特定关系。</p>
+    <h4>局限与展望</h4><p>本文为格点数据系统分析中的手征与运动学外推提供理论基础；五个反冲依赖函数需由非微扰方法确定，具体数值与格点拟合效果尚待后续工作检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.37677v1">
+  <div class="paper-head">
+    <h2>Quantum Fourier Transforms over Unitary Groups<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.37677v1" rel="noopener noreferrer">2612.37677v1</a>
+  </div>
+  <p class="original-title">Quantum Fourier Transforms over Unitary Groups</p>
+  <p class="meta"><strong>作者：</strong>Alexander Schmidhuber、Aram W. Harrow</p>
+  <p class="meta"><strong>主分类：</strong>quant-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">quant-ph</span> <span class="tag">cs.DS</span> <span class="tag">hep-lat</span></div>
+  <p class="warning">⚠ 中文生成失败，本条目需要人工检查。</p>
+  <section>
+    <h3>中文摘要</h3>
+    <p>Efficient implementations of the quantum Fourier transform are known almost exclusively for finite or abelian groups, yet most fundamental symmetry groups of physics, such as $SU(2)$ and $SO(3)$, are neither. In this work, we construct efficient quantum Fourier transforms over all unitary groups $U(d)$ and $SU(d)$. On the irreducible representations whose highest weights have entries bounded by a bandlimit $B$, our circuits implement the transform up to error $\varepsilon$ with $\mathrm{poly}(d,\log B,\log(1/\varepsilon))$ gates. Our construction is based on an efficient quantum Howe transform, which generalizes the Schur transform from qudits to bosonic modes. Building on the structure theory of Lie groups, we further extend our techniques to every compact Lie group, including the orthogonal, symplectic, and exceptional groups. As consequences, we obtain efficient circuits for Clebsch-Gordan transforms with symmetric powers, for the Jacobi, Hahn and Racah transforms with real parameters, and for spherical harmonic transforms in every dimension. We give two main applications. First, we generalize phase estimation from $U(1)$ to all unitary groups, and use it to obtain an efficient algorithm that learns an unknown unitary or isometry from a number of queries that is optimal in all parameters. Second, we use the transform to switch between the electric and the magnetic basis of a lattice gauge theory. This gives a simulation of $SU(N)$ gauge theories for all $N$, at a cost that is polynomial in $N$ and in the logarithm of the electric cutoff. Finally, we discuss the hidden subgroup problem over $SU(2)$.</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+    <h4>方法</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+    <h4>主要发现</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+    <h4>局限与展望</h4><p>本条目的中文生成失败，暂时保留英文信息，请人工检查。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-23 12:30 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>

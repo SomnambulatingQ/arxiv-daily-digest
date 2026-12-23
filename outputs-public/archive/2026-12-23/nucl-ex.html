@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv nucl-ex 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>nucl-ex · 核实验</h1>
+    <p class="lede">官方公告日：2026-12-23</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">2</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">1</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">1</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（1）</h3><ol class="toc-list"><li><a href="#paper-2612.36486v1">利用极化中子与极化La靶的透射测量研究p波共振的自旋关联</a> <small>2612.36486v1</small></li></ol><h3>交叉列表（1）</h3><ol class="toc-list"><li><a href="#paper-2612.37527v1">受控核聚变进展综述</a> <small>2612.37527v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.36486v1">
+  <div class="paper-head">
+    <h2>利用极化中子与极化La靶的透射测量研究p波共振的自旋关联<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.36486v1" rel="noopener noreferrer">2612.36486v1</a>
+  </div>
+  <p class="original-title">Spin correlation of the p-wave resonance in transmission measurements using polarized neutrons and a polarized La target</p>
+  <p class="meta"><strong>作者：</strong>S. Kawamura、S. Abe、K. Asai、S. Endo、V. Gudkov、S. Hayashi、L. Hebenstiel、I. Ide、M. Iinuma、K. Inoue、S. Ishimoto、Y. Iwashita、T. Iwata、W. Kambara、Y. Kawamura、S. Kawasaki、A. Kimura、M. Kitaguchi、R. Kobayashi、H. Kohri、S. Kudo、T. Matsushita、Y. Miyachi、T. Morikawa、Y. Murata、R. Nakabe、K. Ohishi、T. Oku、T. Okudaira、M. Okuizumi、H. M. Shimizu、K. Shimodaira、W. M. Snow、Y. Suto、S. Takada、R. Takahashi、Y. Tsuchikawa、N. Wada、Z. L. Wang、T. Yamaguchi</p>
+  <p class="meta"><strong>主分类：</strong>nucl-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>在日本质子加速器研究复合体（J-PARC）上，使用极化超热中子束和通过静态核极化方法极化的金属La靶开展了中子透射测量。研究针对^{139}La+n体系中0.75 eV处的p波共振，该共振处已观测到较大的宇称破坏效应，测量了其自旋相关截面。该共振处的自旋相关截面由三项贡献组成：与\boldsymbolσ·\hat{\boldsymbol{k}}_n相关的螺旋度依赖贡献、与\boldsymbolσ·\hat{\boldsymbol{I}}相关的中子-核自旋-自旋贡献，以及与中子自旋和沿中子动量方向投影的核自旋之间关联(\boldsymbolσ·\hat{\boldsymbol{k}}_n)(\hat{\boldsymbol{k}}_n·\hat{\boldsymbol{I}})相关的贡献。结合此前测得的螺旋度依赖贡献和自旋-自旋贡献，首次提取了该p波共振处与(\boldsymbolσ·\hat{\boldsymbol{k}}_n)(\hat{\boldsymbol{k}}_n·\hat{\boldsymbol{I}})关联相关的截面，得到1.68±0.38 b。此外，\boldsymbolσ·\hat{\boldsymbol{I}}关联截面与(\boldsymbolσ·\hat{\boldsymbol{k}}_n)(\hat{\boldsymbol{k}}_n·\hat{\boldsymbol{I}})关联截面之和，与采用此前研究确定的该p波共振中子部分宽度所给出的s-p混合模型预言一致。该工作为评估未来在该复合核体系中搜寻时间反演不变性破坏效应时的系统不确定度提供了重要基础。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在^{139}La+n体系0.75 eV的p波共振处，如何分离并确定自旋相关截面的各项贡献，特别是与(\boldsymbolσ·\hat{\boldsymbol{k}}_n)(\hat{\boldsymbol{k}}_n·\hat{\boldsymbol{I}})关联相关的截面，并检验其与s-p混合模型预言的一致性。</p>
+    <h4>方法</h4><p>在J-PARC使用极化超热中子束与经静态核极化方法极化的金属La靶进行中子透射测量，测量该p波共振处的自旋相关截面；在扣除此前已测得的螺旋度依赖贡献和自旋-自旋贡献后，提取(\boldsymbolσ·\hat{\boldsymbol{k}}_n)(\hat{\boldsymbol{k}}_n·\hat{\boldsymbol{I}})关联截面，并与采用此前确定的p波共振中子部分宽度的s-p混合模型预言进行比较。</p>
+    <h4>主要发现</h4><p>首次提取了该p波共振处与(\boldsymbolσ·\hat{\boldsymbol{k}}_n)(\hat{\boldsymbol{k}}_n·\hat{\boldsymbol{I}})关联相关的截面，结果为1.68±0.38 b；\boldsymbolσ·\hat{\boldsymbol{I}}关联截面与(\boldsymbolσ·\hat{\boldsymbol{k}}_n)(\hat{\boldsymbol{k}}_n·\hat{\boldsymbol{I}})关联截面之和与s-p混合模型预言一致。</p>
+    <h4>局限与展望</h4><p>该工作可为未来在该复合核体系中搜寻时间反演不变性破坏效应时评估系统不确定度提供基础；其结论受限于所研究的特定共振及此前已测贡献的输入，后续可合理推断的方向包括进一步降低相关系统不确定度并拓展至时间反演不变性破坏效应的实验检验。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.37527v1">
+  <div class="paper-head">
+    <h2>受控核聚变进展综述<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.37527v1" rel="noopener noreferrer">2612.37527v1</a>
+  </div>
+  <p class="original-title">Review on advances in controlled nuclear fusion</p>
+  <p class="meta"><strong>作者：</strong>Gabriel Cancho-Pérez、Gabriel Pérez-Callejo</p>
+  <p class="meta"><strong>主分类：</strong>physics.plasm-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.plasm-ph</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>随着各国和社会为维持发展与福祉而对能源需求不断增加，聚变能被视为满足这一增长需求的终极方案，并可作为不可再生资源的环境友好型替代。自20世纪50年代以来，实现受控核聚变的兴趣持续上升，但尚未达到其作为能源可行且具备商业实用性的阶段。在此背景下，本文对受控核聚变进行了全面且多学科的综述，内容涵盖基本物理原理、主要约束途径、反应堆概念与未来前景。文章特别注重为初入该领域者提供清晰框架，同时讨论聚变研究者较少涉及但值得关注的主题，如聚变-裂变混合概念与新兴技术进步。全文还考察了塑造受控核聚变发展的社会、经济与政治背景，以及其未来商业化可能带来的社会影响。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>受控核聚变的基本物理原理、主要约束途径、反应堆概念与未来前景如何，以及其发展所处的社会、经济与政治背景和未来商业化的潜在社会影响是什么。</p>
+    <h4>方法</h4><p>采用多学科综述方法，系统梳理受控核聚变从基础物理原理到反应堆概念与未来前景的相关内容，并纳入聚变-裂变混合概念、新兴技术进步及社会、经济与政治背景的讨论。</p>
+    <h4>主要发现</h4><p>自20世纪50年代以来，实现受控核聚变的兴趣持续上升，但尚未达到作为能源可行且具备商业实用性的阶段；聚变能被视为满足不断增长的能源需求并替代不可再生资源的环境友好型方案。</p>
+    <h4>局限与展望</h4><p>原文未给出具体技术路线或时间表；可合理推断，后续研究需继续推进约束途径与反应堆概念的发展，并关注新兴技术进步及商业化相关的社会、经济与政治因素。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-23 12:30 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>
