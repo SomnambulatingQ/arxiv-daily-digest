@@ -214,7 +214,7 @@ def render_page(
         rows = []
         for p in groups[cat]:
             t = cn_titles.get(p["id"]) or p["title"]
-            rows.append(f"· {esc(t)} <small>{esc(p['id'])}</small>")
+            rows.append(f"· {esc(t)}")
         blocks.append(
             f'<p><b>{esc(cat)}（{len(groups[cat])}）</b><br>' + "<br>".join(rows) + "</p>"
         )
@@ -312,6 +312,9 @@ def main() -> int:
     print("content chars:", len(content), flush=True)
     if len(content) >= 20000:
         raise RuntimeError(f"content too long for PushPlus: {len(content)}")
+    print("=====CONTENT_START=====", flush=True)
+    print(content, flush=True)
+    print("=====CONTENT_END=====", flush=True)
     title = f"【整arXiv·新样式预览】{date} · {len(papers)} 篇"
     if args.dry_run:
         return 0
