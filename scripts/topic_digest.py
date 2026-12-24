@@ -205,19 +205,183 @@ def classify(
     return verdicts
 
 
-def build_content(matches: list[dict[str, Any]], date: str) -> str:
-    rows = []
-    for paper in matches:
-        title = paper.get("cn_title") or paper["title"]
-        reason = paper.get("reason") or ""
-        link = f"https://arxiv.org/abs/{paper['id']}"
-        rows.append(
-            '<p style="margin:14px 0;line-height:1.5;">'
-            f'<a href="{link}" style="font-weight:600;text-decoration:none;">{title}</a>'
-            f'<br><span style="color:#666;font-size:14px;">'
-            f"{paper['id']} · {paper['primary_category']} · {reason}</span></p>"
+DETAIL_SYSTEM = "你是高能物理文献编辑，写中文论文解读，口语但准确。只输出 JSON。"
+
+DSE_CSS = """<style>
+.dse-inline { display:inline-block; vertical-align:baseline; }
+.dse-inline > summary { display:inline-block; cursor:pointer; list-style:none; color:#2459a6; font-weight:700; text-decoration:underline dotted; }
+.dse-inline > summary::-webkit-details-marker { display:none; }
+.dse-inline[open] > summary::before { content:""; position:fixed; left:0; top:0; right:0; bottom:0; z-index:99998; background:rgba(0,0,0,.30); }
+.dse-overlay { position:fixed; left:50%; top:45%; transform:translate(-50%,-50%); width:82%; max-width:320px; z-index:99999; background:#ffffff; color:#111111; border-radius:14px; padding:16px 18px; box-shadow:0 10px 50px rgba(0,0,0,.45); font-size:15px; line-height:1.7; text-align:left; }
+.dse-fold { margin:16px 0; padding:2px 14px; border:1px solid #d8e2f0; border-radius:8px; background:#f7faff; }
+.dse-fold > summary { font-weight:700; color:#2459a6; font-size:16px; padding:8px 0; cursor:pointer; list-style:none; }
+.dse-fold > summary::-webkit-details-marker { display:none; }
+.dse-fold p { font-size:14px; line-height:1.9; margin:6px 0; }
+</style>"""
+
+P_STYLE = 'style="font-size:16px;line-height:1.9;margin:10px 0;word-break:normal;"'
+
+
+def esc(value: Any) -> str:
+    import html
+
+    return html.escape(str(value or ""), quote=True)
+
+
+def build_detail(
+    client: Any, provider: str, model: str, paper: dict[str, Any], cn_title: str
+) -> dict[str, Any]:
+    user = (
+        "下面是一篇 arXiv 论文：\n"
+        f"标题: {paper['title']}\n"
+        f"分类: {', '.join(paper['categories'])}\n"
+        f"摘要:\n{paper['abstract']}\n\n"
+        "请写一份给做 DSE / 非微扰 QCD 的同行看的「详解」，简体中文、稍微口语、严谨、不要编造。返回 JSON：\n"
+        '{"one_liner": "一句话（≤45字）说这篇做了什么/发现了什么",\n'
+        ' "paragraphs": ["…","…","…"],\n'
+        ' "symbols": [{"symbol": "C_BS", "meaning": "…"}],\n'
+        ' "background": ["…"]}\n'
+        "要求：\n"
+        "- paragraphs 写 3–4 段，每段 60–130 字：先讲在问什么（问题/背景），再讲怎么做，然后讲看到的结果，最后讲意义或局限。像跟同事讲话，别用“该文”。\n"
+        "- symbols：列 3–8 条正文里出现的符号、缩写或术语，symbol 用纯文本写法（如 C_BS、χ_BS、DSE），meaning ≤40 字。\n"
+        "- background：2–4 条这个方向的基础知识/名词解释（每条 ≤80 字），不要重复符号小抄。\n"
+        "- 只用纯文本和普通 Unicode 符号，不要用 Markdown，不要用 LaTeX 的 $ 或反斜杠。\n"
+        "- 所有数字、结论必须来自上面的摘要；没有的不要补。"
+    )
+    arguments: dict[str, Any] = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": DETAIL_SYSTEM},
+            {"role": "user", "content": user},
+        ],
+        "response_format": {"type": "json_object"},
+        "temperature": 0.2,
+        "max_tokens": 2000,
+    }
+    if provider.lower() == "deepseek":
+        arguments["extra_body"] = {"thinking": {"type": "disabled"}}
+    response = client.chat.completions.create(**arguments)
+    content = response.choices[0].message.content
+    if not content:
+        raise ValueError("empty detail response")
+    data = digest.parse_model_json(content)
+    if not isinstance(data, dict):
+        raise ValueError("detail response is not a JSON object")
+    return data
+
+
+def _popup(symbol: str, meaning: str) -> str:
+    return (
+        f'<details class="dse-inline"><summary>{esc(symbol)}</summary>'
+        '<div class="dse-overlay">'
+        f'<p style="margin:0 0 4px;"><b>{esc(symbol)}</b></p>'
+        f'<p style="margin:0;">{esc(meaning)}</p>'
+        "</div></details>"
+    )
+
+
+def _paragraph_with_popups(text: str, symbols: list[Any], used: set[str]) -> str:
+    candidates: list[tuple[int, str, str]] = []
+    for item in symbols or []:
+        if not isinstance(item, dict):
+            continue
+        sym = str(item.get("symbol", "")).strip()
+        meaning = str(item.get("meaning", "")).strip()
+        if not sym or sym in used:
+            continue
+        idx = text.find(sym)
+        if idx < 0:
+            continue
+        candidates.append((idx, sym, meaning))
+    candidates.sort(key=lambda x: (x[0], -len(x[1])))
+    chosen: list[tuple[int, str, str]] = []
+    pos = 0
+    for idx, sym, meaning in candidates:
+        if idx < pos:
+            continue
+        chosen.append((idx, sym, meaning))
+        pos = idx + len(sym)
+    if not chosen:
+        return esc(text)
+    out: list[str] = []
+    pos = 0
+    for idx, sym, meaning in chosen:
+        out.append(esc(text[pos:idx]))
+        out.append(_popup(sym, meaning))
+        used.add(sym)
+        pos = idx + len(sym)
+    out.append(esc(text[pos:]))
+    return "".join(out)
+
+
+def render_article(paper: dict[str, Any], detail: dict[str, Any], cn_title: str, date: str) -> str:
+    pid = paper["id"]
+    out: list[str] = []
+    out.append(
+        f'<p style="color:#888;font-size:13px;margin:0 0 6px;">{esc(date)} · {esc(paper["primary_category"])} · arXiv:{esc(pid)}</p>'
+    )
+    out.append(
+        f'<p style="font-size:19px;font-weight:700;line-height:1.45;margin:0 0 4px;"><a href="https://arxiv.org/abs/{esc(pid)}" style="color:#2459a6;text-decoration:none;">{esc(cn_title or paper["title"])}</a></p>'
+    )
+    authors = paper.get("authors") or []
+    if authors:
+        author_text = ", ".join(str(a) for a in authors[:8])
+        if len(authors) > 8:
+            author_text += " et al."
+        out.append(f'<p style="color:#666;font-size:13px;margin:0 0 12px;">{esc(author_text)}</p>')
+
+    one = str(detail.get("one_liner", "") or "").strip()
+    if one:
+        out.append(
+            f'<p style="font-size:15px;line-height:1.9;margin:10px 0;padding:8px 12px;background:#eef4fd;border-radius:8px;"><b>一句话</b>：{esc(one)}</p>'
         )
-    return f"<p>官方公告日：{date}，命中 {len(matches)} 篇。</p>" + "".join(rows)
+    symbols = detail.get("symbols") or []
+    if symbols:
+        out.append(
+            '<p style="color:#999;font-size:12px;margin:0 0 10px;">（蓝色点下划线的符号可以点，会弹出解释）</p>'
+        )
+
+    used: set[str] = set()
+    paragraphs = [str(p).strip() for p in (detail.get("paragraphs") or []) if str(p).strip()]
+    for i, para in enumerate(paragraphs):
+        out.append(f"<p {P_STYLE}>{_paragraph_with_popups(para, symbols, used)}</p>")
+
+    rows = []
+    for item in symbols:
+        if isinstance(item, dict) and item.get("symbol"):
+            rows.append(f'{esc(item.get("symbol"))}：{esc(item.get("meaning", ""))}')
+    if rows:
+        out.append(
+            '<details class="dse-fold"><summary>▸ 符号小抄（点开）</summary>'
+            f'<p>{"<br>".join(rows)}</p></details>'
+        )
+    background = [str(x).strip() for x in (detail.get("background") or []) if str(x).strip()]
+    if background:
+        out.append(
+            '<details class="dse-fold"><summary>▸ 背景知识（点开）</summary>'
+            + "".join(f"<p>{esc(x)}</p>" for x in background)
+            + "</details>"
+        )
+    out.append(
+        f'<p style="text-align:center;margin:16px 0 0;"><a href="https://arxiv.org/abs/{esc(pid)}" style="color:#2459a6;">→ 看原文 arXiv:{esc(pid)}</a></p>'
+    )
+    return "\n".join(out)
+
+
+def build_content(matches: list[dict[str, Any]], date: str) -> str:
+    parts: list[str] = [DSE_CSS]
+    for i, match in enumerate(matches):
+        if i > 0:
+            parts.append('<p style="text-align:center;color:#bbbbbb;margin:26px 0 8px;">· · ·</p>')
+        parts.append(
+            render_article(
+                match["paper"],
+                match["detail"],
+                match.get("cn_title", ""),
+                date,
+            )
+        )
+    return "\n".join(parts)
 
 
 def send_pushplus(title: str, content: str) -> None:
@@ -265,23 +429,8 @@ def main() -> int:
     verdicts = classify(client, provider, model, candidates)
     titles = load_chinese_titles()
 
-    matches = []
-    for paper in candidates:
-        verdict = verdicts.get(paper["id"])
-        if not verdict or not verdict["relevant"]:
-            continue
-        matches.append(
-            {
-                "id": paper["id"],
-                "title": paper["title"],
-                "cn_title": titles.get(paper["id"], ""),
-                "primary_category": paper["primary_category"],
-                "reason": verdict["reason"],
-                "terms": paper["_terms"],
-            }
-        )
-
-    print(f"relevant={len(matches)}/{len(candidates)}", flush=True)
+    matched = [p for p in candidates if verdicts.get(p["id"], {}).get("relevant")]
+    print(f"relevant={len(matched)}/{len(candidates)}", flush=True)
     print("=== all verdicts ===", flush=True)
     for paper in candidates:
         verdict = verdicts.get(paper["id"], {"relevant": None, "reason": "no verdict"})
@@ -292,10 +441,67 @@ def main() -> int:
             flush=True,
         )
 
+    if not matched:
+        RUNTIME_FILE.parent.mkdir(parents=True, exist_ok=True)
+        RUNTIME_FILE.write_text(
+            json.dumps(
+                {"date": date, "total": total, "candidates": len(candidates), "matches": []},
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        print("nothing relevant today; no push")
+        return 0
+
+    try:
+        digest.enrich_metadata(digest.ArxivClient(digest.env_text("ARXIV_CONTACT")), matched)
+    except Exception as exc:  # noqa: BLE001
+        print(f"warning: metadata enrich failed: {type(exc).__name__}: {exc}", file=sys.stderr)
+
+    details: list[dict[str, Any]] = []
+    for paper in matched:
+        print(f"detail for {paper['id']}", flush=True)
+        try:
+            detail = build_detail(client, provider, model, paper, titles.get(paper["id"], ""))
+        except Exception as exc:  # noqa: BLE001
+            print(
+                f"warning: detail failed for {paper['id']}: {type(exc).__name__}: {exc}",
+                file=sys.stderr,
+            )
+            detail = {
+                "one_liner": verdicts.get(paper["id"], {}).get("reason", ""),
+                "paragraphs": [],
+                "symbols": [],
+                "background": [],
+            }
+        details.append(detail)
+        print("  one_liner:", str(detail.get("one_liner", ""))[:80], flush=True)
+
+    entries = [
+        {"paper": paper, "detail": detail, "cn_title": titles.get(paper["id"], "")}
+        for paper, detail in zip(matched, details)
+    ]
+
     RUNTIME_FILE.parent.mkdir(parents=True, exist_ok=True)
     RUNTIME_FILE.write_text(
         json.dumps(
-            {"date": date, "total": total, "candidates": len(candidates), "matches": matches},
+            {
+                "date": date,
+                "total": total,
+                "candidates": len(candidates),
+                "matches": [
+                    {
+                        "id": paper["id"],
+                        "cn_title": titles.get(paper["id"], ""),
+                        "primary_category": paper["primary_category"],
+                        "reason": verdicts[paper["id"]].get("reason", ""),
+                    }
+                    for paper in matched
+                ],
+                "details": details,
+            },
             ensure_ascii=False,
             indent=2,
         )
@@ -303,12 +509,28 @@ def main() -> int:
         encoding="utf-8",
     )
 
-    if not matches:
-        print("nothing relevant today; no push")
-        return 0
+    content = build_content(entries, date)
+    print("content chars:", len(content), flush=True)
+    if len(content) >= 20000:
+        for detail in details:
+            detail["background"] = []
+        content = build_content(entries, date)
+        print("trimmed background ->", len(content), flush=True)
+    if len(content) >= 20000:
+        for detail in details:
+            detail["symbols"] = []
+        content = build_content(entries, date)
+        print("trimmed symbols ->", len(content), flush=True)
+    while len(entries) > 1 and len(content) >= 20000:
+        entries.pop()
+        details.pop()
+        matched.pop()
+        content = build_content(entries, date)
+        print("dropped last article ->", len(entries), len(content), flush=True)
+    if len(content) >= 20000:
+        raise RuntimeError(f"content too long for PushPlus: {len(content)}")
 
-    title = f"{TOPIC_TITLE}{date} · {len(matches)} 篇"
-    content = build_content(matches, date)
+    title = f"{TOPIC_TITLE}{date} · {len(matched)} 篇"
     if arguments.dry_run or arguments.no_push:
         print("dry run, not sending")
         print(content[:1500])
