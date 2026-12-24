@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv hep-ex 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>hep-ex · 高能实验</h1>
+    <p class="lede">官方公告日：2026-12-24</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">20</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">4</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">16</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（4）</h3><ol class="toc-list"><li><a href="#paper-2612.38083v1">ATLAS实验利用2022、2023和2024年LHC采集的√s=13.6 TeV pp对撞数据对缪子测量性能的研究</a> <small>2612.38083v1</small></li><li><a href="#paper-2612.38667v1">LHCb Upgrade I 探测器在 Run 3 中的性能</a> <small>2612.38667v1</small></li><li><a href="#paper-2612.38669v1">RELICS实验通过电子反冲对新物理的预期灵敏度</a> <small>2612.38669v1</small></li><li><a href="#paper-2612.38812v1">衰变 $B_s^0 \rightarrow \phi\phi$ 中三重积不对称性的精确测量</a> <small>2612.38812v1</small></li></ol><h3>交叉列表（16）</h3><ol class="toc-list"><li><a href="#paper-2612.37784v1">夸克Sivers函数与Qiu-Sterman函数的两圈演化</a> <small>2612.37784v1</small></li><li><a href="#paper-2612.37817v1">通过W玻色子质量测量揭示超出标准模型的新物理</a> <small>2612.37817v1</small></li><li><a href="#paper-2612.37976v1">通过强子对撞机上的单光子产生观测Delbrück散射</a> <small>2612.37976v1</small></li><li><a href="#paper-2612.38311v1">光前夸克模型中Σ⁰→Λ电磁跃迁形状因子</a> <small>2612.38311v1</small></li><li><a href="#paper-2612.38573v1">在能量前沿与强度前沿探测上味门户暗QCD</a> <small>2612.38573v1</small></li><li><a href="#paper-2612.38623v1">在含复单态标量与矢量类夸克模型中，$t\bar t$ 阈值附近顶夸克的赝标量耦合</a> <small>2612.38623v1</small></li><li><a href="#paper-2612.38741v1">MadGraph中GPU内核拆分进展概述</a> <small>2612.38741v1</small></li><li><a href="#paper-2612.38837v1">智能PQCD Copilot：用于独占重强子计算的AI智能体</a> <small>2612.38837v1</small></li><li><a href="#paper-2612.38875v1">基于光锥求和规则的双重重子与单重重子及重介子强耦合常数</a> <small>2612.38875v1</small></li><li><a href="#paper-2612.38980v1">无需迭代的同时参数估计与无分箱展开</a> <small>2612.38980v1</small></li><li><a href="#paper-2612.39331v1">通过Matchbox与MadGraph将BSM UFO模型自动集成到Herwig 7</a> <small>2612.39331v1</small></li><li><a href="#paper-2612.39354v1">类轴子粒子与赝标量介子现象学：混合、衰变与散射振幅</a> <small>2612.39354v1</small></li><li><a href="#paper-2612.39423v1">PHENIX 在 √s_NN = 200 GeV Au+Au 碰撞中的双 K 介子飞秒关联测量</a> <small>2612.39423v1</small></li><li><a href="#paper-2612.39445v1">D*DK 三体系统的研究</a> <small>2612.39445v1</small></li><li><a href="#paper-2612.39617v1">光子到π介子跃迁形状因子与深度虚康普顿散射的三圈QCD预言</a> <small>2612.39617v1</small></li><li><a href="#paper-2612.39643v1">基于重加权对抗网络的全相空间展开</a> <small>2612.39643v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.38083v1">
+  <div class="paper-head">
+    <h2>ATLAS实验利用2022、2023和2024年LHC采集的√s=13.6 TeV pp对撞数据对缪子测量性能的研究<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.38083v1" rel="noopener noreferrer">2612.38083v1</a>
+  </div>
+  <p class="original-title">Muon measurement performance of the ATLAS experiment with $\sqrt{s}=13.6$ TeV $pp$ collisions collected in 2022, 2023, and 2024 at the LHC</p>
+  <p class="meta"><strong>作者：</strong>ATLAS Collaboration</p>
+  <p class="meta"><strong>主分类：</strong>hep-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文介绍了ATLAS实验在Run 3期间利用LHC于2022年至2024年采集的√s=13.6 TeV pp对撞数据所获得的缪子测量性能，对应积分亮度为166 fb⁻¹。利用J/ψ→μ⁺μ⁻和Z→μ⁺μ⁻事例测量了缪子重建、鉴别和隔离效率，并利用相同共振态确定缪子测量的动量标度和分辨率。尽管Run 3的运行条件更具挑战性，整体缪子性能与Run 2期间所达到的水平大体相当。利用Z→μ⁺μ⁻事例，在p_T≥15 GeV时缪子重建和鉴别效率的测量精度达到千分之几；利用J/ψ→μ⁺μ⁻事例，在较低横动量处的不确定度为百分量级。在大部分运动学相空间内，利用Z→μ⁺μ⁻（J/ψ→μ⁺μ⁻）事例确定的单缪子动量标度和分辨率的精度分别约为0.1%（0.2%）和4%（5%）。文中还导出了数据与模拟之间的修正因子，以确保蒙特卡罗样本能够准确描述缪子性能。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在Run 3更具挑战性的运行条件下，ATLAS实验的缪子重建、鉴别、隔离效率以及动量标度和分辨率性能如何，是否与Run 2相当。</p>
+    <h4>方法</h4><p>利用2022年至2024年LHC采集的√s=13.6 TeV pp对撞数据（积分亮度166 fb⁻¹），以J/ψ→μ⁺μ⁻和Z→μ⁺μ⁻共振态事例测量缪子重建、鉴别和隔离效率，并确定动量标度和分辨率；同时导出数据与模拟之间的修正因子。</p>
+    <h4>主要发现</h4><p>整体缪子性能与Run 2大体相当。利用Z→μ⁺μ⁻事例，在p_T≥15 GeV时重建和鉴别效率的测量精度为千分之几；利用J/ψ→μ⁺μ⁻事例，在较低横动量处的不确定度为百分量级。在大部分运动学相空间内，利用Z→μ⁺μ⁻（J/ψ→μ⁺μ⁻）事例确定的单缪子动量标度和分辨率精度分别约为0.1%（0.2%）和4%（5%）。</p>
+    <h4>局限与展望</h4><p>摘要未讨论具体局限或后续工作；可合理推断，所导出的数据与模拟修正因子将用于改进蒙特卡罗样本对缪子性能的描述，而测量精度在低横动量区域受限于J/ψ→μ⁺μ⁻事例的统计量，后续可随数据量增加而进一步改善。</p>
+  </section>
+</article><article class="paper" id="paper-2612.38667v1">
+  <div class="paper-head">
+    <h2>LHCb Upgrade I 探测器在 Run 3 中的性能<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.38667v1" rel="noopener noreferrer">2612.38667v1</a>
+  </div>
+  <p class="original-title">Performance of the LHCb Upgrade I detector in Run 3</p>
+  <p class="meta"><strong>作者：</strong>LHCb collaboration、R. Aaij、M. Abdelfatah、A. S. W. Abdelmotteleb、C. Abellan Beteta、F. Abudinén、T. Ackernley、A. A. Adefisoye、B. Adeva、M. Adinolfi、P. Adlarson、C. Agapopoulou、L. Ahrens、C. A. Aidala、S. Akar、K. Akiba、H. Al Saleh、P. Albicocco、J. Albrecht、R. Aleksiejunas、F. Alessio、P. Alvarez Cartelle、A. A. Alves、S. Amato、Y. Amhis、Z. Amos、L. An、L. Anderlini、P. Andreola、M. Andreotti、S. Andres Estrada、A. Anelli、C. Arata、F. Archilli、Z. Areg、M. Argenton、S. Arguedas Cuendis、L. Arnone、M. Artuso、E. Aslanides、R. Ataíde Da Silva、M. Atzeni、B. Audurier、J. A. Authier、D. Bacher、I. Bachiller Perea、S. Bachmann、J. J. Back、M. Bai、Z. Bai、V. Balagura、A. Balboni、W. Baldini、L. Balzani、H. Bao、J. Baptista de Souza Leite、C. Barbero Pretel、I. R. Barbosa、W. Barker、R. J. Barlow、M. Barnyakov、S. Baron、S. Barsuk、W. Barter、J. Bartz、S. Bashir、B. Batsukh、P. B. Battista、A. Bavarchee、A. Bay、A. Beck、M. Becker、F. Bedeschi、I. B. Bediaga、N. A. Behling、S. Belin、A. Bellavista、I. Belyaev、G. Bencivenni、E. Ben-Haim、J. L. M. Berkey、R. Bernet、A. Bertolin、L. Bertsch、F. Betti、J. Bex、O. Bezshyyko、S. Bhattacharya、M. S. Bieker、N. V. Biesuz、A. Biolchini、M. Birch、F. C. R. Bishop、A. Bitadze、A. Bizzeti、F. Blanc、J. E. Blank、S. Blusk、J. A. Boelhauve、O. Boente Garcia、T. Boettcher、A. Bohare、C. Bolognani、R. B. Bonacci、A. Bordelius、F. Borgato、S. Borghi、M. Borsato、E. Bottalico、M. Bovill、T. J. V. Bowcock、A. Boyer、C. Bozzi、J. D. Brandenburg、A. Brea Rodriguez、N. Breer、C. Breitfeld、J. Brodzicka、J. Brown、E. Buchanan、M. Burgos Marcos、C. Burr、E. Butera、C. Buti、J. S. Butter、W. Byczynski、S. Cadeddu、H. Cai、Y. Cai、Y. Cai、A. Caillet、R. Calabrese、L. Calefice、M. Calvi、M. Calvo Gomez、P. Camargo Magalhaes、J. I. Cambon Bouzas、P. Campana、A. Campomagnani、A. C. Campos、A. F. Campoverde Quezada、Y. Cao、S. Capelli、M. Caporale、L. Capriotti、R. Caravaca-Mora、A. Carbone、L. Carcedo Salgado、R. Cardinale、A. Cardini、P. Carniti、M. Carou Laino、L. Carus、R. Caspary、G. Casse、M. Cattaneo、G. Cavallero、V. Cavallini、S. Celani、I. Celestino、S. Cesare、A. J. Chadwick、M. Charles、Ph. Charpentier、E. Chatzianagnostou、R. Cheaib、M. Chefdeville、C. Chen、J. Chen、S. Chen、Z. Chen、A. Chen Hu、M. Cherif、S. Chernyshenko、X. Chiotopoulos、G. Chizhik、V. Chobanova、A. Christakakis、M. Chrzaszcz、Y. Chu、V. Chulikov、P. Ciambrone、X. Cid Vidal、P. Cifra、P. E. L. Clarke、M. Clemencic、H. V. Cliff、J. Closier、C. Cocha Toapaxi、V. Coco、A. Codovini、C. S. Codovini、J. Cogan、E. Cogneras、L. Cojocariu、S. Collaviti、P. Collins、T. Colombo、M. Colonna、A. Comerma-Montells、L. Congedo、J. Connaughton、A. Contu、N. Cooke、A. Corallo、G. Cordova、C. Coronel、I. Corredoira、A. Correia、G. Corti、G. C. Costantino、C. Cotirlan、J. Cottee Meldrum、B. Couturier、D. C. Craik、N. Crepet、M. Cruz Torres、M. Cubero Campos、E. Curras Rivera、R. Currie、C. L. Da Silva、X. Dai、J. Dalseno、C. D&#x27;Ambrosio、G. Darze、A. Davidson、O. De Aguiar Francisco、C. De Angelis、F. De Benedetti、J. de Boer、K. De Bruyn、S. De Capua、M. De Cian、U. De Freitas Carneiro Da Graca、F. De Gregorio、E. De Lucia、J. M. De Miranda、L. De Paula、A. De Robertis、E. De Santis、M. De Serio、P. De Simone、F. De Vellis、J. A. de Vries、F. Debernardis、D. Decamp、S. Dekkers、L. Del Buono、B. Demaire-Lepape、J. Deng、O. Deschamps、F. Dettori、B. Dey、A. Di Canto、P. Di Nezza、S. Ding、Y. Ding、L. Dittmann、J. F. Diverchy、A. D. Docheva、A. Doheny、C. Dong、F. Dordei、J. Dorta Moreno、A. C. dos Reis、J. Dos Santos Oliveira、A. D. Dowling、L. Dreyfus、W. Duan、N. Duc、P. Duda、L. Dufour、V. Duk、P. Durante、M. M. Duras、J. M. Durham、K. Duwe、A. Dziurda、S. Easo、E. Eckstein、U. Egede、S. Eisenhardt、E. Ejopu、L. Eklund、M. Elashri、D. Elizondo Blanco、J. Ellbracht、S. Ely、A. Ene、T. Evans、F. Fabiano、S. Faghih、L. N. Falcao、B. Fang、R. Fantechi、L. Fantini、M. Faria、K. Farmer、F. Fassin、D. Fazzini、F. Feldbauer、L. Felkowski、C. Feng、M. Feng、A. Fernandez Casani、M. Fernandez Gomez、B. Fernandez Rodino、J. Fernandez-John、A. D. Fernez、F. Ferrari、F. Ferreira Rodrigues、R. A. Fini、R. Fiorenza、M. Fiorini、M. Firlej、D. S. Fitzgerald、C. Fitzpatrick、T. Fiutowski、F. Fleuret、A. Fomin、M. Fontana、M. Fontes Vaz、L. A. Foreman、R. Forty、D. Foulds-Holt、V. Franco Lima、M. Franco Sevilla、M. Frank、E. Franzoso、G. Frau、C. Frei、D. A. Friday、M. Fritsch、J. Fu、Y. Fu、Q. Führing、T. Fulghesu、M. Fulghieri、M. D. Galati、A. Gallas Torreira、D. Galli、S. Gambetta、M. Gandelman、P. Gandini、B. Ganie、H. Gao、R. Gao、T. Q. Gao、Y. Gao、Y. Gao、Y. Gao、L. M. Garcia Martin、P. Garcia Moreno、B. Gardinovacki、P. Gardner、L. Garrido、C. Gaspar、A. Gavrikov、J. George、E. Gersabeck、M. Gersabeck、T. Gershon、S. Ghizzo、Z. Ghorbanimoghaddam、F. I. Giasemis、V. Gibson、H. K. Giemza、A. L. Gilman、M. Giovannetti、A. Gioventù、L. Girardey、M. A. Giza、F. C. Glaser、V. V. Gligorov、C. Göbel、L. Golinka-Bezshyyko、E. Golobardes、A. Golutvin、S. Gomez Fernandez、A. G. Gomez Mongui、W. Gomulka、F. Goncalves Abrantes、I. Gonçales Vaz、M. Goncerz、G. Gong、S. Gong、J. A. Gooding、C. Gotti、E. Govorkova、J. P. Grabowski、L. A. Granado Cardoso、R. Grande Quartieri、E. Graugés、E. Graverini、L. Grazette、G. Graziani、A. T. Grecu、N. A. Grieser、L. Grillo、C. Gu、M. Guarise、L. Guerry、M. Guittiere、A. -K. Guseinov、Y. Guz、T. Gys、K. Habermann、T. Hadavizadeh、C. Hadjivasiliou、G. Haefeli、C. Haen、S. Haken、G. Hallett、P. M. Hamilton、Q. Han、S. Han、X. Han、S. Hannon、S. Hansmann-Menzemer、N. Harnew、T. J. Harris、L. Hartman、M. Hartmann、S. Hashmi、J. He、N. Heatley、A. Hedes、F. Hemmer、C. Henderson、R. Henderson、R. D. L. Henderson、A. M. Hennequin、K. Hennessy、A. Henrot、J. Herd、P. Herrero Gascon、J. Heuel、A. Heyn、A. Hicheur、G. Hijano Mendizabal、J. N. Himbert、P. Hoffmann、J. Horswill、R. Hou、Y. Hou、D. C. Houston、N. Howarth、W. Hu、X. Hu、W. Hulsbergen、R. J. Hunter、D. Hutchcroft、M. Idzik、P. Ilten、A. Iohner、S. Jacevicius、H. Jage、S. J. Jaimes Elles、S. Jakobsen、T. Jakoubek、E. Jans、A. Jawahery、C. Jayaweera、A. Jelavic、V. Jevtic、Z. Jia、E. Jiang、X. Jiang、Y. Jiang、Y. J. Jiang、E. Jimenez Moya、N. Jindal、M. John、A. John Rubesh Rajan、D. Johnson、C. R. Jones、S. Joshi、B. Jost、J. Juan Castella、N. Jurik、I. Juszczak、D. Kaminaris、S. Kandybei、M. Kane、Y. Kang、C. Kar、A. Kauniskangas、J. W. Kautz、M. K. Kazanecki、F. Keizer、M. Kenzie、T. Ketel、B. Khanji、S. Kholodenko、V. Kholoimov、G. Khreich、Y. Khyzhniak、F. Kiraz、T. Kirn、V. S. Kirsebom、N. Kleijne、A. Kleimenova、D. Klekots、K. Klimaszewski、M. R. Kmiec、T. Knospe、R. Kolb、S. Koliiev、L. Kolk、A. Konoplyannikov、P. Kooij、P. Kopciewicz、P. Koppenburg、A. Korchin、D. Kosianov、I. Kostiuk、O. Kot、S. Kotriakhova、E. Kowalczyk、O. Kravcov、M. Kreps、W. Krupa、W. Krzemien、O. Kshyvanskyi、S. Kubis、M. Kucharczyk、A. Kupsc、A. Kurzina、V. Kushnir、B. Kutsenko、I. Kyryllin、D. Lacarrere、P. Laguarta Gonzalez、A. Lai、A. Lampis、D. Lancierini、C. Landesa Gomez、G. Lanfranchi、C. Langenbruch、T. Latham、F. Lazzari、R. Le Gac、B. Leban、H. Lee、R. Lefèvre、M. Lehuraux、C. Lemettais、E. Lemos Cid、O. Leroy、T. Lesiak、E. D. Lesser、B. Leverington、A. Li、C. Li、C. Li、H. Li、J. Li、K. Li、L. Li、L. Li、P. Li、P. -R. Li、Q. Li、T. Li、T. Li、W. Li、Y. Li、Y. Li、Y. Li、Z. Li、Z. Lian、Q. Liang、X. Liang、Z. Liang、S. Libralon、A. Lightbody、J. Lin、S. Lin、T. Lin、R. Lindner、H. Linton、R. Litvinov、D. Liu、F. L. Liu、G. Liu、K. Liu、S. Liu、W. Liu、X. Liu、Y. Liu、Y. Liu、Y. L. Liu、G. Loachamin Ordonez、I. Lobo、A. Lobo Salvia、A. Loi、T. Long、D. Loomis、F. C. L. Lopes、J. H. Lopes、B. Lopes Pereira、A. Lopez Huertas、C. Lopez Iribarnegaray、A. Lozar、Q. Lu、S. Lu、Y. Lu、C. Lucarelli、D. Lucchesi、M. Lucio Martinez、A. Lupato、M. Lupberger、E. Luppi、K. Lynch、J. Lyu、S. Lyu、X. -R. Lyu、H. Ma、S. Maccolini、F. Machefert、F. Maciuc、B. Mack、I. Mackay、L. M. Mackey、L. R. Madhan Mohan、M. J. Madurai、D. Magdalinski、B. Maisano、J. J. Malczewski、S. Malde、L. Malentacca、G. Manca、A. Mangalasseri、F. Manganella、R. Mangrulkar、A. Manoj Nair、D. Manuzzi、S. Mao、D. Marangotto、J. F. Marchand、R. Marchevski、U. Marconi、L. Mareso、E. Mariani、S. Mariani、C. Marin Benito、J. Marks、A. M. Marshall、L. Martel、G. Martelli、L. Martinazzoli、M. Martinelli、C. Martinez、A. Martinez Armas、D. Martinez Gomez、D. Martinez Santos、F. Martinez Vidal、A. Martorell i Granollers、A. Massafferri、R. Matev、A. Mathad、C. Matteuzzi、K. R. Mattioli、L. Matzner、A. Mauri、E. Maurice、J. Mauricio、P. Mayencourt、J. Mazorra de Cos、M. Mazurek、D. Mazzanti Tarancon、M. McCann、N. T. McHugh、A. McNab、R. McNulty、S. E. R. Medaer、D. Melnychuk、D. Mendoza Granada、P. Menendez Valdes Perez、F. M. Meng、M. Merk、A. Merli、L. Meyer Garcia、D. Miao、H. Miao、S. Mico、M. Mikhasenko、D. A. Milanes、A. Minotti、E. Minucci、B. Mitreska、D. S. Mitzel、R. Mocanu、A. Modak、L. Moeser、R. D. Moise、E. F. Molina Cardenas、T. Mombächer、M. Monk、T. Monnard、S. Monteil、A. Morcillo Gomez、G. Morello、M. J. Morello、M. P. Morgenthaler、A. Moro、J. Moron、W. Morren、A. B. Morris、A. G. Morris、R. Mountain、Z. Mu、N. Muangkod、E. Muhammad、F. Muheim、M. Mulder、K. Müller、M. Myers、V. Mytrochenko、P. Naik、T. Nakada、G. Napoletano、I. Nasteva、M. Needham、N. Neri、S. Neubert、N. Neufeld、J. Nicolini、D. Nicotra、E. M. Niel、L. Nisi、Q. Niu、B. K. Njoki、P. Nogarolli、P. Nogga、J. Nombela Royo、E. Noomen、C. Normand、A. Novo Cal、J. Novoa Fernandez、G. Nowak、H. N. Nur、A. Oblakowska-Mucha、T. Oeser、T. Ogasa、O. Okhrimenko、R. Oldeman、N. Oldman、F. Oliva、E. Olivart Pino、M. Olocco、M. Omana Kuttan、R. H. O&#x27;Neil、J. S. Ordonez Soto、D. Osthues、J. M. Otalora Goicochea、A. Oyanguren、O. Ozcelik、F. Paciolla、A. Padee、K. O. Padeken、B. Pagare、T. Pajero、A. Palano、L. Palini、L. Palombini、M. Palutan、C. Pan、X. Pan、S. Panebianco、S. Paniskaki、L. Paolucci、A. Papanestis、M. Pappagallo、L. L. Pappalardo、C. Pappenheimer、C. Parkes、D. Parmar、A. Parry、G. Passaleva、D. Passaro、A. Pastore、M. Patel、J. Patoc、C. Patrignani、A. Paul、C. J. Pawley、A. Pellegrino、J. Peng、X. Peng、M. Pepe Altarelli、S. Perazzini、M. Pereira Martinez、C. Perez、A. Perez Casas、P. Perret、A. Perrevoort、A. Perro、R. Pestotnik、M. J. Peters、A. Petkovic、K. Petridis、A. Petrolini、S. Pezzulo、J. P. Pfaller、H. Pham、L. Pica、E. Picatoste Olloqui、M. Piccini、L. Piccolo、F. Piernas Diaz、B. Pietrzyk、R. N. Pilato、D. Pinci、F. Pisani、M. Pizzichemi、V. M. Placinta、M. Plo Casasus、T. Poeschl、W. Pokorski、F. Polci、M. Poli Lener、A. Poluektov、I. Polyakov、E. Polycarpo、S. Ponce、D. Popov、K. Popp、K. Prasanth、C. Prouve、D. Provenzano、P. Prus、V. Pugatch、A. Puicercus Gomez、G. Punzi、J. R. Pybus、M. P. Pycior、Q. Qian、W. Qian、N. Qin、R. Quagliani、R. I. Rabadan Trejo、B. Rachwal、R. Racz、J. H. Rademacker、M. Rama、M. Ramírez García、M. Ramirez Trujillo、V. Ramos De Oliveira、M. Ramos Pernas、G. Ramsey、M. S. Rangel、G. Raven、M. Rebollo De Miguel、F. Redi、J. Reich、F. Reiss、Z. Ren、M. Ribalda Galvez、R. Ribatti、G. Ricart、D. Riccardi、S. Ricciardi、K. Richardson、M. Richardson-Slipper、F. Riehn、K. Rinnert、P. Robbe、G. Robertson、E. Rodrigues、A. Rodriguez Alvarez、E. Rodriguez Fernandez、J. A. Rodriguez Lopez、E. Rodriguez Rodriguez、J. Roensch、A. Rogovskiy、D. L. Rolf、P. Roloff、A. Romano、V. Romanovskiy、A. Romero Vidal、G. Romolini、F. Ronchetti、T. Rong、W. Rose、M. Rotondo、M. S. Rudolph、G. Ruggiero、M. Ruiz Diaz、J. Ruiz Vidal、J. Ruz Armendariz、J. J. Saavedra-Arias、J. J. Saborido Silva、D. Sahoo、N. Sahoo、B. Saitta、M. Salomoni、I. Sanderswood、R. Santacesaria、C. Santamarina Rios、M. Santimaria、L. Santoro、E. Santovetti、A. Saputi、A. Sarnatskiy、G. Sarpis、M. Sarpis、A. Satta、M. Saur、H. Sazak、F. Sborzacchi、A. Scarabotto、S. Schael、S. Scherl、M. Schiller、H. Schindler、M. Schmelling、B. Schmidt、N. Schmidt、S. Schmitt、H. Schmitz、O. Schneider、A. Schopper、N. Schulte、H. Schumacher、M. H. Schune、G. Schwering、B. Sciascia、A. Sciuccati、G. Scriven、I. Segal、A. Seljak、S. Sellam、M. Senghi Soares、A. Sergi、N. Serra、L. Sestini、B. Sevilla Sanjuan、D. M. Shangase、R. Sharma、L. Shchutska、T. Shears、S. Shelton、J. Shen、Z. Shen、S. Sheng、B. Shi、J. Shi、Q. Shi、W. S. Shi、E. Shmanin、O. Sidletskiy、R. Silva Coutinho、G. Simi、S. Simone、M. Singha、I. Siral、N. Skidmore、T. Skwarnicki、M. W. Slater、E. Smith、M. Smith、M. Smith、L. Soares Lavra、M. D. Sokoloff、F. J. P. Soler、A. Solomin、K. Solovieva、N. S. Sommerfeld、R. Song、Y. Song、Y. Song、Y. S. Song、F. L. Souza De Almeida、G. Souza De Castro、B. Souza De Paula、K. M. Sowa、E. Spadaro Norella、J. G. Speer、P. Spradlin、F. Stagni、M. Stahl、S. Stahl、S. Stanislaus、O. Steinkamp、F. Suljik、J. Sun、L. Sun、M. Sun、P. Svihra、V. Svintozelskyi、J. Swallow、K. Swientek、F. Swystun、A. Szabelski、T. Szumlak、Y. Tan、Y. Tang、Y. T. Tang、M. Tariq、M. D. Tat、K. L. Taylor、J. A. Teijeiro Jimenez、F. Terzuoli、F. Teubert、E. Thomas、D. J. D. Thompson、A. R. Thomson-Strong、R. Thornton、H. Tilquin、V. Tisserand、S. T&#x27;Jampens、M. Tobin、T. T. Todorov、L. Tomassetti、G. Tonani、X. Tong、T. Tork、L. Torlai、L. Toscano、D. Y. Tou、T. Troska、G. Tuci、N. Tuning、L. H. Uecker、A. Ukleja、A. Upadhyay、B. Urbach、A. Usachov、U. Uwer、V. Vagnoni、A. Vaitkevicius、A. Valassi、V. Valcarce Cadenas、G. Valenti、N. Valls Canudas、J. van Eldik、H. Van Hecke、E. van Herwijnen、C. B. Van Hulse、R. Van Laak、M. van Veghel、P. Varrella、R. Vazquez Gomez、P. Vazquez Regueiro、C. Vázquez Sierra、S. Vecchi、J. Velilla Serna、J. J. Velthuis、M. Veltri、A. Venkateswaran、M. Verdoglia、M. Vesterinen、W. Vetens、D. Vico Benet、P. Vidrier Villalba、M. Vieites Diaz、X. Vilasis-Cardona、E. Vilella Figueras、A. Villa、P. Vincent、B. Vivacqua、F. C. Volle、D. vom Bruch、K. Vos、C. Vrahas、J. Wagner、J. Walsh、N. Walter、E. J. Walton、G. Wan、A. Wang、B. Wang、C. Wang、C. Wang、C. Wang、G. Wang、H. Wang、J. Wang、J. Wang、J. Wang、J. Wang、M. Wang、N. Wang、X. Wang、X. Wang、X. W. Wang、Y. Wang、Y. Wang、Y. Wang、Y. H. Wang、Z. Wang、Z. Wang、M. Waterlaat、N. K. Watson、D. Websdale、Y. Wei、Z. Weida、J. Wendel、B. D. C. Westhenry、A. S. White、C. White、M. Whitehead、E. Whiter、A. R. Wiederhold、D. Wiedner、M. A. Wiegertjes、C. Wild、G. Wilkinson、M. K. Wilkinson、M. Williams、M. J. Williams、M. R. J. Williams、R. Williams、S. Williams、Z. Williams、F. F. Wilson、M. Winn、W. Wislicki、M. Witek、L. Witola、T. Wolf、E. Wood、G. Wormser、S. A. Wotton、H. Wu、J. Wu、T. Wu、X. Wu、Y. Wu、Z. Wu、K. Wyllie、S. Xian、Z. Xiang、Y. Xie、T. X. Xing、A. Xu、L. Xu、M. Xu、R. Xu、Z. Xu、Z. Xu、Z. Xu、Z. Xu、S. Yadav、K. Yang、X. Yang、Y. Yang、Y. Yang、Z. Yang、Z. Yang、H. Yeung、H. Yin、X. Yin、C. Y. Yu、J. Yu、K. Yu、X. Yu、X. Yuan、Y. Yuan、E. Zaffaroni、S. Zalambani、J. A. Zamora Saa、F. Zangari、M. Zavertyaev、M. Zdybal、F. Zenesini、C. Zeng、M. Zeng、S. H Zeng、C. Zhang、C. Zhang、D. Zhang、J. Zhang、L. Zhang、Q. Z. Zhang、R. Zhang、S. Zhang、S. L. Zhang、Y. Zhang、Z. Zhang、J. Zhao、M. Zhao、Y. Zhao、A. Zhelezov、S. Z. Zheng、X. Z. Zheng、Y. Zheng、T. Zhou、X. Zhou、V. Zhovkovska、L. Z. Zhu、X. Zhu、X. Zhu、Y. Zhu、V. Zhukov、J. Zhuo Gao、T. Zies、D. Zuliani、X. Zuo</p>
+  <p class="meta"><strong>主分类：</strong>hep-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>LHCb 探测器于 2019 至 2021 年 LHC 第二次长停机期间完成升级。本文介绍了新探测器及其相关计算与软件基础设施的性能，这些性能是在 2024 年标称条件下、瞬时亮度为 $L = 2\times 10^{33} cm^{-2}s^{-1}$ 时取得的，并在 LHC Run 3 中累计积分亮度达到 28$fb^{-1}$。新探测器超越了其雄心勃勃的设计目标，展现出优异性能，并充分实现了其在 LHC 前向区域物理计划中的独特潜力。这一成果为 Upgrade II 所设想的技术创新提供了坚实基础并增强了信心。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>升级后的 LHCb Upgrade I 探测器及其计算与软件基础设施在 LHC Run 3 标称条件下的实际性能如何，是否达到设计目标。</p>
+    <h4>方法</h4><p>在 2024 年标称条件下，以瞬时亮度 $L = 2\times 10^{33} cm^{-2}s^{-1}$ 运行，并基于 Run 3 累计积分亮度 28$fb^{-1}$ 的数据评估新探测器及相关计算与软件基础设施的性能。</p>
+    <h4>主要发现</h4><p>新探测器超越了其设计目标，展现出优异性能，并充分实现了其在 LHC 前向区域物理计划中的独特潜力；该成果为 Upgrade II 的技术创新提供了坚实基础并增强了信心。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限或适用范围；其表述表明 Upgrade II 的技术创新已获得信心支持，但具体后续方向需结合原文进一步信息判断。</p>
+  </section>
+</article><article class="paper" id="paper-2612.38669v1">
+  <div class="paper-head">
+    <h2>RELICS实验通过电子反冲对新物理的预期灵敏度<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.38669v1" rel="noopener noreferrer">2612.38669v1</a>
+  </div>
+  <p class="original-title">Projected Sensitivities to New Physics in RELICS with Electronic Recoils</p>
+  <p class="meta"><strong>作者：</strong>Yuyong Yue、Huayu Dai、Chang Cai、Jiangyu Chen、Rundong Fang、Fei Gao、Hongrui Gao、Jingfan Gu、Jiheng Guo、Xiaoran Guo、Xu Han、Yanzhou Hao、Zhen Hu、Yang Lei、Kaihang Li、Shengchao Li、Siyin Li、Yuechen Li、Qing Lin、Jiajun Liu、Wenchao Liu、Zhu Liu、Yuanyuan Ren、Zhaowei Song、Lijun Tong、Yuhuang Wan、Jun Wang、Wei Wang、Xiaoping Wang、Xiaoyu Wang、Yuehuan Wei、Xiang Xiao、Lingfeng Xie、Jijun Yang、Litao Yang、Jingqiang Ye、Jiachen Yu、Qian Yue、Tianyuan Zha、Honghui Zhang、Zhicai Zhang、Yifei Zhao</p>
+  <p class="meta"><strong>主分类：</strong>hep-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ex</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究反应堆中微子液氙相干散射实验（RELICS）通过电子反冲道对超出标准模型物理的预期灵敏度。反应堆产生的高强度反中微子与光子通量使该实验能够搜寻中微子磁矩、毫电荷粒子、类轴子粒子（ALP）和暗光子。作者对相关信号谱与背景进行建模，并将探测器效率与能量分辨率纳入分箱轮廓似然分析。在约5 kg·yr的名义曝光量下，对中微子磁矩的90%置信水平上限的预期中位灵敏度为5.6×10⁻¹¹ μ_B；在低质量区，对毫电荷粒子电荷的灵敏度约为3.4×10⁻⁶ e。在较高反冲能量处，ALP-光子耦合与ALP-电子耦合在其最敏感质量区的预期灵敏度分别达到1.6×10⁻⁵ GeV⁻¹和1.2×10⁻⁷。文中还评估了通过核跃迁产生ALP的过程，并对核子耦合与电磁耦合的乘积给出限制。对于质量在1 keV至1 MeV之间的暗光子，预期动力学混合限制范围为(1.4–2.9)×10⁻⁵。这些结果表明，电子反冲道可作为探测中微子电磁性质与反应堆产生的隐区粒子的互补途径，将RELICS的物理覆盖范围拓展至相干弹性中微子-原子核散射之外。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>RELICS实验利用反应堆反中微子与光子通量产生的电子反冲，对中微子磁矩、毫电荷粒子、类轴子粒子及暗光子等超出标准模型物理的预期探测灵敏度如何。</p>
+    <h4>方法</h4><p>对相关信号谱与背景进行建模，将探测器效率和能量分辨率纳入分箱轮廓似然分析，并据此给出各新物理情形的预期灵敏度或限制。</p>
+    <h4>主要发现</h4><p>在约5 kg·yr名义曝光量下，中微子磁矩90%置信水平上限的预期中位灵敏度为5.6×10⁻¹¹ μ_B；低质量区毫电荷粒子电荷灵敏度约3.4×10⁻⁶ e；较高反冲能量处ALP-光子与ALP-电子耦合的预期灵敏度分别达1.6×10⁻⁵ GeV⁻¹和1.2×10⁻⁷；通过核跃迁产生ALP的过程可对核子与电磁耦合乘积给出限制；1 keV至1 MeV质量区暗光子的预期动力学混合限制为(1.4–2.9)×10⁻⁵。</p>
+    <h4>局限与展望</h4><p>上述结果均为基于建模与假设曝光量的预期灵敏度，而非实际观测限制；其适用范围取决于所建信号与背景模型、探测器效率及能量分辨率假设。电子反冲道与相干弹性中微子-原子核散射形成互补，可合理推断其有助于拓展RELICS对新物理的探测覆盖，但实际灵敏度仍需实验数据检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.38812v1">
+  <div class="paper-head">
+    <h2>衰变 $B_s^0 \rightarrow \phi\phi$ 中三重积不对称性的精确测量<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.38812v1" rel="noopener noreferrer">2612.38812v1</a>
+  </div>
+  <p class="original-title">Precision measurement of the triple-product asymmetries in the decay $B_s^0 \rightarrow φφ$</p>
+  <p class="meta"><strong>作者：</strong>LHCb collaboration、R. Aaij、M. Abdelfatah、A. S. W. Abdelmotteleb、C. Abellan Beteta、F. Abudinén、T. Ackernley、A. A. Adefisoye、B. Adeva、M. Adinolfi、P. Adlarson、C. Agapopoulou、L. Ahrens、C. A. Aidala、S. Akar、K. Akiba、H. Al Saleh、P. Albicocco、J. Albrecht、R. Aleksiejunas、F. Alessio、P. Alvarez Cartelle、A. A. Alves、S. Amato、Y. Amhis、Z. Amos、L. An、L. Anderlini、P. Andreola、M. Andreotti、S. Andres Estrada、A. Anelli、C. Arata、F. Archilli、Z. Areg、M. Argenton、S. Arguedas Cuendis、L. Arnone、M. Artuso、E. Aslanides、R. Ataíde Da Silva、M. Atzeni、B. Audurier、J. A. Authier、D. Bacher、I. Bachiller Perea、S. Bachmann、J. J. Back、M. Bai、Z. Bai、V. Balagura、A. Balboni、W. Baldini、L. Balzani、H. Bao、J. Baptista de Souza Leite、C. Barbero Pretel、I. R. Barbosa、W. Barker、R. J. Barlow、M. Barnyakov、S. Baron、S. Barsuk、W. Barter、J. Bartz、S. Bashir、B. Batsukh、P. B. Battista、A. Bavarchee、A. Bay、A. Beck、M. Becker、F. Bedeschi、I. B. Bediaga、N. A. Behling、S. Belin、A. Bellavista、I. Belyaev、G. Bencivenni、E. Ben-Haim、J. L. M. Berkey、R. Bernet、A. Bertolin、L. Bertsch、F. Betti、J. Bex、O. Bezshyyko、S. Bhattacharya、M. S. Bieker、N. V. Biesuz、A. Biolchini、M. Birch、F. C. R. Bishop、A. Bitadze、A. Bizzeti、F. Blanc、J. E. Blank、S. Blusk、J. A. Boelhauve、O. Boente Garcia、T. Boettcher、A. Bohare、C. Bolognani、R. B. Bonacci、A. Bordelius、F. Borgato、S. Borghi、M. Borsato、E. Bottalico、M. Bovill、T. J. V. Bowcock、A. Boyer、C. Bozzi、J. D. Brandenburg、A. Brea Rodriguez、N. Breer、C. Breitfeld、J. Brodzicka、J. Brown、E. Buchanan、M. Burgos Marcos、C. Burr、E. Butera、C. Buti、J. S. Butter、W. Byczynski、S. Cadeddu、H. Cai、Y. Cai、Y. Cai、A. Caillet、R. Calabrese、L. Calefice、M. Calvi、M. Calvo Gomez、P. Camargo Magalhaes、J. I. Cambon Bouzas、P. Campana、A. Campomagnani、A. C. Campos、A. F. Campoverde Quezada、Y. Cao、S. Capelli、M. Caporale、L. Capriotti、R. Caravaca-Mora、A. Carbone、L. Carcedo Salgado、R. Cardinale、A. Cardini、P. Carniti、M. Carou Laino、L. Carus、R. Caspary、G. Casse、M. Cattaneo、G. Cavallero、V. Cavallini、S. Celani、I. Celestino、S. Cesare、A. J. Chadwick、M. Charles、Ph. Charpentier、E. Chatzianagnostou、R. Cheaib、M. Chefdeville、C. Chen、J. Chen、S. Chen、Z. Chen、A. Chen Hu、M. Cherif、S. Chernyshenko、X. Chiotopoulos、G. Chizhik、V. Chobanova、A. Christakakis、M. Chrzaszcz、Y. Chu、V. Chulikov、P. Ciambrone、X. Cid Vidal、P. Cifra、P. E. L. Clarke、M. Clemencic、H. V. Cliff、J. Closier、C. Cocha Toapaxi、V. Coco、A. Codovini、C. S. Codovini、J. Cogan、E. Cogneras、L. Cojocariu、S. Collaviti、P. Collins、T. Colombo、M. Colonna、A. Comerma-Montells、L. Congedo、J. Connaughton、A. Contu、N. Cooke、A. Corallo、G. Cordova、C. Coronel、I. Corredoira、A. Correia、G. Corti、G. C. Costantino、C. Cotirlan、J. Cottee Meldrum、B. Couturier、D. C. Craik、N. Crepet、M. Cruz Torres、M. Cubero Campos、E. Curras Rivera、R. Currie、C. L. Da Silva、X. Dai、J. Dalseno、C. D&#x27;Ambrosio、G. Darze、A. Davidson、O. De Aguiar Francisco、C. De Angelis、F. De Benedetti、J. de Boer、K. De Bruyn、S. De Capua、M. De Cian、U. De Freitas Carneiro Da Graca、F. De Gregorio、E. De Lucia、J. M. De Miranda、L. De Paula、A. De Robertis、E. De Santis、M. De Serio、P. De Simone、F. De Vellis、J. A. de Vries、F. Debernardis、D. Decamp、S. Dekkers、L. Del Buono、B. Demaire-Lepape、J. Deng、O. Deschamps、F. Dettori、B. Dey、A. Di Canto、P. Di Nezza、S. Ding、Y. Ding、L. Dittmann、J. F. Diverchy、A. D. Docheva、A. Doheny、C. Dong、F. Dordei、J. Dorta Moreno、A. C. dos Reis、J. Dos Santos Oliveira、A. D. Dowling、L. Dreyfus、W. Duan、N. Duc、P. Duda、L. Dufour、V. Duk、P. Durante、M. M. Duras、J. M. Durham、K. Duwe、A. Dziurda、S. Easo、E. Eckstein、U. Egede、S. Eisenhardt、E. Ejopu、L. Eklund、M. Elashri、D. Elizondo Blanco、J. Ellbracht、S. Ely、A. Ene、T. Evans、F. Fabiano、S. Faghih、L. N. Falcao、B. Fang、R. Fantechi、L. Fantini、M. Faria、K. Farmer、F. Fassin、D. Fazzini、F. Feldbauer、L. Felkowski、C. Feng、M. Feng、A. Fernandez Casani、M. Fernandez Gomez、B. Fernandez Rodino、J. Fernandez-John、A. D. Fernez、F. Ferrari、F. Ferreira Rodrigues、R. A. Fini、R. Fiorenza、M. Fiorini、M. Firlej、D. S. Fitzgerald、C. Fitzpatrick、T. Fiutowski、F. Fleuret、A. Fomin、M. Fontana、M. Fontes Vaz、L. A. Foreman、R. Forty、D. Foulds-Holt、V. Franco Lima、M. Franco Sevilla、M. Frank、E. Franzoso、G. Frau、C. Frei、D. A. Friday、M. Fritsch、J. Fu、Y. Fu、Q. Führing、T. Fulghesu、M. Fulghieri、A. Gallas Torreira、D. Galli、S. Gambetta、M. Gandelman、P. Gandini、B. Ganie、H. Gao、R. Gao、T. Q. Gao、Y. Gao、Y. Gao、Y. Gao、L. M. Garcia Martin、P. Garcia Moreno、B. Gardinovacki、P. Gardner、L. Garrido、C. Gaspar、J. George、E. Gersabeck、M. Gersabeck、T. Gershon、S. Ghizzo、Z. Ghorbanimoghaddam、V. Gibson、H. K. Giemza、A. L. Gilman、M. Giovannetti、A. Gioventù、L. Girardey、M. A. Giza、F. C. Glaser、V. V. Gligorov、C. Göbel、L. Golinka-Bezshyyko、E. Golobardes、A. Golutvin、S. Gomez Fernandez、A. G. Gomez Mongui、W. Gomulka、F. Goncalves Abrantes、I. Gonçales Vaz、M. Goncerz、G. Gong、S. Gong、J. A. Gooding、C. Gotti、E. Govorkova、J. P. Grabowski、L. A. Granado Cardoso、R. Grande Quartieri、E. Graugés、E. Graverini、L. Grazette、G. Graziani、A. T. Grecu、N. A. Grieser、L. Grillo、C. Gu、M. Guarise、L. Guerry、M. Guittiere、A. -K. Guseinov、Y. Guz、T. Gys、K. Habermann、T. Hadavizadeh、C. Hadjivasiliou、G. Haefeli、C. Haen、S. Haken、G. Hallett、P. M. Hamilton、Q. Han、S. Han、X. Han、S. Hannon、S. Hansmann-Menzemer、N. Harnew、T. J. Harris、L. Hartman、S. Hashmi、J. He、N. Heatley、A. Hedes、F. Hemmer、C. Henderson、R. Henderson、R. D. L. Henderson、A. M. Hennequin、K. Hennessy、A. Henrot、J. Herd、P. Herrero Gascon、J. Heuel、A. Heyn、A. Hicheur、G. Hijano Mendizabal、J. N. Himbert、P. Hoffmann、R. Hou、Y. Hou、D. C. Houston、N. Howarth、W. Hu、X. Hu、W. Hulsbergen、R. J. Hunter、D. Hutchcroft、M. Idzik、P. Ilten、A. Iohner、S. Jacevicius、H. Jage、S. J. Jaimes Elles、S. Jakobsen、T. Jakoubek、E. Jans、A. Jawahery、C. Jayaweera、A. Jelavic、V. Jevtic、Z. Jia、E. Jiang、X. Jiang、Y. Jiang、Y. J. Jiang、E. Jimenez Moya、N. Jindal、M. John、A. John Rubesh Rajan、D. Johnson、C. R. Jones、S. Joshi、B. Jost、J. Juan Castella、N. Jurik、I. Juszczak、D. Kaminaris、S. Kandybei、M. Kane、Y. Kang、C. Kar、A. Kauniskangas、J. W. Kautz、M. K. Kazanecki、F. Keizer、M. Kenzie、T. Ketel、B. Khanji、S. Kholodenko、V. Kholoimov、G. Khreich、Y. Khyzhniak、F. Kiraz、T. Kirn、V. S. Kirsebom、N. Kleijne、A. Kleimenova、D. Klekots、K. Klimaszewski、M. R. Kmiec、T. Knospe、R. Kolb、S. Koliiev、L. Kolk、A. Konoplyannikov、P. Kooij、P. Kopciewicz、P. Koppenburg、A. Korchin、D. Kosianov、I. Kostiuk、O. Kot、S. Kotriakhova、E. Kowalczyk、O. Kravcov、M. Kreps、W. Krupa、W. Krzemien、O. Kshyvanskyi、S. Kubis、M. Kucharczyk、A. Kupsc、A. Kurzina、V. Kushnir、B. Kutsenko、I. Kyryllin、D. Lacarrere、P. Laguarta Gonzalez、A. Lai、A. Lampis、D. Lancierini、C. Landesa Gomez、G. Lanfranchi、C. Langenbruch、T. Latham、F. Lazzari、R. Le Gac、B. Leban、H. Lee、R. Lefèvre、M. Lehuraux、C. Lemettais、E. Lemos Cid、O. Leroy、T. Lesiak、E. D. Lesser、B. Leverington、A. Li、C. Li、C. Li、H. Li、J. Li、K. Li、L. Li、L. Li、P. Li、P. -R. Li、Q. Li、T. Li、T. Li、W. Li、Y. Li、Y. Li、Y. Li、Z. Li、Z. Lian、Q. Liang、X. Liang、Z. Liang、S. Libralon、A. Lightbody、J. Lin、S. Lin、T. Lin、R. Lindner、H. Linton、R. Litvinov、D. Liu、F. L. Liu、G. Liu、K. Liu、S. Liu、W. Liu、X. Liu、Y. Liu、Y. Liu、Y. L. Liu、G. Loachamin Ordonez、I. Lobo、A. Lobo Salvia、A. Loi、T. Long、D. Loomis、F. C. L. Lopes、J. H. Lopes、B. Lopes Pereira、A. Lopez Huertas、C. Lopez Iribarnegaray、A. Lozar、Q. Lu、S. Lu、Y. Lu、C. Lucarelli、D. Lucchesi、M. Lucio Martinez、A. Lupato、M. Lupberger、E. Luppi、K. Lynch、J. Lyu、S. Lyu、X. -R. Lyu、H. Ma、S. Maccolini、F. Machefert、F. Maciuc、B. Mack、L. M. Mackey、L. R. Madhan Mohan、M. J. Madurai、D. Magdalinski、B. Maisano、J. J. Malczewski、S. Malde、L. Malentacca、G. Manca、A. Mangalasseri、F. Manganella、R. Mangrulkar、A. Manoj Nair、D. Manuzzi、S. Mao、D. Marangotto、J. F. Marchand、R. Marchevski、U. Marconi、L. Mareso、E. Mariani、S. Mariani、C. Marin Benito、J. Marks、A. M. Marshall、L. Martel、G. Martelli、L. Martinazzoli、M. Martinelli、C. Martinez、A. Martinez Armas、D. Martinez Gomez、D. Martinez Santos、F. Martinez Vidal、A. Martorell i Granollers、A. Massafferri、R. Matev、A. Mathad、C. Matteuzzi、K. R. Mattioli、L. Matzner、E. Maurice、J. Mauricio、P. Mayencourt、J. Mazorra de Cos、M. Mazurek、D. Mazzanti Tarancon、M. McCann、N. T. McHugh、A. McNab、R. McNulty、S. E. R. Medaer、D. Melnychuk、D. Mendoza Granada、P. Menendez Valdes Perez、F. M. Meng、M. Merk、A. Merli、L. Meyer Garcia、D. Miao、H. Miao、S. Mico、M. Mikhasenko、D. A. Milanes、A. Minotti、E. Minucci、B. Mitreska、D. S. Mitzel、R. Mocanu、A. Modak、L. Moeser、R. D. Moise、E. F. Molina Cardenas、T. Mombächer、M. Monk、T. Monnard、S. Monteil、A. Morcillo Gomez、G. Morello、M. J. Morello、M. P. Morgenthaler、A. Moro、J. Moron、W. Morren、A. B. Morris、A. G. Morris、R. Mountain、Z. Mu、N. Muangkod、E. Muhammad、F. Muheim、M. Mulder、K. Müller、M. Myers、V. Mytrochenko、P. Naik、T. Nakada、G. Napoletano、I. Nasteva、M. Needham、N. Neri、S. Neubert、N. Neufeld、J. Nicolini、D. Nicotra、E. M. Niel、L. Nisi、Q. Niu、B. K. Njoki、P. Nogarolli、P. Nogga、J. Nombela Royo、E. Noomen、C. Normand、A. Novo Cal、J. Novoa Fernandez、G. Nowak、H. N. Nur、A. Oblakowska-Mucha、T. Oeser、T. Ogasa、O. Okhrimenko、R. Oldeman、N. Oldman、F. Oliva、E. Olivart Pino、M. Olocco、M. Omana Kuttan、R. H. O&#x27;Neil、J. S. Ordonez Soto、D. Osthues、J. M. Otalora Goicochea、A. Oyanguren、O. Ozcelik、F. Paciolla、A. Padee、K. O. Padeken、B. Pagare、T. Pajero、A. Palano、L. Palini、L. Palombini、M. Palutan、C. Pan、X. Pan、S. Panebianco、S. Paniskaki、L. Paolucci、A. Papanestis、M. Pappagallo、L. L. Pappalardo、C. Pappenheimer、C. Parkes、D. Parmar、A. Parry、G. Passaleva、D. Passaro、A. Pastore、M. Patel、J. Patoc、C. Patrignani、A. Paul、C. J. Pawley、A. Pellegrino、J. Peng、X. Peng、M. Pepe Altarelli、S. Perazzini、M. Pereira Martinez、C. Perez、A. Perez Casas、P. Perret、A. Perrevoort、A. Perro、R. Pestotnik、M. J. Peters、A. Petkovic、K. Petridis、A. Petrolini、S. Pezzulo、J. P. Pfaller、H. Pham、L. Pica、E. Picatoste Olloqui、M. Piccini、L. Piccolo、F. Piernas Diaz、B. Pietrzyk、R. N. Pilato、D. Pinci、F. Pisani、M. Pizzichemi、V. M. Placinta、M. Plo Casasus、T. Poeschl、W. Pokorski、F. Polci、M. Poli Lener、A. Poluektov、I. Polyakov、E. Polycarpo、S. Ponce、D. Popov、K. Popp、K. Prasanth、C. Prouve、D. Provenzano、P. Prus、V. Pugatch、A. Puicercus Gomez、G. Punzi、J. R. Pybus、M. P. Pycior、Q. Qian、W. Qian、N. Qin、R. Quagliani、R. I. Rabadan Trejo、B. Rachwal、R. Racz、J. H. Rademacker、M. Rama、M. Ramírez García、M. Ramirez Trujillo、V. Ramos De Oliveira、M. Ramos Pernas、G. Ramsey、M. S. Rangel、G. Raven、M. Rebollo De Miguel、F. Redi、J. Reich、F. Reiss、Z. Ren、M. Ribalda Galvez、R. Ribatti、D. Riccardi、S. Ricciardi、K. Richardson、M. Richardson-Slipper、F. Riehn、K. Rinnert、P. Robbe、G. Robertson、E. Rodrigues、A. Rodriguez Alvarez、E. Rodriguez Fernandez、J. A. Rodriguez Lopez、E. Rodriguez Rodriguez、J. Roensch、A. Rogovskiy、D. L. Rolf、P. Roloff、A. Romano、V. Romanovskiy、A. Romero Vidal、G. Romolini、F. Ronchetti、T. Rong、W. Rose、M. Rotondo、M. S. Rudolph、G. Ruggiero、M. Ruiz Diaz、J. Ruiz Vidal、J. Ruz Armendariz、J. J. Saavedra-Arias、J. J. Saborido Silva、D. Sahoo、N. Sahoo、B. Saitta、M. Salomoni、I. Sanderswood、R. Santacesaria、C. Santamarina Rios、M. Santimaria、L. Santoro、E. Santovetti、A. Saputi、A. Sarnatskiy、G. Sarpis、M. Sarpis、A. Satta、M. Saur、H. Sazak、F. Sborzacchi、A. Scarabotto、S. Schael、M. Schiller、H. Schindler、M. Schmelling、B. Schmidt、N. Schmidt、S. Schmitt、H. Schmitz、O. Schneider、A. Schopper、N. Schulte、H. Schumacher、M. H. Schune、G. Schwering、B. Sciascia、A. Sciuccati、G. Scriven、I. Segal、A. Seljak、S. Sellam、M. Senghi Soares、A. Sergi、N. Serra、L. Sestini、B. Sevilla Sanjuan、D. M. Shangase、R. Sharma、L. Shchutska、T. Shears、S. Shelton、J. Shen、Z. Shen、S. Sheng、B. Shi、J. Shi、Q. Shi、T. Shi、W. S. Shi、E. Shmanin、O. Sidletskiy、R. Silva Coutinho、C. Silva Lyra、G. Simi、S. Simone、M. Singha、I. Siral、N. Skidmore、T. Skwarnicki、M. W. Slater、E. Smith、M. Smith、M. Smith、L. Soares Lavra、M. D. Sokoloff、F. J. P. Soler、A. Solomin、K. Solovieva、N. S. Sommerfeld、R. Song、Y. Song、Y. Song、Y. S. Song、F. L. Souza De Almeida、G. Souza De Castro、B. Souza De Paula、K. M. Sowa、E. Spadaro Norella、J. G. Speer、P. Spradlin、F. Stagni、M. Stahl、S. Stahl、S. Stanislaus、O. Steinkamp、F. Suljik、J. Sun、L. Sun、M. Sun、P. Svihra、V. Svintozelskyi、J. Swallow、K. Swientek、F. Swystun、A. Szabelski、T. Szumlak、Y. Tan、Y. Tang、Y. T. Tang、Y. T. Tang、M. Tariq、M. D. Tat、K. L. Taylor、J. A. Teijeiro Jimenez、F. Terzuoli、F. Teubert、E. Thomas、D. J. D. Thompson、A. R. Thomson-Strong、R. Thornton、H. Tilquin、V. Tisserand、S. T&#x27;Jampens、M. Tobin、T. T. Todorov、L. Tomassetti、G. Tonani、X. Tong、T. Tork、L. Torlai、L. Toscano、D. Y. Tou、S. Trofymenko、T. Troska、I. Truten、G. Tuci、N. Tuning、L. H. Uecker、A. Ukleja、A. Upadhyay、B. Urbach、A. Usachov、U. Uwer、V. Vagnoni、A. Vaitkevicius、A. Valassi、V. Valcarce Cadenas、G. Valenti、N. Valls Canudas、J. van Eldik、H. Van Hecke、E. van Herwijnen、C. B. Van Hulse、R. Van Laak、M. van Veghel、P. Varrella、R. Vazquez Gomez、P. Vazquez Regueiro、C. Vázquez Sierra、S. Vecchi、J. Velilla Serna、J. J. Velthuis、M. Veltri、A. Venkateswaran、M. Verdoglia、M. Vesterinen、W. Vetens、D. Vico Benet、P. Vidrier Villalba、M. Vieites Diaz、X. Vilasis-Cardona、E. Vilella Figueras、A. Villa、P. Vincent、B. Vivacqua、F. C. Volle、D. vom Bruch、K. Vos、C. Vrahas、J. Wagner、J. Walsh、N. Walter、E. J. Walton、G. Wan、A. Wang、B. Wang、C. Wang、C. Wang、C. Wang、G. Wang、H. Wang、J. Wang、J. Wang、J. Wang、J. Wang、M. Wang、N. Wang、X. Wang、X. Wang、X. W. Wang、Y. Wang、Y. Wang、Y. Wang、Y. H. Wang、Z. Wang、Z. Wang、M. Waterlaat、N. K. Watson、D. Websdale、Y. Wei、Z. Weida、J. Wendel、B. D. C. Westhenry、A. S. White、C. White、M. Whitehead、E. Whiter、A. R. Wiederhold、D. Wiedner、M. A. Wiegertjes、C. Wild、G. Wilkinson、M. K. Wilkinson、M. Williams、M. J. Williams、M. R. J. Williams、R. Williams、S. Williams、Z. Williams、F. F. Wilson、M. Winn、W. Wislicki、M. Witek、L. Witola、T. Wolf、E. Wood、G. Wormser、S. A. Wotton、H. Wu、J. Wu、T. Wu、X. Wu、Y. Wu、Z. Wu、K. Wyllie、S. Xian、Z. Xiang、Y. Xie、T. X. Xing、A. Xu、L. Xu、M. Xu、R. Xu、Z. Xu、Z. Xu、Z. Xu、Z. Xu、S. Yadav、K. Yang、X. Yang、Y. Yang、Y. Yang、Z. Yang、Z. Yang、H. Yeung、H. Yin、X. Yin、C. Y. Yu、J. Yu、K. Yu、X. Yu、X. Yuan、Y. Yuan、E. Zaffaroni、S. Zalambani、J. A. Zamora Saa、F. Zangari、M. Zavertyaev、M. Zdybal、F. Zenesini、C. Zeng、M. Zeng、S. H Zeng、C. Zhang、C. Zhang、D. Zhang、J. Zhang、L. Zhang、Q. Z. Zhang、R. Zhang、S. Zhang、S. L. Zhang、Y. Zhang、Z. Zhang、J. Zhao、M. Zhao、Y. Zhao、A. Zhelezov、S. Z. Zheng、X. Z. Zheng、Y. Zheng、T. Zhou、X. Zhou、V. Zhovkovska、L. Z. Zhu、X. Zhu、X. Zhu、Y. Zhu、V. Zhukov、J. Zhuo Gao、T. Zies、D. Zuliani、X. Zuo</p>
+  <p class="meta"><strong>主分类：</strong>hep-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>利用升级后的 LHCb 探测器在 2024 年质子-质子碰撞中采集的、对应积分亮度为 $4.4\,\textrm{fb}^{-1}$ 的数据集，测量了衰变 $B_s^0 \rightarrow \phi\phi$ 中的三重积不对称性，得到 $A_U = 0.0056 \pm 0.0054\,\mathrm{(stat)} \pm 0.0024\,\mathrm{(syst)}$ 和 $A_V = 0.0038 \pm 0.0054\,\mathrm{(stat)} \pm 0.0024\,\mathrm{(syst)}$。这些结果与标准模型对该衰变中 CP 破坏可忽略的预期一致，并且相对于此前的测量将精度提高了两倍。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>测量衰变 $B_s^0 \rightarrow \phi\phi$ 中的三重积不对称性 $A_U$ 与 $A_V$，以检验该衰变中 CP 破坏是否与标准模型预期一致。</p>
+    <h4>方法</h4><p>使用升级后的 LHCb 探测器在 2024 年质子-质子碰撞中采集的、对应积分亮度为 $4.4\,\textrm{fb}^{-1}$ 的数据集，对 $B_s^0 \rightarrow \phi\phi$ 衰变的三重积不对称性进行测量，并分别给出统计不确定度与系统不确定度。</p>
+    <h4>主要发现</h4><p>测得 $A_U = 0.0056 \pm 0.0054\,\mathrm{(stat)} \pm 0.0024\,\mathrm{(syst)}$，$A_V = 0.0038 \pm 0.0054\,\mathrm{(stat)} \pm 0.0024\,\mathrm{(syst)}$；结果与标准模型关于该衰变中 CP 破坏可忽略的预期一致，且精度较此前测量提高两倍。</p>
+    <h4>局限与展望</h4><p>原文未讨论具体局限或后续计划；鉴于当前不确定度仍以统计不确定度为主，可合理推断进一步增大数据样本有望继续提高测量精度，但这一推断并非原文明确结论。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.37784v1">
+  <div class="paper-head">
+    <h2>夸克Sivers函数与Qiu-Sterman函数的两圈演化<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.37784v1" rel="noopener noreferrer">2612.37784v1</a>
+  </div>
+  <p class="original-title">Quark Sivers Function and Qiu-Sterman Evolution at Two Loops</p>
+  <p class="meta"><strong>作者：</strong>Long-Bin Chen、Yao Ji、Xiaohui Liu、Alexey Vladimirov</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文首次给出夸克Sivers函数的两圈匹配系数以及Qiu-Sterman函数的两圈演化核。结合已知的TMD演化核，这些结果使得对夸克Sivers函数进行N^3LL精度的TMD重求和成为可能。研究发现，与一圈预言相比，两圈修正降低了价夸克峰区Sivers函数的幅度。对角近似能够很好地再现完整匹配结果，但可能显著高估Qiu-Sterman函数的标度导数。此外，匹配系数与演化核在领头小x处的奇异性均可通过普适的、与味无关的关联函数表示，这些关联函数与Burkardt求和规则及自旋相关odderon相联系。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究夸克Sivers函数的两圈匹配系数与Qiu-Sterman函数的两圈演化核，并考察这些两圈修正对Sivers函数预言、对角近似以及小x行为的影响。</p>
+    <h4>方法</h4><p>计算夸克Sivers函数的两圈匹配系数和Qiu-Sterman函数的两圈演化核，并结合已知TMD演化核讨论N^3LL TMD重求和；同时比较完整匹配与对角近似，并分析匹配系数和演化核的领头小x奇异性。</p>
+    <h4>主要发现</h4><p>首次给出上述两圈匹配系数与两圈演化核，使夸克Sivers函数的N^3LL TMD重求和成为可能；两圈修正相对于一圈预言降低了价夸克峰区Sivers函数的幅度；对角近似能很好地再现完整匹配，但可能显著高估Qiu-Sterman函数的标度导数；匹配系数和演化核的领头小x奇异性可由与Burkardt求和规则和自旋相关odderon相联系的普适、味无关关联函数表示。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限或后续工作。基于其结果可合理推断，两圈结果可用于更高精度的TMD重求和与唯象分析，而小x普适关联函数的进一步检验及对角近似适用范围的界定可能成为后续研究方向。</p>
+  </section>
+</article><article class="paper" id="paper-2612.37817v1">
+  <div class="paper-head">
+    <h2>通过W玻色子质量测量揭示超出标准模型的新物理<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.37817v1" rel="noopener noreferrer">2612.37817v1</a>
+  </div>
+  <p class="original-title">Enlightening BSM in $W$ boson mass measurements</p>
+  <p class="meta"><strong>作者：</strong>Kaustubh Agashe、Roberto Franceschini、Shufang Su、Xing Wang</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>CMS、ATLAS和CDF合作组对W玻色子质量M_W的高精度测量可用于在ℓ+缺失横动量（mET）末态中探测超出标准模型（BSM）的新物理。然而，将微分分布同时拟合至M_W与BSM参数会导致参数简并。本文研究如何通过在ℓ+mET+γ末态中开展另一项M_W分析，将此类BSM物理与M_W测定区分开来。作者选取多种模型来示例说明可能受BSM物理影响的能谱特征，从而阐明一般原理，并特别关注在LHC上可壳上产生的轻新物理模型。在最小超对称标准模型（MSSM）框架下，作者表明ℓ+mET+γ末态中可能引入M_W测量的偏差，而标准M_W测量末态ℓ+mET中则不会出现该偏差；在W玻色子衰变为重中微子的情形下，光子末态在（M_W+BSM）参数空间中勾勒出与无光子末态不重叠的允许区域。总体而言，作者主张将M_W测量分析扩展至其他末态（如与光子伴随产生），以探测其中的BSM效应并对标准模型本身进行交叉检验，同时强调这两类分析之间的互补性。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在ℓ+mET末态中同时拟合W玻色子质量M_W与BSM参数存在简并，如何将BSM物理效应与M_W测定区分开来。</p>
+    <h4>方法</h4><p>在ℓ+mET+γ末态中开展另一项M_W分析，并选取多种模型（包括MSSM框架及W玻色子衰变为重中微子的情形）示例说明可能受BSM物理影响的能谱特征。</p>
+    <h4>主要发现</h4><p>在MSSM框架下，ℓ+mET+γ末态中可能引入M_W测量偏差，而标准ℓ+mET末态中不会出现该偏差；在W玻色子衰变为重中微子的情形下，光子末态在（M_W+BSM）参数空间中勾勒出与无光子末态不重叠的允许区域。</p>
+    <h4>局限与展望</h4><p>作者主张将M_W测量分析扩展至与光子伴随产生等其他末态，以探测BSM效应并对标准模型进行交叉检验，强调两类分析之间的互补性；本文未明确讨论具体实验灵敏度或系统误差等局限。</p>
+  </section>
+</article><article class="paper" id="paper-2612.37976v1">
+  <div class="paper-head">
+    <h2>通过强子对撞机上的单光子产生观测Delbrück散射<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.37976v1" rel="noopener noreferrer">2612.37976v1</a>
+  </div>
+  <p class="original-title">Observing Delbrück Scattering via monophoton production at hadron colliders</p>
+  <p class="meta"><strong>作者：</strong>Jonas Sommerfeldt、David d&#x27;Enterria</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">hep-ex</span> <span class="tag">hep-ph</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究了重离子对撞机超周边碰撞（UPC）中通过Delbrück散射（DS）产生单光子事件的过程。DS与光-光散射密切相关，在领头阶通过三光子融合 $\gamma\gamma\gamma\to\gamma$ 进行，即由其中一束碰撞束流发射的光子在对方重离子的库仑场中发生散射。由于DS对核电荷具有强依赖关系，在核-核（A-A）UPC中按 $Z^6$ 标度，在质子-核与电子-核（p-A和e-A）UPC中按 $Z^4$ 标度，因此DS表现出很大的截面，并在前向快度区达到峰值。在LHC和EIC能量下，Pb-Pb、p-Pb和e-Au UPC中的总包容DS截面分别达到61 b、5.9 mb和3.8 mb。文中讨论了利用零度量能器以及LHCb、ALICE FoCal和ePIC探测器观测该过程的前景。预期的基准DS单光子产额很大，尤其是在p-Pb和e-Au系统中。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在重离子对撞机的超周边碰撞中，能否通过单光子产生观测Delbrück散射，以及其截面和预期产额有多大。</p>
+    <h4>方法</h4><p>基于三光子融合 $\gamma\gamma\gamma\to\gamma$ 的领头阶机制，计算Pb-Pb、p-Pb和e-Au UPC中的DS截面，并讨论利用零度量能器及LHCb、ALICE FoCal和ePIC探测器进行观测的前景。</p>
+    <h4>主要发现</h4><p>DS截面按 $Z^6$（A-A）和 $Z^4$（p-A、e-A）标度，并在前向快度区达到峰值；在LHC和EIC能量下，Pb-Pb、p-Pb和e-Au UPC的总包容DS截面分别为61 b、5.9 mb和3.8 mb；预期的基准DS单光子产额很大，尤其在p-Pb和e-Au系统中。</p>
+    <h4>局限与展望</h4><p>原文仅讨论了观测前景，未报告实验测量结果；其结论主要适用于所考虑的UPC系统和探测器条件，实际可观测性可能受探测器接受度与背景等因素影响（此为合理推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.38311v1">
+  <div class="paper-head">
+    <h2>光前夸克模型中Σ⁰→Λ电磁跃迁形状因子<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.38311v1" rel="noopener noreferrer">2612.38311v1</a>
+  </div>
+  <p class="original-title">Electromagnetic $Σ^0\toΛ$ Transition Form Factors in Light-Front Quark Model</p>
+  <p class="meta"><strong>作者：</strong>Chong-Chung Lih、Cong-Yu Li、Chao-Qiang Geng</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在光前夸克模型框架下研究Σ⁰→Λ跃迁的电磁形状因子。BESIII合作组近期对Dalitz衰变Σ⁰→Λe⁺e⁻的观测，为研究这一中性超子跃迁的电磁结构提供了新的实验机会。我们计算了Dirac型和Pauli型跃迁形状因子以及相应的电形状因子和磁形状因子，并特别关注光子点归一化与动量转移依赖。计算给出绝对分支比B(Σ⁰→Λe⁺e⁻)=(6.04⁺¹·⁰⁷₋₁·₀₀±0.57)×10⁻³，磁矩比为1.71±0.16。我们还将结果与BESIII实验测得的跃迁分支比和磁矩以及已有理论预期进行了比较。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在光前夸克模型下，Σ⁰→Λ电磁跃迁的Dirac型与Pauli型形状因子及其对应的电、磁形状因子如何随动量转移变化，并由此给出Σ⁰→Λe⁺e⁻的绝对分支比和磁矩比。</p>
+    <h4>方法</h4><p>采用光前夸克模型计算Σ⁰→Λ跃迁的Dirac型和Pauli型形状因子及相应的电、磁形状因子，重点关注光子点归一化和动量转移依赖，并将计算结果与BESIII实验测量及已有理论预期进行比较。</p>
+    <h4>主要发现</h4><p>计算得到绝对分支比B(Σ⁰→Λe⁺e⁻)=(6.04⁺¹·⁰⁷₋₁·₀₀±0.57)×10⁻³，磁矩比为1.71±0.16；文中报告了与BESIII实验测得的跃迁分支比和磁矩以及已有理论预期的比较。</p>
+    <h4>局限与展望</h4><p>本文结果基于光前夸克模型，其适用范围受模型假设限制；摘要未给出具体误差来源的分解或模型不确定性的系统讨论。后续可合理推断的方向包括结合更多实验数据检验形状因子的动量转移依赖，以及评估不同模型假设对分支比和磁矩比的影响。</p>
+  </section>
+</article><article class="paper" id="paper-2612.38573v1">
+  <div class="paper-head">
+    <h2>在能量前沿与强度前沿探测上味门户暗QCD<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.38573v1" rel="noopener noreferrer">2612.38573v1</a>
+  </div>
+  <p class="original-title">Probing up-flavoured portal dark QCD at the energy and intensity frontiers</p>
+  <p class="meta"><strong>作者：</strong>Chih-Ting Lu、Hanxin Shen</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>受非对称暗物质启发的禁闭暗区可通过重标量媒介产生丰富的对撞机与味物理现象。本文研究一个与右手上型夸克耦合的类QCD暗区，并同时考虑无味与有味情形。门户的味结构不仅决定暗夸克的产生，也决定暗π介子的衰变模式与寿命层级，从而产生不同的长寿命粒子特征。我们重新解释LHC上CMS缪子系统中对新兴喷注与位移簇射的现有搜寻，并考察专用远探测器的前景。我们进一步在高亮度LHC（HL-LHC）发展半可见新兴喷注（SVEJ）搜寻策略，区分含顶夸克与不含顶夸克的事件拓扑。对于有味基准下的媒介对产生，在所采用的背景假设下，SVEJ搜寻的预期媒介质量可达约$2.1~\mathrm{TeV}$，而在理想无背景条件下远探测器可达约$2.2~\mathrm{TeV}$。我们还考察$D^0$--$\bar{D}^0$混合给出的限制，评估稀有$B$介子衰变的灵敏度，并探索奇异顶夸克衰变作为暗簇射的额外产生机制。我们发现这些探针的相对灵敏度强烈依赖于门户的味结构，其中粲混合对上-粲味破坏给出严格限制。我们的结果凸显了能量前沿与强度前沿搜寻在探测禁闭暗区味结构方面的互补性。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究一个与右手上型夸克耦合的类QCD禁闭暗区，在无味与有味门户情形下，其味结构如何影响暗夸克产生、暗π介子衰变与寿命层级，以及在对撞机能量前沿和味物理强度前沿的可探测性。</p>
+    <h4>方法</h4><p>重新解释LHC上CMS缪子系统中新兴喷注与位移簇射的现有搜寻；考察专用远探测器的前景；在高亮度LHC发展区分含顶夸克与不含顶夸克拓扑的半可见新兴喷注（SVEJ）搜寻策略；并分析$D^0$--$\bar{D}^0$混合、稀有$B$介子衰变及奇异顶夸克衰变等探针。</p>
+    <h4>主要发现</h4><p>门户味结构同时控制暗夸克产生以及暗π介子的衰变模式和寿命层级，导致不同的长寿命粒子特征。对于有味基准下的媒介对产生，在所采用的背景假设下，SVEJ搜寻的预期媒介质量可达约$2.1~\mathrm{TeV}$，远探测器在理想无背景条件下可达约$2.2~\mathrm{TeV}$。各探针的相对灵敏度强烈依赖门户味结构，粲混合对上-粲味破坏给出严格限制。</p>
+    <h4>局限与展望</h4><p>上述质量可达性依赖于所采用的背景假设或理想无背景条件，因此应视为特定假设下的预期灵敏度而非普适结论。论文结果提示，能量前沿与强度前沿探针具有互补性；后续可进一步结合更多对撞机与味物理观测来约束禁闭暗区的味结构（此为基于原文的合理推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.38623v1">
+  <div class="paper-head">
+    <h2>在含复单态标量与矢量类夸克模型中，$t\bar t$ 阈值附近顶夸克的赝标量耦合<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.38623v1" rel="noopener noreferrer">2612.38623v1</a>
+  </div>
+  <p class="original-title">A pseudoscalar coupling to the top quark near the $t\bar t$ threshold in a model with a complex singlet and a vector-like quark</p>
+  <p class="meta"><strong>作者：</strong>Yoshiki Matsuoka</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文考察在 $t\bar t$ 阈值附近存在基本自旋为零粒子的可能性。在标准模型中引入一个复标量单态 $S$ 和一个 $SU(2)_L$ 单态矢量类夸克 $T$，并假设在原始 Yukawa 相互作用中只有 $T$ 与 $S$ 耦合。对于由 $S$ 的虚部主导、质量为 $345$ GeV 的态 $\phi_a$，数值算例表明，由 $t$--$T$ 混合诱导的赝标量耦合 $|y^P_{\phi_a tt}|$ 可达到 $10^{-3}$ 量级的数倍。该大小的耦合与电弱精确数据、$B_s^0\to\mu^+\mu^-$ 分支比以及电子电偶极矩上限相容。该耦合涉及左右手 $t$--$T$ 混合矩阵元的乘积；由于 $t_R$ 与 $T_R$ 具有相同的规范量子数，右手混合角从弱流中消去。此外，该赝标量耦合在 $CP$ 守恒极限下仍可保持非零，因此电子电偶极矩上限不能直接转化为对 $|y^P_{\phi_a tt}|$ 的上限。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在引入复标量单态 $S$ 与 $SU(2)_L$ 单态矢量类夸克 $T$ 的标准模型扩展中，$t\bar t$ 阈值附近由 $S$ 虚部主导的赝标量态能否通过 $t$--$T$ 混合获得可观的顶夸克赝标量耦合，并与现有实验约束相容。</p>
+    <h4>方法</h4><p>在标准模型中引入复标量单态 $S$ 和 $SU(2)_L$ 单态矢量类夸克 $T$，假设原始 Yukawa 相互作用中仅 $T$ 与 $S$ 耦合；针对质量为 $345$ GeV、以 $S$ 虚部为主的态 $\phi_a$，通过数值算例计算由 $t$--$T$ 混合诱导的赝标量耦合 $|y^P_{\phi_a tt}|$，并与电弱精确数据、$B_s^0\to\mu^+\mu^-$ 分支比及电子电偶极矩上限进行比较。</p>
+    <h4>主要发现</h4><p>数值算例中 $|y^P_{\phi_a tt}|$ 可达 $10^{-3}$ 量级的数倍，且该大小的耦合与电弱精确数据、$B_s^0\to\mu^+\mu^-$ 分支比和电子电偶极矩上限相容；该耦合涉及左右手 $t$--$T$ 混合矩阵元的乘积，右手混合角因 $t_R$ 与 $T_R$ 规范量子数相同而从弱流中消去；该赝标量耦合在 $CP$ 守恒极限下仍可非零，故电子电偶极矩上限不能直接给出 $|y^P_{\phi_a tt}|$ 的上限。</p>
+    <h4>局限与展望</h4><p>原文结果基于特定模型设定与数值算例，其适用范围受所假设的 Yukawa 结构及所考察的 $345$ GeV 态限制；更一般的参数空间、其他质量区域以及更完整的实验约束仍有待进一步检验（此为合理推断，非原文结论）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.38741v1">
+  <div class="paper-head">
+    <h2>MadGraph中GPU内核拆分进展概述<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.38741v1" rel="noopener noreferrer">2612.38741v1</a>
+  </div>
+  <p class="original-title">Overview of GPU kernel splitting developments in MadGraph</p>
+  <p class="meta"><strong>作者：</strong>Andrea Valassi</p>
+  <p class="meta"><strong>主分类：</strong>physics.comp-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.comp-ph</span> <span class="tag">hep-ex</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>MadGraph事件生成器的CUDACPP插件于2024年10月发布，该插件采用数据并行方法在向量CPU和GPU上加速领头阶过程的矩阵元计算。本文简要概述了此后开发的三种“内核拆分”增强功能，即螺旋度流（helicity streams）、BLAS颜色求和（BLAS color sums）和费曼图拆分（Feynman diagram splitting），并指出它们对MadGraph以及可能更广泛背景的相关性。本文为EPJC发表而准备，是更详细报告（https://arxiv.org/abs/2510.05392）的简明版本。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文概述CUDACPP插件在2024年10月发布后新增的三种内核拆分增强功能，并讨论其对MadGraph及可能更广泛背景的相关性。</p>
+    <h4>方法</h4><p>论文以简要概述的形式介绍三种内核拆分增强功能：螺旋度流、BLAS颜色求和与费曼图拆分。</p>
+    <h4>主要发现</h4><p>原文明确介绍了上述三种内核拆分增强功能，并指出它们对MadGraph以及可能更广泛背景具有相关性；摘要未给出具体性能数值或定量结果。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限或后续方向；可合理推断，这些增强功能在更广泛背景中的适用性仍需进一步评估，但原文未提供具体证据。</p>
+  </section>
+</article><article class="paper" id="paper-2612.38837v1">
+  <div class="paper-head">
+    <h2>智能PQCD Copilot：用于独占重强子计算的AI智能体<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.38837v1" rel="noopener noreferrer">2612.38837v1</a>
+  </div>
+  <p class="original-title">Intelligent PQCD Copilot: An AI Agent for Exclusive Heavy-Hadron Calculations</p>
+  <p class="meta"><strong>作者：</strong>Ya Li、Wei Wang、Zhi-Peng Xing、Chao-Qi Zhang、Rui-Lin Zhu</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文提出智能PQCD Copilot（IPQCD），一种基于横向动量因子化、用于独占重强子过程微扰QCD计算的AI智能体。该智能体为每次计算制定并审查方案，随后调用五个工具生成费曼图、构造并化简振幅、组装卷积积分并进行数值求值。在开发IPQCD后，作者在赝标量B介子跃迁形状因子和非轻子两体B介子衰变上检验其精度：q^2=0处的赝标量B介子跃迁形状因子，以及四个非轻子两体B介子衰变的CP平均分支比和直接CP不对称性，均在所给不确定度范围内与独立人工计算一致。作者还通过计算ππ、Kπ和KK三个通道各自的七个复杂P波双介子跃迁形状因子，检验IPQCD计算新过程的能力；完成IPQCD计算后，将这些形状因子的模与独立人工计算结果比较，发现在数值不确定度水平上一致。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何构建一个AI智能体，以自动化并可靠地完成基于横向动量因子化的独占重强子过程微扰QCD计算，包括费曼图生成、振幅构造与化简、卷积积分组装及数值求值。</p>
+    <h4>方法</h4><p>提出IPQCD智能体：为每次计算制定并审查方案，调用五个工具完成费曼图生成、振幅构造与化简、卷积积分组装和数值求值；随后在赝标量B介子跃迁形状因子、四个非轻子两体B介子衰变以及ππ、Kπ、KK通道的P波双介子跃迁形状因子上进行测试，并与独立人工计算比较。</p>
+    <h4>主要发现</h4><p>q^2=0处的赝标量B介子跃迁形状因子，以及四个非轻子两体B介子衰变的CP平均分支比和直接CP不对称性，均在所给不确定度范围内与独立人工计算一致；ππ、Kπ和KK通道各七个复杂P波双介子跃迁形状因子的模与独立人工计算结果在数值不确定度水平上一致。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限或后续方向；可合理推断，该智能体的适用范围目前限于基于横向动量因子化的独占重强子过程，其向其他过程或更广泛计算任务的推广仍需进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.38875v1">
+  <div class="paper-head">
+    <h2>基于光锥求和规则的双重重子与单重重子及重介子强耦合常数<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.38875v1" rel="noopener noreferrer">2612.38875v1</a>
+  </div>
+  <p class="original-title">Strong couplings of doubly heavy baryons to singly heavy baryons and heavy mesons from light-cone sum rules</p>
+  <p class="meta"><strong>作者：</strong>T. M. Aliev、S. Bilmis、M. Savci</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在光锥QCD求和规则框架下计算了J^P=1/2^+双重重子Ξ_{QQ&#x27;}和Ω_{QQ&#x27;}（QQ&#x27;=cc, bb, bc）与反三重态及六重态单重重子以及赝标量D_{(s)}和B_{(s)}介子之间的强耦合常数。对每个跃迁推导了两套求和规则：一套使用单重重子的光锥分布振幅，另一套使用重介子的光锥分布振幅。两种情形均去除了重子负宇称伙伴的贡献。两套求和规则对所有跃迁给出相同的符号；在采用相同的单重重子留数时，其量值在约两倍因子范围内一致，但反三重态跃迁B_{bc}→B_c B̄_{(s)}除外，该跃迁中基于介子分布振幅的求和规则不稳定。主要结果由重子分布振幅给出：采用本文两点求和规则得到的留数时，反三重态和六重态重子的耦合常数绝对值分别为9–30和15–84；采用重夸克有效理论求和规则得到的留数时，分别为5–11和7–17。耦合中的SU(3)破缺程度适中。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>J^P=1/2^+双重重子Ξ_{QQ&#x27;}和Ω_{QQ&#x27;}（QQ&#x27;=cc, bb, bc）与反三重态及六重态单重重子以及赝标量D_{(s)}、B_{(s)}介子之间的强耦合常数如何，以及不同光锥求和规则途径给出结果的一致性如何。</p>
+    <h4>方法</h4><p>在光锥QCD求和规则框架下，对每个跃迁分别推导基于单重重子光锥分布振幅和基于重介子光锥分布振幅的两套求和规则，并在两种情形中去除重子负宇称伙伴的贡献；主要结果采用重子分布振幅，并分别使用本文两点求和规则和重夸克有效理论求和规则得到的单重重子留数。</p>
+    <h4>主要发现</h4><p>两套求和规则对所有跃迁给出相同符号；在采用相同单重重子留数时，量值在约两倍因子范围内一致，但反三重态跃迁B_{bc}→B_c B̄_{(s)}中基于介子分布振幅的求和规则不稳定。采用重子分布振幅和本文两点求和规则留数时，反三重态与六重态重子的耦合常数绝对值分别为9–30和15–84；采用重夸克有效理论求和规则留数时分别为5–11和7–17。耦合中的SU(3)破缺程度适中。</p>
+    <h4>局限与展望</h4><p>原文指出基于介子分布振幅的求和规则在B_{bc}→B_c B̄_{(s)}跃迁中不稳定，且结果对单重重子留数的选取较为敏感；因此该跃迁及留数依赖性的进一步检验可能是后续工作方向，但原文未明确给出后续研究计划。</p>
+  </section>
+</article><article class="paper" id="paper-2612.38980v1">
+  <div class="paper-head">
+    <h2>无需迭代的同时参数估计与无分箱展开<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.38980v1" rel="noopener noreferrer">2612.38980v1</a>
+  </div>
+  <p class="original-title">Simultaneous Parameter Estimation and Unbinned Unfolding without Iterating</p>
+  <p class="meta"><strong>作者：</strong>Umar Sohail Qureshi、Benjamin Nachman、Ayodele Ore、Tilman Plehn</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">physics.data-an</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>基于机器学习的无分箱、高维截面测量在粒子物理中日益受到关注。此类测量的高维性为直接从待展开数据中约束探测器响应的系统不确定度提供了机会，而实现这一机会需要同时估计粒子级分布与支配探测器响应的参数，Profile OmniFold 已对此进行了演示。本研究探索一种基于两种非迭代展开方法的互补策略。重加权对抗网络（Reweighting Adversarial Network, RAN）与无对抗者的展开 SanS 迭代或仿真（Adversary-free Unfolding SanS Iteration or Emulation, AUSSIE）将无分箱展开表述为单一优化问题，从而为纳入冗余参数提供了自然框架。我们提出 Profile RAN 与 Profile AUSSIE，以同时优化粒子级分布与探测器响应参数；二者均将冗余参数作为可训练变量，在梯度下降下与粒子级分布联合优化。我们在高斯玩具数据以及来自 CMS Open Data 的喷注数据上对二者进行评估，并与 Profile OmniFold 比较性能，结果表明：当探测器响应被错误指定时，二者相对于各自固定响应版本均有显著改进。这些方法共同拓展了在无分箱、高维截面测量中利用数据约束能力的方法学工具箱。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在无分箱、高维截面测量中，同时估计粒子级分布与支配探测器响应的冗余参数，以利用数据本身约束探测器响应的系统不确定度，并避免迭代式展开流程。</p>
+    <h4>方法</h4><p>基于两种非迭代展开方法——重加权对抗网络（RAN）与无对抗者的展开 SanS 迭代或仿真（AUSSIE），将无分箱展开表述为单一优化问题，并把冗余参数作为可训练变量与粒子级分布一起在梯度下降下联合优化，由此提出 Profile RAN 与 Profile AUSSIE；在高斯玩具数据和 CMS Open Data 喷注数据上评估，并与 Profile OmniFold 及各自的固定响应版本比较。</p>
+    <h4>主要发现</h4><p>原文报告，在高斯玩具数据和 CMS Open Data 喷注数据上，Profile RAN 与 Profile AUSSIE 在探测器响应被错误指定时，相对于各自的固定响应版本均有显著改进；文中同时与 Profile OmniFold 进行了性能比较。</p>
+    <h4>局限与展望</h4><p>原文将这两种方法定位为对现有方法学工具箱的拓展，用于在无分箱、高维截面测量中利用数据的约束能力。其评估限于高斯玩具数据与 CMS Open Data 喷注数据，对其他数据集、探测器响应误指定形式及更复杂系统不确定度情形的适用性尚需进一步检验；后续可合理推断的方向包括将此类非迭代联合优化框架推广到更多测量场景，但原文未对此作出明确结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.39331v1">
+  <div class="paper-head">
+    <h2>通过Matchbox与MadGraph将BSM UFO模型自动集成到Herwig 7<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.39331v1" rel="noopener noreferrer">2612.39331v1</a>
+  </div>
+  <p class="original-title">Automated Integration of BSM UFO Models into Herwig 7 through Matchbox and MadGraph</p>
+  <p class="meta"><strong>作者：</strong>Karim Kandeel、Aidin Masouminia、Simon Platzer</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文介绍了Herwig 7中Universal FeynRules Output（UFO）接口的一项扩展，该扩展将超出标准模型（BSM）物理的MadGraph矩阵元（MEs）集成到Matchbox框架中。在现有UFO模型转换基础设施的基础上，新实现使模型的粒子和相互作用可用于Matchbox的过程构建，同时使用MadGraph生成相应的硬散射振幅。作者扩展了振幅接口，以保留按耦合阶分离的贡献，并在矩阵元层次和矩阵元平方层次选择其组合，从而对涉及额外相互作用和有效场论算符的计算的微扰内容提供控制。文中还处理了将电弱和强耦合输入等标准模型（SM）参数从UFO模型传递到Herwig的问题，并自动化生成模型特定的控制文件。由此形成的工作流程将UFO模型定义和外部生成的矩阵元连接到Matchbox的相空间积分以及领头阶事件生成，并可与部分子簇射和强子化结合，同时保留Herwig 7中现有的基于UFO的硬过程生成路径。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何将超出标准模型（BSM）的UFO模型定义及其MadGraph矩阵元自动集成到Herwig 7的Matchbox框架中，并实现对耦合阶贡献的控制以及标准模型参数的传递。</p>
+    <h4>方法</h4><p>在Herwig 7现有UFO模型转换基础设施上扩展UFO接口，使模型粒子和相互作用可供Matchbox用于过程构建，并调用MadGraph生成硬散射振幅；扩展振幅接口以按耦合阶分离贡献并在矩阵元和矩阵元平方层次选择组合；实现SM参数（如电弱和强耦合输入）从UFO模型到Herwig的传递，并自动化生成模型特定的控制文件。</p>
+    <h4>主要发现</h4><p>所实现的工作流程能够将UFO模型定义和外部生成的矩阵元连接到Matchbox的相空间积分与领头阶事件生成，并可与部分子簇射和强子化结合；扩展的振幅接口可保留按耦合阶分离的贡献并在矩阵元和矩阵元平方层次选择其组合，从而控制涉及额外相互作用和有效场论算符的计算的微扰内容；同时保留了Herwig 7中现有的基于UFO的硬过程生成路径。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论该实现的性能、适用范围或局限性；可合理推断，后续工作可能关注更多BSM模型与高阶修正的兼容性、参数传递的完备性以及自动化流程的进一步验证，但这些均需原文之外的证据支持。</p>
+  </section>
+</article><article class="paper" id="paper-2612.39354v1">
+  <div class="paper-head">
+    <h2>类轴子粒子与赝标量介子现象学：混合、衰变与散射振幅<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.39354v1" rel="noopener noreferrer">2612.39354v1</a>
+  </div>
+  <p class="original-title">ALP-meson phenomenology: mixing, decays and scattering amplitudes</p>
+  <p class="meta"><strong>作者：</strong>Noé Duarte-González、Rafel Escribano、Pablo Sanchez-Puertas</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">astro-ph.CO</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>质量低于GeV能标的类轴子粒子（ALP）与最轻的赝标量介子发生相互作用，因此其耦合可在η和η&#x27;衰变以及早期宇宙中的介子散射过程中受到检验。本文在大N_c手征微扰论领头阶框架下研究这些相互作用，考虑具有任意质量、与标准模型轻自由度具有任意耦合的ALP，并纳入线性同位旋破缺效应，因为该效应在某些情形下具有相关性。首先，本文得到ALP与π^0、η和η&#x27;介子的动能混合与质量混合；作为副产品，还给出ALP质量在O(F^2/f_a^2)阶的表达式。主要结果是，对涉及赝标量介子和一至四个ALP的所有四体振幅给出完整参数化，并给出相应系数在任意质量下以及SU(3)和SU(2)极限下的显式表达式。作为应用示例，本文给出ALP衰变为双光子、双轻子和三π介子的领头阶结果，以及ALP介导的衰变η^{(&#x27;)}→ππγγ、η^{(&#x27;)}→ππℓ^+ℓ^-和η&#x27;→5π。此外，当η&#x27;退耦时，本文给出π介子和K介子散射中ALP产生的紧凑表达式。该框架适用于一般ALP质量和耦合，并在混合与振幅中一致地纳入同位旋破缺。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>质量低于GeV能标的ALP如何与最轻赝标量介子（π^0、η、η&#x27;）相互作用，其混合、衰变与散射振幅如何在大N_c手征微扰论框架下被系统描述，并纳入同位旋破缺效应。</p>
+    <h4>方法</h4><p>在大N_c手征微扰论领头阶下，对具有任意质量和任意轻自由度耦合的ALP进行有效场论分析，计算其与π^0、η、η&#x27;的动能与质量混合，并参数化涉及赝标量介子和一至四个ALP的四体振幅，给出任意质量及SU(3)、SU(2)极限下的系数表达式。</p>
+    <h4>主要发现</h4><p>得到ALP与π^0、η、η&#x27;的动能和质量混合，以及ALP质量在O(F^2/f_a^2)阶的表达式；给出涉及赝标量介子和一至四个ALP的全部四体振幅的完整参数化及系数显式表达式；作为应用，给出ALP衰变为双光子、双轻子和三π介子的领头阶结果，ALP介导的η^{(&#x27;)}→ππγγ、η^{(&#x27;)}→ππℓ^+ℓ^-和η&#x27;→5π衰变结果，以及η&#x27;退耦时π介子和K介子散射中ALP产生的紧凑表达式。</p>
+    <h4>局限与展望</h4><p>该框架适用于一般ALP质量和耦合，并一致纳入同位旋破缺；其计算基于大N_c手征微扰论领头阶，更高阶修正及超出该有效场论适用范围的效应未被本文处理。后续可合理推断的方向包括将结果用于更广泛的ALP唯象学检验，但具体应用需另行研究。</p>
+  </section>
+</article><article class="paper" id="paper-2612.39423v1">
+  <div class="paper-head">
+    <h2>PHENIX 在 √s_NN = 200 GeV Au+Au 碰撞中的双 K 介子飞秒关联测量<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.39423v1" rel="noopener noreferrer">2612.39423v1</a>
+  </div>
+  <p class="original-title">Two-kaon femtoscopy in Au+Au collisions at $\sqrt{s_{\rm NN}}=200$ GeV with PHENIX</p>
+  <p class="meta"><strong>作者：</strong>S{á}ndor Lökös</p>
+  <p class="meta"><strong>主分类：</strong>nucl-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-ex</span> <span class="tag">hep-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>利用布鲁克海文国家实验室相对论重离子对撞机（RHIC）上的 PHENIX 探测器，研究了 √s_NN = 200 GeV Au+Au 碰撞中的双 K 介子玻色-爱因斯坦关联函数。关联函数在一维相对动量变量下测量，所采用的纵向共动系中源近似为球形，并用 Lévy 型关联函数进行描述。在三个中心度区间与三个横质量（m_T）区间，以及两个中心度区间与四个 m_T 区间内，分别确定了 Lévy 指数 α、Lévy 尺度参数 R 和截距参数 λ。Lévy 稳定性指数 α 未表现出对 m_T 或中心度的显著依赖，但在所有研究的中心度区间内均显著不同于高斯情形（α = 2）和柯西情形（α = 1）。Lévy 尺度参数 R(m_T) 随 m_T 增大而减小。文中还将 π 介子与 K 介子的结果进行了比较。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在 √s_NN = 200 GeV Au+Au 碰撞中，双 K 介子玻色-爱因斯坦关联函数能否用 Lévy 型函数描述，其 Lévy 指数 α、尺度参数 R 与截距参数 λ 如何随中心度和横质量 m_T 变化，并与 π 介子结果相比较。</p>
+    <h4>方法</h4><p>使用 PHENIX 探测器在 RHIC 采集的 √s_NN = 200 GeV Au+Au 碰撞数据，在源近似为球形的纵向共动系中，以一维相对动量变量测量双 K 介子关联函数，并用 Lévy 型关联函数拟合，在若干中心度与 m_T 区间提取 α、R 和 λ。</p>
+    <h4>主要发现</h4><p>Lévy 稳定性指数 α 对 m_T 和中心度均无显著依赖，但在所有研究的中心度区间内显著偏离高斯（α = 2）与柯西（α = 1）特殊情形；Lévy 尺度参数 R(m_T) 随 m_T 增大而减小；文中给出了 π 介子与 K 介子结果的比较。</p>
+    <h4>局限与展望</h4><p>原文未讨论系统误差来源、拟合区间选择的影响或物理机制解释；基于现有结果可合理推断，后续工作或可检验 α 偏离高斯与柯西情形的来源，并在更大统计量与更多碰撞能量下考察 R(m_T) 的标度行为，但这些均属推断而非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.39445v1">
+  <div class="paper-head">
+    <h2>D*DK 三体系统的研究<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.39445v1" rel="noopener noreferrer">2612.39445v1</a>
+  </div>
+  <p class="original-title">A study of the $D^*DK$ system</p>
+  <p class="meta"><strong>作者：</strong>Anuvind Asokan、Feng-Kun Guo、Christoph Hanhart</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">hep-lat</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究三体系统 D*DK，其所有两体子系统均包含分子型束缚态，因此类比轻核的情形，预期该三体系统也会束缚。在纳入非弹性道 πDsD* 与 πDs*D 后，对于 1.00 至 1.75 GeV 之间的动量截断，在不引入三体接触项的情况下，散射振幅中始终存在两个极点，这与多数早期研究仅发现一个态的结果不同。极点位置对截断敏感，而这种依赖在很大程度上可被三体接触项吸收。一旦固定该接触项以重现给定的束缚能，相应宽度对截断的依赖明显减弱；若极点为质量低于 Ds0*(2317)D* 阈值的束缚态，其宽度至多约为 11 MeV。本文还表明，利用 Padé 逼近可从非弹性道的线形中可靠地提取极点位置。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>D*DK 三体系统是否束缚、其散射振幅中存在多少个极点，以及极点位置与宽度对动量截断和三体接触项的依赖如何。</p>
+    <h4>方法</h4><p>在三体散射框架中纳入非弹性道 πDsD* 与 πDs*D，考察 1.00 至 1.75 GeV 动量截断下散射振幅的极点，并引入三体接触项以吸收截断依赖；同时使用 Padé 逼近从非弹性道线形中提取极点位置。</p>
+    <h4>主要发现</h4><p>在不含三体接触项时，所考察截断范围内始终存在两个极点，而非多数早期研究报告的单一态；极点位置对截断敏感，该依赖在很大程度上可由三体接触项吸收；固定接触项以重现给定束缚能后，宽度对截断的依赖明显减弱，且当极点为质量低于 Ds0*(2317)D* 阈值的束缚态时宽度至多约为 11 MeV；Padé 逼近可从非弹性道线形中可靠提取极点位置。</p>
+    <h4>局限与展望</h4><p>原文未讨论超出所考察截断范围或未纳入其他道的情形；可合理推断，三体接触项的引入方式及其对极点与宽度的进一步约束、以及 Padé 逼近在其他道或更广参数范围内的适用性，是值得后续检验的方向。</p>
+  </section>
+</article><article class="paper" id="paper-2612.39617v1">
+  <div class="paper-head">
+    <h2>光子到π介子跃迁形状因子与深度虚康普顿散射的三圈QCD预言<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.39617v1" rel="noopener noreferrer">2612.39617v1</a>
+  </div>
+  <p class="original-title">Three-loop QCD predictions for the photon-to-pion transition form factor and deeply virtual Compton scattering</p>
+  <p class="meta"><strong>作者：</strong>Feng Feng、Yu Jia、Yuanche Liu、Guang Tang、Yu Wu、Yang Zhang</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">hep-lat</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文给出了领头扭度下γγ*→π^0跃迁形状因子的首个次次次领头阶（N^3LO）QCD计算。采用Kränkl--Manashov方案在维数正则化中一致地处理γ_5，推导出红外有限的三圈硬散射核的完全解析形式，并将其转换至\overline{\mathrm{MS}}方案。将该核与近期格点QCD给出的π介子分布振幅卷积后，发现三圈修正使预言更接近实验。经解析延拓，同一硬散射核支配深度虚康普顿散射的非单态轴矢通道，作者在此将最新预言与JLab Hall~A测量进行了比较。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究领头扭度下γγ*→π^0跃迁形状因子的三圈（N^3LO）QCD修正，并考察同一硬散射核经解析延拓后在深度虚康普顿散射非单态轴矢通道中的应用。</p>
+    <h4>方法</h4><p>采用Kränkl--Manashov方案在维数正则化中一致处理γ_5，解析推导红外有限的三圈硬散射核并转换至\overline{\mathrm{MS}}方案；将该核与格点QCD得到的π介子分布振幅卷积，并通过解析延拓应用于深度虚康普顿散射的非单态轴矢通道。</p>
+    <h4>主要发现</h4><p>作者得到完全解析、红外有限的三圈硬散射核及其\overline{\mathrm{MS}}方案形式；与格点QCDπ介子分布振幅卷积后，三圈修正使γγ*→π^0跃迁形状因子预言更接近实验；解析延拓后的同一核支配深度虚康普顿散射非单态轴矢通道，作者将其预言与JLab Hall~A测量进行了比较。</p>
+    <h4>局限与展望</h4><p>本文限于领头扭度，且跃迁形状因子预言依赖所采用的格点QCDπ介子分布振幅；更高扭度修正及分布振幅不确定性的影响有待进一步评估。深度虚康普顿散射方面，与JLab Hall~A数据的比较结果及适用范围需结合原文细节判断，后续可进一步检验该三圈核在其他运动学区域的表现。</p>
+  </section>
+</article><article class="paper" id="paper-2612.39643v1">
+  <div class="paper-head">
+    <h2>基于重加权对抗网络的全相空间展开<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.39643v1" rel="noopener noreferrer">2612.39643v1</a>
+  </div>
+  <p class="original-title">Full Phase Space Unfolding with Reweighting Adversarial Networks</p>
+  <p class="meta"><strong>作者：</strong>Umar Sohail Qureshi、Benjamin Nachman、Jesse Thaler</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">physics.data-an</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>粒子物理中传统的基于直方图的截面测量一次只能展开少量观测量。近年来机器学习使无分箱、高微分测量成为可能，最先进的方法可在出射粒子的完整可测相空间上运行。全相空间展开使测量能够利用刻画探测器响应的全部关联，并产生可复用的展开样本，从而可在事后构造新的观测量。本文提出 OmniRAN，将重加权对抗网络（Reweighting Adversarial Network, RAN）方法扩展至全相空间。生成器网络为模拟的粒子级事例赋予权重，判别器网络将相应的重加权探测器级事例与数据进行比较，从而在单次对抗训练中获得展开结果，而非通过一系列迭代。处理高维、变长的粒子集合需要新的网络架构、正则化与训练协议，本文对这些内容进行了开发与研究。在一组多样化的基准测试中，OmniRAN 的精度达到或超过最先进方法，同时降低了计算开销。本文还比较了 OmniRAN 与相关方法之间的截面残差，发现 OmniRAN 的误差与基于分类器方法的误差系统性相关较弱。结果表明，OmniRAN 可为现有工具提供重要补充，以推动全相空间测量进入主流。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何将重加权对抗网络（RAN）方法扩展到粒子物理的全相空间展开，以在单次对抗训练中完成展开，并处理高维、变长的粒子集合。</p>
+    <h4>方法</h4><p>提出 OmniRAN：由生成器网络为模拟粒子级事例赋权，由判别器网络将重加权后的探测器级事例与数据比较，在单次对抗训练中完成展开；并针对高维、变长粒子集合开发新的网络架构、正则化与训练协议。</p>
+    <h4>主要发现</h4><p>在多样化基准测试中，OmniRAN 的精度达到或超过最先进方法，同时降低了计算开销；与相关方法比较截面残差时，OmniRAN 的误差与基于分类器方法的误差系统性相关较弱。</p>
+    <h4>局限与展望</h4><p>原文指出 OmniRAN 可作为现有工具的重要补充，以推动全相空间测量进入主流；其具体适用范围与局限原文未明确说明，后续可合理推断的方向包括进一步评估不同基准与实验条件下的表现。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-24 07:53 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>

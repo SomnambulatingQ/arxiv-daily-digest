@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv hep-lat 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>hep-lat · 格点量子色动力学</h1>
+    <p class="lede">官方公告日：2026-12-24</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">6</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">0</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">6</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>交叉列表（6）</h3><ol class="toc-list"><li><a href="#paper-2612.37773v1">场涂抹即所需：通过球面上的哈密顿量截断从φ⁴理论到三维Ising共形场论</a> <small>2612.37773v1</small></li><li><a href="#paper-2612.38001v1">实时量子模拟中的束缚态、共振与散射相移</a> <small>2612.38001v1</small></li><li><a href="#paper-2612.38153v1">基于量子比特与量子模的自适应热态制备</a> <small>2612.38153v1</small></li><li><a href="#paper-2612.39121v1">欧几里得关联函数作为B介子光锥分布振幅的探针</a> <small>2612.39121v1</small></li><li><a href="#paper-2612.39445v1">D*DK 三体系统的研究</a> <small>2612.39445v1</small></li><li><a href="#paper-2612.39617v1">光子到π介子跃迁形状因子与深度虚康普顿散射的三圈QCD预言</a> <small>2612.39617v1</small></li></ol></section>
+    <h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.37773v1">
+  <div class="paper-head">
+    <h2>场涂抹即所需：通过球面上的哈密顿量截断从φ⁴理论到三维Ising共形场论<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.37773v1" rel="noopener noreferrer">2612.37773v1</a>
+  </div>
+  <p class="original-title">Field Smearing Is All You Need: From $φ^4$ to the 3D Ising CFT via Hamiltonian Truncation on the Sphere</p>
+  <p class="meta"><strong>作者：</strong>Yin-Chen He</p>
+  <p class="meta"><strong>主分类：</strong>hep-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-th</span> <span class="tag">cond-mat.stat-mech</span> <span class="tag">cond-mat.str-el</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>受三维共形场论模糊球方法的启发，我们提出一种称为场涂抹双标度哈密顿量截断的新方法，并将其应用于S²×ℝ上的φ⁴理论。场涂抹在哈密顿量截断的能量截断之外引入了一个光滑的紫外截断。其关键在于，当把这两个截断推向无穷大时，通过幂律将它们锁定在一起。即使在适中的截断下，这一简单方案也能以与当前最先进的模糊球计算在相近希尔伯特空间维度下相当的精度重现三维Ising共形场论的共形数据。例如，我们对最低四个标量主算符的最佳结果为(Δ_σ,Δ_ε,Δ_ε&#x27;,Δ_σ&#x27;)=(0.518600,1.412647,3.830634,5.291665)。尽管我们的微观耦合是自洽确定的、未使用任何Ising数据作为输入，这四个结果与共形自举值(0.518149,1.412625,3.829610,5.289986)的偏差均在0.09%以内。我们预期该方法将成为研究一大类强耦合连续量子场论的有力数值工具。我们的构造甚至可能提供一种简单且数学上严格的方式，从有限矩阵序列出发非微扰地定义此类量子场论，而无需显式引入发散的反项。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在球面几何上通过哈密顿量截断，以可控的紫外截断从φ⁴理论数值提取三维Ising共形场论的共形数据，并在不输入Ising数据的前提下自洽确定微观耦合。</p>
+    <h4>方法</h4><p>提出场涂抹双标度哈密顿量截断：在S²×ℝ上的φ⁴理论中，场涂抹引入光滑紫外截断，并与哈密顿量截断的能量截断通过幂律锁定，二者同时趋于无穷大；在有限截断下计算谱与共形数据，并自洽确定微观耦合。</p>
+    <h4>主要发现</h4><p>在适中的截断下，该方法重现了三维Ising共形场论的共形数据，精度与相近希尔伯特空间维度下最先进的模糊球计算相当。最低四个标量主算符的最佳结果为(Δ_σ,Δ_ε,Δ_ε&#x27;,Δ_σ&#x27;)=(0.518600,1.412647,3.830634,5.291665)，与共形自举值(0.518149,1.412625,3.829610,5.289986)的偏差均在0.09%以内，且微观耦合为自洽确定、未使用Ising数据作为输入。</p>
+    <h4>局限与展望</h4><p>原文预期该方法可成为研究一大类强耦合连续量子场论的有力数值工具，并推测其构造可能提供一种从有限矩阵序列非微扰定义此类量子场论、且无需显式引入发散反项的严格方式；这些属于作者预期与推测，尚需进一步验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.38001v1">
+  <div class="paper-head">
+    <h2>实时量子模拟中的束缚态、共振与散射相移<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.38001v1" rel="noopener noreferrer">2612.38001v1</a>
+  </div>
+  <p class="original-title">Bound states, resonances and scattering phase shifts in real-time quantum simulations</p>
+  <p class="meta"><strong>作者：</strong>Peng Guo、Anto Shibu</p>
+  <p class="meta"><strong>主分类：</strong>quant-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">quant-ph</span> <span class="tag">cond-mat.other</span> <span class="tag">hep-lat</span> <span class="tag">hep-ph</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文探讨了在实时量子模拟中利用积分关联函数方法提取束缚态、共振与散射相移的计算代价与可行性。作者采用一个1+1维费米场论模型来模拟束缚态与共振效应，并讨论了从积分关联函数中提取散射相移、束缚态及共振峰的数值技术。用于数值分析的合成实时量子模拟数据由经典计算机生成，并内置了2%的随机噪声。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在实时量子模拟中，利用积分关联函数方法提取束缚态、共振与散射相移的计算代价与可行性如何。</p>
+    <h4>方法</h4><p>采用1+1维费米场论模型模拟束缚态与共振效应；讨论从积分关联函数中提取散射相移、束缚态和共振峰的数值技术；数值分析使用经典计算机生成的、含2%随机噪声的合成实时量子模拟数据。</p>
+    <h4>主要发现</h4><p>原文明确报告了所采用的1+1维费米场论模型、从积分关联函数提取散射相移、束缚态与共振峰的数值技术讨论，以及数值分析所用合成数据的生成方式与2%随机噪声设置；摘要未给出具体数值结果或定量结论。</p>
+    <h4>局限与展望</h4><p>原文仅报告了方法探讨与含噪合成数据的数值分析，未说明真实量子硬件上的验证结果；后续可合理推断的方向包括在真实量子模拟平台上检验该方法的可行性，以及评估噪声对提取精度的影响，但这些均属推断而非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.38153v1">
+  <div class="paper-head">
+    <h2>基于量子比特与量子模的自适应热态制备<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.38153v1" rel="noopener noreferrer">2612.38153v1</a>
+  </div>
+  <p class="original-title">Adaptive thermal-state preparation with qubits and qumodes</p>
+  <p class="meta"><strong>作者：</strong>Gloria Tejedor-García、Dimitrios Athanasakos、Mafalda Ramôa、Bharath Sambasivam、Sophia E. Economou、Felix Ringer</p>
+  <p class="meta"><strong>主分类：</strong>quant-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">quant-ph</span> <span class="tag">cond-mat.stat-mech</span> <span class="tag">hep-lat</span> <span class="tag">nucl-th</span> <span class="tag">physics.chem-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>热涨落与量子关联塑造了相互作用玻色子、格点场论以及耦合光-物质系统的物理性质。在量子器件上于有限温度下模拟这些系统，需要制备热系综而非单个基态或激发本征态。本文提出一种结合量子比特与玻色模式（量子模）的自适应热态制备方法。其核心是一族量子比特控制加载电路，可在尊重物理系统对称性的同时编码有限秩热混合态。从这些参考系综出发，算法通过最小化物理自由能自适应地构造电路以刻画相互作用。我们考察了若干代表性格点模型，例如不同相互作用区间下的Bose-Hubbard模型，以及Jaynes-Cummings-Hubbard模型和分子与光学腔耦合等混合光-物质系统。在纯玻色（量子模）与混合（量子比特-量子模）两种设置下，均获得了高效电路与精确的有限秩热态。进一步利用所制备态计算含时热关联函数，包括自关联与乱序关联函数，从而在未纳入优化目标的可观测量上检验热态。上述进展共同建立了一个利用量子比特-量子模混合平台研究平衡性质与有限温度动力学的有效框架。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何在量子器件上制备有限温度热系综，以模拟相互作用玻色子、格点场论及耦合光-物质系统的平衡性质与有限温度动力学。</p>
+    <h4>方法</h4><p>提出结合量子比特与量子模的自适应热态制备方法：以尊重系统对称性的量子比特控制加载电路编码有限秩热混合态作为参考系综，并通过最小化物理自由能自适应构造刻画相互作用的电路；在Bose-Hubbard模型、Jaynes-Cummings-Hubbard模型及分子-光学腔耦合系统等代表性模型上进行考察。</p>
+    <h4>主要发现</h4><p>在纯玻色（量子模）与混合（量子比特-量子模）设置下均获得了高效电路和精确的有限秩热态；所制备热态可用于计算含时热关联函数，包括自关联与乱序关联函数，并在未纳入优化目标的可观测量上得到检验。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论方法的具体局限与适用范围；基于其有限秩热态编码与自由能最小化的框架，可合理推断后续可进一步考察更复杂模型、更高秩热混合态以及更广泛的有限温度动力学可观测量，但此类扩展尚需专门验证。</p>
+  </section>
+</article><article class="paper" id="paper-2612.39121v1">
+  <div class="paper-head">
+    <h2>欧几里得关联函数作为B介子光锥分布振幅的探针<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.39121v1" rel="noopener noreferrer">2612.39121v1</a>
+  </div>
+  <p class="original-title">Euclidean correlators as probes of the $B$-meson light-cone distribution amplitude</p>
+  <p class="meta"><strong>作者：</strong>Martin Beneke、Philipp Böer、Vladimir M. Braun、Yao Ji、Jan-Niklas Toelstede</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文探讨利用未来格点计算得到的欧几里得流关联函数来约束B介子光锥分布振幅（LCDA）φ_+(ω)及其第一逆矩的可能性。具体而言，我们研究大光子能量E_γ（包括E_γ&gt;m_B/2）和欧几里得虚度p^2&lt;0条件下的B→γ*形状因子，其1/m_B与1/E_γ展开中的领头项在理论上已得到较好理解。分析包含领头幂次项的O(α_s)辐射修正以及领头阶的高扭度贡献。我们还使用色散求和规则估计来自大距离x^2~1/Λ_QCD^2的软幂次修正，结果表明对于非零p^2和较大的E_γ，该修正在数值上受到压低，从而显著增强了欧几里得关联函数对φ_+(ω)的敏感性。由于这些关联函数的格点计算可提供形状因子的“伪测量”，并涵盖实验无法触及的运动学区域，本文结果提示了一种利用格点计算约束B介子LCDA的有前景的新途径。鉴于未来格点研究的可能性，我们还研究了（赝）标量流关联函数，发现它们对φ_+(ω)的敏感性低于（轴）矢量情形，但可作为控制通道。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>能否利用未来格点计算得到的欧几里得流关联函数来约束B介子光锥分布振幅φ_+(ω)及其第一逆矩，并评估其敏感性与软幂次修正的影响。</p>
+    <h4>方法</h4><p>研究大光子能量E_γ（含E_γ&gt;m_B/2）与欧几里得虚度p^2&lt;0下的B→γ*形状因子，在1/m_B和1/E_γ展开中计入领头幂次项的O(α_s)辐射修正与领头阶高扭度贡献；使用色散求和规则估计大距离x^2~1/Λ_QCD^2的软幂次修正；并分析（赝）标量流关联函数作为控制通道。</p>
+    <h4>主要发现</h4><p>对于非零p^2和较大的E_γ，来自大距离的软幂次修正在数值上受到压低，从而显著增强欧几里得关联函数对φ_+(ω)的敏感性；（赝）标量流关联函数对φ_+(ω)的敏感性低于（轴）矢量情形，但可提供控制通道。</p>
+    <h4>局限与展望</h4><p>本文结果提示，利用格点计算提供的形状因子“伪测量”（包括实验无法触及的运动学区域）来约束B介子LCDA是一种有前景的新途径；该结论依赖于未来格点研究的可行性，其实际约束能力尚待格点计算检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.39445v1">
+  <div class="paper-head">
+    <h2>D*DK 三体系统的研究<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.39445v1" rel="noopener noreferrer">2612.39445v1</a>
+  </div>
+  <p class="original-title">A study of the $D^*DK$ system</p>
+  <p class="meta"><strong>作者：</strong>Anuvind Asokan、Feng-Kun Guo、Christoph Hanhart</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">hep-lat</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究三体系统 D*DK，其所有两体子系统均包含分子型束缚态，因此类比轻核的情形，预期该三体系统也会束缚。在纳入非弹性道 πDsD* 与 πDs*D 后，对于 1.00 至 1.75 GeV 之间的动量截断，在不引入三体接触项的情况下，散射振幅中始终存在两个极点，这与多数早期研究仅发现一个态的结果不同。极点位置对截断敏感，而这种依赖在很大程度上可被三体接触项吸收。一旦固定该接触项以重现给定的束缚能，相应宽度对截断的依赖明显减弱；若极点为质量低于 Ds0*(2317)D* 阈值的束缚态，其宽度至多约为 11 MeV。本文还表明，利用 Padé 逼近可从非弹性道的线形中可靠地提取极点位置。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>D*DK 三体系统是否束缚、其散射振幅中存在多少个极点，以及极点位置与宽度对动量截断和三体接触项的依赖如何。</p>
+    <h4>方法</h4><p>在三体散射框架中纳入非弹性道 πDsD* 与 πDs*D，考察 1.00 至 1.75 GeV 动量截断下散射振幅的极点，并引入三体接触项以吸收截断依赖；同时使用 Padé 逼近从非弹性道线形中提取极点位置。</p>
+    <h4>主要发现</h4><p>在不含三体接触项时，所考察截断范围内始终存在两个极点，而非多数早期研究报告的单一态；极点位置对截断敏感，该依赖在很大程度上可由三体接触项吸收；固定接触项以重现给定束缚能后，宽度对截断的依赖明显减弱，且当极点为质量低于 Ds0*(2317)D* 阈值的束缚态时宽度至多约为 11 MeV；Padé 逼近可从非弹性道线形中可靠提取极点位置。</p>
+    <h4>局限与展望</h4><p>原文未讨论超出所考察截断范围或未纳入其他道的情形；可合理推断，三体接触项的引入方式及其对极点与宽度的进一步约束、以及 Padé 逼近在其他道或更广参数范围内的适用性，是值得后续检验的方向。</p>
+  </section>
+</article><article class="paper" id="paper-2612.39617v1">
+  <div class="paper-head">
+    <h2>光子到π介子跃迁形状因子与深度虚康普顿散射的三圈QCD预言<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.39617v1" rel="noopener noreferrer">2612.39617v1</a>
+  </div>
+  <p class="original-title">Three-loop QCD predictions for the photon-to-pion transition form factor and deeply virtual Compton scattering</p>
+  <p class="meta"><strong>作者：</strong>Feng Feng、Yu Jia、Yuanche Liu、Guang Tang、Yu Wu、Yang Zhang</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">hep-lat</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文给出了领头扭度下γγ*→π^0跃迁形状因子的首个次次次领头阶（N^3LO）QCD计算。采用Kränkl--Manashov方案在维数正则化中一致地处理γ_5，推导出红外有限的三圈硬散射核的完全解析形式，并将其转换至\overline{\mathrm{MS}}方案。将该核与近期格点QCD给出的π介子分布振幅卷积后，发现三圈修正使预言更接近实验。经解析延拓，同一硬散射核支配深度虚康普顿散射的非单态轴矢通道，作者在此将最新预言与JLab Hall~A测量进行了比较。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究领头扭度下γγ*→π^0跃迁形状因子的三圈（N^3LO）QCD修正，并考察同一硬散射核经解析延拓后在深度虚康普顿散射非单态轴矢通道中的应用。</p>
+    <h4>方法</h4><p>采用Kränkl--Manashov方案在维数正则化中一致处理γ_5，解析推导红外有限的三圈硬散射核并转换至\overline{\mathrm{MS}}方案；将该核与格点QCD得到的π介子分布振幅卷积，并通过解析延拓应用于深度虚康普顿散射的非单态轴矢通道。</p>
+    <h4>主要发现</h4><p>作者得到完全解析、红外有限的三圈硬散射核及其\overline{\mathrm{MS}}方案形式；与格点QCDπ介子分布振幅卷积后，三圈修正使γγ*→π^0跃迁形状因子预言更接近实验；解析延拓后的同一核支配深度虚康普顿散射非单态轴矢通道，作者将其预言与JLab Hall~A测量进行了比较。</p>
+    <h4>局限与展望</h4><p>本文限于领头扭度，且跃迁形状因子预言依赖所采用的格点QCDπ介子分布振幅；更高扭度修正及分布振幅不确定性的影响有待进一步评估。深度虚康普顿散射方面，与JLab Hall~A数据的比较结果及适用范围需结合原文细节判断，后续可进一步检验该三圈核在其他运动学区域的表现。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-24 07:53 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>
