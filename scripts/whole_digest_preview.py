@@ -115,9 +115,9 @@ def build_detail(client: Any, provider: str, model: str, paper: dict[str, Any]) 
         ' "symbols": [{"symbol": "C_BS", "meaning": "…"}],\n'
         ' "background": ["…"]}\n'
         "要求：\n"
-        "- paragraphs 写 3–4 段，每段 60–130 字：先讲在问什么（问题/背景），再讲怎么做，然后讲看到的结果，最后讲意义或局限。像跟同事讲话，别用“该文”。\n"
-        "- symbols：列 3–8 条正文里出现的符号或缩写，symbol 用纯文本写法（如 C_BS、χ_BS），meaning ≤40字。\n"
-        "- background：2–4 条这个方向的基础知识（每条 ≤80 字），不要重复符号小抄。\n"
+        "- paragraphs 写 3 段，每段 60–100 字：先讲在问什么（问题/背景），再讲怎么做，然后讲看到的结果，最后讲意义或局限。像跟同事讲话，别用“该文”。\n"
+        "- symbols：列 3–6 条正文里出现的符号或缩写，symbol 用纯文本写法（如 C_BS、χ_BS），meaning ≤30 字。\n"
+        "- background：2–3 条这个方向的基础知识（每条 ≤50 字），不要重复符号小抄。\n"
         "- 只用纯文本和普通 Unicode 符号，不要用 Markdown、不要用 LaTeX 的 $ 或反斜杠。\n"
         "- 所有数字、结论必须来自上面的摘要；没有的不要补。"
     )
@@ -353,6 +353,20 @@ def main() -> int:
 
     content = render_page(papers, date, ov, details, cn_titles)
     print("content chars:", len(content), flush=True)
+    if len(content) >= 20000:
+        for _, d in details:
+            d["background"] = []
+        content = render_page(papers, date, ov, details, cn_titles)
+        print("trimmed background lists ->", len(content), flush=True)
+    if len(content) >= 20000:
+        for _, d in details:
+            d["symbols"] = []
+        content = render_page(papers, date, ov, details, cn_titles)
+        print("trimmed symbol lists ->", len(content), flush=True)
+    while len(details) > 1 and len(content) >= 20000:
+        details.pop()
+        content = render_page(papers, date, ov, details, cn_titles)
+        print("dropped last featured ->", len(details), len(content), flush=True)
     if len(content) >= 20000:
         raise RuntimeError(f"content too long for PushPlus: {len(content)}")
     print("=====CONTENT_START=====", flush=True)
