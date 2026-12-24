@@ -201,7 +201,7 @@ def render_page(
         )
 
     parts.append(
-        '<p style="font-size:15px;font-weight:700;color:#2459a6;margin:22px 0 4px;">今日精选（4 篇）</p>'
+        f'<p style="font-size:15px;font-weight:700;color:#2459a6;margin:22px 0 4px;">今日精选（{len(featured)} 篇）</p>'
     )
     for i, (paper, detail) in enumerate(featured, 1):
         cn = cn_titles.get(paper["id"]) or paper["title"]
@@ -373,10 +373,7 @@ def main() -> int:
         print("dropped last featured ->", len(details), len(content), flush=True)
     if len(content) >= 20000:
         raise RuntimeError(f"content too long for PushPlus: {len(content)}")
-    print("=====CONTENT_START=====", flush=True)
-    print(content, flush=True)
-    print("=====CONTENT_END=====", flush=True)
-    title = f"【整arXiv·预览 v3b】{date} · {len(papers)} 篇 · 摘要选精选"
+    title = f"arXiv 每日速览 {date} · {len(papers)} 篇"
     if args.dry_run:
         return 0
     send_pushplus(title, content)

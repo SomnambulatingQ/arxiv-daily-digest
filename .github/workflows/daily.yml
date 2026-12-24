@@ -89,14 +89,19 @@ jobs:
           echo "GitHub Pages deployment failed twice; the notification and the state commit are skipped."
           exit 1
 
-      - name: Send PushPlus notification
+      - name: Send whole-arXiv digest
         if: steps.digest.outputs.skipped != 'true'
         env:
+          CATS: ${{ vars.CATS }}
+          ANNOUNCE_TYPES: ${{ vars.ANNOUNCE_TYPES }}
+          AI_PROVIDER: ${{ vars.AI_PROVIDER }}
+          AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          ARXIV_CONTACT: ${{ vars.ARXIV_CONTACT }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           PUSHPLUS_TOPIC: ${{ vars.PUSHPLUS_TOPIC }}
-          PUSH_MAX_ITEMS: ${{ vars.PUSH_MAX_ITEMS }}
-          DEPLOYMENT_URL: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
-        run: python scripts/notify.py runtime/notification.json
+        run: python scripts/whole_digest_preview.py
 
       - name: Persist state and cache
         if: steps.digest.outputs.skipped != 'true'
