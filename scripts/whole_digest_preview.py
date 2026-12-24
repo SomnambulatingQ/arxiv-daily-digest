@@ -253,7 +253,11 @@ def render_page(
     for cat in sorted(groups, key=lambda c: -len(groups[c])):
         rows = []
         for p in groups[cat]:
-            t = cn_titles.get(p["id"]) or p["title"]
+            t = cn_titles.get(p["id"])
+            if not t:
+                t = p["title"]
+                if len(t) > 70:
+                    t = t[:70].rstrip() + "…"
             rows.append(f"· {esc(t)}")
         blocks.append(
             f'<p><b>{esc(cat)}（{len(groups[cat])}）</b><br>' + "<br>".join(rows) + "</p>"
@@ -372,7 +376,7 @@ def main() -> int:
     print("=====CONTENT_START=====", flush=True)
     print(content, flush=True)
     print("=====CONTENT_END=====", flush=True)
-    title = f"【整arXiv·预览 v3】{date} · {len(papers)} 篇 · 摘要选精选"
+    title = f"【整arXiv·预览 v3b】{date} · {len(papers)} 篇 · 摘要选精选"
     if args.dry_run:
         return 0
     send_pushplus(title, content)
