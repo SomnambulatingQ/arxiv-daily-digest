@@ -60,10 +60,11 @@ def call_json(client: Any, provider: str, model: str, system: str, user: str, ma
 
 
 def build_overview(client: Any, provider: str, model: str, papers: list[dict[str, Any]], date: str) -> dict[str, Any]:
-    lines = [
-        f'[{i}] {p["id"]} | {p["primary_category"]} | {p["title"]}'
-        for i, p in enumerate(papers, 1)
-    ]
+    lines = []
+    for i, p in enumerate(papers, 1):
+        lines.append(
+            f'[{i}] {p["id"]} | {p["primary_category"]} | {p["title"]}\n摘要: {p["abstract"]}'
+        )
     counts = defaultdict(int)
     for p in papers:
         counts[p["primary_category"]] += 1
@@ -71,7 +72,7 @@ def build_overview(client: Any, provider: str, model: str, papers: list[dict[str
 
     user = (
         f"今天是 {date}。下面是 arXiv 当天在 hep-th, hep-ph, hep-lat, hep-ex, nucl-ex, nucl-th "
-        f"这批 {len(papers)} 篇论文的标题和主分类（按 arXiv id 排序）：\n\n"
+        f"这批 {len(papers)} 篇论文的标题、主分类和摘要（按 arXiv id 排序）：\n\n"
         + "\n".join(lines)
         + "\n\n请写一份「今日导读」，读者是懒得分篇读论文的高能物理研究者。"
         "要求口语、像组会里同事随口讲两句的感觉，不要官腔，不要堆术语。\n"
@@ -84,9 +85,9 @@ def build_overview(client: Any, provider: str, model: str, papers: list[dict[str
         "- themes 写 3–4 条主线，每条单独成段；每条只举 1–2 个例子（中文短名或 arXiv id 都行），别像报菜名一样罗列。\n"
         "- 说人话：能不用术语就不用；一定要用的术语（比如 LaMET、NNLO、可积性）要在 terms 里用大白话解释。\n"
         "- terms 列 4–8 条导读里出现的、读者可能不熟的名词。\n"
-        "- featured 挑 4 篇最值得高能物理读者看的工作（新颖、重要或有趣），"
-        '返回 [{"id":"...","why":"一句话（≤30字）为什么选它"}]。'
-        "id 必须取自上面列表（带 v 号的原样 id），不要编造。\n"
+        "- featured 挑 4 篇最值得高能物理读者看的工作（新颖、重要或有趣）。请基于摘要判断："
+        "看它的结果或方法是否真的有意思、是否扎实，不要只看标题里的热词。why 要指出具体亮点（≤30字）。\n"
+        "- id 必须取自上面列表（带 v 号的原样 id），不要编造。\n"
         "- 不要用 Markdown，不要用列表符号；所有数字要准确，不要编造列表里没有的内容。\n"
         f"背景数字（主分类篇数）：{top_counts}。"
     )
@@ -214,6 +215,11 @@ def render_page(
             parts.append(
                 f'<p style="font-size:15px;line-height:1.8;margin:4px 0;"><b>一句话：</b>{esc(one)}</p>'
             )
+        why = detail.get("why") or ""
+        if why:
+            parts.append(
+                f'<p style="font-size:14px;line-height:1.8;margin:2px 0;color:#8a5a00;"><b>为什么选它：</b>{esc(why)}</p>'
+            )
         for para in detail.get("paragraphs") or []:
             if isinstance(para, str) and para.strip():
                 parts.append(f'<p {P}>{esc(para.strip())}</p>')
@@ -322,6 +328,7 @@ def main() -> int:
     by_id = {p["id"]: p for p in papers}
     by_base = {p["base_id"]: p for p in papers}
     chosen = []
+    why_by_id: dict[str, str] = {}
     for item in ov.get("featured", []) or []:
         if not isinstance(item, dict):
             continue
@@ -329,6 +336,7 @@ def main() -> int:
         p = by_id.get(pid) or by_base.get(pid)
         if p and p not in chosen:
             chosen.append(p)
+            why_by_id[p["id"]] = str(item.get("why", "")).strip()
     print("featured chosen:", [p["id"] for p in chosen], flush=True)
     if not chosen:
         raise RuntimeError("no featured papers chosen")
@@ -338,8 +346,10 @@ def main() -> int:
     for p in chosen:
         print("detail for", p["id"], flush=True)
         d = build_detail(llm, provider, model, p)
+        d["why"] = why_by_id.get(p["id"], "")
         details.append((p, d))
         print("  one_liner:", (d.get("one_liner") or "")[:80], flush=True)
+        print("  why:", d["why"][:100], flush=True)
 
     content = render_page(papers, date, ov, details, cn_titles)
     print("content chars:", len(content), flush=True)
@@ -348,7 +358,7 @@ def main() -> int:
     print("=====CONTENT_START=====", flush=True)
     print(content, flush=True)
     print("=====CONTENT_END=====", flush=True)
-    title = f"【整arXiv·预览 v2】{date} · {len(papers)} 篇 · 导读改进"
+    title = f"【整arXiv·预览 v3】{date} · {len(papers)} 篇 · 摘要选精选"
     if args.dry_run:
         return 0
     send_pushplus(title, content)
