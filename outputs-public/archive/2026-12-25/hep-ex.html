@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv hep-ex 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>hep-ex · 高能实验</h1>
+    <p class="lede">官方公告日：2026-12-25</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">9</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">0</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">9</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>交叉列表（9）</h3><ol class="toc-list"><li><a href="#paper-2612.38289v1">利用量子计算方法研究 $N\Omega$ 双重子</a> <small>2612.38289v1</small></li><li><a href="#paper-2612.39785v1">将核层析成像与喷注输运联系起来</a> <small>2612.39785v1</small></li><li><a href="#paper-2612.39909v1">低放射性本底仪器设计实施框架</a> <small>2612.39909v1</small></li><li><a href="#paper-2612.40034v1">双费米子希格斯门户暗物质中的放热非弹性散射</a> <small>2612.40034v1</small></li><li><a href="#paper-2612.40369v1">在ΛΛ与Ξ⁻p阈值之间首次观测到H-双重子态</a> <small>2612.40369v1</small></li><li><a href="#paper-2612.40752v1">面向方向性暗物质探测实验的WIMP散射靶核角反冲能分布模拟：混入太阳中微子诱导的CEvNS事件</a> <small>2612.40752v1</small></li><li><a href="#paper-2612.41161v1">采用ENIG凸点与各向异性导电膜的25 μm间距倒装芯片混合集成</a> <small>2612.41161v1</small></li><li><a href="#paper-2612.41295v1">广义矩求和规则对粲谱函数的解析性约束：新的R测量能检验什么</a> <small>2612.41295v1</small></li><li><a href="#paper-2612.41377v1">GUINEA-PIG X：面向未来对撞机的GPU加速束-束模拟</a> <small>2612.41377v1</small></li></ol></section>
+    <h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.38289v1">
+  <div class="paper-head">
+    <h2>利用量子计算方法研究 $N\Omega$ 双重子<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.38289v1" rel="noopener noreferrer">2612.38289v1</a>
+  </div>
+  <p class="original-title">Study of $N Ω$ dibaryons using a quantum-computing method</p>
+  <p class="meta"><strong>作者：</strong>S. Kumano</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">nucl-ex</span> <span class="tag">nucl-th</span> <span class="tag">quant-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>作为量子计算在奇异强子领域的应用尝试，本文采用描述 $N$ 与 $\Omega$ 相互作用的现象学势，研究 $N\Omega$ 双重子。作者明确表示，本工作并非旨在展示量子计算机相对于经典计算机的优越性，而应视为迈向奇异强子领域可能应用的第一步。本文以 $N\Omega$ 双重子 $n\Omega^-$ 和 $p\Omega^-$ 为例，检验变分量子本征求解器（VQE）方法结合幺正耦合簇（UCC）方法在分子型奇异强子研究中的适用性；VQE 已被用作量子计算机研究量子多体系统的成熟工具。结合能通过采用 UCC 的 VQE 方法计算，变分方法中的基波函数采用谐振子波函数。作者使用含变分参数的两量子比特和三量子比特量子线路，将 $n\Omega^-$ 与 $p\Omega^-$ 体系的结合能作为谐振子频率 $\omega$ 的函数进行计算，数值计算分别借助 blueqat 和 Qiskit 两个模拟器完成。对于适当的 $\omega$ 值，有可能得到 $n\Omega^-$ 和 $p\Omega^-$ 双重子的现实结合能；然而，计算所得结合能强烈依赖于 $\omega$ 和量子比特数，因此若要将量子计算机用于奇异强子体系，仍需改进分析方法。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>能否将已用于量子多体系统的变分量子本征求解器（VQE）结合幺正耦合簇（UCC）方法，应用于基于现象学势的 $N\Omega$ 双重子（$n\Omega^-$ 和 $p\Omega^-$）结合能计算，并检验其适用性。</p>
+    <h4>方法</h4><p>采用描述 $N$ 与 $\Omega$ 相互作用的现象学势，以谐振子波函数为基波函数，使用含变分参数的两量子比特和三量子比特量子线路，通过 VQE 结合 UCC 方法计算 $n\Omega^-$ 与 $p\Omega^-$ 的结合能随谐振子频率 $\omega$ 的变化，并分别使用 blueqat 和 Qiskit 两个模拟器进行数值计算。</p>
+    <h4>主要发现</h4><p>对于适当的 $\omega$ 值，有可能得到 $n\Omega^-$ 和 $p\Omega^-$ 双重子的现实结合能；但计算所得结合能强烈依赖于 $\omega$ 和量子比特数。</p>
+    <h4>局限与展望</h4><p>原文指出，本工作应视为量子计算应用于奇异强子领域的第一步，并非展示量子计算机优于经典计算机；由于结果对 $\omega$ 和量子比特数敏感，若要用于奇异强子体系，需要改进分析方法。可合理推断，后续工作可能包括改进变分方法或线路设计以降低对 $\omega$ 和量子比特数的依赖，但原文未明确给出具体方案。</p>
+  </section>
+</article><article class="paper" id="paper-2612.39785v1">
+  <div class="paper-head">
+    <h2>将核层析成像与喷注输运联系起来<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.39785v1" rel="noopener noreferrer">2612.39785v1</a>
+  </div>
+  <p class="original-title">Connecting Nuclear Tomography to Jet Transport</p>
+  <p class="meta"><strong>作者：</strong>John Terry、Ivan Vitev</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>喷注输运系数 $\hat q$ 在核物质中的空间变化仍是 QCD 中的未解问题。在夸克-胶子等离子体中，通常假定 $\hat q$ 随局域密度变化；而在冷核中，它仅通过几何平均量受到约束，其空间依赖尚未得到检验。本文建立 $\hat q$ 与核上相干深度虚康普顿散射（DVCS）之间的联系：被击中的夸克发生再散射，从而产生核增强的幂次修正。研究发现，喷注输运的空间分布会在核衍射图样中留下印记，并表明电子-离子对撞机（EIC）能够检验 $\hat q$ 是否随局域密度变化。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>喷注输运系数 $\hat q$ 在核物质中如何随空间变化，尤其是它是否随局域密度变化，目前缺乏直接检验。</p>
+    <h4>方法</h4><p>将 $\hat q$ 与核上相干深度虚康普顿散射（DVCS）相联系，利用被击中夸克的再散射所产生的核增强幂次修正，考察 $\hat q$ 的空间分布对核衍射图样的影响。</p>
+    <h4>主要发现</h4><p>原文指出，喷注输运的空间分布会在核衍射图样中留下印记；并表明电子-离子对撞机（EIC）可以检验 $\hat q$ 是否随局域密度变化。</p>
+    <h4>局限与展望</h4><p>原文未给出具体数值结果或实验测量；其结论依赖于相干 DVCS 中再散射幂次修正的框架。可合理推断，后续工作需在 EIC 上开展相应测量，以检验 $\hat q$ 的局域密度依赖假设。</p>
+  </section>
+</article><article class="paper" id="paper-2612.39909v1">
+  <div class="paper-head">
+    <h2>低放射性本底仪器设计实施框架<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.39909v1" rel="noopener noreferrer">2612.39909v1</a>
+  </div>
+  <p class="original-title">A Low Radioactive Background Design Implementation Framework</p>
+  <p class="meta"><strong>作者：</strong>John L. Orrell</p>
+  <p class="meta"><strong>主分类：</strong>physics.ins-det
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.ins-det</span> <span class="tag">hep-ex</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>低放射性本底仪器是当代稀有事件物理搜寻的基础，这些搜寻旨在探测类粒子暗物质以及原子核无中微子双贝塔衰变的证据。在这类搜寻中，实验灵敏度日益受到本底而非探测器规模的限制。过去数十年的进展已在物理、化学和工程等学科中形成了一套成熟的本底控制技术，但其应用往往较为分散且高度依赖具体实验。本文提出一个面向过程的低放射性本底仪器设计框架，强调将物理目标转化为对设计、制造和建造的定量约束，并讨论了当前的局限与新出现的挑战。其目标是提供一种实用且可迁移的方法论，用于设计低放射性本底系统，以释放下一代类粒子暗物质与无中微子双贝塔衰变搜寻实验的潜力。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何将稀有事件物理搜寻（类粒子暗物质探测与无中微子双贝塔衰变搜寻）的物理目标系统性地转化为低放射性本底仪器在设计、制造和建造阶段的定量约束，并形成可迁移的设计方法。</p>
+    <h4>方法</h4><p>提出一个面向过程的低放射性本底仪器设计框架，强调物理目标到定量约束的转化，并综述现有本底控制技术及其分散、实验特异的应用现状，同时讨论当前局限与新兴挑战。</p>
+    <h4>主要发现</h4><p>原文指出实验灵敏度日益受本底而非探测器规模限制；过去数十年已形成跨物理、化学与工程的成熟本底控制技术，但应用常较分散且高度依赖具体实验；所提框架旨在提供实用且可迁移的低本底系统设计方法论。</p>
+    <h4>局限与展望</h4><p>原文讨论了当前局限与新出现的挑战，但未给出具体实验验证结果；可合理推断，该框架的后续方向包括在不同实验中的实际应用与检验，以及随本底控制技术发展而持续完善。</p>
+  </section>
+</article><article class="paper" id="paper-2612.40034v1">
+  <div class="paper-head">
+    <h2>双费米子希格斯门户暗物质中的放热非弹性散射<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.40034v1" rel="noopener noreferrer">2612.40034v1</a>
+  </div>
+  <p class="original-title">Exothermic inelastic scattering in two-fermion Higgs-portal dark matter</p>
+  <p class="meta"><strong>作者：</strong>Parsa Ghorbani</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">astro-ph.HE</span> <span class="tag">hep-ex</span> <span class="tag">hep-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文研究了双组分费米子暗物质模型中暗物质与氙核的放热非弹性散射。两个近简并的马约拉纳费米子 $\chi_1$ 与 $\chi_2$ 通过非对角汤川相互作用与一个实标量单态耦合，该单态与标准模型希格斯玻色子混合。研究发现，该机制可为 LUX-ZEPLIN（LZ）报告的与 $248\,\mathrm{keV}$ 反冲候选事例相关的超出提供一种可行解释。在扫描中能够重现观测遗迹丰度的参数下，$\chi_2$ 约占当今暗物质总量的近一半。尽管该组分占比可观，由 $\chi_2\to\chi_1\gamma\gamma$ 预言的光子通量仍低于 INTEGRAL/SPI 限制的 $5\%$。我们采用近似似然函数联合分析了 LZ 搜索数据与高能边带数据。通过 90\% 置信度检验的解对应的 $\chi_1$ 质量范围为 $66$ 至 $926\,\mathrm{GeV}$。对于这些解，$p$ 波压低使太阳中的暗物质湮灭率在代表性末态下远低于 IceCube 的限制。扫描中的最佳拟合位于 $m_\text{DM}\simeq68\,\mathrm{GeV}$、$\delta\simeq780\,\mathrm{keV}$，其似然高于仅背景假设。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在双组分费米子暗物质模型中，放热非弹性散射能否解释 LUX-ZEPLIN 报告的与 $248\,\mathrm{keV}$ 反冲候选事例相关的超出，同时满足遗迹丰度、间接探测与太阳暗物质湮灭等约束。</p>
+    <h4>方法</h4><p>构建两个近简并马约拉纳费米子 $\chi_1$、$\chi_2$ 通过非对角汤川耦合与实标量单态（与标准模型希格斯混合）相互作用的模型；扫描参数以重现观测遗迹丰度；采用近似似然函数联合分析 LZ 搜索数据与高能边带数据，并检验光子通量与太阳湮灭率等限制。</p>
+    <h4>主要发现</h4><p>该机制可为 LZ 的 $248\,\mathrm{keV}$ 反冲候选超出提供可行解释；在重现遗迹丰度的扫描参数下，$\chi_2$ 约占当今暗物质总量的近一半；$\chi_2\to\chi_1\gamma\gamma$ 预言的光子通量低于 INTEGRAL/SPI 限制的 $5\%$；通过 90\% 置信度检验的解对应 $\chi_1$ 质量范围为 $66$ 至 $926\,\mathrm{GeV}$；$p$ 波压低使太阳中暗物质湮灭率在代表性末态下远低于 IceCube 限制；最佳拟合位于 $m_\text{DM}\simeq68\,\mathrm{GeV}$、$\delta\simeq780\,\mathrm{keV}$，其似然高于仅背景假设。</p>
+    <h4>局限与展望</h4><p>原文采用近似似然函数进行分析，且结论基于参数扫描与代表性末态；其适用范围受模型假设与所考察约束限制。后续可合理推断的方向包括采用更精确的似然分析、扩展参数空间与末态考察，以及结合更多实验数据检验该解释的稳健性。</p>
+  </section>
+</article><article class="paper" id="paper-2612.40369v1">
+  <div class="paper-head">
+    <h2>在ΛΛ与Ξ⁻p阈值之间首次观测到H-双重子态<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.40369v1" rel="noopener noreferrer">2612.40369v1</a>
+  </div>
+  <p class="original-title">First observation of an H-dibaryon state between the $ΛΛ$ and $Ξ^- p$ thresholds</p>
+  <p class="meta"><strong>作者：</strong>Woo Seung Jung、Byung Min Kang、Yudai Ichikawa、Jung Keun Ahn、Bernd Bassalleck、Sung Wook Choi、Manami Fujita、Takeshi Harada、Shoichi Hasegawa、Shuhei Hayakawa、Sang Hoon Hwang、Kenneth Hicks、Ken&#x27;ichi Imai、Yuji Ishikawa、Shunsuke Kajikawa、Kento Kamada、Shin Hyung Kim、Tomomasa Kitaoka、Jaeyong Lee、Jong Won Lee、Koji Miwa、Taito Morino、Fumiya Oura、Tamao Sakao、Hiroyuki Sako、Masayoshi Saito、Susumu Sato、Toshiyuki Takahashi、Hirokazu Tamura、Kiyoshi Tanida、Mifuyu Ukai、Shunsuke Wada、Takeshi O. Yamamoto、Seongbae Yang</p>
+  <p class="meta"><strong>主分类：</strong>nucl-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-ex</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>理解量子色动力学如何组织多夸克系统，尤其是包含六个夸克的系统，仍是强子物理的核心挑战之一。H-双重子是由两个上夸克、两个下夸克和两个奇异夸克组成的假想味单态，迄今尚未获得实验确认。在高能条件下，众多反应道可产生多种奇异数与重子组合，使识别H-双重子特有的信号变得困难。为此，本研究采用1.8 GeV/c的K介子诱发碳核反应，该反应在末态选择性地产生单一S=-2系统，从而利用J-PARC E42探测器以极低本底干净地测量ΛΛ不变质量谱。我们在ΛΛ与ΞN阈值之间观测到一个窄的类共振结构。Breit–Wigner拟合给出质量为2250.6±1.5 (stat.)⁺⁰·²₋₀·₃ (sys.) MeV/c²，内禀宽度为9.4±4.3 (stat.)⁺¹·⁶₋₁·₀ (sys.) MeV。该结构的渐近局域显著性为6.1σ，估计的全局显著性为5.6σ。这些结果为H-双重子的理论描述提供了新的实验输入，并有助于理解奇异数在多夸克动力学中的作用。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究的是：在ΛΛ与Ξ⁻p阈值之间是否存在H-双重子态，以及如何在高能多反应道背景下获得对该态干净、特异的实验测量。</p>
+    <h4>方法</h4><p>采用1.8 GeV/c的K介子诱发碳核反应，利用该反应在末态选择性产生单一S=-2系统的特点，通过J-PARC E42探测器测量ΛΛ不变质量谱，并对观测到的类共振结构进行Breit–Wigner拟合。</p>
+    <h4>主要发现</h4><p>原文明确报告在ΛΛ与ΞN阈值之间观测到一个窄的类共振结构；Breit–Wigner拟合得到质量2250.6±1.5 (stat.)⁺⁰·²₋₀·₃ (sys.) MeV/c²、内禀宽度9.4±4.3 (stat.)⁺¹·⁶₋₁·₀ (sys.) MeV，渐近局域显著性为6.1σ，估计全局显著性为5.6σ。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限或后续工作；可合理推断，该结果仍需独立实验与更精确的测量加以检验，并可为H-双重子的理论描述及奇异数在多夸克动力学中的作用提供进一步研究输入。</p>
+  </section>
+</article><article class="paper" id="paper-2612.40752v1">
+  <div class="paper-head">
+    <h2>面向方向性暗物质探测实验的WIMP散射靶核角反冲能分布模拟：混入太阳中微子诱导的CEvNS事件<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.40752v1" rel="noopener noreferrer">2612.40752v1</a>
+  </div>
+  <p class="original-title">Simulations of the Angular Recoil-Energy Distribution of WIMP-Scattered Target Nuclei for Directional Dark Matter Detection Experiments: Mixed with Solar Neutrino Induced CEvNS Events</p>
+  <p class="meta"><strong>作者：</strong>Kwang-Chang Lai、Chung-Lin Shan</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">astro-ph.HE</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文是我们关于为未来方向性直接暗物质（DM）探测实验开发利用三维信息的数据分析流程研究第二阶段的首项工作。我们将此前对三维弹性WIMP-核散射过程逐次散射的双蒙特卡罗模拟加以扩展，纳入由太阳B-8中微子诱导的不可忽略数量的相干弹性中微子-核散射（CEvNS）事件。我们研究了由入射银河晕WIMP与太阳B-8中微子散射靶核所产生的核反冲通量及能量的混合角分布。模拟结果表明：首先，对于所考虑的2至20 GeV的轻质量入射银河晕WIMP以及入射太阳B-8中微子，核反冲通量的角分布主要取决于CEvNS事件的混合比例，对WIMP质量和靶核的依赖至多非常微弱；其次，通过将数据集中所有记录散射事件的平均核反冲能与核反冲通量/能量的观测角分布同模拟结果进行比较，可以缩小WIMP质量的最可能范围并估计CEvNS混合比例。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在方向性直接暗物质探测中，当太阳B-8中微子诱导的CEvNS事件与银河晕WIMP-核弹性散射事件混合时，靶核反冲通量与能量的角分布呈现何种特征，以及能否据此约束WIMP质量和CEvNS混合比例。</p>
+    <h4>方法</h4><p>将此前逐次散射的三维弹性WIMP-核散射双蒙特卡罗模拟扩展，加入太阳B-8中微子诱导的CEvNS事件，并研究核反冲通量与能量的混合角分布；通过比较数据集中所有记录散射事件的平均核反冲能及观测角分布与模拟结果进行推断。</p>
+    <h4>主要发现</h4><p>对于所考虑的2至20 GeV轻质量银河晕WIMP及太阳B-8中微子，核反冲通量的角分布主要取决于CEvNS事件的混合比例，对WIMP质量和靶核的依赖至多非常微弱；比较平均核反冲能与观测角分布同模拟结果，可缩小WIMP质量的最可能范围并估计CEvNS混合比例。</p>
+    <h4>局限与展望</h4><p>本文结果基于特定质量范围（2至20 GeV）的WIMP与太阳B-8中微子CEvNS的模拟，其适用范围受这些设定限制；作为该研究第二阶段的首项工作，后续可合理推断将进一步完善利用三维信息的数据分析流程，但原文未明确给出具体后续方案。</p>
+  </section>
+</article><article class="paper" id="paper-2612.41161v1">
+  <div class="paper-head">
+    <h2>采用ENIG凸点与各向异性导电膜的25 μm间距倒装芯片混合集成<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.41161v1" rel="noopener noreferrer">2612.41161v1</a>
+  </div>
+  <p class="original-title">Flip-chip hybridisation at 25 um-pitch using ENIG bumping and anisotropic conductive films</p>
+  <p class="meta"><strong>作者：</strong>Ahmet Lale、Giovanni Calderini、Dominik Dannheim、Moritz Lauser、Yahya Khwaira、Mateus Vicente Barreto Pinto、Bianca Raciti、Eushra Shaheen、Neil Wood</p>
+  <p class="meta"><strong>主分类：</strong>physics.ins-det
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.ins-det</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>细间距混合集成工艺对下一代像素探测器和高密度微电子组装至关重要。传统凸点键合技术虽已成熟，但成本较高，且在单芯片应用中实施困难，而单芯片应用对基于多项目晶圆的研究、开发与原型制作尤为重要。本文报道了一种结合化学镀镍浸金（ENIG）凸点与各向异性导电膜（ACF）键合的倒装芯片混合集成工艺的进一步开发。两种工艺均兼容单芯片加工，为细间距互连提供了一种灵活方法。研究采用在石英衬底上制备的专用测试芯片，其包含400 × 400像素矩阵，像素间距为25 μm。所用ACF厚度为9 μm，并利用自定义几何计算工具优化ENIG凸点高度以匹配ACF厚度。通过集成菊花链结构评估组件的电学性能，并利用电阻测量评价互连良率。此外，通过在CERN IRRAD设施开展质子辐照实验，研究了ENIG-ACF互连的抗辐射性能；在辐照前后表征菊花链的电连续性，以评估互连在高注量条件下的稳定性。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何开发一种兼容单芯片加工、适用于25 μm间距的倒装芯片混合集成工艺，并评估其互连良率与抗辐射稳定性。</p>
+    <h4>方法</h4><p>将ENIG凸点与ACF键合相结合；在石英衬底上制备含400 × 400像素矩阵、25 μm间距的专用测试芯片；使用9 μm厚ACF，并以自定义几何计算工具优化ENIG凸点高度以匹配ACF厚度；通过集成菊花链结构的电阻测量评估互连良率；在CERN IRRAD设施进行质子辐照，并在辐照前后表征菊花链电连续性。</p>
+    <h4>主要发现</h4><p>原文报道了该ENIG-ACF倒装芯片混合集成工艺的进一步开发，并说明两种工艺均兼容单芯片加工；研究通过菊花链电阻测量评估互连良率，并通过质子辐照前后菊花链电连续性表征评估互连在高注量条件下的稳定性。摘要未给出具体的良率数值或辐照后性能结论。</p>
+    <h4>局限与展望</h4><p>该工艺面向单芯片及多项目晶圆相关的研发与原型制作，可能为细间距互连提供灵活方案；其适用范围与长期可靠性仍需结合具体测试条件进一步验证，后续可合理关注互连良率、辐照后电学稳定性及工艺可重复性的定量评估。</p>
+  </section>
+</article><article class="paper" id="paper-2612.41295v1">
+  <div class="paper-head">
+    <h2>广义矩求和规则对粲谱函数的解析性约束：新的R测量能检验什么<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.41295v1" rel="noopener noreferrer">2612.41295v1</a>
+  </div>
+  <p class="original-title">Analyticity constraints on the charm spectral function from generalized moment sum rules: what new $R$ measurements can test</p>
+  <p class="meta"><strong>作者：</strong>Arnau Beltran、Pere Masjuan、Antonio Rivera</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">hep-ex</span> <span class="tag">hep-lat</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>粲谱函数的局域改变会以各自不同的权重改变粲矢量关联函数的每一个矩。在相对论性QCD矩求和规则中，解析性要求单一强子描述同时重现所有矩，并由此重现沿割线解析的任意核函数。因此，矩之间的一致性既约束各能量区间内的谱强度大小，也约束其位置。本文据此考察微扰QCD、格点QCD与e+e-数据对粲谱函数的描述。微扰矩既确定了谱函数必须携带的强度，也确定了求和规则对其的分辨能力，且与格点矩一致。由数据得到的矩低于二者，其中第一矩和第零矩约低3σ，且差异随矩的阶数增加而减小。采用近期带粲标记的BESIII数据所作的朴素估计无需轻夸克扣除，使数据矩更接近上述结果，但该模式仍然存在。为此，本文对谱函数进行敏感性分析，以理解哪些谱差异导致了这些方法所得矩之间的差别，其中包括没有格点对应量的第零矩。该模式指向4.8 GeV以下的开粲能区，而BESIII数据对该能区测量精度很高，因此矩之间的一致性与已测强度相互牵制。本文指出了哪些新测量可以对此进行检验。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在相对论性QCD矩求和规则的解析性要求下，微扰QCD、格点QCD与e+e-数据给出的粲谱函数矩是否一致，哪些能区的谱差异可解释其差别，以及新的R测量能检验什么。</p>
+    <h4>方法</h4><p>利用解析性要求单一强子描述同时重现所有矩及沿割线解析的任意核函数，比较微扰QCD矩、格点QCD矩与由e+e-数据导出的矩；并采用近期带粲标记的BESIII数据作无需轻夸克扣除的朴素估计，进而对谱函数进行敏感性分析。</p>
+    <h4>主要发现</h4><p>微扰矩与格点矩一致；由数据得到的矩低于二者，第一矩和第零矩约低3σ，且差异随矩的阶数增加而减小。采用BESIII数据的朴素估计使数据矩更接近，但上述模式仍然存在。敏感性分析显示，该模式指向4.8 GeV以下的开粲能区，而BESIII数据对该能区测量精度很高，使矩一致性与已测强度相互牵制。</p>
+    <h4>局限与展望</h4><p>原文未给出具体的新测量方案，仅指出可识别哪些新测量能够检验上述差异；因此，后续方向应理解为针对4.8 GeV以下开粲能区开展更高精度或更广覆盖的测量，以检验矩一致性与已测强度之间的张力。</p>
+  </section>
+</article><article class="paper" id="paper-2612.41377v1">
+  <div class="paper-head">
+    <h2>GUINEA-PIG X：面向未来对撞机的GPU加速束-束模拟<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.41377v1" rel="noopener noreferrer">2612.41377v1</a>
+  </div>
+  <p class="original-title">GUINEA-PIG X: GPU-Accelerated Beam-Beam Simulation for Future Colliders</p>
+  <p class="meta"><strong>作者：</strong>Dimitrios Ntounis、Caterina Vernieri、Daniel Schulte</p>
+  <p class="meta"><strong>主分类：</strong>physics.acc-ph
+     <strong>公告类型：</strong>cross</p>
+  <div class="tags"><span class="tag">physics.acc-ph</span> <span class="tag">hep-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>准确的束-束模拟对于预测未来轻子对撞机的亮度与束流诱导本底至关重要，但此类模拟通常运行时间长，限制了获得高统计量模拟的能力。本文提出GUINEA-PIG X（GPX），即GUINEA-PIG粒子网格（PIC）程序的GPU实现。GPX保持与GUINEA-PIG相同的物理模型，同时将大部分模拟过程移植到GPU上。作者在多种对撞机场景下将GPX与GUINEA-PIG进行对比验证，结果表明GPX以相同精度复现了GUINEA-PIG的物理结果，同时将模拟时间缩短了两个数量级。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>未来轻子对撞机的束-束模拟需要预测亮度与束流诱导本底，但现有GUINEA-PIG PIC模拟运行时间长，难以开展高统计量模拟；如何在不改变物理模型的前提下显著加速该模拟。</p>
+    <h4>方法</h4><p>提出GUINEA-PIG X（GPX），将GUINEA-PIG粒子网格（PIC）程序的大部分模拟过程移植到GPU，同时保持与GUINEA-PIG相同的物理模型，并在多种对撞机场景下与GUINEA-PIG进行对比验证。</p>
+    <h4>主要发现</h4><p>GPX在多种对撞机场景下以与GUINEA-PIG相同的精度复现其物理结果，并将模拟时间缩短两个数量级。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限性与适用范围；可合理推断，GPX的加速效果依赖于GPU硬件与移植覆盖的模拟过程，其在不同对撞机场景与更广泛参数下的适用性仍需进一步验证。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-25 12:23 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>
