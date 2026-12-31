@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>arXiv nucl-ex 每日论文</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, "Noto Sans SC", system-ui, sans-serif; }
+    body { margin: 0; background: #f4f6f8; color: #1f2933; line-height: 1.7; }
+    header, main, footer { width: min(1080px, calc(100% - 24px)); margin: auto; }
+    header { padding: 40px 0 18px; }
+    h1 { margin: 0 0 8px; line-height: 1.25; }
+    .lede { color: #465563; margin: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    nav a, .tag { border-radius: 999px; background: #e7eef8; padding: 3px 10px; text-decoration: none; color: #244c7a; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin: 28px 0 48px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; background: white; border-radius: 18px; padding: 40px 36px 32px; text-decoration: none; color: inherit; box-shadow: 0 8px 24px rgba(31,41,51,.08); border: 1px solid transparent; }
+    a.card:hover { border-color: #3266a8; }
+    .card.disabled { opacity: .62; cursor: default; box-shadow: none; }
+    .card-code { font-size: 1.7rem; color: #3266a8; font-weight: 700; letter-spacing: .02em; }
+    .card-name { margin-top: 10px; color: #465563; font-size: 1.35rem; }
+    .card-count { margin-top: 28px; font-size: 3.6rem; font-weight: 750; line-height: 1; }
+    .card-count span { font-size: 1.35rem; font-weight: 500; color: #667; margin-left: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 22px 0 8px; }
+    .stat { background: white; border-radius: 12px; padding: 14px 16px; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .stat-label { color: #667; font-size: .9rem; }
+    .stat-value { font-size: 1.7rem; font-weight: 700; line-height: 1.2; }
+    .toc { background: white; border-radius: 14px; padding: 20px 24px 10px; margin: 22px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .toc h2 { margin: 0 0 8px; }
+    .toc h3 { margin: 16px 0 6px; font-size: 1.05rem; color: #244c7a; }
+    .toc-list { padding-left: 22px; }
+    .toc-list a { color: #1f2933; }
+    .toc-list small { color: #667; }
+    .section-title { margin: 36px 0 0; }
+    .paper { background: white; border-radius: 14px; padding: 24px; margin: 18px 0; box-shadow: 0 5px 18px rgba(31,41,51,.07); }
+    .paper-head { display: flex; justify-content: space-between; gap: 18px; align-items: baseline; }
+    .paper h2 { margin: 0; line-height: 1.35; }
+    .paper h3 { border-left: 4px solid #3266a8; padding-left: 10px; margin-top: 24px; }
+    .paper h4 { margin-bottom: 0; color: #345; }
+    .paper p { margin-top: 7px; }
+    .original-title { color: #566574; font-style: italic; }
+    .meta { color: #465563; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: .85rem; }
+    .badge { display: inline-block; margin-left: 8px; font-size: .75rem; border-radius: 999px; padding: 1px 8px; background: #e7eef8; color: #244c7a; vertical-align: middle; }
+    .evaluation { background: #f7f9fc; border-radius: 10px; padding: 1px 16px 10px; }
+    .warning { color: #8a3d00; background: #fff4e5; border-radius: 8px; padding: 8px 12px; }
+    footer { padding: 24px 0 46px; color: #667; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: 180px; padding: 32px 28px 26px; }
+      .card-count { font-size: 3rem; }
+      .paper { padding: 18px; }
+      .paper-head { display: block; }
+      .stats { grid-template-columns: 1fr; }
+    }
+</style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <h1>nucl-ex · 核实验</h1>
+    <p class="lede">官方公告日：2026-12-31</p>
+    <nav><a href="index.html">总览</a><a href="hep-th.html">hep-th</a> <a href="hep-ph.html">hep-ph</a> <a href="hep-lat.html">hep-lat</a> <a href="hep-ex.html">hep-ex</a> <a href="nucl-ex.html">nucl-ex</a> <a href="nucl-th.html">nucl-th</a></nav>
+    <div class="stats">
+      <div class="stat"><div class="stat-label">论文总数</div><div class="stat-value">10</div></div>
+      <div class="stat"><div class="stat-label">主分类</div><div class="stat-value">4</div></div>
+      <div class="stat"><div class="stat-label">交叉列表</div><div class="stat-value">6</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="toc"><h2>目录</h2><h3>主分类（4）</h3><ol class="toc-list"><li><a href="#paper-2612.47215v1">半幻数核$^{50}$Ti中低能$1^-$态的声子结构</a> <small>2612.47215v1</small></li><li><a href="#paper-2612.48232v1">RHIC能区Au+Au碰撞中粒子产生、流动力学与粒子数涨落的能量依赖性</a> <small>2612.48232v1</small></li><li><a href="#paper-2612.48786v1">深度非弹性散射与强子对撞机中的弹性及衍射过程</a> <small>2612.48786v1</small></li><li><a href="#paper-2612.48878v1">质子-质子碰撞中200 GeV至13 TeV的喷注味成分与两点能量关联器峰</a> <small>2612.48878v1</small></li></ol><h3>交叉列表（6）</h3><ol class="toc-list"><li><a href="#paper-2612.47432v1">GeV能标中微子束中的相干弹性中微子-原子核散射</a> <small>2612.47432v1</small></li><li><a href="#paper-2612.47731v1">α衰变谱学探测核形状：以Po—Pb跃迁为例</a> <small>2612.47731v1</small></li><li><a href="#paper-2612.47939v1">基于Pb–Pb校准JETSCAPE模型的5.36 TeV氧–氧碰撞喷注淬火研究</a> <small>2612.47939v1</small></li><li><a href="#paper-2612.48279v1">连续极限下格点QCD对核子螺旋度部分子分布函数二阶矩的确定</a> <small>2612.48279v1</small></li><li><a href="#paper-2612.48982v1">通过喷注淬灭探测原子核内禀多体关联</a> <small>2612.48982v1</small></li><li><a href="#paper-2612.49027v1">中能核-核碰撞中产生核的方位角不对称性</a> <small>2612.49027v1</small></li></ol></section>
+    <h2 class="section-title">主分类</h2><article class="paper" id="paper-2612.47215v1">
+  <div class="paper-head">
+    <h2>半幻数核$^{50}$Ti中低能$1^-$态的声子结构<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.47215v1" rel="noopener noreferrer">2612.47215v1</a>
+  </div>
+  <p class="original-title">Phonon structure of low-lying $1^-$ states in semi-magic $^{50}$Ti</p>
+  <p class="meta"><strong>作者：</strong>B. Kelly、M. Spieker、U. Friman-Gayer、E. Litvinova、N. Tsoneva、L. T. Baby、T. Beck、A. L. Conley、S. W. Finch、J. Isaak、Krishi Chayan、H. Pai、N. Pietralla、D. Savran、W. Tornow、V. Werner</p>
+  <p class="meta"><strong>主分类：</strong>nucl-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文结合单中子转移$(d,p)$实验与实光子散射$(\gamma,\gamma&#x27;)$实验数据，并利用此前报道的非弹性电子散射数据，研究半幻数核$^{50}$Ti中低能电偶极（$E1$）强度的微观起源。将提取的$(d,p)$谱因子与同位旋矢量$B(E1)$强度同能量密度泛函加准粒子-声子模型理论（EQPM）以及相对论运动方程方法（REOM$^3$）的预言进行比较。详细比较表明，$^{50}$Ti的大多数低能$1^-$态并非简单的中子单粒子态，且$(d,p)$反应所探测的单粒子-单空穴组态对总$B(E1)$强度的贡献仅占次要部分。与$^{120}$Sn和$^{208}$Pb等较重核不同，两种理论模型预言的这些低能$1^-$态波函数中复杂组态的权重似乎大得多。本文结果表明，低能$E1$强度的微观结构并非普适的，而是随其在核素图上的位置而变化，并且更一般地依赖于核壳层结构。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>半幻数核$^{50}$Ti中低能$E1$强度的微观起源是什么，低能$1^-$态是否由简单的单粒子组态主导，以及其微观结构是否具有普适性。</p>
+    <h4>方法</h4><p>将单中子转移$(d,p)$实验和实光子散射$(\gamma,\gamma&#x27;)$实验数据与此前报道的非弹性电子散射数据相结合，提取$(d,p)$谱因子和同位旋矢量$B(E1)$强度，并与EQPM和REOM$^3$两种理论模型的预言进行比较。</p>
+    <h4>主要发现</h4><p>$^{50}$Ti的大多数低能$1^-$态不是简单的中子单粒子态；$(d,p)$反应所探测的单粒子-单空穴组态对总$B(E1)$强度的贡献仅占次要部分；与$^{120}$Sn和$^{208}$Pb等较重核相比，两种理论模型预言的$^{50}$Ti低能$1^-$态波函数中复杂组态权重似乎大得多；低能$E1$强度的微观结构并非普适，而随核素图上的位置及核壳层结构变化。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论研究局限或后续工作；基于其结论可合理推断，低能$E1$强度的微观结构需结合核壳层结构在不同核区进一步检验，但这一方向属于推断而非原文明确结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.48232v1">
+  <div class="paper-head">
+    <h2>RHIC能区Au+Au碰撞中粒子产生、流动力学与粒子数涨落的能量依赖性<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.48232v1" rel="noopener noreferrer">2612.48232v1</a>
+  </div>
+  <p class="original-title">Energy dependence of particle production, flow dynamics, and particle-number fluctuations in Au+Au collisions at RHIC</p>
+  <p class="meta"><strong>作者：</strong>Gauri Devi、Sunidhi Saxena、B. K. Singh</p>
+  <p class="meta"><strong>主分类：</strong>nucl-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-ex</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在HYDJET++框架下系统研究了Au+Au碰撞中多奇异粒子（φ和Ω）的产生，碰撞能量范围为√s_NN = 11.5–200 GeV，以探讨相对论重离子碰撞中的束流能量依赖性。通过分析奇异强子的核修正因子R_cp和椭圆流v_2，考察集体行为的演化以及膨胀介质的冻结特征。此外，研究关注介子数与重子数分布累积量之间的差异，以及非奇异数与奇异数分布累积量之间的差异。模型结果再现了RHIC束流能量扫描（BES）范围内实验观测的整体趋势。流观测量随碰撞能量的变化表明，集体运动随碰撞能量增加而逐渐增强，为产生介质中部分子集体性的更强发展提供了证据。涨落观测较好地描述了较低RHIC能量下的粒子产生以及物质-反物质不对称性。HYDJET++模型为碰撞过程中产生的热密QCD物质的冻结动力学、部分子能量损失和输运性质提供了额外约束。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在RHIC束流能量扫描能区（√s_NN = 11.5–200 GeV）的Au+Au碰撞中，多奇异粒子（φ和Ω）的产生、集体流以及粒子数涨落如何随碰撞能量变化，以及HYDJET++模型能否描述这些能量依赖特征。</p>
+    <h4>方法</h4><p>采用HYDJET++模型模拟Au+Au碰撞，分析奇异强子的核修正因子R_cp与椭圆流v_2，并比较介子数与重子数分布累积量、非奇异数与奇异数分布累积量之间的差异。</p>
+    <h4>主要发现</h4><p>模型结果再现了RHIC束流能量扫描范围内实验观测的整体趋势；流观测量随碰撞能量增加而逐渐增强，表明集体运动增强，并为产生介质中部分子集体性的更强发展提供证据；涨落观测较好地描述了较低RHIC能量下的粒子产生和物质-反物质不对称性。</p>
+    <h4>局限与展望</h4><p>本文结果基于HYDJET++模型模拟，其结论受模型假设与参数化限制；模型可为冻结动力学、部分子能量损失及热密QCD物质输运性质提供约束，但摘要未给出与实验数据的定量比较细节，后续可进一步开展模型与实验的系统定量对比（此为推断）。</p>
+  </section>
+</article><article class="paper" id="paper-2612.48786v1">
+  <div class="paper-head">
+    <h2>深度非弹性散射与强子对撞机中的弹性及衍射过程<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.48786v1" rel="noopener noreferrer">2612.48786v1</a>
+  </div>
+  <p class="original-title">Elastic and diffractive processes in DIS and hadron colliders</p>
+  <p class="meta"><strong>作者：</strong>Krista Smith、Sanghoon Lim</p>
+  <p class="meta"><strong>主分类：</strong>nucl-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>强核力是自然界四种基本相互作用之一，但其存在直到二十世纪相当晚的时期才被发现。二十世纪初开始的核物理探索，离不开能够在亚原子尺度成像并探测亚原子粒子发射的现代技术，而这些技术直到近代才具备。与天文学等其他物理学领域不同，物理学家无法像观测夜空中的恒星和星系那样直接观测亚原子粒子的行为。因此，对强核力的理解仍在不断发展和深化，借助先进现代技术持续开展探索至关重要。具体而言，在深度非弹性散射（DIS）和强子对撞机中测量弹性与衍射过程，可提供关于原子核深处核子的信息，有助于物理学家更好地理解强核相互作用的复杂性。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文关注的是：如何通过深度非弹性散射（DIS）与强子对撞机中的弹性及衍射过程测量，获取原子核深处核子的信息，以增进对强核相互作用复杂性的理解。</p>
+    <h4>方法</h4><p>原文为概述性论述，指出在DIS和强子对撞机中开展弹性与衍射过程的测量，并强调亚原子尺度成像与亚原子粒子探测等现代技术对核物理探索的必要性；未给出具体实验装置、数据分析方法或理论模型。</p>
+    <h4>主要发现</h4><p>原文明确支持的主要结果是：弹性与衍射过程测量能够提供关于原子核深处核子的信息，从而有助于更好地理解强核相互作用的复杂性；同时指出对强核力的认识仍在发展，持续借助先进技术开展探索十分关键。</p>
+    <h4>局限与展望</h4><p>原文未报告具体实验数据或定量结论，也未讨论具体局限。可合理推断，后续工作可能依托更先进的亚原子尺度探测技术，进一步开展DIS与强子对撞机中的弹性及衍射过程测量，以深化对强核相互作用的理解；这一方向属于基于原文论述的推断。</p>
+  </section>
+</article><article class="paper" id="paper-2612.48878v1">
+  <div class="paper-head">
+    <h2>质子-质子碰撞中200 GeV至13 TeV的喷注味成分与两点能量关联器峰<span class="badge">主分类</span></h2>
+    <a href="https://arxiv.org/abs/2612.48878v1" rel="noopener noreferrer">2612.48878v1</a>
+  </div>
+  <p class="original-title">Flavor composition and the two-point energy-correlator peak in proton-proton collisions from 200 GeV to 13 TeV</p>
+  <p class="meta"><strong>作者：</strong>Roli Esha</p>
+  <p class="meta"><strong>主分类：</strong>nucl-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-ex</span> <span class="tag">hep-ex</span> <span class="tag">hep-ph</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文利用Pythia 8模拟研究了200 GeV和13 TeV质子-质子碰撞中喷注味成分对两点能量关联器峰的影响。在扣除底层事件后，匹配喷注横动量谱并在两个能量之间交换夸克份额。对于15-20 GeV喷注，在祖先标记下夸克份额变化解释了包容性峰移的61%，在最近部分子匹配下解释了46%（对所有交换顺序取平均）。同一包容性峰移的归因差异在采用共同调谐时仍然存在，并在未标记喷注与胶子归为一组时减小。在另一项双喷注研究中，由带电粒子多重数推断的夸克份额依赖于径迹动量阈值。即使推断的份额低于祖先标记给出的下界，角度检验也未排除所提取的分布。这些结果表明，在解释重离子碰撞中的峰移时，需要对味成分施加独立约束。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>喷注味成分（夸克与胶子份额）对质子-质子碰撞中两点能量关联器峰移的贡献有多大，以及不同味标记/匹配方法对同一峰移的归因是否一致。</p>
+    <h4>方法</h4><p>在200 GeV和13 TeV质子-质子碰撞的Pythia 8模拟中，扣除底层事件后匹配喷注横动量谱，并在两个能量之间交换夸克份额；分别采用祖先标记和最近部分子匹配进行归因，并考察共同调谐及未标记喷注与胶子归组的影响；另以双喷注研究检验由带电粒子多重数推断夸克份额对径迹动量阈值的依赖，并进行角度检验。</p>
+    <h4>主要发现</h4><p>对于15-20 GeV喷注，夸克份额变化在祖先标记下解释包容性峰移的61%，在最近部分子匹配下解释46%（对所有交换顺序取平均）；同一峰移的归因差异在共同调谐下仍存在，并在未标记喷注与胶子归组时减小；由带电粒子多重数推断的夸克份额依赖径迹动量阈值；即使推断份额低于祖先标记下界，角度检验也未排除所提取的分布。</p>
+    <h4>局限与展望</h4><p>原文指出，解释重离子碰撞中的峰移时需要对味成分施加独立约束；据此可合理推断，后续研究需发展不依赖单一标记方案的味成分约束方法，并评估不同标记与匹配定义对峰移归因的影响。</p>
+  </section>
+</article><h2 class="section-title">交叉列表</h2><article class="paper" id="paper-2612.47432v1">
+  <div class="paper-head">
+    <h2>GeV能标中微子束中的相干弹性中微子-原子核散射<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.47432v1" rel="noopener noreferrer">2612.47432v1</a>
+  </div>
+  <p class="original-title">CEvNS in GeV-scale neutrino beams</p>
+  <p class="meta"><strong>作者：</strong>Kate Scholberg</p>
+  <p class="meta"><strong>主分类：</strong>hep-ex
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ex</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>相干弹性中微子-原子核散射（CEvNS）已在来自π介子静止衰变源、中微子能量最高约52 MeV的条件下被观测到；在该动量转移q区间内，形状因子的不确定性较小。对于能量≳100 MeV的情形，CEvNS反冲谱呈现出包含中子空间分布信息的结构。尽管该能区的CEvNS事例率受到压低，但对于现实的GeV能标中微子束，可能具有足够的统计量来观测这些结构。此外，在较低q区间，CEvNS可为束流注量归一化提供约束。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文讨论GeV能标中微子束中CEvNS的观测前景，重点是在能量≳100 MeV时利用CEvNS反冲谱结构获取中子空间分布信息，以及在较低q区间利用CEvNS约束束流注量归一化。</p>
+    <h4>方法</h4><p>基于已有CEvNS观测（π介子静止衰变源，中微子能量最高约52 MeV）与形状因子不确定性较小的低q区间，定性分析能量≳100 MeV时CEvNS反冲谱的结构及其对中子空间分布的敏感性，并评估现实GeV能标中微子束下的事例统计量与低q区间的注量归一化约束。</p>
+    <h4>主要发现</h4><p>原文明确指出：CEvNS已在最高约52 MeV的中微子能量下被观测到；在能量≳100 MeV时，CEvNS反冲谱呈现包含中子空间分布信息的结构；该能区CEvNS事例率受到压低，但现实GeV能标中微子束可能具有足够统计量观测这些结构；在较低q区间，CEvNS可提供束流注量归一化约束。</p>
+    <h4>局限与展望</h4><p>原文未给出具体实验方案或定量灵敏度估计。可合理推断，后续工作需针对具体GeV能标中微子束开展定量的事例率与背景评估，以检验观测反冲谱结构的可行性；低q区间的注量归一化约束也有待结合具体束流条件进一步量化。</p>
+  </section>
+</article><article class="paper" id="paper-2612.47731v1">
+  <div class="paper-head">
+    <h2>α衰变谱学探测核形状：以Po—Pb跃迁为例<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.47731v1" rel="noopener noreferrer">2612.47731v1</a>
+  </div>
+  <p class="original-title">Nuclear shapes probed by $α$-decay spectroscopy: The case of Po--Pb transitions</p>
+  <p class="meta"><strong>作者：</strong>Shulin Tang、Yibin Qian、Chong Qi、Ramon A. Wyss、Roberto J. Liotta</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>中子缺核中的形状共存可通过α衰变的阻碍因子灵敏探测，阻碍因子反映母核与子核中各共存0+态的相似程度。Po同位素的α衰变适合这一目的，因为其可布居Pb子核的球形基态与形变0+态。然而，以往对这些衰变的微观研究采用缺乏确定粒子数的Bardeen–Cooper–Schrieffer配对，并将母核置于单一形变。为此，本文采用粒子数投影后变分，发现186Pb随形变从闭壳层组态到闯入组态发生突变。在单一母核形变下，计算值仍与实验相差可达数个数量级。由于轻Po同位素较软，母核基态用五维集体哈密顿量描述，且未针对衰变数据调整参数。由此，无论是否进行投影，均再现了190Po至198Po扁椭球0+态阻碍因子的实测上升趋势，同一哈密顿量也描述了母核的实测E2跃迁强度。因此，阻碍因子探测的是母核基态的形变涨落，而非单一形变。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>如何利用α衰变阻碍因子探测中子缺核Po同位素中的形状共存，并检验母核基态形变涨落对阻碍因子的影响。</p>
+    <h4>方法</h4><p>采用粒子数投影后变分研究186Pb随形变的组态变化；对轻Po同位素，以五维集体哈密顿量描述母核基态，且不针对衰变数据调整参数，并比较投影与不投影情形下的阻碍因子计算。</p>
+    <h4>主要发现</h4><p>粒子数投影后变分显示186Pb随形变从闭壳层组态到闯入组态发生突变；单一母核形变下的计算值仍与实验相差可达数个数量级；五维集体哈密顿量在投影与不投影情形下均再现190Po至198Po扁椭球0+态阻碍因子的实测上升趋势，并描述母核的实测E2跃迁强度。</p>
+    <h4>局限与展望</h4><p>原文表明阻碍因子探测的是母核基态的形变涨落而非单一形变；其适用范围主要限于所研究的Po—Pb跃迁，向其他核区或衰变道的推广需进一步检验。</p>
+  </section>
+</article><article class="paper" id="paper-2612.47939v1">
+  <div class="paper-head">
+    <h2>基于Pb–Pb校准JETSCAPE模型的5.36 TeV氧–氧碰撞喷注淬火研究<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.47939v1" rel="noopener noreferrer">2612.47939v1</a>
+  </div>
+  <p class="original-title">Jet quenching in oxygen-oxygen collisions at 5.36 TeV with a Pb--Pb-calibrated JETSCAPE model</p>
+  <p class="meta"><strong>作者：</strong>Neelkamal Mallick、Kyeongho Lee、Dong Jo Kim、Suraj Prasad、Eun-Joo Kim</p>
+  <p class="meta"><strong>主分类：</strong>hep-ph
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-ph</span> <span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>近期在OO和Ne–Ne碰撞中观测到的集体流与高$p_{\rm T}$产额压低，增强了对LHC轻离子系统中存在去禁闭介质的支持。此类碰撞为研究部分子能量损失的系统尺寸依赖性提供了受控环境。本文采用JETSCAPE框架，计算了$\sqrt{s_{\rm NN}}=5.36$ TeV的OO碰撞中带电强子与带电喷注的核修正因子（$R_{\rm AA}$）以及每触发粒子产额修正（$I_{\rm AA}$）。初态几何由TRENTo建模，其中$^{16}$O的$\alpha$团簇核构型由PGCM计算描述；随后的介质演化由具有boost不变性的MUSIC黏性流体力学模型描述。部分子能量损失采用MATTER+LBT多阶段框架，其参数由LHC的Pb–Pb碰撞强子与喷注压低测量约束。初态核效应通过$^{16}$O的EPPS16核部分子分布函数引入，而pp参考则使用自由质子部分子分布；核PDF贡献通过在不含核修正的情况下重复计算获得。$I_{\rm AA}$结果与PYTHIA 8 Angantyr基线进行比较，后者用于估计事件活动性选择效应的大小。最小偏置带电强子$R_{\rm AA}$在$8&lt;p_{\rm T}&lt;30$ GeV/$c$区间高于CMS测量值。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>在Pb–Pb碰撞中校准的JETSCAPE模型能否描述5.36 TeV OO碰撞中带电强子和带电喷注的核修正因子$R_{\rm AA}$及每触发粒子产额修正$I_{\rm AA}$，并用于研究部分子能量损失的系统尺寸依赖性。</p>
+    <h4>方法</h4><p>采用JETSCAPE框架，以TRENTo结合PGCM计算的$^{16}$O $\alpha$团簇核构型建模初态几何，以boost不变黏性流体力学模型MUSIC描述介质演化，以MATTER+LBT多阶段框架描述部分子能量损失，参数由LHC Pb–Pb碰撞的强子与喷注压低测量约束；通过EPPS16核PDF引入$^{16}$O初态核效应，pp参考使用自由质子PDF；通过去除核修正重复计算获得核PDF贡献；并将$I_{\rm AA}$与PYTHIA 8 Angantyr基线比较以估计事件活动性选择效应。</p>
+    <h4>主要发现</h4><p>原文报告了OO碰撞中带电强子与带电喷注的$R_{\rm AA}$以及$I_{\rm AA}$的JETSCAPE计算结果；最小偏置带电强子$R_{\rm AA}$在$8&lt;p_{\rm T}&lt;30$ GeV/$c$区间高于CMS测量值。</p>
+    <h4>局限与展望</h4><p>原文明确指出最小偏置带电强子$R_{\rm AA}$在该$p_{\rm T}$区间高于CMS测量，提示模型与数据之间存在差异；其具体来源（如初态几何、介质演化或能量损失参数化）需进一步检验，但原文未给出结论。后续可合理推断的方向包括针对OO碰撞重新审视或约束模型参数，以及更细致地评估事件活动性选择效应和核PDF贡献，但这些均属推断而非原文结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.48279v1">
+  <div class="paper-head">
+    <h2>连续极限下格点QCD对核子螺旋度部分子分布函数二阶矩的确定<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.48279v1" rel="noopener noreferrer">2612.48279v1</a>
+  </div>
+  <p class="original-title">Second moments of the nucleon helicity PDF from lattice QCD in the continuum limit</p>
+  <p class="meta"><strong>作者：</strong>C. Alexandrou、S. Bacchio、P. Jana、G. Koutsou、Y. Li、G. Spanoudes</p>
+  <p class="meta"><strong>主分类：</strong>hep-lat
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">hep-lat</span> <span class="tag">hep-ex</span> <span class="tag">hep-ph</span> <span class="tag">nucl-ex</span> <span class="tag">nucl-th</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>本文在格点QCD框架下确定核子螺旋度部分子分布函数的二阶矩。计算采用四个twisted-mass费米子系综，其中轻同位旋二重态、奇异夸克和粲夸克的质量均调至接近其物理值。四个系综具有相近的物理体积，格距分别约为 $a=0.05\,\text{fm}$、$0.06\,\text{fm}$、$0.07\,\text{fm}$ 和 $0.08\,\text{fm}$，从而可在物理π介子质量下直接进行连续极限外推。在 $\overline{\rm MS}$ 方案、2~GeV能标下，得到同位旋矢量矩 $\langle x \rangle_{\Delta u-\Delta d}=0.1874(80)(60)$ 和同位旋标量矩 $\langle x\rangle_{\Delta u+\Delta d}=0.1187(73)(50)$，其中第一个误差为统计误差，第二个为系统误差。奇异夸克和粲夸克的矩与零一致。文中还将结果与近期唯象提取结果进行了比较。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>论文研究如何利用格点QCD在连续极限下确定核子螺旋度部分子分布函数的二阶矩，包括同位旋矢量矩、同位旋标量矩以及奇异和粲夸克矩。</p>
+    <h4>方法</h4><p>采用四个twisted-mass费米子系综，轻同位旋二重态、奇异夸克和粲夸克质量调至接近物理值；四个系综物理体积相近，格距约为0.05、0.06、0.07和0.08 fm，用于在物理π介子质量下进行连续极限外推，并在 $\overline{\rm MS}$ 方案、2 GeV能标下给出结果。</p>
+    <h4>主要发现</h4><p>得到 $\langle x \rangle_{\Delta u-\Delta d}=0.1874(80)(60)$ 和 $\langle x\rangle_{\Delta u+\Delta d}=0.1187(73)(50)$，第一项误差为统计误差，第二项为系统误差；奇异夸克和粲夸克的矩与零一致；结果与近期唯象提取结果进行了比较。</p>
+    <h4>局限与展望</h4><p>原文未明确讨论局限性或后续方向。可合理推断，进一步减小统计与系统误差、扩展至更多系综或更高矩，以及更细致地与唯象提取结果对照，可能是后续工作方向，但原文未作此陈述。</p>
+  </section>
+</article><article class="paper" id="paper-2612.48982v1">
+  <div class="paper-head">
+    <h2>通过喷注淬灭探测原子核内禀多体关联<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.48982v1" rel="noopener noreferrer">2612.48982v1</a>
+  </div>
+  <p class="original-title">Probing intrinsic nuclear many-body correlations through jet quenching</p>
+  <p class="meta"><strong>作者：</strong>Hadi Mehrabpour、Fatemeh Elahi</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">hep-ex</span> <span class="tag">hep-ph</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>喷注淬灭是探测核碰撞中所产生物质的重要手段。本文表明，喷注淬灭还编码了超出核子对层面的原子核结构信息。针对二元硬产生与可加不透明度，我们推导出一个将不透明度矩与原子核多体密度相联系的精确层级关系。具有相同对密度、均方根尺寸和四极形变的系综可以表现出不同的不透明度涨落。在四个受LHC喷注测量约束的能量损失模型中，损失-椭率关联能够在匹配尺寸、椭率和活性之后区分对匹配的重核系综。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>喷注淬灭是否能够编码超出核子对层面的原子核多体结构信息，以及不透明度涨落是否可区分具有相同低阶核结构特征的原子核系综。</p>
+    <h4>方法</h4><p>在二元硬产生和可加不透明度的假设下，推导不透明度矩与原子核多体密度之间的精确层级关系；并利用四个受LHC喷注测量约束的能量损失模型，考察损失-椭率关联对重核系综的区分能力。</p>
+    <h4>主要发现</h4><p>原文明确支持：不透明度矩与原子核多体密度之间存在精确层级关系；具有相同对密度、均方根尺寸和四极形变的系综可具有不同的不透明度涨落；在四个受LHC喷注测量约束的能量损失模型中，损失-椭率关联可在匹配尺寸、椭率和活性后区分对匹配的重核系综。</p>
+    <h4>局限与展望</h4><p>上述结论依赖于二元硬产生与可加不透明度等假设，其适用范围及在更一般产生机制或非可加不透明度下的推广尚需进一步检验；将损失-椭率关联用于实验上约束原子核多体关联是可能的后续方向，但原文未对此作出明确结论。</p>
+  </section>
+</article><article class="paper" id="paper-2612.49027v1">
+  <div class="paper-head">
+    <h2>中能核-核碰撞中产生核的方位角不对称性<span class="badge">交叉列表</span></h2>
+    <a href="https://arxiv.org/abs/2612.49027v1" rel="noopener noreferrer">2612.49027v1</a>
+  </div>
+  <p class="original-title">Azimuthal asymmetries of nuclei produced in nucleus-nucleus collisions at intermediate energies</p>
+  <p class="meta"><strong>作者：</strong>Riza Ogul、Nihal Buyukcizmeci、Alexander Botvina、Tom Reichert、Marcus Bleicher</p>
+  <p class="meta"><strong>主分类：</strong>nucl-th
+     <strong>公告类型：</strong>new</p>
+  <div class="tags"><span class="tag">nucl-th</span> <span class="tag">nucl-ex</span></div>
+  
+  <section>
+    <h3>中文摘要</h3>
+    <p>中能核-核反应中核的产生可能导致其动量分布出现显著的不对称性。本文以270 MeV/nucleon下$^{108}$Sn + $^{112}$Sn的中等中心度碰撞为例，提出这些核是在核物质膨胀过程中、核液-气相变的相共存区内由动力学产生的重子于亚核密度下形成的。理论方法采用超相对论量子分子动力学（UrQMD）模型描述新重子的产生及核物质向低密度的演化，随后以基于局域平衡概念的统计多重碎裂模型（SMM）描述成核过程，即最终核的形成。文中解释了这些反应中产生核的空间与动量不对称性如何形成，并强调了旁观者残余的特殊作用。最后，将计算结果与近期实验数据进行了比较。</p>
+  </section>
+  <section class="evaluation">
+    <h3>结构化评述</h3>
+    <h4>研究问题</h4><p>中能核-核碰撞中产生的核是否以及如何表现出动量分布的方位角不对称性，其形成机制是什么。</p>
+    <h4>方法</h4><p>以$^{108}$Sn + $^{112}$Sn在270 MeV/nucleon下的中等中心度碰撞为算例，将UrQMD模型（描述新重子产生与核物质向低密度演化）与基于局域平衡的统计多重碎裂模型SMM（描述成核与最终核形成）相结合，并将计算结果与近期实验数据比较。</p>
+    <h4>主要发现</h4><p>原文提出产生核在核液-气相变相共存区的亚核密度下由动力学产生的重子形成；解释了空间与动量不对称性的产生机制，并强调旁观者残余的特殊作用；给出了与近期实验数据的比较。</p>
+    <h4>局限与展望</h4><p>原文仅以单一体系与能量作为示例，其结论对其他碰撞体系、能量及中心度的适用性尚需检验；后续可合理推断的方向包括扩展至更广的碰撞参数与能量范围，并进一步量化旁观者残余对不对称性的贡献。</p>
+  </section>
+</article>
+  </main>
+  <footer>
+    生成时间：2026-12-31 13:17 UTC。中文内容由模型辅助生成，请以论文原文为准。
+  </footer>
+</body>
+</html>
